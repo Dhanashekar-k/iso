@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:181:row_9",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEMaximumDischargePower field with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVSEMaximumDischargePower",
+        "type": "field",
+        "aliases": [
+          "Maximum discharge power the EVSE can deliver."
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "complexType: RationalNumberType refer to 8.3.5.3.8",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT_Dynamic_DC_CLResControlModeType",
+        "target": "EVSEMaximumDischargePower",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEMaximumDischargePower",
+        "target": "complexType: RationalNumberType refer to 8.3.5.3.8",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEMaximumDischargePower",
+      "RationalNumberType",
+      "discharge power"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "Part of DC charging parameters"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEMaximumDischargePower",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVSEMaximumDischargePower",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "EVSEMaximumDischargePower",
+        "value": "RationalNumberType",
+        "row_id": "row_9",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Maximum discharge power the EVSE can deliver.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

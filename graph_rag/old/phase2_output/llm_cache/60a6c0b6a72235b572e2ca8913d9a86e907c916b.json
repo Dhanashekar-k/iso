@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:402:block:1:uncaptioned:row_4",
+  "parsed": {
+    "proxy_description": "CertificateInstallationRes message contains WARNING_CertificateNotYetValid response code when certificate is not yet valid.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateNotYetValid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEMProvisioningCertificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "cross certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Security Enforcement Credential Consumer"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [
+          "Security Authority"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateInstallationRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "SA",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_CertificateNotYetValid",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-463",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-2204",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationRes",
+      "WARNING_CertificateNotYetValid",
+      "OEMProvisioningCertificate",
+      "cross certificates",
+      "SECC",
+      "SA"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The scenario is common to certificate validation."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateNotYetValid",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateNotYetValid",
+        "message": "CertificateInstallationRes",
+        "response": "CertificateInstallationRes",
+        "evidence_quote": "The message CertificateInstallationRes shall contain the ResponseCode WARNING_CertificateNotYetValid if the SECC (or SA) deduces that one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message is not yet valid.",
+        "requirement_ids": [
+          "V2G20-463",
+          "V2G20-2204"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:3:row_4",
+  "parsed": {
+    "proxy_description": "Firewall rule allowing UDP traffic from SDP server to EVCC.",
+    "concepts": [
+      {
+        "name": "UDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "allow",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "trusted",
+        "type": "interface",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "untrusted",
+        "type": "interface",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP server IP address",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC IP address",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC port",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "allow",
+        "target": "UDP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "applies_to"
+      },
+      {
+        "source": "allow",
+        "target": "SDP server IP address",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "applies_to"
+      },
+      {
+        "source": "allow",
+        "target": "EVCC IP address",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "applies_to"
+      },
+      {
+        "source": "allow",
+        "target": "trusted",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "applies_to"
+      },
+      {
+        "source": "allow",
+        "target": "untrusted",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "applies_to"
+      }
+    ],
+    "keywords": [
+      "firewall",
+      "UDP",
+      "allow",
+      "SDP",
+      "EVCC",
+      "trusted",
+      "untrusted"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General firewall rule for wireless communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "allow",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "allow",
+        "protocol": "UDP",
+        "source": "SDP server IP address",
+        "destination": "EVCC IP address",
+        "interface": "trusted",
+        "other_interface": "untrusted",
+        "action": "allow",
+        "evidence_quote": "Source: SDP server IP address | Source: 15118 | Destination: EVCC IP address | Destination: EVCC port | Protocol: UDP | Interface: trusted | Interface: untrusted | Action: allow",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

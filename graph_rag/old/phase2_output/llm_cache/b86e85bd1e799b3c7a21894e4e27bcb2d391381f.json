@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:17:row_3",
+  "parsed": {
+    "proxy_description": "MeteringConfirmationReq is signed by EVCC and verified by SECC, using a contract certificate transmitted in AuthorizationReq.",
+    "concepts": [
+      {
+        "name": "MeteringConfirmationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "verified_by"
+      },
+      {
+        "source": "EVCC",
+        "target": "contract certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate",
+        "target": "AuthorizationReq",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmationReq",
+      "EVCC",
+      "SECC",
+      "AuthorizationReq",
+      "contract certificate"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General security mechanism application"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "XML message signing and verification",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "MeteringConfirmationReq security",
+        "message": "MeteringConfirmationReq",
+        "request": "MeteringConfirmationReq",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": null,
+        "action": "Sign with private key associated with contract certificate",
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "MeteringConfirmationReq | ... | EVCC; signed with private key associated with the contract certificate (certificate is transmitted in AuthorizationReq message) | SECC",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000628",
+  "parsed": {
+    "proxy_description": "OCSP response validity period constraints governed by V2G20-1021",
+    "concepts": [
+      {
+        "name": "OCSP responder",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1021",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OCSP responder",
+        "target": "V2G20-1021",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OCSP responder",
+      "validity period",
+      "V2G20-1021"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General security measure for OCSP responses"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "OCSP response validity cannot exceed V2G20-1021 specification",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "OCSP response validity constraint",
+        "requirement_ids": [
+          "V2G20-1021"
+        ],
+        "evidence_quote": "The OCSP response validity cannot be longer than as specified by [V2G20-1021], but it can be shorter than specified by [V2G20-1021].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

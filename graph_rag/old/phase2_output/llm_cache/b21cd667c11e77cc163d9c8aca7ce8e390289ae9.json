@@ -1,0 +1,122 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:H.2",
+  "parsed": {
+    "proxy_description": "Certificate hierarchy with mutual cross-certification at sub CA level between V2G1 and V2G2 CAs.",
+    "concepts": [
+      {
+        "name": "V2G1 Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G2 Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G1 SubCA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G2 SubCA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G1 Root CA",
+        "target": "V2G1 SubCA2",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "V2G2 Root CA",
+        "target": "V2G2 SubCA2",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "V2G1 Root CA",
+        "target": "V2G2 Root CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "cross_certified_with"
+      },
+      {
+        "source": "V2G1 SubCA2",
+        "target": "V2G2 SubCA2",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "cross_certified_with"
+      }
+    ],
+    "keywords": [
+      "mutual cross-certification",
+      "certificate hierarchy",
+      "interoperability",
+      "trust establishment",
+      "ISO 15118-20"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "EV charging",
+        "confidence": 0.9,
+        "reason": "Part of ISO 15118-20 framework for EV charging systems"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule",
+        "value": "mutual cross-certification at sub CA level",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_issuance",
+        "mode": "common",
+        "name": "V2G1 Root CA issues V2G1 SubCA2",
+        "message": "certificate issuance",
+        "request": "certificate request",
+        "response": "certificate response",
+        "sender": "V2G1 Root CA",
+        "receiver": "V2G1 SubCA2",
+        "evidence_quote": "Each root CA issues certificates to its own SubCAs",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "cross_certification",
+        "mode": "common",
+        "name": "V2G1 Root CA cross-certified with V2G2 Root CA",
+        "message": "cross-certification",
+        "request": "cross-certification request",
+        "response": "cross-certification response",
+        "sender": "V2G1 Root CA",
+        "receiver": "V2G2 Root CA",
+        "evidence_quote": "mutual cross-certification at the root level",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

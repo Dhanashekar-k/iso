@@ -1,0 +1,37 @@
+{
+  "phase": 1,
+  "description": "Shared Phase 1 structural build over textified OCR output.",
+  "input_root": "/home/shekar/thesis/ocr_text_output",
+  "json_dir": "/home/shekar/thesis/ocr_text_output/json",
+  "markdown_dir": "/home/shekar/thesis/ocr_text_output/markdown",
+  "outputs": {
+    "sections": "/home/shekar/thesis/shared_only_text/phase1_output/sections.jsonl",
+    "pages": "/home/shekar/thesis/shared_only_text/phase1_output/pages.jsonl",
+    "blocks": "/home/shekar/thesis/shared_only_text/phase1_output/blocks.jsonl",
+    "text_units": "/home/shekar/thesis/shared_only_text/phase1_output/text_units.jsonl",
+    "figures": "/home/shekar/thesis/shared_only_text/phase1_output/figures.jsonl",
+    "tables": "/home/shekar/thesis/shared_only_text/phase1_output/tables.jsonl",
+    "edges": "/home/shekar/thesis/shared_only_text/phase1_output/edges.jsonl",
+    "knowledge_base": "/home/shekar/thesis/shared_only_text/phase1_output/knowledge_base.json"
+  },
+  "llm_fallback": {
+    "enabled": false,
+    "api_base": null,
+    "model": null
+  },
+  "stats": {
+    "page_count": 568,
+    "section_count": 690,
+    "block_count": 6751,
+    "text_unit_count": 4284,
+    "figure_count": 237,
+    "table_count": 276,
+    "edge_count": 42225,
+    "image_description_block_count": 226
+  },
+  "notes": [
+    "Deterministic-first structural build; LLM fallback is optional and used only for heading repair.",
+    "image_description blocks are promoted to first-class textual evidence in blocks and text units.",
+    "Canonical JSONL outputs are the source of truth; knowledge_base.json is derived from them."
+  ]
+}

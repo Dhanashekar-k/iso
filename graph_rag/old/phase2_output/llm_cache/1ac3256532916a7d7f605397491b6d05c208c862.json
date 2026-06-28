@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003182",
+  "parsed": {
+    "proxy_description": "Requirement V2G20-1955 specifies the ResponseCode for SessionStopRes under certain conditions.",
+    "concepts": [
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_NoServiceRenegotiationSupported",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceRenegotiationSupported",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargingSession",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStopRes",
+        "target": "EVSE",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "FAILED_NoServiceRenegotiationSupported",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "V2G20-1955",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionStopRes",
+      "ResponseCode",
+      "FAILED_NoServiceRenegotiationSupported",
+      "SessionStopReq",
+      "ServiceDiscoveryRes",
+      "ServiceRenegotiationSupported",
+      "ChargingSession"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The requirement applies to common scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_NoServiceRenegotiationSupported",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SessionStopReq and SessionStopRes",
+        "request": "SessionStopReq",
+        "response": "SessionStopRes",
+        "sender": "EVCC",
+        "receiver": "EVSE",
+        "evidence_quote": "The message \"SessionStopRes\" shall contain the ResponseCode \"FAILED_NoServiceRenegotiationSupported\" if a SessionStopReq with ChargingSession set to \"ServiceRenegotiation\" is received, and the first ServiceDiscoveryRes message of the service session had the ServiceRenegotiationSupported set to \"False\".",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

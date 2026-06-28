@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:209",
+  "parsed": {
+    "proxy_description": "Configuration parameters for WPT service as defined in Table 209.",
+    "concepts": [
+      {
+        "name": "ControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Pricing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ControlMode",
+        "target": "WPT service configuration",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "Pricing",
+        "target": "WPT service configuration",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "ControlMode",
+      "Pricing",
+      "configuration",
+      "parameters"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Table 209 is specific to WPT charging configuration."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ControlMode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Pricing",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "ControlMode",
+        "value": "1: Scheduled2: Dynamic",
+        "evidence_quote": "1: Scheduled2: Dynamic",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "Pricing",
+        "value": "0: No pricing1: Absolute Pricing2: Price Levels",
+        "evidence_quote": "0: No pricing1: Absolute Pricing2: Price Levels",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      }
+    ]
+  }
+}

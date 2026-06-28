@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:156",
+  "parsed": {
+    "proxy_description": "Schema diagram showing PriceRuleStackType containing up to 8 PriceRule instances, each associated with a Duration for time-based pricing in EV charging sessions.",
+    "concepts": [
+      {
+        "name": "PriceRuleStackType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PriceRule",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Duration",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-2155",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceRuleStackType",
+        "target": "PriceRule",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PriceRuleStackType",
+        "target": "Duration",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "V2G20-2155",
+        "target": "PriceRuleStackType",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "PriceRuleStackType",
+      "PriceRule",
+      "Duration",
+      "V2G20-2155"
+    ],
+    "classification": "definition",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "PriceRuleStackType contains up to 8 PriceRule instances, each associated with a Duration",
+        "confidence": 0.85
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "property",
+        "mode": "common",
+        "name": "PriceRuleStackType",
+        "evidence_quote": "PriceRuleStackType contains multiple instances (up to 8) of PriceRule, each associated with a Duration",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

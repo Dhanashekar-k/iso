@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001156",
+  "parsed": {
+    "proxy_description": "OEM provisioning certificate includes TPMStorageKey extension with parent storage key for ECDHE.",
+    "concepts": [
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPMStorageKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHE",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1226",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2516",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2594",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OEM provisioning certificate",
+        "target": "TPMStorageKey",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1226",
+        "target": "OEM provisioning certificate",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2516",
+        "target": "OEM provisioning certificate",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2594",
+        "target": "OEM provisioning certificate",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM provisioning certificate",
+        "target": "ECDHE",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "OEM provisioning certificate",
+      "TPMStorageKey",
+      "ECDHE",
+      "V2G20-1226",
+      "V2G20-2516",
+      "V2G20-2594"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "OEM provisioning certificate with TPM 2.0 is a common security measure."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TPMStorageKey extension includes parent storage key",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "TPMStorageKey",
+        "field": "TPMStorageKey",
+        "value": "parent storage key pair",
+        "evidence_quote": "The OEM provisioning certificate for an OEM provisioning public key shall include the public key of its parent storage key pair in the EVCC's TPM to be used in ECDHE into the 'TPMStorageKey' extension of the OEM provisioning certificate",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

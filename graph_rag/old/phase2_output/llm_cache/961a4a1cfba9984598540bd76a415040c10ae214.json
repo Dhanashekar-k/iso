@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000206",
+  "parsed": {
+    "proxy_description": "Certificate validation requirements and standards",
+    "concepts": [
+      {
+        "name": "Certificate Validation",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 5280",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ITU-T X.509",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Annex B",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1001",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Certificate Validation",
+        "target": "V2G20-1001",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "Certificate Validation",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "Certificate Validation",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "certificate validation",
+      "IETF RFC 5280",
+      "ITU-T X.509",
+      "Annex B",
+      "EVCC",
+      "SECC",
+      "V2G20-1001"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General certificate validation requirements"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Certificate validation must conform to IETF RFC 5280 and ITU-T X.509",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Validation Requirements",
+        "requirement_ids": [
+          "V2G20-1001"
+        ],
+        "evidence_quote": "All certificate validations shall be carried out in conformance with IETF RFC 5280 and ITU-T X.509. During certificate validation, each certificate shall be checked for conformance with the appropriate profile in Annex B.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

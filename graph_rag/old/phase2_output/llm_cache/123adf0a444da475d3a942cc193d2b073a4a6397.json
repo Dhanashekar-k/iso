@@ -1,0 +1,141 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000163",
+  "parsed": {
+    "proxy_description": "Certificate types and their usage in different security layers for authentication.",
+    "concepts": [
+      {
+        "name": "SECC certificate",
+        "type": "certificate",
+        "aliases": [
+          "SECC certificates"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [
+          "contract certificates"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [
+          "V2G root CA certificates"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA certificate",
+        "type": "certificate",
+        "aliases": [
+          "sub-CA certificates"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate and key management",
+        "type": "section",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC certificate",
+        "target": "SECC",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate",
+        "target": "SECC",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate",
+        "target": "SA",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G root CA certificate",
+        "target": "SECC certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "certifies"
+      },
+      {
+        "source": "sub-CA certificate",
+        "target": "SECC certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "certifies"
+      },
+      {
+        "source": "V2G root CA certificate",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "certifies"
+      },
+      {
+        "source": "sub-CA certificate",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "certifies"
+      }
+    ],
+    "keywords": [
+      "SECC certificate",
+      "contract certificate",
+      "V2G root CA certificate",
+      "sub-CA certificate",
+      "TLS layer",
+      "application layer",
+      "authenticate"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate management applicable across scenarios."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC certificate usage",
+        "evidence_quote": "SECC certificates used in the TLS layer for the EVCC to authenticate SECC.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "contract certificate usage",
+        "evidence_quote": "contract certificates used at the application layer to authenticate against an SECC and/or SA.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G root CA certificate role",
+        "evidence_quote": "V2G root CA certificates and possibly sub-CA certificates which certify SECC certificates and contract certificates.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

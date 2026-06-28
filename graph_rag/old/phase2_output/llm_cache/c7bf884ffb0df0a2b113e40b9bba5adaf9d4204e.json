@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_11",
+  "parsed": {
+    "proxy_description": "ACDP_Connect message details and handling",
+    "concepts": [
+      {
+        "name": "ACDP_Connect",
+        "type": "message",
+        "aliases": [
+          "CONA"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_Connect",
+        "target": "CONA",
+        "relation": "responds_with",
+        "confidence": 0.8
+      },
+      {
+        "source": "ACDP_Connect",
+        "target": "CC",
+        "relation": "responds_with",
+        "confidence": 0.8
+      },
+      {
+        "source": "ACDP_Connect",
+        "target": "DISA",
+        "relation": "responds_with",
+        "confidence": 0.8
+      },
+      {
+        "source": "ACDP_Connect",
+        "target": "ESDW",
+        "relation": "responds_with",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ACDP_Connect",
+      "CONA",
+      "CC",
+      "DISA",
+      "ESDW"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "ACDP message overview table"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_Connect",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_Connect",
+        "message": "ACDP_Connect",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": "row_11",
+        "requirement_ids": [],
+        "evidence_quote": "Message/Action: ACDP_Connect | Abbr: CONA | ACDP: x | Msg Looped: Y | Next message(s) on success: CONA, CC | Exception handling on app level failure: DISA | Exception handling on msg timeout: ESDW",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

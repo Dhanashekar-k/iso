@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001056",
+  "parsed": {
+    "proxy_description": "SA (eMSP) indicates cryptographic curves to CPS for certificate usage in SignedInstallationData.",
+    "concepts": [
+      {
+        "name": "SA (eMSP)",
+        "type": "actor",
+        "aliases": [
+          "SA",
+          "eMSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SignedInstallationData",
+        "type": "protocol_object",
+        "aliases": [
+          "SignedInstallationData"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA (eMSP)",
+        "target": "CPS",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CPS",
+        "target": "SA (eMSP)",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CPS",
+        "target": "contract certificates",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SA",
+      "CPS",
+      "contract certificates",
+      "EVCC",
+      "curves",
+      "SignedInstallationData"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Discussed under common requirements for contract certificate installation."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "CPS uses certificates with curves specified by SA (eMSP)",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CPS uses certificates with curves specified by SA (eMSP)",
+        "evidence_quote": "NOTE 9 This will ensure that the CPS uses the certificates associated with the curves that the SA (eMSP) wants it to use for that particular SignedInstallationData signature.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

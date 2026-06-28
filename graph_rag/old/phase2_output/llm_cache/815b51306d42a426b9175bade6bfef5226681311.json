@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_0",
+  "parsed": {
+    "proxy_description": "ACDP message communication overview for SupportedAppProtocol message",
+    "concepts": [
+      {
+        "name": "SupportedAppProtocol",
+        "type": "message",
+        "aliases": [
+          "SAP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SupportedAppProtocol",
+        "target": "unknown",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SupportedAppProtocol",
+        "target": "SSU",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "SupportedAppProtocol",
+        "target": "SDP-Restart",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "Exception handling on app level failure and msg timeout"
+      }
+    ],
+    "keywords": [
+      "SupportedAppProtocol",
+      "SAP",
+      "SSU",
+      "SDP-Restart"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 1.0,
+        "reason": "Table 80 specifically discusses ACDP message communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SupportedAppProtocol",
+        "confidence": 1.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "SupportedAppProtocol",
+        "message": "SupportedAppProtocol",
+        "request": "SupportedAppProtocol",
+        "response": "SSU",
+        "sender": "unknown",
+        "receiver": "unknown",
+        "guard": "N/A",
+        "action": "Exception handling: SDP-Restart",
+        "timer": "N/A",
+        "response_code": "N/A",
+        "field": "N/A",
+        "value": "N/A",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Message/Action: SupportedAppProtocol | Abbr: SAP | Com: x | Msg Looped: N | Next message(s) on success: SSU | Exception handling on app level failure: SDP-Restart | Exception handling on msg timeout: SDP-Restart",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

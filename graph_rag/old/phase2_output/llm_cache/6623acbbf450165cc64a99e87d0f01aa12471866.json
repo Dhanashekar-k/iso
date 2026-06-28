@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000227",
+  "parsed": {
+    "proxy_description": "Certificate structure using eMSP or V2G root CA certificates",
+    "concepts": [
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "eMSP root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "contract certificate",
+        "target": "certificate chain",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      },
+      {
+        "source": "certificate chain",
+        "target": "eMSP root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      },
+      {
+        "source": "certificate chain",
+        "target": "V2G root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "certificate",
+      "certificate chain",
+      "eMSP",
+      "V2G",
+      "root CA"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "V2G",
+        "confidence": 0.8,
+        "reason": "References V2G root CA certificate"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "contract certificate",
+        "evidence_quote": "A contract certificate shall be generated using a certificate chain that uses either an eMSP root CA certificate or a V2G root CA certificate as the trust anchor.",
+        "requirement_ids": [
+          "V2G20-2329"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:184:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining BSSID element of AlternativeSECCType with its type and semantics.",
+    "concepts": [
+      {
+        "name": "BSSID",
+        "type": "field",
+        "aliases": [
+          "Basic Service Set ID"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "bSSIDType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Alternative SECCType",
+        "target": "BSSID",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "bSSIDType",
+        "target": "BSSID",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "BSSID",
+      "bSSIDType",
+      "WLAN",
+      "SECC",
+      "MAC address",
+      "AP"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Related to WLAN and SECC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "BSSID",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "BSSID",
+        "message": "AlternativeSECCType",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "BSSID",
+        "value": "bSSIDType",
+        "row_id": "row_1",
+        "requirement_ids": [],
+        "evidence_quote": "Optional: BSSID (Basic Service Set ID) of the WLAN of the SECC (MAC address of the AP)",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:32",
+  "parsed": {
+    "proxy_description": "Schema diagram for supportedAppProtocolReq and supportedAppProtocolRes messages in ISO 15118-20, detailing their structure and elements.",
+    "concepts": [
+      {
+        "name": "supportedAppProtocolReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "supportedAppProtocolRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AppProtocol",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AppProtocolType",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ProtocolNamespace",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMajor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMinor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SchemaID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Priority",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SchemalD",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Smart Energy Charging Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "AppProtocol",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocol",
+        "target": "AppProtocolType",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocolType",
+        "target": "ProtocolNamespace",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocolType",
+        "target": "VersionNumberMajor",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocolType",
+        "target": "VersionNumberMinor",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocolType",
+        "target": "SchemaID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocolType",
+        "target": "Priority",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolRes",
+        "target": "SchemalD",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "[V2G20-2133]",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "supportedAppProtocolReq",
+      "supportedAppProtocolRes",
+      "ISO 15118-20",
+      "EVCC",
+      "SECC",
+      "AppProtocol",
+      "ProtocolNamespace",
+      "VersionNumberMajor",
+      "VersionNumberMinor",
+      "SchemaID",
+      "Priority",
+      "ResponseCode",
+      "SchemalD"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General setup phase for application protocol negotiation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "supportedAppProtocolReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "supportedAppProtocolRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ProtocolNamespace",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "VersionNumberMajor",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "VersionNumberMinor",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SchemaID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Priority",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_structure",
+        "mode": "common",
+        "name": "supportedAppProtocolReq",
+        "message": "supportedAppProtocolReq",
+        "request": "supportedAppProtocolReq",
+        "response": "supportedAppProtocolRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "schema diagram details the structure of the supportedAppProtocolReq message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ProtocolNamespace",
+        "field": "ProtocolNamespace",
+        "value": "urn:iso:std:iso:15118:-20:CommonMessages",
+        "evidence_quote": "The namespaces shall never be used in the context of the supportedAppProtocolReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

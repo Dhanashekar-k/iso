@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000784",
+  "parsed": {
+    "proxy_description": "NOTE 22 describes the preference of signature algorithms based on configurable mechanisms and curves defined by specific requirements.",
+    "concepts": [
+      {
+        "name": "ecdsa_secp521r1_sha512",
+        "type": "signature_algorithm",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ed448",
+        "type": "signature_algorithm",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "configurable mechanism as defined by [V2G20-2320]",
+        "type": "configurable_mechanism",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "configurable mechanism as defined by [V2G20-2320]",
+        "target": "curve as defined by [V2G20-2674]",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "curve as defined by [V2G20-2674]",
+        "target": "ecdsa_secp521r1_sha512",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "configurable mechanism as defined by [V2G20-2320]",
+        "target": "curve as defined by [V2G20-2319]",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "curve as defined by [V2G20-2319]",
+        "target": "ed448",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "signature algorithm",
+      "ecdsa_secp521r1_sha512",
+      "ed448",
+      "configurable mechanism",
+      "curve"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The note applies to general security configurations."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "signature_algorithm_preference",
+        "evidence_quote": "When the configurable mechanism as defined by [V2G20-2320] indicates that the curve as defined by [V2G20-2674] needs to be used, signature algorithm \"ecdsa_secp521r1_sha512\" is given preference. When the configurable mechanism as defined by [V2G20-2320] indicates that the curve as defined by [V2G20-2319] needs to be used, signature algorithm \"ed448\" is given preference.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

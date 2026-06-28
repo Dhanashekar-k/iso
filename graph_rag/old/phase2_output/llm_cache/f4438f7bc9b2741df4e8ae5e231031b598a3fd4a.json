@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:135",
+  "parsed": {
+    "proxy_description": "Table 135 describes the semantics and type definitions for EVEnergyOfferType, detailing EVPowerSchedule and EVAbsolutePriceSchedule elements.",
+    "concepts": [
+      {
+        "name": "EVEnergyOfferType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVAbsolutePriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVEnergyOfferType",
+        "target": "EVPowerSchedule",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVEnergyOfferType",
+        "target": "EVAbsolutePriceSchedule",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-2176",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVEnergyOfferType",
+      "EVPowerSchedule",
+      "EVAbsolutePriceSchedule",
+      "SECC",
+      "EVCC",
+      "ISO 15118-20"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol structure"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPowerSchedule",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVAbsolutePriceSchedule",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPowerSchedule",
+        "type": "complexType:EVPowerScheduleType",
+        "evidence_quote": "Encapsulating element describing all relevant details for one EVPowerSchedule as defined by the EVCC.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVAbsolutePriceSchedule",
+        "type": "complexType:EVAbsolutePriceScheduleType",
+        "evidence_quote": "Optional:EVAbsolutePriceSchedule for this session. It is used to communicate the Price for which the EV offers to discharge its stored energy.",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      }
+    ]
+  }
+}

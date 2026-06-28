@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:65:row_0",
+  "parsed": {
+    "proxy_description": "Header field in DC_ChargeLoopRes message",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [
+          "complexType:MessageHeaderType"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "Header",
+      "MessageHeaderType",
+      "general information"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "Part of DC_ChargeLoopRes message"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "Header",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001106",
+  "parsed": {
+    "proxy_description": "Handling decryption failure of contract certificate private keys for EVCC without TPM 2.0",
+    "concepts": [
+      {
+        "name": "V2G20-2504",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "receiver",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2504",
+        "target": "CertificateInstallationRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "receiver",
+        "target": "CertificateInstallationRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "invalid",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G20-2504",
+      "CertificateInstallationRes",
+      "reject",
+      "invalid",
+      "decryption failure"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security measure for handling decryption failures"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationRes",
+        "confidence": 0.8
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "invalid",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": null,
+        "response": "invalid",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": "receiver",
+        "guard": null,
+        "action": "reject the CertificateInstallationRes message as invalid",
+        "timer": null,
+        "response_code": "invalid",
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2504"
+        ],
+        "evidence_quote": "[V2G20-2504] If the decryption of either the 521-bit private key or 448-bit private key or both fails, the receiver shall reject the CertificateInstallationRes message as invalid.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

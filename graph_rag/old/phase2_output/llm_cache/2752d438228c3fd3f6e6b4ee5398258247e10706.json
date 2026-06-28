@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:30:row_1",
+  "parsed": {
+    "proxy_description": "ResponseCode element in supportedAppProtocolRes message indicates protocol match status.",
+    "concepts": [
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ResponseCode",
+        "target": "SECC",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolRes",
+        "target": "ResponseCode",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ResponseCode",
+      "SECC",
+      "protocol"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "ResponseCode",
+        "message": "supportedAppProtocolRes",
+        "evidence_quote": "This message element is used by the SECC for indicating whether the list of protocols received from the EVCC includes at least one protocol matching with the protocols supported by the SECC.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

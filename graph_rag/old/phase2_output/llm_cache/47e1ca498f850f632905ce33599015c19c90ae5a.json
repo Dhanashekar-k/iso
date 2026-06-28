@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003412",
+  "parsed": {
+    "proxy_description": "ACDP exception handling when EV leaves PPD detection zone, triggering SDP restart.",
+    "concepts": [
+      {
+        "name": "ACDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PPD",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "association loss",
+        "type": "event",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "association loss",
+        "target": "SDP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "triggers"
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "EV",
+      "EVSE",
+      "PPD",
+      "SDP",
+      "association loss"
+    ],
+    "classification": "exception_handling",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Specific to ACDP protocol handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "association loss triggers SDP restart",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_hint",
+        "mode": "ACDP",
+        "source_state": "Associated",
+        "target_state": "SDP_Init",
+        "guard": "EV leaves PPD detection zone",
+        "action": "Restart SDP process",
+        "evidence_quote": "As soon as the EV leaves the PPD detection zone the association will quit. This is then a loss of association event. Then the SDP process will restart from the beginning.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

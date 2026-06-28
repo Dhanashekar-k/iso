@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000663",
+  "parsed": {
+    "proxy_description": "Transport layer security usage in the context of electric vehicle charging, mentioning OCSP and TLS.",
+    "concepts": [
+      {
+        "name": "Transport Layer Security (TLS)",
+        "type": "security",
+        "aliases": [
+          "TLS"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Online Certificate Status Protocol (OCSP)",
+        "type": "security",
+        "aliases": [
+          "OCSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Transport Layer Security (TLS)",
+        "target": "Online Certificate Status Protocol (OCSP)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "OCSP",
+      "EVCC",
+      "certificate",
+      "revocation",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "EV",
+        "confidence": 0.0,
+        "reason": "Mentions EVCC and electric vehicle charging context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2411",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "OCSP Status Check",
+        "requirement_ids": [
+          "V2G20-2411"
+        ],
+        "evidence_quote": "If the OCSP status of any certificate in SECC certificate chain is not provided by the public SECC in the 'ServerHello', the EVCC may contact the OCSP server listed in the said certificate for the OCSP status of that certificate.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

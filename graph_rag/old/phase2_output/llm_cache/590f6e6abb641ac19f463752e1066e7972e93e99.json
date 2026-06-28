@@ -1,0 +1,195 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:18",
+  "parsed": {
+    "proxy_description": "AES-GCM-256 encryption of 521-bit contract certificate private key for EVCC without TPM 2.0",
+    "concepts": [
+      {
+        "name": "AES-GCM-256",
+        "type": "encryption",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA (eMSP)",
+        "type": "actor",
+        "aliases": [
+          "SA",
+          "eMSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "initialization vector (IV)",
+        "type": "field",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session key",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication tag",
+        "type": "field",
+        "aliases": [
+          "tag"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2497",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2492",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA (eMSP)",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SA (eMSP)",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "V2G20-2497",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "V2G20-2492",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "session key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "initialization vector (IV)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "AES-GCM-256",
+      "contract certificate",
+      "private key",
+      "IV",
+      "session key",
+      "ciphertext",
+      "authentication tag",
+      "EVCC",
+      "SA",
+      "eMSP",
+      "V2G20-2497",
+      "V2G20-2492"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The scenario is general and not specific to a particular charging mode."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "action_candidate",
+        "value": "Encrypt 521-bit contract certificate private key",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "encrypted521bitPrivateKeyType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "IV length: 96 bits",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Session key usage",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "encrypted521bitPrivateKeyType",
+        "message": "encrypted521bitPrivateKeyType",
+        "request": "contract certificate private key",
+        "response": "ciphertext",
+        "sender": "SA (eMSP)",
+        "receiver": "EVCC",
+        "guard": "None",
+        "action": "Encrypt 521-bit contract certificate private key using AES-GCM-256",
+        "timer": "None",
+        "response_code": "None",
+        "field": "IV",
+        "value": "96 bits",
+        "row_id": "None",
+        "requirement_ids": [
+          "V2G20-2497",
+          "V2G20-2492"
+        ],
+        "evidence_quote": "The 448 bit private key corresponding to the contract certificate shall be encrypted by the sender (the SA (eMSP)) using the same session key used to encrypt the 521 bit private key in [V2G20-2497].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

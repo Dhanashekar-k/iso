@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001223",
+  "parsed": {
+    "proxy_description": "SDP client in EVCC accepts SDP responses with specific payload type for wireless communication.",
+    "concepts": [
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-8",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP response messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDPResponseWirelessPayloadID",
+        "type": "payload_type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2278",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP client",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "SDP client",
+        "target": "SDP response messages",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP response messages",
+        "target": "SDPResponseWirelessPayloadID",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2278",
+        "target": "SDP client",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SDP client",
+      "EVCC",
+      "wireless communication",
+      "ISO 15118-8",
+      "SDP response",
+      "payload type",
+      "SDPResponseWirelessPayloadID"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General wireless communication requirement"
+      },
+      {
+        "tag": "WPT",
+        "confidence": 0.6,
+        "reason": "Wireless communication could relate to Wireless Power Transfer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SDP response messages",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SDPResponseWirelessPayloadID",
+        "request": "SDPRequestWirelessPayloadID",
+        "response": "SDPResponseWirelessPayloadID",
+        "sender": "SDP client",
+        "receiver": "SDP server",
+        "evidence_quote": "shall only accept SDP response messages with the payload type SDPResponseWirelessPayloadID",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

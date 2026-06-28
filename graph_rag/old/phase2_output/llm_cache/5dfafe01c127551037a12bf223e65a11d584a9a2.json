@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:166:row_24",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEPresentActivePower field semantics and type.",
+    "concepts": [
+      {
+        "name": "EVSEPresentActivePower",
+        "type": "field",
+        "aliases": [
+          "RationalNumberType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_AC_CPDResEnergyTransferModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSEPresentActivePower",
+        "target": "BPT_AC_CPDResEnergyTransferModeType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEPresentActivePower",
+        "target": "RationalNumberType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      }
+    ],
+    "keywords": [
+      "EVSEPresentActivePower",
+      "RationalNumberType",
+      "Active power"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEPresentActivePower is of type RationalNumberType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSEPresentActivePower",
+        "field": "EVSEPresentActivePower",
+        "value": "RationalNumberType",
+        "evidence_quote": "Active power as presently measured by the EVSE. This value is based on the actual voltage and not the EVSENominalVoltage.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

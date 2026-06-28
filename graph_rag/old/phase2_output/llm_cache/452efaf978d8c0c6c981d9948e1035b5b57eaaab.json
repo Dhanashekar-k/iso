@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000221",
+  "parsed": {
+    "proxy_description": "CPS leaf certificate structure using V2G root CA as trust anchor",
+    "concepts": [
+      {
+        "name": "CPS leaf certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CPS leaf certificate",
+        "target": "V2G root CA certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "CPS leaf certificate",
+        "target": "certificate chain",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CPS leaf certificate",
+      "V2G root CA certificate",
+      "certificate chain"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate structure requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "CPS leaf certificate",
+        "confidence": 0.0
+      },
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "V2G root CA certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "CPS leaf certificate",
+        "evidence_quote": "A CPS leaf certificate shall be generated using a certificate chain that uses a V2G root CA certificate as the trust anchor.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "V2G root CA certificate",
+        "evidence_quote": "A CPS leaf certificate shall be generated using a certificate chain that uses a V2G root CA certificate as the trust anchor.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

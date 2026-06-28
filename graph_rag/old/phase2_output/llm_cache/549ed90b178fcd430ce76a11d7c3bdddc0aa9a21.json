@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:233:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "Table describing the EVSEMechanicalChargingDeviceStatus element in ACDP_ConnectRes message.",
+    "concepts": [
+      {
+        "name": "EVSEMechanicalChargingDeviceStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "mechanicalChargingDeviceStatusType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_ConnectRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSEMechanicalChargingDeviceStatus",
+        "target": "ACDP_ConnectRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVSEMechanicalChargingDeviceStatus",
+        "target": "mechanicalChargingDeviceStatusType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_type"
+      },
+      {
+        "source": "ACDP_ConnectRes",
+        "target": "V2G20-4008",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSE",
+      "mechanical",
+      "charging",
+      "device",
+      "status",
+      "ACDP",
+      "ConnectRes",
+      "message",
+      "element",
+      "type",
+      "semantics"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "The table is part of the ACDP_ConnectRes section."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEMechanicalChargingDeviceStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVSEMechanicalChargingDeviceStatus",
+        "type": "simpleType: mechanicalChargingDeviceStatusType",
+        "evidence_quote": "This element provides the information if the ACDP status of the EVSE is in home, or end position or if it is in a moving state.",
+        "requirement_ids": [
+          "V2G20-4008"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

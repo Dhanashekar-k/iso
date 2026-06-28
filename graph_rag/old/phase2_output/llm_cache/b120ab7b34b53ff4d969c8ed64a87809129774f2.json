@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000565",
+  "parsed": {
+    "proxy_description": "TLS session key protection requirement",
+    "concepts": [
+      {
+        "name": "TLS session key(s)",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS session key(s)",
+        "target": "V2G20-2361",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "TLS session key",
+      "protected",
+      "V2G20-2361"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General TLS session key protection"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "protect TLS session keys",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session key protection",
+        "evidence_quote": "[V2G20-2361] Session key(s) generated and used during TLS session shall be protected per the requirements as specified by 7.3.6 and its subclauses.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

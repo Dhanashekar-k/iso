@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003085",
+  "parsed": {
+    "proxy_description": "SECC responds with PowerDeliveryRes with OK code under certain conditions.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Contactor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-863",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-864",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "PowerDeliveryRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "V2G_SECC_Msg_Performance_Time",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_timer"
+      },
+      {
+        "source": "V2G20-864",
+        "target": "V2G20-863",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "PowerDeliveryRes",
+      "ResponseCode",
+      "OK",
+      "V2G_SECC_Msg_Performance_Time",
+      "Contactor",
+      "V2G20-863",
+      "V2G20-864"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Mentioned in AC specific requirements section."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "PowerDeliveryRes",
+        "message": "PowerDeliveryRes",
+        "sender": "SECC",
+        "receiver": null,
+        "guard": "SECC measures open Contactor and V2G20-863 applied before",
+        "action": null,
+        "timer": "V2G_SECC_Msg_Performance_Time",
+        "response_code": "OK",
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-864",
+          "V2G20-863"
+        ],
+        "evidence_quote": "[V2G20-864] The SECC shall respond with PowerDeliveryRes containing \"ResponseCode = OK\" within V2G_SECC_Msg_Performance_Time according to Table 215, if the SECC measures an open Contactor and [V2G20-863] has applied before.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

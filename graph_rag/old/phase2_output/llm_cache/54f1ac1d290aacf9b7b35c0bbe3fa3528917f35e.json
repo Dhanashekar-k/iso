@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:224:row_14",
+  "parsed": {
+    "proxy_description": "Table row defining WARNING_EIMAuthorizationFailure ResponseCode as not applicable to V2G messages.",
+    "concepts": [
+      {
+        "name": "WARNING_EIMAuthorizationFailure",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G application layer messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 224",
+        "target": "WARNING_EIMAuthorizationFailure",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "WARNING_EIMAuthorizationFailure",
+        "target": "V2G application layer messages",
+        "relation": "prohibits",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WARNING_EIMAuthorizationFailure",
+      "ResponseCode",
+      "V2G",
+      "application layer",
+      "messages"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Common ResponseCode application"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_EIMAuthorizationFailure",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_EIMAuthorizationFailure",
+        "message": "V2G application layer messages",
+        "evidence_quote": "WARNING_EIMAuthorizationFailure | ✗",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

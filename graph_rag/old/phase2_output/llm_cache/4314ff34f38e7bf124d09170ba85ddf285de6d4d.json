@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000648",
+  "parsed": {
+    "proxy_description": "CertificateRequest message includes DistinguishedName with specific RDN fields as per V2G20-2404.",
+    "concepts": [
+      {
+        "name": "CertificateRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DistinguishedName",
+        "type": "certificate",
+        "aliases": [
+          "DN"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2404",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateRequest",
+        "target": "DistinguishedName",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2404",
+        "target": "authorities",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "authorities",
+        "target": "certificate_authorities",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate_authorities",
+        "target": "CertificateRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateRequest",
+      "DistinguishedName",
+      "V2G root CA",
+      "OEM root CA",
+      "V2G20-2404",
+      "authorities",
+      "certificate_authorities"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateRequest",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateRequest",
+        "message": "CertificateRequest",
+        "request": "CertificateRequest",
+        "evidence_quote": "the 'authorities' element of 'certificate_authorities' extension in the 'CertificateRequest' message shall include the following relative distinguished name (RDN) fields",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

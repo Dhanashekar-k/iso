@@ -1,0 +1,139 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002261",
+  "parsed": {
+    "proxy_description": "Message pair and schedule constraints for ScheduleExchangeReq and Res",
+    "concepts": [
+      {
+        "name": "ScheduleExchangeReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerSchedule",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerSchedule for Discharge",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceSchedule",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1562",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "PowerSchedule",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "PowerSchedule for Discharge",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "PriceSchedule",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "DepartureTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1562",
+        "target": "ScheduleExchangeReq",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1562",
+        "target": "ScheduleExchangeRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ScheduleExchangeReq",
+      "ScheduleExchangeRes",
+      "PowerSchedule",
+      "PowerSchedule for Discharge",
+      "PriceSchedule",
+      "DepartureTime",
+      "V2G20-1562"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ScheduleExchangeReq and Res",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "ScheduleExchangeReq and Res",
+        "request": "ScheduleExchangeReq",
+        "response": "ScheduleExchangeRes",
+        "evidence_quote": "The sum of the individual time intervals described in the PowerSchedule and PowerSchedule for Discharge [...] DepartureTime of the ScheduleExchangeReq message.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "DepartureTime match",
+        "guard": "The sum of time intervals in PowerSchedule, PowerSchedule for Discharge, and PriceSchedule matches DepartureTime",
+        "evidence_quote": "The sum of the individual time intervals [...] DepartureTime of the ScheduleExchangeReq message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

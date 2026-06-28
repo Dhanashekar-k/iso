@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001769",
+  "parsed": {
+    "proxy_description": "MeteringConfirmation is used only with PnC authorization mode during AuthorizationReq.",
+    "concepts": [
+      {
+        "name": "MeteringConfirmation",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC",
+        "type": "authorization",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeteringConfirmation",
+        "target": "V2G20-2704",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmation",
+        "target": "PnC",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "MeteringConfirmation",
+        "relation": "precedes",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmation",
+      "PnC",
+      "AuthorizationReq",
+      "V2G20-2704"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Authorization mode applicability"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "MeteringConfirmation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "MeteringConfirmation",
+        "message": "MeteringConfirmation",
+        "request": "AuthorizationReq",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": "PnC was selected as the authorization mode during AuthorizationReq",
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2704"
+        ],
+        "evidence_quote": "[V2G20-2704] MeteringConfirmation shall only be used when PnC was selected as the authorization mode during AuthorizationReq.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

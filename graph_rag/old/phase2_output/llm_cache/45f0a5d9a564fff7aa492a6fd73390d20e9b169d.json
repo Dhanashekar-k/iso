@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003179",
+  "parsed": {
+    "proxy_description": "Response code WARNING_EVPowerProfileViolation interpretation and handling by EVCC.",
+    "concepts": [
+      {
+        "name": "WARNING_EVPowerProfileViolation",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1953",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1865",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "WARNING_EVPowerProfileViolation",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "receives"
+      },
+      {
+        "source": "WARNING_EVPowerProfileViolation",
+        "target": "V2G20-1953",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "WARNING_EVPowerProfileViolation",
+        "target": "V2G20-1865",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-1953",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1865",
+        "target": "WARNING_EVPowerProfileViolation",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WARNING_EVPowerProfileViolation",
+      "EVCC",
+      "EVSE",
+      "V2G20-1953",
+      "V2G20-1865",
+      "EVPowerProfile",
+      "power transfer",
+      "timing limitations",
+      "termination"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Applies to both AC and DC scenarios as it involves power profile violations"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_EVPowerProfileViolation",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "multi",
+        "name": "WARNING_EVPowerProfileViolation",
+        "message": "PowerDeliveryRes",
+        "evidence_quote": "The EVCC shall interpret the response code WARNING_EVPowerProfileViolation as Information that the EVSE has detected an immediate unacceptable deviation from the EVPowerProfile.",
+        "response_code": "WARNING_EVPowerProfileViolation",
+        "requirement_ids": [
+          "V2G20-1953",
+          "V2G20-1865"
+        ],
+        "confidence": 0.9
+      }
+    ]
+  }
+}

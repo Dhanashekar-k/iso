@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001191",
+  "parsed": {
+    "proxy_description": "Key generation using elliptic curve secp521r1 as per NIST SP 800-56A.",
+    "concepts": [
+      {
+        "name": "V2G20-2526",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA (eMSP)",
+        "type": "actor",
+        "aliases": [
+          "eMSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ephemeral public/private key pair",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "secp521r1",
+        "type": "elliptic_curve",
+        "aliases": [
+          "SECG notation"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NIST Special Publication 800-56A",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA (eMSP)",
+        "target": "ephemeral public/private key pair",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "generated_by"
+      },
+      {
+        "source": "ephemeral public/private key pair",
+        "target": "secp521r1",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses_elliptic_curve"
+      },
+      {
+        "source": "secp521r1",
+        "target": "NIST Special Publication 800-56A",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_by"
+      },
+      {
+        "source": "V2G20-2526",
+        "target": "ephemeral public/private key pair",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "elliptic curve",
+      "key generation",
+      "secp521r1",
+      "NIST",
+      "ephemeral key"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General security mechanism not specific to any particular scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2526",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2526",
+        "evidence_quote": "[V2G20-2526] When the mechanism defined by [V2G20-2320] indicates usage of the (elliptic curve) EC as specified by [V2G20-2674], the SA (eMSP) shall generate a 521 bit ephemeral public/private key pair using elliptic curve secp521r1[SECG notation] as specified by NIST Special Publication 800-56A.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

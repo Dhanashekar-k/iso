@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002180__text-unit:002182",
+  "parsed": {
+    "proxy_description": "SubCertificatesType definition with Certificate element",
+    "concepts": [
+      {
+        "name": "SubCertificatesType",
+        "type": "protocol_object",
+        "aliases": [
+          "SubCertificatesType"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate",
+        "type": "field",
+        "aliases": [
+          "Certificate"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificateType",
+        "type": "identifier",
+        "aliases": [
+          "certificateType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "x.509v3 certificate",
+        "type": "definition",
+        "aliases": [
+          "x.509v3 certificate"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SubCertificatesType",
+        "target": "V2G20-1336",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SubCertificatesType",
+        "target": "Certificate",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Certificate",
+        "target": "certificateType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SubCertificatesType",
+      "Certificate",
+      "x.509v3",
+      "DER encoded",
+      "certificateType"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common protocol type"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "SubCertificatesType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "property_candidate",
+        "value": "Certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Certificate",
+        "field": "Certificate",
+        "value": "Maximum of 3 occurrences",
+        "evidence_quote": "Number of occurrences is limited to three.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003960",
+  "parsed": {
+    "proxy_description": "EVCC provides vehicle sub-CA1 certificates signed by different root CA certificates for TLS session setup.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle sub-CA1 certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP server",
+        "type": "server",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "vehicle sub-CA1 certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "vehicle sub-CA1 certificate",
+        "target": "OEM root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "vehicle sub-CA1 certificate",
+        "target": "V2G root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "EVCC",
+        "target": "TLS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses_protocol"
+      },
+      {
+        "source": "vehicle sub-CA1 certificate",
+        "target": "OCSP server",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses_server"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "vehicle sub-CA1 certificate",
+      "OEM root CA certificate",
+      "V2G root CA certificate",
+      "TLS",
+      "OCSP server"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate provisioning."
+      },
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Involves certificate authentication and TLS protocol."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC provides vehicle sub-CA1 certificates signed by different root CA certificates",
+        "evidence_quote": "In some cases that would mean EVCC providing the vehicle sub-CA1 certificate signed by OEM root CA certificate while in others it would provide the vehicle sub-CA1 certificate signed by V2G root CA certificate.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

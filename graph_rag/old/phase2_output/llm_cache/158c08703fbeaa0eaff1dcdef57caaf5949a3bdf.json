@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:151",
+  "parsed": {
+    "proxy_description": "Table 151 defines AdditionalServiceListType and its elements.",
+    "concepts": [
+      {
+        "name": "AdditionalServiceListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AdditionalSelectedServices",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "valet",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "carwash",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 151",
+        "target": "AdditionalServiceListType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AdditionalServiceListType",
+        "target": "AdditionalSelectedServices",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "AdditionalSelectedServices",
+        "target": "valet",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AdditionalSelectedServices",
+        "target": "carwash",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AdditionalServiceListType",
+      "AdditionalSelectedServices",
+      "complexType",
+      "valet",
+      "carwash",
+      "price rules",
+      "optional services"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The table describes common additional services."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AdditionalServiceListType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "AdditionalSelectedServices",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AdditionalSelectedServices",
+        "type": "complexType:AdditionalServicesType",
+        "evidence_quote": "A set of price rules for optional services (e.g. valet, carwash)",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1915"
+        ]
+      }
+    ]
+  }
+}

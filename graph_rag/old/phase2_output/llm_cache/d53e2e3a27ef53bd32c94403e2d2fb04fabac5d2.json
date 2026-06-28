@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002063",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatus message usage and conditions in V2G communication",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatus",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "EV",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "ResponseCode",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "SessionSetupRes",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "ACDP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of_scenario"
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatus",
+      "ResponseCode",
+      "SessionSetupRes",
+      "EV",
+      "EVSE",
+      "V2G",
+      "asynchronous",
+      "status",
+      "error",
+      "OK",
+      "FAILED"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Discusses ACDP specific message handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_SystemStatusReq/Res",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "ACDP_SystemStatusReq/Res",
+        "request": "ACDP_SystemStatusReq",
+        "response": "ACDP_SystemStatusRes",
+        "sender": "EV",
+        "receiver": "EVSE",
+        "evidence_quote": "The intended application of ACDP_SystemStatus is: - first time after successfully processing of SessionSetupRes; - at any time within the V2G communication process, asynchronous of the primary communication; - in case of any relevant internal EV status change; - in case of any EV error after processing of the last EVSE response message with \"ResponseCode = OK\"; - in case of any EVSE error indicated by \"ResponseCode = FAILED\", or \"FAILED_xxx\"; - ACDP_SystemStatus may possibly be omitted in loop messages with \"ResponseCode = OK\".",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

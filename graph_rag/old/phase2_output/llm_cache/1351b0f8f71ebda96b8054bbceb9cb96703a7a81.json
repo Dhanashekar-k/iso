@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000775",
+  "parsed": {
+    "proxy_description": "SECC's selection of signature algorithm from ClientHello message with preference based on Table 8 and V2G20-2320.",
+    "concepts": [
+      {
+        "name": "V2G20-1668",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signature_algorithms",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signature_algorithms_cert",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1668",
+        "target": "V2G20-2320",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ClientHello",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ClientHello",
+        "target": "signature_algorithms",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ClientHello",
+        "target": "signature_algorithms_cert",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "ClientHello",
+      "signature_algorithms",
+      "signature_algorithms_cert",
+      "V2G20-1668",
+      "V2G20-2320",
+      "Table 8"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security credential handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "signature algorithm selection",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ClientHello",
+        "message": "ClientHello",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ClientHello message",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

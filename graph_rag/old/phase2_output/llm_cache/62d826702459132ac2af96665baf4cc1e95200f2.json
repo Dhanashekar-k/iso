@@ -1,0 +1,152 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003354",
+  "parsed": {
+    "proxy_description": "WPT message flow describing EVCC's response to WPT_FinePositioningSetupRes",
+    "concepts": [
+      {
+        "name": "WPT_FinePositioningSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "WPT_FinePositioningReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "WPT_FinePositioningReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupRes",
+        "target": "WPT_FinePositioningReq",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupRes",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Sequence_Performance_Timeout",
+        "target": "V2G20-5024",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "message flow",
+      "EVCC",
+      "WPT_FinePositioningSetupRes",
+      "WPT_FinePositioningReq",
+      "WPT_FinePositioningSetupReq",
+      "V2G_EVCC_Sequence_Performance_Timeout"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "The evidence specifically discusses WPT message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_FinePositioningSetupRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "WPT_FinePositioningReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "WPT_FinePositioningSetupReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "After receiving WPT_FinePositioningSetupRes with OK",
+        "message": "WPT_FinePositioningReq or WPT_FinePositioningSetupReq",
+        "request": "WPT_FinePositioningReq",
+        "response": "WPT_FinePositioningSetupReq",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "ResponseCode = OK",
+        "action": "Send WPT_FinePositioningReq or WPT_FinePositioningSetupReq",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "response_code": "OK",
+        "field": "EVSEProcessing",
+        "value": "Ongoing",
+        "row_id": "Table 218",
+        "requirement_ids": [
+          "V2G20-5024"
+        ],
+        "evidence_quote": "After receiving a WPT_FinePositioningSetupRes with \"ResponseCode = OK\", the EVCC shall send a WPT_FinePositioningReq or a WPT_FinePositioningSetupReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 218.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

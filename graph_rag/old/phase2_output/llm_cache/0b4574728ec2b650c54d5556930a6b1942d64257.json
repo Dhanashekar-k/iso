@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:161:row_15",
+  "parsed": {
+    "proxy_description": "Table row defining EVPresentReactivePower_L2 as a complexType with semantics about reactive power on phase L2.",
+    "concepts": [
+      {
+        "name": "EVPresentReactivePower_L2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "reactive power on phase L2",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPresentReactivePower_L2",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPresentReactivePower_L2",
+        "target": "reactive power on phase L2",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      },
+      {
+        "source": "EVPresentReactivePower_L2",
+        "target": "Dynamic_AC_CLReqControlModeType",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPresentReactivePower_L2",
+      "RationalNumberType",
+      "reactive power",
+      "phase L2"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The element is part of a standard control mode type."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPresentReactivePower_L2 is optional",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPresentReactivePower_L2",
+        "value": "optional",
+        "evidence_quote": "Optional: Present reactive power achieved by the EV on phase L2",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

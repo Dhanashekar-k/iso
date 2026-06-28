@@ -1,0 +1,138 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:162",
+  "parsed": {
+    "proxy_description": "Schema diagram for ReceiptType element in ISO 15118-20 standard, showing cost-related components.",
+    "concepts": [
+      {
+        "name": "ReceiptType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TimeAnchor",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EnergyCosts",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OccupancyCosts",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AdditionalServicesCosts",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OverstayCosts",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TaxCosts",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfo",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ReceiptType",
+        "target": "TimeAnchor",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ReceiptType",
+        "target": "EnergyCosts",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ReceiptType",
+        "target": "OccupancyCosts",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ReceiptType",
+        "target": "AdditionalServicesCosts",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ReceiptType",
+        "target": "OverstayCosts",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ReceiptType",
+        "target": "TaxCosts",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfo",
+        "target": "V2G20-1919",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ReceiptType",
+      "TimeAnchor",
+      "EnergyCosts",
+      "OccupancyCosts",
+      "AdditionalServicesCosts",
+      "OverstayCosts",
+      "TaxCosts",
+      "MeterInfo",
+      "kWh measurements"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TaxCosts can have up to ten instances",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "property_candidate",
+        "mode": "common",
+        "name": "V2G20-1919",
+        "evidence_quote": "If the receipt is based on kWh measurements, then the associated MeterInfo shall be sent as well.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

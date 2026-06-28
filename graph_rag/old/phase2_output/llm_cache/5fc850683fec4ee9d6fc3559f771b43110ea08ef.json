@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003162",
+  "parsed": {
+    "proxy_description": "Requirement for AuthorizationRes message to include WARNING_CertificateNotYetValid response code when certificates are not yet valid.",
+    "concepts": [
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateNotYetValid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "SA",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "V2G20-2213",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationRes",
+      "WARNING_CertificateNotYetValid",
+      "SECC",
+      "SA",
+      "V2G20-2213"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The requirement is part of common requirements."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateNotYetValid",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "AuthorizationRes",
+        "response_code": "WARNING_CertificateNotYetValid",
+        "evidence_quote": "The message 'AuthorizationRes' shall contain the ResponseCode 'WARNING_CertificateNotYetValid' if the SECC (or SA) deduces that one (or more) of the certificates in the ContractCertificate chain it received in the AuthorizationReq message, in attribute ContractSignatureCertChain, is not yet valid.",
+        "requirement_ids": [
+          "V2G20-2213"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

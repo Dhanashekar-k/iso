@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003326",
+  "parsed": {
+    "proxy_description": "Standby state in AC message flow where EV and EVSE contactors remain closed.",
+    "concepts": [
+      {
+        "name": "standby",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "standby",
+        "target": "EV",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "standby",
+        "target": "EVSE",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "standby",
+      "EV",
+      "EVSE",
+      "contactors",
+      "communication state"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Discussed in AC message flow section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "standby",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "AC",
+        "name": "standby",
+        "evidence_quote": "NOTE 2 During standby both EV and EVSE contactors are to stay closed.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

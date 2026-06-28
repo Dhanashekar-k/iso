@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001128",
+  "parsed": {
+    "proxy_description": "AES-GCM-256 decryption process following NIST SP 800-38D for contract certificate private key.",
+    "concepts": [
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NIST Special Publication 800-38D",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 24",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "decryption process",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "decryption process",
+        "target": "AES-GCM-256",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "decryption process",
+        "target": "NIST Special Publication 800-38D",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "decryption process",
+        "target": "Figure 24",
+        "relation": "references_figure",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AES-GCM-256",
+      "NIST",
+      "decryption",
+      "contract certificate",
+      "private key",
+      "EVCC"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Involves contract certificate decryption for EVCC, relevant to ACDP scenario."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "decryption process using AES-GCM-256",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "AES-GCM-256 decryption",
+        "evidence_quote": "When decrypting the data using AES-GCM-256, the order of data is important. The receiver should ensure that the input data to AES-GCM-256 decryption function/API follows NIST Special Publication 800-38D.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

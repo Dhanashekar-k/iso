@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000038",
+  "parsed": {
+    "proxy_description": "Certificate definition and types from ISO 15118 series",
+    "concepts": [
+      {
+        "name": "certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.8
+      },
+      {
+        "name": "digital signature",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EMAID provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "certificate",
+        "target": "digital signature",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      },
+      {
+        "source": "contract certificate",
+        "target": "EMAID provisioning certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "contract certificate",
+        "target": "OEM provisioning certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "EMAID provisioning certificate",
+        "target": "certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "is_a"
+      },
+      {
+        "source": "OEM provisioning certificate",
+        "target": "certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "is_a"
+      }
+    ],
+    "keywords": [
+      "certificate",
+      "digital signature",
+      "ISO 15118",
+      "contract certificate",
+      "EMAID",
+      "OEM"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "Certificates are common across multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "definition",
+        "value": "certificate",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "definition",
+        "mode": "common",
+        "name": "certificate",
+        "evidence_quote": "electronic document which uses a digital signature to bind a public key with an identity",
+        "requirement_ids": [
+          "V2G20-0000"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

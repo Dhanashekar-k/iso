@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002669",
+  "parsed": {
+    "proxy_description": "Schema diagram for BPT_Scheduled_AC_CLResControlModeType extending Scheduled_AC_CLResControlModeType, used in ACBidirectionalControlRes message for EVCC and SECC communication in bidirectional charging.",
+    "concepts": [
+      {
+        "name": "BPT_Scheduled_AC_CLResControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Scheduled_AC_CLResControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACBidirectionalControlRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT_Scheduled_AC_CLResControlModeType",
+        "target": "Scheduled_AC_CLResControlModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "ACBidirectionalControlRes",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACBidirectionalControlRes",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "BPT_Scheduled_AC_CLResControlModeType",
+      "Scheduled_AC_CLResControlModeType",
+      "ACBidirectionalControlRes",
+      "EVCC",
+      "SECC",
+      "bidirectional charging"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to AC bidirectional control"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACBidirectionalControlRes",
+        "message": "ACBidirectionalControlRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ensuring proper communication between the EVCC and SECC during bidirectional charging sessions.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

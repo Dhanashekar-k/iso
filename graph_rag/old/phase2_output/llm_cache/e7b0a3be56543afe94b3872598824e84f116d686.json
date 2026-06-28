@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002501",
+  "parsed": {
+    "proxy_description": "PriceRule activation based on PowerRange value.",
+    "concepts": [
+      {
+        "name": "PriceRule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerRange",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceRule",
+        "target": "PowerRange",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceRule",
+        "target": "V2G20-1906",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceRule",
+      "PowerRange",
+      "negative",
+      "current power",
+      "active"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General PriceRule activation rule"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "PriceRule activation",
+        "guard": "current power is at or below PowerRange value",
+        "evidence_quote": "A PriceRule with a PowerRange with negative value shall become active when the current power is at or below the PowerRange value.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

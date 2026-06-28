@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:28",
+  "parsed": {
+    "proxy_description": "Table 28 describes the AppProtocol element in the supportedAppProtocolReq message, describing its type and semantics.",
+    "concepts": [
+      {
+        "name": "AppProtocol",
+        "type": "field",
+        "aliases": [
+          "supportedAppProtocolReq"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "complexType:AppProtocolType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "supportedAppProtocolReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AppProtocol",
+        "target": "supportedAppProtocolReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "AppProtocol",
+        "target": "complexType:AppProtocolType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "V2G20-178",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AppProtocol",
+      "supportedAppProtocolReq",
+      "complexType",
+      "AppProtocolType",
+      "EVCC"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol message element description"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "AppProtocol",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AppProtocol",
+        "message": "supportedAppProtocolReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "field": "AppProtocol",
+        "value": "List of supported protocols with versions",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-178"
+        ],
+        "evidence_quote": "This message element is used by the EVCC for transmitting the list of supported protocols.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003197",
+  "parsed": {
+    "proxy_description": "DC_ChargeLoopRes message contains WARNING_EVPowerProfileViolation ResponseCode when PowerTolerance violation occurs as per V2G20-1864.",
+    "concepts": [
+      {
+        "name": "DC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_EVPowerProfileViolation",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1864",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1947",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "evidence",
+        "target": "DC_ChargeLoopRes",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "WARNING_EVPowerProfileViolation",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "evidence",
+        "target": "V2G20-1947",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1947",
+        "target": "DC_ChargeLoopRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1947",
+        "target": "WARNING_EVPowerProfileViolation",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_ChargeLoopRes",
+      "WARNING_EVPowerProfileViolation",
+      "V2G20-1864",
+      "V2G20-1947"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoopRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_ChargeLoopRes",
+        "response_code": "WARNING_EVPowerProfileViolation",
+        "requirement_ids": [
+          "V2G20-1947"
+        ],
+        "evidence_quote": "The message DC_ChargeLoopRes shall contain the ResponseCode WARNING_EVPowerProfileViolation if a violation of the PowerTolerance band was detected according to the conditions defined in [V2G20-1864].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:345:block:1:uncaptioned:row_3",
+  "parsed": {
+    "proxy_description": "Table row defining EVMaximumDischargeCurrent field with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVMaximumDischargeCurrent",
+        "type": "field",
+        "aliases": [
+          "RationalNumberType"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "EVMaximumDischargeCurrent",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumDischargeCurrent",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVMaximumDischargeCurrent",
+      "RationalNumberType",
+      "maximum discharge current"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Referenced in DC charging context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumDischargeCurrent",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumDischargeCurrent",
+        "type": "RationalNumberType",
+        "evidence_quote": "Maximum discharge current supported by the EV.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

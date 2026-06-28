@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:83",
+  "parsed": {
+    "proxy_description": "Table 83 defines the ACDP_ConnectReq message structure, including Header and EVElectricalChargingDeviceStatus fields.",
+    "concepts": [
+      {
+        "name": "ACDP_ConnectReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVElectricalChargingDeviceStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_ConnectReq",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_ConnectReq",
+        "target": "EVElectricalChargingDeviceStatus",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_ConnectReq",
+      "Header",
+      "EVElectricalChargingDeviceStatus",
+      "MessageHeaderType",
+      "electricalChargingDeviceStatusType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Table is part of ACDP message definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVElectricalChargingDeviceStatus",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "Header",
+        "type": "complexType:MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0,
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-4006"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVElectricalChargingDeviceStatus",
+        "type": "simpleType:electricalChargingDeviceStatusType",
+        "evidence_quote": "This element provides the information if the conductive connection between the EV and EVSE is in state \"connected\" (CP State = B, C or D) or \"disconnected\" (CP State = A).",
+        "confidence": 0.0,
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-4006"
+        ]
+      }
+    ]
+  }
+}

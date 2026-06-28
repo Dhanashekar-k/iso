@@ -1,0 +1,140 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003353",
+  "parsed": {
+    "proxy_description": "EVCC sends SessionStopReq after receiving specific failed responses.",
+    "concepts": [
+      {
+        "name": "WPT_FinePositioningSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_AlignmentCheckRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_FinePositioningSetupRes",
+        "target": "SessionStopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningRes",
+        "target": "SessionStopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingRes",
+        "target": "SessionStopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckRes",
+        "target": "SessionStopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "SessionStopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "V2G20-5067",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "EVCC",
+      "SessionStopReq",
+      "ResponseCode",
+      "FAILED"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Message flow specific to WPT"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "SessionStopReq",
+        "request": "WPT_FinePositioningSetupRes",
+        "response": "SessionStopReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "ResponseCode = FAILED",
+        "action": "Send SessionStopReq",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "response_code": "FAILED",
+        "field": "ResponseCode",
+        "value": "FAILED",
+        "requirement_ids": [
+          "V2G20-5067"
+        ],
+        "evidence_quote": "After receiving one of the messages ... with ResponseCode = FAILED the EVCC shall send a SessionStopReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

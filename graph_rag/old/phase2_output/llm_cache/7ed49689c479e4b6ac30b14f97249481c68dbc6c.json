@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002391",
+  "parsed": {
+    "proxy_description": "ChargingScheduleType structure in ISO 15118-20 protocol",
+    "concepts": [
+      {
+        "name": "ChargingScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AbsolutePriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceLevelSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol",
+        "aliases": [
+          "ISO15118-20"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ChargingScheduleType",
+        "target": "PowerSchedule",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PowerSchedule",
+        "target": "AbsolutePriceSchedule",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PowerSchedule",
+        "target": "PriceLevelSchedule",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      }
+    ],
+    "keywords": [
+      "ChargingScheduleType",
+      "PowerSchedule",
+      "AbsolutePriceSchedule",
+      "PriceLevelSchedule",
+      "ISO 15118-20"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "ChargingScheduleType is part of ISO 15118-20 which is commonly used in AC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ChargingScheduleType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "ChargingScheduleType",
+        "message": "ChargingScheduleType contains multiple PowerSchedule instances",
+        "evidence_quote": "The schema diagram illustrates the ChargingScheduleType entity and its composition. It shows that ChargingScheduleType contains multiple instances of PowerSchedule, which further branches into AbsolutePriceSchedule and PriceLevelSchedule.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

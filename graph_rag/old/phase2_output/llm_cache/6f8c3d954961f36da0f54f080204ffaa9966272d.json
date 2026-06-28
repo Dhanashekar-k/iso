@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001386",
+  "parsed": {
+    "proxy_description": "EVSE responds with PowerDeliveryRes with WARNING_StandbyNotAllowed code when standby is not allowed.",
+    "concepts": [
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "WARNING_StandbyNotAllowed",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSE",
+        "target": "PowerDeliveryRes",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "WARNING_StandbyNotAllowed",
+        "relation": "has_response_code",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVSE",
+      "PowerDeliveryRes",
+      "WARNING_StandbyNotAllowed",
+      "standby period",
+      "response code"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General response handling for standby periods"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerDeliveryRes",
+        "message": "PowerDeliveryRes",
+        "sender": "EVSE",
+        "response_code": "WARNING_StandbyNotAllowed",
+        "evidence_quote": "EVSE may choose not to allow a standby period by replying with a PowerDeliveryRes with response code set to \"WARNING_StandbyNotAllowed\".",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

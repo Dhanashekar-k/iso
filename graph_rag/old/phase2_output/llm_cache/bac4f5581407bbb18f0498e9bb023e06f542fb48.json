@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003183",
+  "parsed": {
+    "proxy_description": "Requirement V2G20-1956 specifies that ServiceSelectionRes contains FAILED_NoServiceRenegotiationSupported under certain conditions.",
+    "concepts": [
+      {
+        "name": "ServiceSelectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_NoServiceRenegotiationSupported",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1956",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceSelectionRes",
+        "target": "FAILED_NoServiceRenegotiationSupported",
+        "relation": "has_response_code",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-1956",
+        "target": "ServiceSelectionRes",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "ServiceSelectionRes",
+        "target": "V2G20-1956",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ServiceSelectionRes",
+      "FAILED_NoServiceRenegotiationSupported",
+      "V2G20-1956",
+      "ResponseCode",
+      "ServiceDiscoveryRes",
+      "ServiceRenegotiationSupported",
+      "EVCC",
+      "Pause",
+      "ServiceIDs",
+      "ParameterSetIDs",
+      "ServiceSelectionReq"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The requirement applies generally without specific scenario modifiers."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_NoServiceRenegotiationSupported",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "ServiceSelectionRes",
+        "message": "ServiceSelectionRes",
+        "response_code": "FAILED_NoServiceRenegotiationSupported",
+        "evidence_quote": "The message \"ServiceSelectionRes\" shall contain the ResponseCode \"FAILED_NoServiceRenegotiationSupported\" if the first ServiceDiscoveryRes message of the service session had the ServiceRenegotiationSupported set to \"False\" and the EVCC, after waking up from a Pause, is selecting a different set of ServiceIDs or ParameterSetIDs from the first ServiceSelectionReq of the service session.",
+        "requirement_ids": [
+          "V2G20-1956"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

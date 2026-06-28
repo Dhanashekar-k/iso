@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001239",
+  "parsed": {
+    "proxy_description": "Dynamic assignment of V2G_UDP_SDP_CLIENT port and handling of asynchronous responses.",
+    "concepts": [
+      {
+        "name": "V2G_UDP_SDP_CLIENT",
+        "type": "port",
+        "aliases": [
+          "dynamically assigned port"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "UDP request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "UDP response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP client",
+        "target": "V2G_UDP_SDP_CLIENT",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2G_UDP_SDP_CLIENT",
+        "target": "dynamically assigned port",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "UDP request message",
+        "target": "V2G_UDP_SDP_CLIENT",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "UDP response message",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_UDP_SDP_CLIENT",
+      "dynamically assigned",
+      "asynchronously",
+      "UDP request",
+      "UDP response"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General message handling scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Dynamic port assignment",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Asynchronous response handling",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "V2G_UDP_SDP_CLIENT port assignment",
+        "field": "V2G_UDP_SDP_CLIENT",
+        "value": "dynamically assigned once or per request",
+        "evidence_quote": "dynamically assigned once during or before the first transmission of a UDP packet",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Asynchronous response handling",
+        "field": "UDP response message",
+        "value": "cannot be associated to the exact corresponding request",
+        "evidence_quote": "response messages can arrive asynchronously and cannot be associated to the exact corresponding request anymore",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000670",
+  "parsed": {
+    "proxy_description": "EVCC verifies OCSP responder certificate, failing causes SECC/PE certificate chain invalidation.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP responder certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC/PE certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 6960",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8954",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "OCSP responder certificate",
+        "relation": "validates",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SECC/PE certificate chain",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "OCSP",
+      "certificate",
+      "verification",
+      "validation",
+      "IETF",
+      "RFC",
+      "SECC",
+      "PE"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to general certificate validation."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC validates OCSP responder certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC OCSP Responder Certificate Validation",
+        "evidence_quote": "[V2G20-2413] Per IETF RFC 6960 (as updated by IETF RFC 8954), the EVCC will verify the OCSP responder certificate before accepting the OCSP response. If the EVCC is unable to successfully verify the OCSP responder certificate (e.g. when the OCSP responder's certificate is derived from a root not trusted by the EVCC) for any of the OCSP responses, the EVCC shall consider the entire SECC/PE certificate chain to have failed validation.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

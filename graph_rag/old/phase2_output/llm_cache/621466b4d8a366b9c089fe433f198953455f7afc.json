@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002139",
+  "parsed": {
+    "proxy_description": "Rule for AC services with ThreePhase connector regarding power phase elements summing values when L2/L3 elements are absent.",
+    "concepts": [
+      {
+        "name": "V2G20-1817",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ThreePhase",
+        "type": "connector",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower",
+        "type": "element",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "L1",
+        "type": "phase",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "L2",
+        "type": "phase",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "L3",
+        "type": "phase",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1817",
+        "target": "ThreePhase",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1817",
+        "target": "EVMaximumChargePower",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumChargePower",
+        "target": "L1",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVMaximumChargePower represents the sum of all three lines, including L1."
+      },
+      {
+        "source": "EVMaximumChargePower",
+        "target": "L2",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVMaximumChargePower represents the sum of all three lines, including L2."
+      },
+      {
+        "source": "EVMaximumChargePower",
+        "target": "L3",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVMaximumChargePower represents the sum of all three lines, including L3."
+      }
+    ],
+    "keywords": [
+      "AC services",
+      "ThreePhase",
+      "EVMaximumChargePower",
+      "L1",
+      "L2",
+      "L3",
+      "sum",
+      "even distribution"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 1.0,
+        "reason": "The evidence specifically discusses AC services with the ThreePhase connector choice."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVMaximumChargePower represents sum of L1, L2, L3 when L2/L3 elements are absent",
+        "confidence": 1.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "AC",
+        "name": "EVMaximumChargePower",
+        "evidence_quote": "[V2G20-1817] In the context of AC services with the connector choice ThreePhase the power phase specific base elements (e.g. EVMaximumChargePower) shall represent the sum of all three lines if neither the element sets peer with the suffix 'L2' nor 'L3' is present in the same message.",
+        "confidence": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002611",
+  "parsed": {
+    "proxy_description": "Dynamic_AC_CLReqControlModeType contains elements of AC_ChargeLoopReq message for Dynamic control mode",
+    "concepts": [
+      {
+        "name": "Dynamic_AC_CLReqControlModeType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Dynamic_AC_CLReqControlModeType",
+        "target": "AC_ChargeLoopReq",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Dynamic_AC_CLReqControlModeType",
+      "AC_ChargeLoopReq",
+      "Dynamic",
+      "control mode",
+      "message",
+      "contains",
+      "elements"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Related to AC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeLoopReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "AC_ChargeLoopReq",
+        "message": "AC_ChargeLoopReq",
+        "request": "AC_ChargeLoopReq",
+        "response": "AC_ChargeLoopReq",
+        "state": "Dynamic",
+        "source_state": "Dynamic",
+        "target_state": "Dynamic",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "control mode is Dynamic",
+        "action": "send AC_ChargeLoopReq",
+        "timer": "none",
+        "response_code": "none",
+        "field": "elements of AC_ChargeLoopReq",
+        "value": "required for Dynamic control mode",
+        "row_id": "none",
+        "requirement_ids": [
+          "V2G20-1758"
+        ],
+        "evidence_quote": "This type contains all elements of the AC_ChargeLoopReq message that are only required in case the control mode Dynamic is chosen.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

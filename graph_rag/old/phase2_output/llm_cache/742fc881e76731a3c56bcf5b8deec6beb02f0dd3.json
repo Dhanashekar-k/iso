@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:190:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining TxRxOrientation field with its type and semantics for WPT data type specification.",
+    "concepts": [
+      {
+        "name": "TxRxOrientation",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "complexType:WPT_CoordinateXYZType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-xxxx",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 190",
+        "target": "TxRxOrientation",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "TxRxOrientation",
+        "target": "complexType:WPT_CoordinateXYZType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "TxRxOrientation",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TxRxOrientation",
+      "WPT_CoordinateXYZType",
+      "unit vector"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TxRxOrientation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "TxRxOrientation",
+        "evidence_quote": "x,y,z,unit vector given the direction of measurement. If no direction is applicable, all three values are set to zero.",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

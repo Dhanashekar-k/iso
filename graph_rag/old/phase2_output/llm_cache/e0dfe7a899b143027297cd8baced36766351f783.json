@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:53",
+  "parsed": {
+    "proxy_description": "Table 53 defines the semantics and type for MeteringConfirmationRes message fields.",
+    "concepts": [
+      {
+        "name": "MeteringConfirmationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmationRes",
+      "Header",
+      "ResponseCode",
+      "MessageHeaderType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Table is part of AC message set"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Header",
+        "type": "complexType:MessageHeaderType",
+        "semantics": "Contains general information, used for all messages.",
+        "evidence_quote": "Header | complexType:MessageHeaderTypeRefer to 8.3.3 | Contains general information, used for all messages.",
+        "confidence": 0.0,
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-1274"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "ResponseCode",
+        "type": "simpleType:responseCodeTypeenumerationrefer to Annex A for the type definition",
+        "semantics": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "evidence_quote": "ResponseCode | simpleType:responseCodeTypeenumerationrefer to Annex A for the type definition | ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0,
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-1274"
+        ]
+      }
+    ]
+  }
+}

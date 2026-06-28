@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000092",
+  "parsed": {
+    "proxy_description": "Service session definition with types",
+    "concepts": [
+      {
+        "name": "service session",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "Charging session (3.7)",
+        "type": "protocol_object",
+        "aliases": [
+          "Charging session"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT session",
+        "type": "protocol_object",
+        "aliases": [
+          "WPT session"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "service session",
+        "target": "Charging session (3.7)",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "service session",
+        "target": "WPT session",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "service session",
+      "charging",
+      "EV",
+      "customer",
+      "timeframe",
+      "unique identifier",
+      "WPT session",
+      "Charging session"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "WPT session mentioned"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "service session",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "service session",
+        "message": "collection of services",
+        "request": "charging of an EV",
+        "response": "assigned to a specific customer",
+        "state": "specific timeframe",
+        "source_state": "unique identifier",
+        "target_state": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "collection of services around a charge point mainly related to the charging of an EV assigned to a specific customer in a specific timeframe with a unique identifier",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001168",
+  "parsed": {
+    "proxy_description": "Contract certificate private key encryption mechanism for EVCC with TPM",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [
+          "Service Activation"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA",
+        "target": "CertificateInstallationRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "TPM_EncryptedPrivateKey",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-2521",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "contract certificate",
+      "private key",
+      "encryption",
+      "TPM",
+      "CertificateInstallationRes",
+      "TPM_EncryptedPrivateKey",
+      "SA",
+      "OEM provisioning certificate"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Applies to general contract certificate handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationRes",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": null,
+        "response": "CertificateInstallationRes",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SA",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2521"
+        ],
+        "evidence_quote": "The encrypted contract certificate private key shall be transmitted within TPM_EncryptedPrivateKey in the message CertificateInstallationRes if the private contract key was encrypted with the public storage key from the OEM provisioning certificate extension carrying TPM Information.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:90",
+  "parsed": {
+    "proxy_description": "Table 90 defines the VehicleCheckInReq message structure with its elements and semantics.",
+    "concepts": [
+      {
+        "name": "VehicleCheckInReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCheckInStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ParkingMethod",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VehicleFrame",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DeviceOffset",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VehicleTravel",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "VehicleCheckInReq",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckInReq",
+        "target": "EVCheckInStatus",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckInReq",
+        "target": "ParkingMethod",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckInReq",
+        "target": "VehicleFrame",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckInReq",
+        "target": "DeviceOffset",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckInReq",
+        "target": "VehicleTravel",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Header",
+        "target": "MessageHeaderType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCheckInStatus",
+        "target": "EVCheckInStatusType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ParkingMethod",
+        "target": "parkingMethodType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "VehicleCheckInReq",
+      "Header",
+      "EVCheckInStatus",
+      "ParkingMethod",
+      "VehicleFrame",
+      "DeviceOffset",
+      "VehicleTravel"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General vehicle check-in request"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVCheckInStatus",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ParkingMethod",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "VehicleFrame",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "DeviceOffset",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "VehicleTravel",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "VehicleCheckInReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVCheckInStatus",
+        "field": "EVCheckInStatus",
+        "value": "check in, processing, completed",
+        "evidence_quote": "Set \"check in\", \"processing\" or \"completed\"",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ParkingMethod",
+        "field": "ParkingMethod",
+        "value": "auto parking, manual",
+        "evidence_quote": "Set \"auto parking\" or \"manual\"",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "VehicleFrame",
+        "field": "VehicleFrame",
+        "value": "Optional, provides 2D EV enveloping square (VehicleWidth, VehicleLength)",
+        "evidence_quote": "Optional: This element provides the information about 2 dimensional EV enveloping square, given by (VehicleWidth, VehicleLength).",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "DeviceOffset",
+        "field": "DeviceOffset",
+        "value": "Optional, provides EV WPT device offset (OffsetWidth, OffsetLength)",
+        "evidence_quote": "Optional: This element provides information of EV WPT device offset from EV frame, given by (OffsetWidth, OffsetLength).",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "VehicleTravel",
+        "field": "VehicleTravel",
+        "value": "Optional, provides distance between WPT parking device and EV device (TravelX, TravelY)",
+        "evidence_quote": "Optional: This element provides the distance information between WPT parking device and EV device measured by EV, given by (TravelX, TravelY).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

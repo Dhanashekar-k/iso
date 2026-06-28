@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:003199__text-unit:003200",
+  "parsed": {
+    "proxy_description": "Table 226 describes DC ResponseCodes and their application in V2G messages.",
+    "concepts": [
+      {
+        "name": "ResponseCode (Enumeration)",
+        "type": "response_code",
+        "aliases": [
+          "ResponseCode"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "WARNING_EVPowerProfileViolation",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "FAILED_SequenceError",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeParameterDiscoveryRes",
+        "target": "FAILED_WrongChargeParameter",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ResponseCode",
+      "DC_ChargeLoopRes",
+      "DC_ChargeParameterDiscoveryRes",
+      "FAILED_EVPowerProfileViolation",
+      "FAILED_WrongChargeParameter"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "The section is about DC requirements."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_EVPowerProfileViolation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "DC",
+        "name": "FAILED_EVPowerProfileViolation",
+        "message": "DC_ChargeLoopRes",
+        "requirement_ids": [
+          "V2G20-1950"
+        ],
+        "evidence_quote": "The message DC_ChargeLoopRes shall contain the ResponseCode 'FAILED_EVPowerProfileViolation'",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "DC",
+        "name": "FAILED_WrongChargeParameter",
+        "message": "DC_ChargeParameterDiscoveryRes",
+        "requirement_ids": [
+          "V2G20-5122"
+        ],
+        "evidence_quote": "The message 'WPT_ChargeParameterDiscoveryRes' shall contain the ResponseCode 'FAILED_WrongChargeParameter'",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

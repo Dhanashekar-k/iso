@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001522",
+  "parsed": {
+    "proxy_description": "V2G session resumption failure handling with new session setup",
+    "concepts": [
+      {
+        "name": "V2G20-2615",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2617",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2617",
+        "target": "V2G20-2615",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2617",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session",
+      "EVCC",
+      "V2G20-2615",
+      "V2G20-2617",
+      "new authorizations"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G session handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "Session resumption failure to new session setup",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "V2G20-2615 applies",
+        "guard": "[V2G20-2615] applies",
+        "evidence_quote": "[V2G20-2617] If [V2G20-2615] applies, the EVCC shall follow normal steps to setup a new V2G session with new authorizations.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

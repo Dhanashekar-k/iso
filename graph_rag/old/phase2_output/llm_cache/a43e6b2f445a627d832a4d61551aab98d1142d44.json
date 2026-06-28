@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:89",
+  "parsed": {
+    "proxy_description": "Table 89 describes the System_Status service timer and its timeout value of 60 seconds.",
+    "concepts": [
+      {
+        "name": "System_Status_EndTimer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "System_Status_End_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "System_Status_EndTimer",
+        "target": "System_Status_End_Timeout",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "System_Status_EndTimer",
+        "target": "V2G20-4016",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "System_Status_EndTimer",
+      "System_Status_End_Timeout",
+      "timer",
+      "timeout",
+      "60 seconds"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The timeout value applies generally to the system status service."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "System_Status_EndTimer",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer_rule",
+        "mode": "common",
+        "name": "System_Status_EndTimer",
+        "value": "60",
+        "evidence_quote": "Timeout value of system status duration",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

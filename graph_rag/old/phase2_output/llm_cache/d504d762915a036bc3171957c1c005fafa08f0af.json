@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000397",
+  "parsed": {
+    "proxy_description": "SECC waits for V2G communication session initialization after TLS connection.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G communication session",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS connection",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G communication session",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS connection",
+        "target": "V2G communication session",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "TLS connection",
+      "V2G communication session",
+      "Clause 8"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication state"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "TLS connection established",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "V2G communication session initialization",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_candidate",
+        "mode": "common",
+        "name": "V2G communication session initialization",
+        "evidence_quote": "After the TLS connection is established, the SECC shall wait for the initialization of the V2G communication session as defined in Clause 8.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

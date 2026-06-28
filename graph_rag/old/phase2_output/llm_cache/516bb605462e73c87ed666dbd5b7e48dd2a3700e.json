@@ -1,0 +1,129 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003153",
+  "parsed": {
+    "proxy_description": "Requirement V2G20-2206 specifies that CertificateInstallationRes message should contain WARNING_NoContractMatchingPCIDFound ResponseCode when no contract is found for PCID in OEM provisioning certificate.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_NoContractMatchingPCIDFound",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2206",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "CertificateInstallationRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "sends"
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_NoContractMatchingPCIDFound",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA",
+        "target": "CertificateInstallationRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "sends"
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "CertificateInstallationReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WARNING_NoContractMatchingPCIDFound",
+        "target": "V2G20-2206",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationRes",
+      "WARNING_NoContractMatchingPCIDFound",
+      "SECC",
+      "SA",
+      "OEM provisioning certificate",
+      "CertificateInstallationReq",
+      "V2G20-2206"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The requirement is part of common certificate handling."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": "CertificateInstallationReq",
+        "response": "CertificateInstallationRes",
+        "sender": "SECC",
+        "receiver": "SA",
+        "guard": "SA indicates no contract found for PCID",
+        "action": "Send response with WARNING_NoContractMatchingPCIDFound",
+        "requirement_ids": [
+          "V2G20-2206"
+        ],
+        "evidence_quote": "The message 'CertificateInstallationRes' shall contain the ResponseCode 'WARNING_NoContractMatchingPCIDFound' if the SA(s) indicate to the SECC that after a complete search, no contract could be found for the PCID contained in the OEM provisioning certificate received in the OEMProvisioningCertificate chain contained in the CertificateInstallationReq message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000288",
+  "parsed": {
+    "proxy_description": "Certificate issuance and trust assessment based on certificate policy.",
+    "concepts": [
+      {
+        "name": "Certificate Policy (CP)",
+        "type": "security",
+        "aliases": [
+          "CP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate Authority (CA)",
+        "type": "actor",
+        "aliases": [
+          "CA"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate user",
+        "type": "actor",
+        "aliases": [
+          "relying party"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 3647",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Certificate Authority (CA)",
+        "target": "certificate",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate user",
+        "target": "Certificate Policy (CP)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "IETF RFC 3647",
+        "target": "Certificate Policy (CP)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defines"
+      }
+    ],
+    "keywords": [
+      "Certificate Policy",
+      "CA",
+      "certificate user",
+      "trust",
+      "IETF RFC 3647"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate governance applicable across scenarios."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Policy (CP)",
+        "evidence_quote": "The certificate policy provides the information that can be used by a certificate user to decide whether or not to trust a certificate.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

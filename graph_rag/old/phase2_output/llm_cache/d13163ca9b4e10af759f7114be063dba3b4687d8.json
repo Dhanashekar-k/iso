@@ -1,0 +1,119 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001753",
+  "parsed": {
+    "proxy_description": "CertificateInstallationRes message handling and storage requirements for EVCC.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ContractCertificateChain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceSchedules",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP sub-CA2 certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "CertificateInstallationRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "ContractCertificateChain",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ContractCertificateChain",
+        "target": "PriceSchedules",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "eMSP sub-CA2 certificate",
+        "target": "PriceSchedules",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationRes",
+      "EVCC",
+      "ContractCertificateChain",
+      "PriceSchedules",
+      "eMSP sub-CA2 certificate"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "No specific scenario indicators, but relevant to general certificate handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "unknown",
+        "receiver": "EVCC",
+        "guard": "for verifying PriceSchedules",
+        "action": "store persistently",
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2579"
+        ],
+        "evidence_quote": "The ContractCertificateChain received by the EVCC in the CertificateInstallationRes Message shall be stored persistently in such a way, that it can be applied later on for the purpose of verifying PriceSchedules.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

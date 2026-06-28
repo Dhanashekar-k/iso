@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000254",
+  "parsed": {
+    "proxy_description": "PE certificate chain constraints regarding root CAs.",
+    "concepts": [
+      {
+        "name": "PE certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PE certificate chain",
+        "target": "V2G root CA",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "PE certificate chain",
+        "target": "eMSP root CA",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "PE certificate chain",
+        "target": "OEM root CA",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PE certificate chain",
+      "V2G root CA",
+      "eMSP root CA",
+      "OEM root CA",
+      "signed",
+      "cross-signed"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security constraint on certificate chains."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "PE certificate chain shall not be signed or cross-signed by any CA under V2G, eMSP, or OEM root CAs.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "PE certificate chain constraint",
+        "requirement_ids": [
+          "V2G20-2336"
+        ],
+        "evidence_quote": "[V2G20-2336] A PE certificate chain shall not be signed or cross-signed by any CA under a V2G root CA or an eMSP root CA or an OEM root CA.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

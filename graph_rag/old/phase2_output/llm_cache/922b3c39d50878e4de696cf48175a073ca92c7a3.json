@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001262__text-unit:001263",
+  "parsed": {
+    "proxy_description": "SECC discovery request message payload structure and requirements",
+    "concepts": [
+      {
+        "name": "SECC discovery request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Figure 30",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "payload",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP client",
+        "target": "SECC discovery request message",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SECC discovery request message",
+        "target": "payload",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "payload",
+        "target": "V2G20-622",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-622",
+        "target": "SECC discovery request message",
+        "relation": "describes_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "SECC discovery request message",
+      "SDP client",
+      "payload",
+      "Figure 30",
+      "V2G20-622"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "SECC discovery is a common V2G procedure"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery request message",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "payload order",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECC discovery request message",
+        "sender": "SDP client",
+        "evidence_quote": "An SDP client shall send the payload in the order as shown in Figure 30.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "name": "payload order",
+        "field": "payload",
+        "value": "Byte No. 1 to Byte No. 2, lower number sent before higher number",
+        "evidence_quote": "A byte with a lower number shall be sent before a byte with a higher number. The payload starts with byte 1 and ends with byte 2.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

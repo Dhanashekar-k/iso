@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:3:row_6",
+  "parsed": {
+    "proxy_description": "Firewall rule allowing TCP communication between SECC and EVCC on trusted and untrusted interfaces.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "trusted",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "untrusted",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "allow",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "allow",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicates_over"
+      },
+      {
+        "source": "SECC",
+        "target": "TCP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses_protocol"
+      },
+      {
+        "source": "EVCC",
+        "target": "TCP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses_protocol"
+      },
+      {
+        "source": "allow",
+        "target": "trusted",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "allow",
+        "target": "untrusted",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Firewall",
+      "SECC",
+      "EVCC",
+      "TCP",
+      "trusted",
+      "untrusted",
+      "allow"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General firewall rule not specific to a charging mode."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "allow TCP between SECC and EVCC on trusted and untrusted interfaces.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "allow",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "action": "allow TCP communication",
+        "field": "Source: SECC IP address, Destination: EVCC IP address, Protocol: TCP, Interface: trusted and untrusted",
+        "value": "allow",
+        "row_id": "row_6",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Source: SECC IP address | Source: 1080 | Destination: EVCC IP address | Destination: EVCC port | Protocol: TCP | Interface: trusted | Interface: untrusted | Action: allow",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

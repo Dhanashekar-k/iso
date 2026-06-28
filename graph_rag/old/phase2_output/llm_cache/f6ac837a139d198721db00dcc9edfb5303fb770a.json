@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003166",
+  "parsed": {
+    "proxy_description": "ResponseCode WARNING_CertificateValidationError is a catch-all for certificate validation errors in AuthorizationRes message when specific codes don't apply, including curve mismatch issues configured by V2G20-2320.",
+    "concepts": [
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "WARNING_CertificateValidationError",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC/SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationRes",
+        "target": "WARNING_CertificateValidationError",
+        "relation": "has_response_code",
+        "confidence": 0.8
+      },
+      {
+        "source": "WARNING_CertificateValidationError",
+        "target": "V2G20-2320",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "AuthorizationRes",
+      "WARNING_CertificateValidationError",
+      "V2G20-2320",
+      "SECC/SA",
+      "certificate validation",
+      "catch-all"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The requirement applies to common certificate validation scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateValidationError",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateValidationError",
+        "message": "AuthorizationRes",
+        "evidence_quote": "NOTE 6 ResponseCode \"WARNING_CertificateValidationError\" for message \"AuthorizationRes\" is a catch-all response code for cases that are not covered by the specific certificate validation error response codes defined in other requirements for \"AuthorizationRes\" message.",
+        "requirement_ids": [
+          "V2G20-2320"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

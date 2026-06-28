@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002481",
+  "parsed": {
+    "proxy_description": "PriceRuleStackType structure and constraints",
+    "concepts": [
+      {
+        "name": "PriceRuleStackType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceRule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Duration",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceRuleStackType",
+        "target": "PriceRule",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceRuleStackType",
+        "target": "Duration",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "TaxRuleType",
+        "target": "PriceRuleStackType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceRuleStackType",
+      "PriceRule",
+      "Duration",
+      "SECC",
+      "EVCC",
+      "pricing rules",
+      "charging session"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General pricing rule structure"
+      },
+      {
+        "tag": "billing",
+        "confidence": 0.0,
+        "reason": "Pricing logic for charging sessions"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Maximum number of PriceRule instances is 8",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PriceRuleStackType",
+        "field": "PriceRule",
+        "value": "Maximum 8 instances",
+        "requirement_ids": [
+          "V2G20-2155"
+        ],
+        "evidence_quote": "contains multiple instances (up to 8) of PriceRule",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

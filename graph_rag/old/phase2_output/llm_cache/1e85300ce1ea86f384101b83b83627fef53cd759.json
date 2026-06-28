@@ -1,0 +1,239 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:148",
+  "parsed": {
+    "proxy_description": "Table 148 defines the semantics and type definitions for PriceRuleType, including various fees and power-related elements.",
+    "concepts": [
+      {
+        "name": "PriceRuleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EnergyFee",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ParkingFee",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ParkingFeePeriod",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CarbonDioxideEmission",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RenewableGenerationPercentage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerRangeStart",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceRuleType",
+        "target": "EnergyFee",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "PriceRuleType",
+        "target": "ParkingFee",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "PriceRuleType",
+        "target": "ParkingFeePeriod",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "PriceRuleType",
+        "target": "CarbonDioxideEmission",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "PriceRuleType",
+        "target": "RenewableGenerationPercentage",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "PriceRuleType",
+        "target": "PowerRangeStart",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "EnergyFee",
+        "target": "complexType:RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ParkingFee",
+        "target": "complexType:RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ParkingFeePeriod",
+        "target": "simpleType:xs:unsignedInt",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "CarbonDioxideEmission",
+        "target": "simpleType:xs:unsignedShort",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "RenewableGenerationPercentage",
+        "target": "simpleType:xs:unsignedByte",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerRangeStart",
+        "target": "complexType:RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceRuleType",
+        "target": "V2G20-1764",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerRangeStart",
+        "target": "V2G20-1905",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerRangeStart",
+        "target": "V2G20-1906",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceRuleType",
+      "EnergyFee",
+      "ParkingFee",
+      "ParkingFeePeriod",
+      "CarbonDioxideEmission",
+      "RenewableGenerationPercentage",
+      "PowerRangeStart",
+      "V2G20-1764",
+      "V2G20-1905",
+      "V2G20-1906"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The table is part of the common specification for PriceRuleType."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "PriceRuleType elements",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EnergyFee",
+        "field": "EnergyFee",
+        "value": "Cost per kWh",
+        "evidence_quote": "Cost per kWhNOTE If the energy is free, then this value is zero.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ParkingFee",
+        "field": "ParkingFee",
+        "value": "Optional:Cost of parking.Mandatory whenever a parking fee applies.",
+        "evidence_quote": "Optional:Cost of parking.Mandatory whenever a parking fee applies.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ParkingFeePeriod",
+        "field": "ParkingFeePeriod",
+        "value": "Optional:The duration of the parking fee period (in seconds).",
+        "evidence_quote": "Optional:The duration of the parking fee period (in seconds).",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "CarbonDioxideEmission",
+        "field": "CarbonDioxideEmission",
+        "value": "Optional:Number of grams of CO2 per kWh.",
+        "evidence_quote": "Optional:Number of grams of $ CO_{2} $ per kWh.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "RenewableGenerationPercentage",
+        "field": "RenewableGenerationPercentage",
+        "value": "Optional:Percentage of the power that is created by renewable resources.",
+        "evidence_quote": "Optional:Percentage of the power that is created by renewable resources.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PowerRangeStart",
+        "field": "PowerRangeStart",
+        "value": "For values 0 and above, this is the power level above which this price rule applies.",
+        "evidence_quote": "For values 0 and above, this is the power level above which this price rule applies. If there is another PriceRule with a higher value, and the current power is above that value, then that other PriceRule applies.For negative values, this is the power level below which this price rule applies. If there is another PriceRule with a lower value, and the current power is below that value, then that other PriceRule applies.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

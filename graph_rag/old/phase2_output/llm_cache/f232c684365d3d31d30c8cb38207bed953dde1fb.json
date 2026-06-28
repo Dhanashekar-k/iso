@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002200__text-unit:002202",
+  "parsed": {
+    "proxy_description": "EVPowerProfileEntry defines average target power levels for EV charging.",
+    "concepts": [
+      {
+        "name": "EVPowerProfileEntry",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NOTE 1",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "NOTE 2",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1010",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1010",
+        "target": "EVPowerProfileEntry",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "NOTE 1",
+        "target": "EVPowerProfileEntry",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "NOTE 2",
+        "target": "EVPowerProfileEntry",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerProfileEntry",
+      "power values",
+      "average target power",
+      "SECC",
+      "energy"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General power profile constraints"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EVPowerProfileEntry",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "EVPowerProfileEntry",
+        "message": "EVPowerProfileEntry",
+        "requirement_ids": [
+          "V2G20-1010"
+        ],
+        "evidence_quote": "The power values of the EVPowerProfileEntry elements shall represent the projected average target power levels.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

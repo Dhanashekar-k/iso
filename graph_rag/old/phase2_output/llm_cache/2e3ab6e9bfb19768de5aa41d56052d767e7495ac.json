@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:345:block:1:uncaptioned:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining EVMinimumDischargePower element",
+    "concepts": [
+      {
+        "name": "EVMinimumDischargePower",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_DC_CPDReqEnergyTransferModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-xxxx",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "EVMinimumDischargePower",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMinimumDischargePower",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVMinimumDischargePower",
+      "RationalNumberType",
+      "target power",
+      "technical reasons"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumDischargePower",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "EVMinimumDischargePower",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "EVMinimumDischargePower",
+        "value": "",
+        "row_id": "row_2",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Any target power between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

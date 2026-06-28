@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001443",
+  "parsed": {
+    "proxy_description": "SessionID generation requirements for SECC",
+    "concepts": [
+      {
+        "name": "SessionID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2621",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "SessionID",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "generates"
+      },
+      {
+        "source": "SessionID",
+        "target": "SessionID",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionID",
+      "SECC",
+      "entropy",
+      "64-bit",
+      "V2G20-2621"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G session setup requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SessionID must be 64-bit with 58 bits entropy",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SessionID",
+        "value": "64-bit length, minimum 58 bits entropy",
+        "requirement_ids": [
+          "V2G20-2621"
+        ],
+        "evidence_quote": "generated SessionID is 64-bit long once with a minimum of 58 bits of entropy",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

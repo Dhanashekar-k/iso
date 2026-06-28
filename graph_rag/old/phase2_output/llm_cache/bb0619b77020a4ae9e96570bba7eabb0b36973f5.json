@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_12",
+  "parsed": {
+    "proxy_description": "DC_CableCheck message handling in ACDP communication",
+    "concepts": [
+      {
+        "name": "DC_CableCheck",
+        "type": "message",
+        "aliases": [
+          "CC"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "CC",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PC",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "DISA",
+        "type": "exception_handling",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ESDW",
+        "type": "exception_handling",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_CableCheck",
+        "target": "CC",
+        "relation": "responds_with",
+        "confidence": 0.8
+      },
+      {
+        "source": "DC_CableCheck",
+        "target": "PC",
+        "relation": "responds_with",
+        "confidence": 0.8
+      },
+      {
+        "source": "DC_CableCheck",
+        "target": "DISA",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      },
+      {
+        "source": "DC_CableCheck",
+        "target": "ESDW",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "DC_CableCheck",
+      "CC",
+      "PC",
+      "DISA",
+      "ESDW",
+      "Msg Looped",
+      "exception handling"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Message is marked with DC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheck",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Msg Looped: Y",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "DC",
+        "name": "DC_CableCheck",
+        "message": "DC_CableCheck",
+        "request": "DC_CableCheck",
+        "response": "CC, PC",
+        "sender": "DC",
+        "receiver": "ACDP",
+        "guard": "Msg Looped: Y",
+        "action": "Next message(s) on success: CC, PC",
+        "timer": null,
+        "response_code": null,
+        "field": "Msg Looped",
+        "value": "Y",
+        "row_id": "row_12",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Message/Action: DC_CableCheck | Abbr: CC | DC: x | Msg Looped: Y | Next message(s) on success: CC, PC | Exception handling on app level failure: DISA | Exception handling on msg timeout: ESDW",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

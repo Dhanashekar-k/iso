@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:110",
+  "parsed": {
+    "proxy_description": "Table 110 defines the semantics and type for Scheduled_SEResControlModeType, which includes ScheduleTuple elements with specific constraints.",
+    "concepts": [
+      {
+        "name": "Scheduled_SEResControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleTuple",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Scheduled_SEResControlModeType",
+        "target": "ScheduleTuple",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleTuple",
+        "target": "complexType:ScheduleTupleType",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleTuple",
+        "target": "Includes several tuples of schedules from secondary actors. The number of ScheduleTuple elements is limited to 3. If this element includes discharging service, relevant parameter especially power in PowerSchedule will be used with negative value.",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_SEResControlModeType",
+        "target": "V2G20-1649",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Scheduled_SEResControlModeType",
+      "ScheduleTuple",
+      "complexType",
+      "semantics",
+      "secondary actors",
+      "discharging",
+      "PowerSchedule",
+      "negative value"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol structure"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "max count of 3",
+        "confidence": 0.0
+      },
+      {
+        "tag": "complex_type_candidate",
+        "value": "ScheduleTupleType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ScheduleTuple",
+        "value": "Maximum of 3 instances",
+        "evidence_quote": "The number of ScheduleTuple elements is limited to 3.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

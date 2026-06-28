@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:122:row_15",
+  "parsed": {
+    "proxy_description": "DisplayParametersType defines RemainingTimeToMaximumSOC as an optional unsigned integer field indicating time to maximum SOC in seconds from message timestamp.",
+    "concepts": [
+      {
+        "name": "RemainingTimeToMaximumSOC",
+        "type": "field",
+        "aliases": [
+          "simpleType:xs:unsignedInt"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DisplayParametersType",
+        "target": "RemainingTimeToMaximumSOC",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "RemainingTimeToMaximumSOC",
+      "unsignedInt",
+      "optional",
+      "TimeStamp"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "RemainingTimeToMaximumSOC",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "RemainingTimeToMaximumSOC",
+        "type": "simpleType:xs:unsignedInt",
+        "evidence_quote": "Optional:This element is used to indicate the remaining time it takes to reach the maximum SOC.It is communicated as the offset in seconds from the point in time of sending this message, which is marked in the TimeStamp element of the common V2G message header.",
+        "row_id": "row_15",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

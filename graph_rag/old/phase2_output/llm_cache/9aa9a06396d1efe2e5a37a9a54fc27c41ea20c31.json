@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:36:row_3",
+  "parsed": {
+    "proxy_description": "AuthorizationReq element PnC_AReqAuthorizationMode of complexType:PnC_AReqAuthorizationModeType contains challenge from SECC and EVCC's contract certificate.",
+    "concepts": [
+      {
+        "name": "PnC_AReqAuthorizationMode",
+        "type": "field",
+        "aliases": [
+          "complexType:PnC_AReqAuthorizationModeType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PnC_AReqAuthorizationMode",
+        "target": "AuthorizationReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of_message"
+      },
+      {
+        "source": "PnC_AReqAuthorizationMode",
+        "target": "AuthorizationSetupRes",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PnC_AReqAuthorizationMode",
+        "target": "contract certificate",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PnC_AReqAuthorizationMode",
+      "complexType",
+      "challenge",
+      "SECC",
+      "EVCC",
+      "contract certificate"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PnC_AReqAuthorizationMode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PnC_AReqAuthorizationMode",
+        "message": "AuthorizationReq",
+        "evidence_quote": "This element contains both the challenge sent by the SECC in AuthorizationSetupRes and the EVCC's contract certificate",
+        "row_id": "row_3",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

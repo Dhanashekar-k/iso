@@ -1,0 +1,188 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:14",
+  "parsed": {
+    "proxy_description": "Figure 14 details the XML signature structure in ISO 15118-20, showing the hierarchy of elements including Signature, SignedInfo, and Reference.",
+    "concepts": [
+      {
+        "name": "ds:ReferenceType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ds:SignedInfo",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ds:SignatureValue",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ds:KeyInfo",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ds:Object",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ds:CanonicalizationMethod",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ds:SignatureMethod",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ds:Reference",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "XML signature mechanism",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "ds:SignedInfo",
+        "target": "ds:CanonicalizationMethod",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "ds:SignedInfo",
+        "target": "ds:SignatureMethod",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "ds:SignedInfo",
+        "target": "ds:Reference",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "ds:Reference",
+        "target": "ds:SignedInfo",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "ISO 15118-20",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "XML signature",
+      "ds:ReferenceType",
+      "ds:SignedInfo",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20",
+      "secure communication",
+      "integrity",
+      "authenticity"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "XML signature mechanism for secure communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "XML signature structure",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "XML signature structure",
+        "evidence_quote": "This diagram details the hierarchical structure of an XML signature as defined within the ISO 15118-20 standard.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "detached XML signatures support",
+        "evidence_quote": "Each V2G entity shall support detached XML signatures.",
+        "requirement_ids": [
+          "V2G20-117"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

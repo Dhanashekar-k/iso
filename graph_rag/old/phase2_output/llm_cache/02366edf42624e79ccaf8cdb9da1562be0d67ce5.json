@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:129:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining ProviderID element of SupportedProvidersListType with its type and semantics.",
+    "concepts": [
+      {
+        "name": "ProviderID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "simpleType:nameType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [
+          "eMobility Service Provider"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EMAID",
+        "type": "acronym",
+        "aliases": [
+          "Electric Mobility Account ID"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "simpleType:nameType",
+        "target": "ProviderID",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ProviderID",
+        "target": "eMSP",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ProviderID",
+        "target": "EMAID",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ProviderID",
+      "simpleType:nameType",
+      "alphanumeric",
+      "uppercase",
+      "eMSP",
+      "EMAID"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol element definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ProviderID",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ProviderID",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "ProviderID",
+        "value": "Alphanumeric characters referring to the eMSP, in uppercase only, ordered ascending (0-9 followed by A-Z).",
+        "row_id": "row_0",
+        "requirement_ids": [],
+        "evidence_quote": "Alphanumeric characters referring to the eMSP. These are nominally the country code and the provider ID similar to those included in the EMAID. The list shall be in ascending order with 0-9 followed by A-Z. All characters shall be in uppercase only.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

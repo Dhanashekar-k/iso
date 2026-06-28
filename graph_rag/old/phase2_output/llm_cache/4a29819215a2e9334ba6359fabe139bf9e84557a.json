@@ -1,0 +1,161 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:17",
+  "parsed": {
+    "proxy_description": "Details of 521-bit contract certificate private key encryption using AES-GCM-256 as per ISO 15118-20.",
+    "concepts": [
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "initialization vector (IV)",
+        "type": "field",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "additional authenticated data (AAD)",
+        "type": "field",
+        "aliases": [
+          "AAD"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication tag",
+        "type": "field",
+        "aliases": [
+          "tag"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NIST Special Publication 800-38D",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "contract certificate private key",
+        "target": "AES-GCM-256",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "initialization vector (IV)",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "additional authenticated data (AAD)",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "authentication tag",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "NIST Special Publication 800-38D",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "additional authenticated data (AAD)",
+        "target": "V2G20-2492",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "encryption",
+      "AES-GCM-256",
+      "private key",
+      "IV",
+      "AAD",
+      "authentication tag",
+      "NIST"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "private key padding",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "private key padding",
+        "field": "contract certificate private key",
+        "value": "7 leading zero bits",
+        "evidence_quote": "padding 7 leading zero bits",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "IV length",
+        "field": "initialization vector (IV)",
+        "value": "96 bits",
+        "evidence_quote": "length of 96 bits",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AAD calculation",
+        "field": "additional authenticated data (AAD)",
+        "value": "V2G20-2492",
+        "evidence_quote": "calculated according to [V2G20-2492]",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ciphertext length",
+        "field": "ciphertext",
+        "value": "528 bits",
+        "evidence_quote": "528-bit long ciphertext",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "authentication tag length",
+        "field": "authentication tag",
+        "value": "128 bits",
+        "evidence_quote": "128 bit long authentication tag",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

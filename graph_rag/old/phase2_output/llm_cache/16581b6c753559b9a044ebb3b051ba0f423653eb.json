@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000947",
+  "parsed": {
+    "proxy_description": "V2GTP entity processes header before payload, checking each field as per Figure 11.",
+    "concepts": [
+      {
+        "name": "V2GTP entity",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2GTP header",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2GTP message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2GTP entity",
+        "target": "V2GTP header",
+        "relation": "processed_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2GTP header",
+        "target": "V2GTP message",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "V2GTP entity",
+      "V2GTP header",
+      "header processing",
+      "V2GTP message"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General header processing step"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "Header processing",
+        "message": "V2GTP message",
+        "evidence_quote": "For the processing of the payload the V2GTP entity processes the header first.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

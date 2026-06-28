@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000842",
+  "parsed": {
+    "proxy_description": "TLS session resumption with NewSessionTicket messages between SECC and EVCC, governed by V2G20-2027.",
+    "concepts": [
+      {
+        "name": "TLS session resumption",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NewSessionTicket",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2027",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "NewSessionTicket",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "NewSessionTicket",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "NewSessionTicket",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "NewSessionTicket",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2027",
+        "target": "TLS session resumption",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS session resumption",
+      "NewSessionTicket",
+      "SECC",
+      "EVCC",
+      "V2G20-2027"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS session resumption is a common security mechanism."
+      },
+      {
+        "tag": "V2G",
+        "confidence": 0.0,
+        "reason": "Context is specific to V2G communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "NewSessionTicket",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "NewSessionTicket",
+        "message": "NewSessionTicket",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "requirement_ids": [
+          "V2G20-2027"
+        ],
+        "evidence_quote": "SECC and EVCC exchange NewSessionTicket messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

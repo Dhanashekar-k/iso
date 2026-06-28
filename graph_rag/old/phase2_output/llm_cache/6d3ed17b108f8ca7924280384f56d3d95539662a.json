@@ -1,0 +1,181 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:279:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "Table defining elements of SignedMeteringDataType with their types and semantics.",
+    "concepts": [
+      {
+        "name": "MeterInfo",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Receipt",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Dynamic_SMDTControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Scheduled_SMDTControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SignedMeteringDataType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1875",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeterInfo",
+        "target": "SignedMeteringDataType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Receipt",
+        "target": "SignedMeteringDataType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_SMDTControlMode",
+        "target": "SignedMeteringDataType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_SMDTControlMode",
+        "target": "SignedMeteringDataType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfo",
+        "target": "V2G20-1875",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Receipt",
+        "target": "V2G20-1875",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_SMDTControlMode",
+        "target": "V2G20-1875",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_SMDTControlMode",
+        "target": "V2G20-1875",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeterInfo",
+      "Receipt",
+      "Dynamic_SMDTControlMode",
+      "Scheduled_SMDTControlMode",
+      "SignedMeteringDataType",
+      "V2G20-1875"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Part of the ISO 15118-20 protocol, applicable to multiple charging scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MeterInfo",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Receipt",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Dynamic_SMDTControlMode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Scheduled_SMDTControlMode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "MeterInfo",
+        "evidence_quote": "Includes the energy charged during this service session and other meter relevant data.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1875"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "Receipt",
+        "evidence_quote": "Optional:Includes the receipt as provided by the SECC.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1875"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "Dynamic_SMDTControlMode",
+        "evidence_quote": "Contains all elements that are only required in case the dynamic control mode was chosen.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1875"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "Scheduled_SMDTControlMode",
+        "evidence_quote": "Contains all elements that are only required in case the scheduled control mode was chosen.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1875"
+        ]
+      }
+    ]
+  }
+}

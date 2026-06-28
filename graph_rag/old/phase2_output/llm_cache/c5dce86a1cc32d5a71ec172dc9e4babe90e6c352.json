@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:131",
+  "parsed": {
+    "proxy_description": "Schema diagram for PnC_ASResAuthorizationModeType showing its composition and relationships.",
+    "concepts": [
+      {
+        "name": "PnC_ASResAuthorizationModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedProvidersListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ProviderID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "GenChallenge",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "acronym",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PnC_ASResAuthorizationModeType",
+        "target": "GenChallenge",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PnC_ASResAuthorizationModeType",
+        "target": "SupportedProviders",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SupportedProvidersListType",
+        "target": "ProviderID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PnC_ASResAuthorizationModeType",
+      "SupportedProvidersListType",
+      "ProviderID",
+      "GenChallenge",
+      "ISO 15118-20",
+      "cardinality"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ProviderID cardinality 1 to 128",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ProviderID",
+        "value": "1 to 128",
+        "evidence_quote": "cardinality of 1 to 128",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

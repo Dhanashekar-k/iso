@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000344",
+  "parsed": {
+    "proxy_description": "Protection of keys in public SECC using HSM",
+    "concepts": [
+      {
+        "name": "public SECC",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "symmetric keys",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "HSM",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC certificate",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "public SECC",
+        "target": "HSM",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "HSM",
+        "target": "private key",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "HSM",
+        "target": "symmetric keys",
+        "relation": "protects",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "public SECC",
+      "private key",
+      "symmetric keys",
+      "HSM",
+      "protects"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for key protection in public SECC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Use of HSM for key protection",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Protection of keys in public SECC",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "Use HSM to protect keys",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [],
+        "evidence_quote": "the public SECC protects the private key and symmetric keys by employing secure environments like HSM",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:19:row_9",
+  "parsed": {
+    "proxy_description": "Table row defining symmetric.keyBits parameter with value 256 for TPM key profile.",
+    "concepts": [
+      {
+        "name": "symmetric.keyBits",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "256",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "symmetric.keyBits",
+        "target": "256",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "symmetric.keyBits",
+        "target": "TPM key profile",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "symmetric.keyBits",
+      "256",
+      "TPM key profile"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Table describes common TPM key profile parameters."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "symmetric.keyBits=256",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "symmetric.keyBits",
+        "value": "256",
+        "evidence_quote": "symmetric.keyBits | 256 | NULL | NULL",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

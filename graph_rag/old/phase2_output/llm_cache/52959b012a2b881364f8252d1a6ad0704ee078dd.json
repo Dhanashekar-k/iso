@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:178:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEMaximumChargeCurrent field with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVSEMaximumChargeCurrent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_DC_CPDResEnergyTransferModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "EVSEMaximumChargeCurrent",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEMaximumChargeCurrent",
+        "target": "complexType: RationalNumberType",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEMaximumChargeCurrent",
+      "RationalNumberType",
+      "Maximum charge current"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEMaximumChargeCurrent",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "EVSEMaximumChargeCurrent",
+        "field": "EVSEMaximumChargeCurrent",
+        "value": "RationalNumberType",
+        "evidence_quote": "Type: complexType: RationalNumberType refer to 8.3.5.3.8",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

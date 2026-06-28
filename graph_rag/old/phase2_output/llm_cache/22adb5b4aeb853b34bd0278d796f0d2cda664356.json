@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002892",
+  "parsed": {
+    "proxy_description": "DC service uses DC-prefixed elements like DC_CPDReqEnergyTransferMode unless otherwise stated.",
+    "concepts": [
+      {
+        "name": "DC service",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_CPDReqEnergyTransferMode",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC service",
+        "target": "DC_CPDReqEnergyTransferMode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The evidence indicates that DC service uses elements prefixed with DC, but 'uses' is not an allowed relation type."
+      }
+    ],
+    "keywords": [
+      "DC service",
+      "DC_CPDReqEnergyTransferMode",
+      "V2G20-2653"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "The section is about DC service and uses DC-prefixed elements."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "DC service state",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_CPDReqEnergyTransferMode",
+        "evidence_quote": "any element is prefixed with DC (e.g. DC_CPDReqEnergyTransferMode)",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

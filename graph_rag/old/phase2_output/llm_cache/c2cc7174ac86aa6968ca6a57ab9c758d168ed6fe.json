@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000522",
+  "parsed": {
+    "proxy_description": "Definition of interface ID generation for V2G entity's link-local address using IEEE 48-bit MAC identifier as per IETF RFC 4291.",
+    "concepts": [
+      {
+        "name": "V2G entity",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "interface ID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "link-local address",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IEEE 48 bit MAC identifier",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 4291",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G entity",
+        "target": "interface ID",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "interface ID",
+        "target": "IEEE 48 bit MAC identifier",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "generated_from"
+      },
+      {
+        "source": "interface ID",
+        "target": "IETF RFC 4291",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_by"
+      }
+    ],
+    "keywords": [
+      "V2G entity",
+      "interface ID",
+      "link-local address",
+      "IEEE 48 bit MAC identifier",
+      "IETF RFC 4291"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 1.0,
+        "reason": "General requirement applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "interface ID",
+        "confidence": 1.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "definition",
+        "mode": "common",
+        "name": "interface ID generation",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "generate interface ID from IEEE 48 bit MAC identifier",
+        "timer": "",
+        "response_code": "",
+        "field": "interface ID",
+        "value": "generated from IEEE 48 bit MAC identifier",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-051"
+        ],
+        "evidence_quote": "[V2G20-051] The interface ID of the link-local address of a V2G entity shall be generated from its IEEE 48 bit MAC identifier according to the definition in IETF RFC 4291.",
+        "confidence": 1.0
+      }
+    ]
+  }
+}

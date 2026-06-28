@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001930",
+  "parsed": {
+    "proxy_description": "WPT_FinePositioningRes message structure and its components.",
+    "concepts": [
+      {
+        "name": "WPT_FinePositioningResType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GResponseType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VendorSpecificDataContainer",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_LF_DataPackageList",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "v2gci_ct:V2GResponseType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "VendorSpecificDataContainer",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "WPT_LF_DataPackageList",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "SECC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_FinePositioningResType",
+      "v2gci_ct:V2GResponseType",
+      "Header",
+      "ResponseCode",
+      "EVSEProcessing",
+      "VendorSpecificDataContainer",
+      "WPT_LF_DataPackageList",
+      "EVCC",
+      "SECC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Message is specific to Wireless Power Transfer operations."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_FinePositioningResType",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "WPT_FinePositioningResType",
+        "message": "WPT_FinePositioningResType",
+        "evidence_quote": "This schema diagram details the composition of the WPT_FinePositioningResType message, which extends v2gci_ct:V2GResponseType. It includes a Header and ResponseCode as part of its base structure. Additionally, it contains EVSEProcessing information, potentially including VendorSpecificDataContainer elements, and up to 16 instances of WPT_LF_DataPackageList.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

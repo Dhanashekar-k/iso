@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002943__text-unit:002944",
+  "parsed": {
+    "proxy_description": "Common EVCC and SECC timers and timeouts from Tables 214 and 215.",
+    "concepts": [
+      {
+        "name": "Table 214",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedAppProtocolReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VehicleCheckInReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "SupportedAppProtocolReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "SessionSetupReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "VehicleCheckInReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "SupportedAppProtocolReq",
+        "target": "2",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupReq",
+        "target": "2",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckInReq",
+        "target": "2",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Table 214",
+      "Table 215",
+      "V2G_EVCC_Msg_Timeout",
+      "SupportedAppProtocolReq",
+      "SessionSetupReq",
+      "VehicleCheckInReq",
+      "timeout",
+      "timer"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The section is titled 'Common' and the tables pertain to common timers and timeouts."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "confidence": 0.0
+      },
+      {
+        "tag": "parameter",
+        "value": "SupportedAppProtocolReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "parameter",
+        "value": "SessionSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "parameter",
+        "value": "VehicleCheckInReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "2",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SupportedAppProtocolReq",
+        "value": "2",
+        "evidence_quote": "SupportedAppProtocolReq",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SessionSetupReq",
+        "value": "2",
+        "evidence_quote": "SessionSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "VehicleCheckInReq",
+        "value": "2",
+        "evidence_quote": "VehicleCheckInReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

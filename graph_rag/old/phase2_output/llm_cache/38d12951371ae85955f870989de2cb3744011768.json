@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:78:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining EVPCPowerRequest field in WPT_ChargeLoopReq",
+    "concepts": [
+      {
+        "name": "EVPCPowerRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 78",
+        "target": "EVPCPowerRequest",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPCPowerRequest",
+      "Watt",
+      "zero",
+      "complexType",
+      "RationalNumberType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPCPowerRequest",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPCPowerRequest",
+        "type": "complexTypeRationalNumberType",
+        "value": "Power in Watts, zero valid",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Power the EVPC would like to have as output in Watt. Note that setting this value to zero is valid.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

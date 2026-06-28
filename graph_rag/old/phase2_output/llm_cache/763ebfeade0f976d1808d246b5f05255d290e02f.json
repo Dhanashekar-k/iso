@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:116",
+  "parsed": {
+    "proxy_description": "Table 116 defines ParameterSetType with two elements: ParameterSetID and Parameter, used in service selection and configuration.",
+    "concepts": [
+      {
+        "name": "ParameterSetType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ParameterSetID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Parameter",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ParameterSetType",
+        "target": "ParameterSetID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ParameterSetType",
+        "target": "Parameter",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 116",
+        "target": "V2G20-1332",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ParameterSetType",
+      "ParameterSetID",
+      "Parameter",
+      "ServiceSelectionReq",
+      "serviceIDType",
+      "ParameterType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General parameter set type for service configuration"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ParameterSetID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Parameter",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ParameterSetID",
+        "type": "serviceIDType",
+        "evidence_quote": "This element is used to select a specific parameter set for a specific ServiceID when selecting a service using the ServiceSelectionReq message.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Parameter",
+        "type": "ParameterType",
+        "evidence_quote": "This element is used by the SECC to indicate which service specific parameters can be selected for a certain service using the ParameterSetID. The number of Parameter elements is limited to 32.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

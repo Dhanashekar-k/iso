@@ -1,0 +1,143 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000260__text-unit:000263",
+  "parsed": {
+    "proxy_description": "Minimum required certificates for SECC and EVCC in V2G communication",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "[V2G20-2338]",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "[V2G20-2339]",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS session",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G root CA certificate",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "OEM root CA certificate",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "TLS session",
+        "relation": "allows",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "vehicle certificate",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "V2G root CA certificate",
+      "OEM root CA certificate",
+      "vehicle certificate",
+      "TLS session",
+      "V2G20-2338",
+      "V2G20-2339"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate requirements for V2G communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC must possess at least one valid root certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC root certificate requirement",
+        "request": "V2G root CA certificate",
+        "response": "OEM root CA certificate",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "At least one valid root certificate must be present",
+        "action": "Establish TLS session",
+        "timer": "N/A",
+        "response_code": "N/A",
+        "field": "N/A",
+        "value": "N/A",
+        "row_id": "N/A",
+        "requirement_ids": [
+          "V2G20-2338"
+        ],
+        "evidence_quote": "NOTE 2 This means that at any given time, the SECC can have at least one of the above valid root certificates.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

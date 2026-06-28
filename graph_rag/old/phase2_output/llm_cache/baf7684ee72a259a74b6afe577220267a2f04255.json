@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002416",
+  "parsed": {
+    "proxy_description": "EVPowerScheduleEntryType defines constraints on power elements for EV discharging.",
+    "concepts": [
+      {
+        "name": "EVPowerScheduleEntryType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2141",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerScheduleEntryType",
+        "target": "V2G20-2141",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerScheduleEntryType",
+      "power",
+      "discharging",
+      "V2G20-2141"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The evidence applies to general EV power scheduling."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "power",
+        "value": "less than or equal to zero",
+        "evidence_quote": "The power elements in the EVPowerScheduleType shall always be smaller or equal to zero as they communicate the discharging capabilities of the EV.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

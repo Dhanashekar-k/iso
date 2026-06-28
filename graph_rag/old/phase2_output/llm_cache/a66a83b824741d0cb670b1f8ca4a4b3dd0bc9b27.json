@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002441",
+  "parsed": {
+    "proxy_description": "EVPriceRuleType definition with PowerRangeStart constraint",
+    "concepts": [
+      {
+        "name": "EVPriceRule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerRangeStart",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPriceRule",
+        "target": "PowerRangeStart",
+        "relation": "contains_field",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVPriceRule",
+      "PowerRangeStart",
+      "V2G20-2152"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General EVPriceRuleType constraint"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PowerRangeStart",
+        "value": "0",
+        "requirement_ids": [
+          "V2G20-2152"
+        ],
+        "evidence_quote": "[V2G20-2152] At least one active EVPriceRule shall have a PowerRangeStart with a value of zero.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

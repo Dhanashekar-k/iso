@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003328",
+  "parsed": {
+    "proxy_description": "EVCC continues energy transfer by sending AC_ChargeLoopReq after receiving OK response within timeout.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 216",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "AC_ChargeLoopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "AC_ChargeLoopRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopReq",
+        "target": "V2G20-1440",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "AC_ChargeLoopReq",
+      "AC_ChargeLoopRes",
+      "V2G_EVCC_Sequence_Performance_Timeout",
+      "Table 216"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "AC message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "EVCC continues energy transfer",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Sequence_Performance_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "AC",
+        "name": "AC_ChargeLoopReq",
+        "message": "AC_ChargeLoopReq",
+        "request": "AC_ChargeLoopReq",
+        "response": "AC_ChargeLoopRes",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "received AC_ChargeLoopRes with ResponseCode = OK",
+        "action": "send AC_ChargeLoopReq",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "response_code": "OK",
+        "field": "ChargeProgress",
+        "value": "Continue",
+        "row_id": "Table 216",
+        "requirement_ids": [
+          "V2G20-1440"
+        ],
+        "evidence_quote": "EVCC shall send another AC_ChargeLoopReq within V2G_EVCC_Sequence_Performance_Timeout",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

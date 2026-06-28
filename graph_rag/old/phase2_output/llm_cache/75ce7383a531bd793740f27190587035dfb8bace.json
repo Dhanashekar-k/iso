@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:H.4",
+  "parsed": {
+    "proxy_description": "Unilateral cross-certification at sub CA level between V2G1 Root CA and V2G2 SubCA2' enabling SECC validation without direct trust.",
+    "concepts": [
+      {
+        "name": "V2G1 Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G2 SubCA2'",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECCs",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G1 Root CA",
+        "target": "V2G2 SubCA2'",
+        "relation": "uses_certificate",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "cross-certification",
+      "trust anchors",
+      "certificate validation",
+      "EV charging ecosystem"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General cross-certification scenario in EV charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Certificate issuance and trust",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_issuance",
+        "mode": "common",
+        "name": "V2G1 Root CA to V2G2 SubCA2'",
+        "message": "Certificate issuance",
+        "request": "Certificate request",
+        "response": "Certificate response",
+        "sender": "V2G1 Root CA",
+        "receiver": "V2G2 SubCA2'",
+        "evidence_quote": "V2G1 Root CA issues a certificate to V2G2 SubCA2'.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

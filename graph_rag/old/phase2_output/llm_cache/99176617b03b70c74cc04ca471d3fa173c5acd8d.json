@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003060",
+  "parsed": {
+    "proxy_description": "EVCC handling of PowerDeliveryRes with WARNING_StandbyNotAllowed response code",
+    "concepts": [
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_StandbyNotAllowed",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryRes",
+        "target": "WARNING_StandbyNotAllowed",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "PowerDeliveryRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "PowerDeliveryRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "ChargeLoopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G_EVCC_Sequence_Performance_Timeout",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "ChargeLoopReq",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "ChargeLoopReq",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryRes",
+      "WARNING_StandbyNotAllowed",
+      "EVCC",
+      "SECC",
+      "ChargeLoopReq",
+      "V2G_EVCC_Sequence_Performance_Timeout"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to both AC and DC as per section title"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "WARNING_StandbyNotAllowed",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "PowerDeliveryRes and ChargeLoopReq sequence",
+        "message": "PowerDeliveryRes",
+        "request": "PowerDeliveryRes",
+        "response": "ChargeLoopReq",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "After receiving the message 'PowerDeliveryRes' with ResponseCode equal to 'WARNING_StandbyNotAllowed', the EVCC shall ignore all other parameters of the response message and shall do one (1) of the following.",
+        "requirement_ids": [
+          "V2G20-1396"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

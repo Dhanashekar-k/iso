@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001142__text-unit:001143",
+  "parsed": {
+    "proxy_description": "EVCC's TPM 2.0 storage key configuration and requirements",
+    "concepts": [
+      {
+        "name": "storage key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "storage key pair",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "restricted decryption key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TPM 2.0 protected storage hierarchy for EVCC's keys",
+        "target": "storage key",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "TPM 2.0 protected storage hierarchy for EVCC's keys",
+        "target": "storage key pair",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "storage key",
+        "target": "restricted decryption key",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "storage key",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2320",
+        "target": "storage key pair",
+        "relation": "references_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "storage key",
+      "storage key pair",
+      "restricted decryption key",
+      "EVCC",
+      "TPM",
+      "V2G20-2320"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security mechanism for key storage"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "storage key usage restrictions",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "storage key configuration",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "storage key restrictions",
+        "evidence_quote": "The storage key is a restricted decryption key, i.e. this key can only be used with specific commands and on strictly formatted objects",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "session_rule",
+        "mode": "common",
+        "name": "storage key pair possession",
+        "evidence_quote": "the EVCC shall possess at least two storage keys to support the configuration mechanism defined in [V2G20-2320]",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

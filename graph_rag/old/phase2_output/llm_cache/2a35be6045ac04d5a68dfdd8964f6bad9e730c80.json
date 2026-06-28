@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002990",
+  "parsed": {
+    "proxy_description": "EVCC stops waiting for SessionSetupRes and stops the communication setup timer upon receiving the response and when the timer is smaller than the timeout.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_CommunicationSetup_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_CommunicationSetup_Timer",
+        "relation": "stops_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SessionSetupRes",
+      "V2G_EVCC_CommunicationSetup_Timer",
+      "timer",
+      "communication setup"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The communication setup process is common across multiple scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVCC waiting for SessionSetupRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "action_candidate",
+        "value": "stop V2G_EVCC_CommunicationSetup_Timer",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_hint",
+        "mode": "common",
+        "name": "EVCC stops timer and processes response",
+        "guard": "V2G_EVCC_CommunicationSetup_Timer < V2G_EVCC_CommunicationSetup_Timeout and SessionSetupRes received",
+        "action": "Stop V2G_EVCC_CommunicationSetup_Timer and process SessionSetupRes",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "timer": "V2G_EVCC_CommunicationSetup_Timer",
+        "evidence_quote": "[V2G20-449] The EVCC shall stop waiting for the SessionSetupRes message and stop monitoring the V2G_EVCC_CommunicationSetup_Timer when V2G_EVCC_CommunicationSetup_Timer is smaller than V2G_EVCC_CommunicationSetup_Timeout and a SessionSetupRes message was received.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

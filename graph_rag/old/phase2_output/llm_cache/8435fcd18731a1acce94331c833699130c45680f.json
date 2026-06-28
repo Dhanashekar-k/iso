@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002287",
+  "parsed": {
+    "proxy_description": "PowerScheduleEntryListType contains PowerScheduleEntry instances for EVCC and SECC communication in ISO 15118-20.",
+    "concepts": [
+      {
+        "name": "PowerScheduleEntryListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerScheduleEntry",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerScheduleEntryListType",
+        "target": "PowerScheduleEntry",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "EVCC",
+        "target": "PowerScheduleEntryListType",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerScheduleEntryListType",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerScheduleEntryListType",
+      "PowerScheduleEntry",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20",
+      "schema structure"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Part of ISO 15118-20 protocol for V2G communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerScheduleEntryListType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerScheduleEntryListType",
+        "message": "PowerScheduleEntryListType",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "field": "number_of_entries",
+        "value": "up to 1024",
+        "evidence_quote": "contains multiple instances of PowerScheduleEntry (up to 1024)",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

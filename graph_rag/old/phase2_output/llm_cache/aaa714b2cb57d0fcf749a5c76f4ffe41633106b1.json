@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001117",
+  "parsed": {
+    "proxy_description": "EVCC uses 521 bits of decrypted data as contract certificate private key.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2506",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "contract certificate private key",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "V2G20-2506",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "contract certificate private key",
+      "521 bits",
+      "decrypted data",
+      "V2G20-2506"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security requirement for EVCC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "use of 521 bits for private key",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "use of 521 bits for contract certificate private key",
+        "evidence_quote": "The EVCC shall use the 521 least significant bits of the decrypted data as the 521 bit contract certificate private key.",
+        "requirement_ids": [
+          "V2G20-2506"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

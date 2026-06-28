@@ -1,0 +1,156 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000632",
+  "parsed": {
+    "proxy_description": "OCSP responses in ServerHello message must be signed by PE private root CA certificates supported by EVCC.",
+    "concepts": [
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE private root CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1006",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2385",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2395",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC",
+        "target": "ServerHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "PE private root CA certificates",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1006",
+        "target": "V2G certificates",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2385",
+        "target": "V2G certificates",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2395",
+        "target": "ServerHello",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "OCSP responses",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OCSP responses",
+      "ServerHello",
+      "private SECC",
+      "EVCC",
+      "PE private root CA",
+      "V2G certificates"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for OCSP responses in ServerHello message"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServerHello",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "OCSP responses must be signed by PE private root CA certificates",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServerHello",
+        "message": "ServerHello",
+        "sender": "private SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "Each of the OCSP responses provided by the private SECC in the ServerHello message shall be signed by a certificate derived from one of the PE private root CA certificates supported by the EVCC",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "OCSP response signing",
+        "evidence_quote": "Each of the OCSP responses provided by the private SECC in the ServerHello message shall be signed by a certificate derived from one of the PE private root CA certificates supported by the EVCC",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

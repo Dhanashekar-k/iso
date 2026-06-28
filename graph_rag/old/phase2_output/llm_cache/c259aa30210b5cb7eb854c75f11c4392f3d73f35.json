@@ -1,0 +1,190 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002883",
+  "parsed": {
+    "proxy_description": "BPT channel parameter usage in AC and DC charging services.",
+    "concepts": [
+      {
+        "name": "BPT channel parameter",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "single channel architecture",
+        "type": "system",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "dual channel architecture",
+        "type": "system",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "meter",
+        "type": "device",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "switch",
+        "type": "device",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC charging services",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC charging services",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "energy flow direction",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT channel parameter",
+        "target": "AC charging services",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "BPT channel parameter",
+        "target": "DC charging services",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "BPT channel parameter",
+        "target": "single channel architecture",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "BPT channel parameter",
+        "target": "dual channel architecture",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "single channel architecture",
+        "target": "meter",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "dual channel architecture",
+        "target": "meter",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "dual channel architecture",
+        "target": "switch",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "energy flow direction",
+        "target": "switch",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "affects"
+      }
+    ],
+    "keywords": [
+      "BPT channel",
+      "single channel",
+      "dual channel",
+      "meter",
+      "switch",
+      "AC charging",
+      "DC charging",
+      "energy flow"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Discusses AC charging services"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Discusses DC charging services"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "parameter_candidate",
+        "value": "BPT channel parameter",
+        "confidence": 0.8
+      },
+      {
+        "tag": "system_candidate",
+        "value": "single channel architecture",
+        "confidence": 0.8
+      },
+      {
+        "tag": "system_candidate",
+        "value": "dual channel architecture",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "BPT channel parameter",
+        "field": "BPT channel",
+        "value": "single or dual",
+        "evidence_quote": "The BPT channel parameter is used to make a distinction between single and dual channel architectures.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "meter",
+        "field": "meter count",
+        "value": "1 for single, 2 for dual",
+        "evidence_quote": "In the former one, one single meter is used for the energy flows. In the later one, two separate meters are used for the two opposite energy flows.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "switch",
+        "field": "switch count",
+        "value": "2 for dual channel",
+        "evidence_quote": "As a consequence, two switches are used and turned on / off depending on the current flow direction.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

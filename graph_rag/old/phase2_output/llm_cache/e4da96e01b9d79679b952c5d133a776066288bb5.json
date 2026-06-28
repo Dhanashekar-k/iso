@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002563__text-unit:002564",
+  "parsed": {
+    "proxy_description": "PriceLevel and NumEPriceLevels are set to 0 when NumberOfPriceLevels is 0.",
+    "concepts": [
+      {
+        "name": "PriceLevelScheduleType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NumberOfPriceLevels",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceLevel",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NumEPriceLevels",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceLevel",
+        "target": "NumberOfPriceLevels",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevel",
+        "target": "NumEPriceLevels",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceLevelScheduleType",
+      "NumberOfPriceLevels",
+      "PriceLevel",
+      "NumEPriceLevels"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general case"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PriceLevel",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PriceLevel",
+        "value": "0",
+        "condition": "NumberOfPriceLevels == 0",
+        "evidence_quote": "In case the value of NumberOfPriceLevels is equal to '0', the value of PriceLevel shall be '0'.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001948",
+  "parsed": {
+    "proxy_description": "EVResultCode setting based on EVProcessing status in WPT_PairingReq",
+    "concepts": [
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVResultCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_PairingReq",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingReq",
+        "target": "EVResultCode",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVProcessing",
+      "WPT_PairingReq",
+      "EVResultCode",
+      "Ongoing",
+      "EVResultUnknown"
+    ],
+    "classification": "response_code_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general EVCC operation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "EVResultUnknown",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "EVResultCode",
+        "message": "WPT_PairingReq",
+        "request": "WPT_PairingReq",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "EVResultUnknown",
+        "field": "EVProcessing",
+        "value": "Ongoing",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-5049"
+        ],
+        "evidence_quote": "As long as the EVProcessing Element in WPT_PairingReq is \"Ongoing\" the EVResultCode shall be set to \"EVResultUnknown\".",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

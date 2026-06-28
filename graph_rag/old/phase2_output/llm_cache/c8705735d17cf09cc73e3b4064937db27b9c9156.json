@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001617",
+  "parsed": {
+    "proxy_description": "ServiceDiscoveryReq message structure in ISO 15118-20 protocol",
+    "concepts": [
+      {
+        "name": "ServiceDiscoveryReq",
+        "type": "message",
+        "aliases": [
+          "ServiceDiscoveryReqType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryReqType",
+        "type": "protocol_object",
+        "aliases": [
+          "ServiceDiscoveryReq"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GRequestType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedServiceIDs",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "ServiceDiscoveryReqType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryReqType",
+        "target": "v2gci_ct:V2GRequestType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "Header",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "SupportedServiceIDs",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      }
+    ],
+    "keywords": [
+      "ServiceDiscoveryReq",
+      "ISO 15118-20",
+      "Header",
+      "SupportedServiceIDs",
+      "V2GRequestType"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General service discovery message"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Used across multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDiscoveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServiceDiscoveryReq",
+        "message": "ServiceDiscoveryReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "This schema diagram illustrates the structure of the ServiceDiscoveryReqType within the ISO 15118-20 protocol.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

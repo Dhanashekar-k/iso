@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003329",
+  "parsed": {
+    "proxy_description": "EVCC sends PowerDeliveryReq with ChargeProgress=Stop after receiving AC_ChargeLoopRes with OK response within timeout.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "PowerDeliveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "AC_ChargeLoopRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "V2G_EVCC_Sequence_Performance_Timeout",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "AC_ChargeLoopRes",
+      "PowerDeliveryReq",
+      "Stop",
+      "V2G_EVCC_Sequence_Performance_Timeout"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Part of AC message flow section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EVCC sends PowerDeliveryReq with ChargeProgress=Stop",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "AC",
+        "request": "AC_ChargeLoopRes",
+        "response": "PowerDeliveryReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "response_code": "OK",
+        "evidence_quote": "EVCC shall send a PowerDeliveryReq with ChargeProgress = \"Stop\" within V2G_EVCC_Sequence_Performance_Timeout",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

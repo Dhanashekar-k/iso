@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:38:row_1",
+  "parsed": {
+    "proxy_description": "ServiceDiscoveryReq's SupportedServiceIDs field definition",
+    "concepts": [
+      {
+        "name": "SupportedServiceIDs",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SupportedServiceIDs",
+        "target": "ServiceDiscoveryReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "ServiceDiscoveryRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceDiscoveryReq",
+      "SupportedServiceIDs",
+      "ServiceDiscoveryRes"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General service discovery mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SupportedServiceIDs",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SupportedServiceIDs",
+        "message": "ServiceDiscoveryReq",
+        "request": "ServiceDiscoveryReq",
+        "response": "ServiceDiscoveryRes",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "SupportedServiceIDs",
+        "value": "Optional: List of ServiceIDs EV supports",
+        "row_id": "row_1",
+        "requirement_ids": [],
+        "evidence_quote": "Optional:A list that contains all ServiceIDs that the EV supports.This list can be used to filter the services that the EVSE will offer in the ServiceDiscoveryRes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

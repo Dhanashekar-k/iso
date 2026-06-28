@@ -1,0 +1,774 @@
+{
+  "retrieval_plan_id": "step2_1779179040",
+  "original_query": "Generate a grounded attack hypothesis against ISO 15118-20 where an on-path adversary reduces effective charging performance without changing negotiated charging limits, forging messages, or triggering protocol errors.",
+  "planner_summary": {
+    "attack_family": "performance_degradation",
+    "normalized_goal": "The attacker wants to reduce effective charging performance without altering negotiated limits or causing protocol errors.",
+    "mode_routing": {
+      "explicit_mode_detected": false,
+      "modes_to_run": [
+        "AC",
+        "DC",
+        "WPT",
+        "ACDP"
+      ],
+      "run_strategy": "common",
+      "why": "The attack could affect all modes due to the general nature of charging performance."
+    },
+    "relevant_states": {
+      "attack_entry_state": "PowerDelivery",
+      "downstream_bad_effect_state": "AC_ChargeLoop",
+      "supporting_states": [
+        "ScheduleExchange",
+        "ServiceSelection"
+      ],
+      "why_these_states": "The PowerDelivery state is where charging performance is actively managed, and the AC_ChargeLoop state reflects the ongoing charging process, which can be impacted by performance degradation."
+    },
+    "attacker_model": {
+      "allowed": [
+        "observe",
+        "block",
+        "delay",
+        "replay",
+        "reorder",
+        "relay"
+      ],
+      "forbidden": [
+        "breaking TLS",
+        "decrypting honest TLS without endpoint control",
+        "forging signatures",
+        "stealing private keys",
+        "bypassing correct certificate validation",
+        "memory corruption"
+      ]
+    }
+  },
+  "planner_gap_analysis": {
+    "overall_quality": "adequate",
+    "gaps": [
+      {
+        "gap_type": "missing_upstream_state",
+        "description": "The planner starts the attack hypothesis at the PowerDelivery state, which may be too late in the protocol. Upstream states like ServiceSelection and ScheduleExchange should be inspected to understand how they influence the PowerDelivery state.",
+        "severity": "important",
+        "suggested_fix": "Retrieve evidence from the ServiceSelection and ScheduleExchange states to analyze how they may affect the charging performance during PowerDelivery."
+      },
+      {
+        "gap_type": "weak_retrieval_query",
+        "description": "The retrieval queries do not specifically address the impact of message delays or reordering on the charging performance, which is critical for the attack hypothesis.",
+        "severity": "important",
+        "suggested_fix": "Add queries such as 'How do message delays impact the PowerDelivery state in ISO 15118-20?' and 'What are the consequences of message reordering on charging performance?'"
+      },
+      {
+        "gap_type": "missing_timer_evidence",
+        "description": "The planner does not explicitly address the timing requirements for messages that could lead to performance degradation, which is crucial for the attack hypothesis.",
+        "severity": "critical",
+        "suggested_fix": "Retrieve specific timing values and requirements from sections 3.10 and 8.5 to understand how timing can be manipulated to degrade performance."
+      },
+      {
+        "gap_type": "missing_message_definition",
+        "description": "The planner does not retrieve information on the definitions and structures of messages exchanged during the PowerDelivery state, which could be relevant for understanding performance impacts.",
+        "severity": "important",
+        "suggested_fix": "Retrieve definitions and structures of messages related to PowerDelivery from the relevant sections of the ISO standard."
+      },
+      {
+        "gap_type": "incomplete_causal_chain",
+        "description": "The causal chain from entry state to bad effect state does not consider how upstream states influence the PowerDelivery state, which is critical for understanding the attack's impact.",
+        "severity": "important",
+        "suggested_fix": "Ensure that the causal chain includes the influence of ServiceSelection and ScheduleExchange on the PowerDelivery state."
+      }
+    ],
+    "upstream_states_to_add": [
+      "ServiceSelection",
+      "ScheduleExchange"
+    ],
+    "downstream_states_to_add": [
+      "AC_ChargeLoop",
+      "DC_ChargeLoop",
+      "WPT_ChargeLoop",
+      "ACDP_ChargeLoop"
+    ],
+    "missing_concepts": [
+      "Impact of message delays and reordering on charging performance",
+      "Message definitions and structures related to PowerDelivery"
+    ],
+    "retrieval_query_improvements": [
+      "How do message delays impact the PowerDelivery state in ISO 15118-20?",
+      "What are the consequences of message reordering on charging performance?",
+      "What are the definitions and structures of messages exchanged during PowerDelivery?"
+    ],
+    "mode_specific_gaps": {
+      "AC": "Missing evidence on how AC-specific message handling affects charging performance.",
+      "DC": "Missing evidence on how DC-specific message handling affects charging performance.",
+      "WPT": "Missing evidence on how WPT-specific message handling affects charging performance.",
+      "ACDP": "Missing evidence on how ACDP-specific message handling affects charging performance."
+    }
+  },
+  "retrieval_tasks": {
+    "common_core": [
+      {
+        "task_id": "cc_1",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What are the definitions and structures of messages exchanged during the PowerDelivery state in ISO 15118-20?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "messages",
+          "fields"
+        ],
+        "evidence_required": [
+          "message definitions",
+          "message structures"
+        ],
+        "priority": "high",
+        "rationale": "Understanding message definitions is critical to analyze how message delays and reordering can impact charging performance."
+      },
+      {
+        "task_id": "cc_2",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What are the timing requirements for communication setup and message sequencing in ISO 15118-20?",
+        "graph_start_nodes": [
+          "ScheduleExchange",
+          "ServiceSelection"
+        ],
+        "expansion_targets": [
+          "timers",
+          "requirements"
+        ],
+        "evidence_required": [
+          "specific timing values",
+          "message sequencing requirements"
+        ],
+        "priority": "high",
+        "rationale": "Timing requirements are crucial for understanding how an attacker could manipulate message timing to degrade performance."
+      },
+      {
+        "task_id": "cc_3",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "How does the communication setup timer in section 3.10 affect charging performance?",
+        "graph_start_nodes": [
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "timers"
+        ],
+        "evidence_required": [
+          "impact of communication setup timer on performance"
+        ],
+        "priority": "medium",
+        "rationale": "This task addresses the critical gap regarding timing manipulation and its effects on performance."
+      },
+      {
+        "task_id": "cc_4",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What are the security concepts related to message integrity and performance in ISO 15118-20?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "security concepts"
+        ],
+        "evidence_required": [
+          "security measures",
+          "message integrity"
+        ],
+        "priority": "medium",
+        "rationale": "Understanding security concepts is essential to ensure that performance degradation does not trigger protocol errors."
+      },
+      {
+        "task_id": "cc_5",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What error handling mechanisms are defined in ISO 15118-20 that relate to performance degradation?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "error_handling"
+        ],
+        "evidence_required": [
+          "error handling definitions",
+          "performance-related errors"
+        ],
+        "priority": "low",
+        "rationale": "This task will help understand how the protocol handles errors that may arise from performance issues."
+      }
+    ],
+    "mode_specific": [
+      {
+        "task_id": "ms_AC_1",
+        "task_type": "mode_specific",
+        "mode": "AC",
+        "query": "How do AC-specific message handling and delays affect charging performance in ISO 15118-20?",
+        "graph_start_nodes": [
+          "AC_ChargeParameterDiscovery",
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "messages",
+          "timers"
+        ],
+        "evidence_required": [
+          "AC message handling",
+          "impact of delays"
+        ],
+        "priority": "high",
+        "rationale": "This task addresses the specific handling of AC messages and how they can be manipulated to degrade performance."
+      },
+      {
+        "task_id": "ms_DC_1",
+        "task_type": "mode_specific",
+        "mode": "DC",
+        "query": "What are the consequences of message reordering on DC charging performance in ISO 15118-20?",
+        "graph_start_nodes": [
+          "DC_ChargeParameterDiscovery",
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "messages"
+        ],
+        "evidence_required": [
+          "impact of message reordering"
+        ],
+        "priority": "high",
+        "rationale": "Understanding the impact of message reordering is critical for the DC mode's performance degradation hypothesis."
+      },
+      {
+        "task_id": "ms_WPT_1",
+        "task_type": "mode_specific",
+        "mode": "WPT",
+        "query": "How do WPT-specific message handling and timing affect charging performance in ISO 15118-20?",
+        "graph_start_nodes": [
+          "WPT_ChargeParameterDiscovery",
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "messages",
+          "timers"
+        ],
+        "evidence_required": [
+          "WPT message handling",
+          "timing impacts"
+        ],
+        "priority": "high",
+        "rationale": "This task focuses on WPT-specific aspects that could be exploited to degrade performance."
+      },
+      {
+        "task_id": "ms_ACDP_1",
+        "task_type": "mode_specific",
+        "mode": "ACDP",
+        "query": "What are the timing requirements for ACDP message exchanges that could impact charging performance?",
+        "graph_start_nodes": [
+          "ACDP_Connect",
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "timers"
+        ],
+        "evidence_required": [
+          "ACDP timing requirements"
+        ],
+        "priority": "high",
+        "rationale": "This task addresses the timing aspects specific to ACDP that could be manipulated for performance degradation."
+      }
+    ],
+    "planner_original": [
+      {
+        "task_id": "planner_q1",
+        "task_type": "planner_original",
+        "mode": null,
+        "query": "What are the charging limits defined in ISO 15118-20 section 3.6?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "transitions",
+          "requirements",
+          "messages"
+        ],
+        "evidence_required": [],
+        "priority": "medium",
+        "rationale": "Original planner retrieval query"
+      },
+      {
+        "task_id": "planner_q2",
+        "task_type": "planner_original",
+        "mode": null,
+        "query": "How does the communication setup timer in section 3.10 affect charging performance?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "transitions",
+          "requirements",
+          "messages"
+        ],
+        "evidence_required": [],
+        "priority": "medium",
+        "rationale": "Original planner retrieval query"
+      },
+      {
+        "task_id": "planner_q3",
+        "task_type": "planner_original",
+        "mode": null,
+        "query": "What are the timing requirements for V2G communication in section 8.5?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "transitions",
+          "requirements",
+          "messages"
+        ],
+        "evidence_required": [],
+        "priority": "medium",
+        "rationale": "Original planner retrieval query"
+      },
+      {
+        "task_id": "planner_q4",
+        "task_type": "planner_original",
+        "mode": null,
+        "query": "What is the impact of message sequencing on charging performance as described in section 8.6?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "transitions",
+          "requirements",
+          "messages"
+        ],
+        "evidence_required": [],
+        "priority": "medium",
+        "rationale": "Original planner retrieval query"
+      }
+    ]
+  },
+  "graph_expansion_policy": {
+    "max_hops": 2,
+    "expand_upstream": true,
+    "expand_downstream": true,
+    "include_requirement_ids": true,
+    "include_message_definitions": true,
+    "include_timer_definitions": true,
+    "include_field_definitions": true,
+    "include_error_handling": true,
+    "include_tables_figures": true
+  },
+  "retrieval_log": [
+    {
+      "task_id": "cc_1",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What are the definitions and structures of messages exchanged during the PowerDelivery state in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What are the definitions and structures of messages exchanged during the PowerDelivery state in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "cc_2",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What are the timing requirements for communication setup and message sequencing in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What are the timing requirements for communication setup and message sequencing in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "cc_3",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "How does the communication setup timer in section 3.10 affect charging performance?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query How does the communication setup timer in section 3.10 affect charging performance? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "cc_4",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What are the security concepts related to message integrity and performance in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What are the security concepts related to message integrity and performance in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "cc_5",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What error handling mechanisms are defined in ISO 15118-20 that relate to performance degradation?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What error handling mechanisms are defined in ISO 15118-20 that relate to performance degradation? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "ms_AC_1",
+      "task_type": "mode_specific",
+      "mode": "AC",
+      "query": "How do AC-specific message handling and delays affect charging performance in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query How do AC-specific message handling and delays affect charging performance in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "ms_DC_1",
+      "task_type": "mode_specific",
+      "mode": "DC",
+      "query": "What are the consequences of message reordering on DC charging performance in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What are the consequences of message reordering on DC charging performance in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "ms_WPT_1",
+      "task_type": "mode_specific",
+      "mode": "WPT",
+      "query": "How do WPT-specific message handling and timing affect charging performance in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query How do WPT-specific message handling and timing affect charging performance in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "ms_ACDP_1",
+      "task_type": "mode_specific",
+      "mode": "ACDP",
+      "query": "What are the timing requirements for ACDP message exchanges that could impact charging performance?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What are the timing requirements for ACDP message exchanges that could impact charging performance? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "planner_q1",
+      "task_type": "planner_original",
+      "mode": null,
+      "query": "What are the charging limits defined in ISO 15118-20 section 3.6?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What are the charging limits defined in ISO 15118-20 section 3.6? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "planner_q3",
+      "task_type": "planner_original",
+      "mode": null,
+      "query": "What are the timing requirements for V2G communication in section 8.5?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What are the timing requirements for V2G communication in section 8.5? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    },
+    {
+      "task_id": "planner_q4",
+      "task_type": "planner_original",
+      "mode": null,
+      "query": "What is the impact of message sequencing on charging performance as described in section 8.6?",
+      "error": "Phase 3 search failed (exit 2).\nCMD: /home/shekar/thesis/venv/bin/python /Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py search --index-root /Users/shekar/Desktop/GenAI Projects/goal_rag/phase3_index --query What is the impact of message sequencing on charging performance as described in section 8.6? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\n/home/shekar/thesis/venv/bin/python: can't open file '/Users/shekar/Desktop/GenAI Projects/goal_rag/run_phase3_shared.py': [Errno 2] No such file or directory\n"
+    }
+  ],
+  "evidence_pool": {
+    "total": 0,
+    "modality_counts": {},
+    "requirement_refs": [],
+    "section_titles": [],
+    "items": []
+  },
+  "self_reflection_history": [
+    {
+      "round": 1,
+      "sufficiency": {
+        "sufficient": false,
+        "confidence": 0.0,
+        "checklist_results": {
+          "has_state_path": false,
+          "has_message_definitions": false,
+          "has_timer_timeout_rules": false,
+          "has_error_handling_rules": false,
+          "has_downstream_effect_evidence": false,
+          "has_mode_specific_evidence": false,
+          "has_dolev_yao_compatibility": false,
+          "has_requirement_ids": false,
+          "has_causal_chain": false
+        },
+        "missing_evidence": [
+          {
+            "description": "State path from PowerDelivery to AC_ChargeLoop",
+            "target_type": "state",
+            "follow_up_query": "What is the state transition path from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Exact message definitions for states involved in charging performance",
+            "target_type": "message",
+            "follow_up_query": "What are the message definitions relevant to charging performance in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Timer and timeout rules for communication setup and message sequencing",
+            "target_type": "timer",
+            "follow_up_query": "What are the timer and timeout rules for communication in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Requirement IDs for key claims related to performance degradation",
+            "target_type": "requirement",
+            "follow_up_query": "What are the relevant requirement IDs (V2G20-xxx) for performance degradation in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Causal chain evidence from entry state to bad effect",
+            "target_type": "causal chain",
+            "follow_up_query": "What is the causal chain from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Error-handling rules for the protocol",
+            "target_type": "section",
+            "follow_up_query": "What are the error-handling rules defined in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence of downstream effects on charging performance",
+            "target_type": "physical effect",
+            "follow_up_query": "What evidence exists regarding downstream effects on charging performance in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Mode-specific evidence for AC, DC, WPT, and ACDP",
+            "target_type": "mode",
+            "follow_up_query": "What mode-specific evidence is available for AC, DC, WPT, and ACDP in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence that attacker action stays within Dolev-Yao assumptions",
+            "target_type": "section",
+            "follow_up_query": "What evidence supports Dolev-Yao assumptions in ISO 15118-20?",
+            "priority": "medium"
+          }
+        ],
+        "contradictions": [],
+        "reason": "There is no evidence in the pool to support any aspect of the attack hypothesis, including state paths, message definitions, timer rules, or causal chains. All required evidence is missing."
+      }
+    },
+    {
+      "round": 2,
+      "sufficiency": {
+        "sufficient": false,
+        "confidence": 0.0,
+        "checklist_results": {
+          "has_state_path": false,
+          "has_message_definitions": false,
+          "has_timer_timeout_rules": false,
+          "has_error_handling_rules": false,
+          "has_downstream_effect_evidence": false,
+          "has_mode_specific_evidence": false,
+          "has_dolev_yao_compatibility": false,
+          "has_requirement_ids": false,
+          "has_causal_chain": false
+        },
+        "missing_evidence": [
+          {
+            "description": "State path from PowerDelivery to AC_ChargeLoop",
+            "target_type": "state",
+            "follow_up_query": "What is the state transition path from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Exact message definitions for states involved in charging performance",
+            "target_type": "message",
+            "follow_up_query": "What are the message definitions relevant to charging performance in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Timer and timeout rules for communication setup and message sequencing",
+            "target_type": "timer",
+            "follow_up_query": "What are the timer and timeout rules for communication in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Requirement IDs for key claims related to performance degradation",
+            "target_type": "requirement",
+            "follow_up_query": "What are the relevant requirement IDs (V2G20-xxx) for performance degradation in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Error-handling rules for the protocol",
+            "target_type": "section",
+            "follow_up_query": "What are the error-handling rules defined in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence of downstream effects on charging performance",
+            "target_type": "physical effect",
+            "follow_up_query": "What evidence exists for downstream effects on charging performance in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Mode-specific evidence for AC, DC, WPT, and ACDP",
+            "target_type": "mode",
+            "follow_up_query": "What mode-specific evidence is available for AC, DC, WPT, and ACDP in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence that attacker action stays within Dolev-Yao assumptions",
+            "target_type": "section",
+            "follow_up_query": "What evidence supports Dolev-Yao assumptions in ISO 15118-20?",
+            "priority": "medium"
+          }
+        ],
+        "contradictions": [],
+        "reason": "There is no evidence in the pool to support any aspect of the attack hypothesis, including the necessary state path, message definitions, timer rules, or any other required elements."
+      }
+    }
+  ],
+  "sufficiency_status": {
+    "sufficient": false,
+    "confidence": 0.0,
+    "checklist_results": {
+      "has_state_path": false,
+      "has_message_definitions": false,
+      "has_timer_timeout_rules": false,
+      "has_error_handling_rules": false,
+      "has_downstream_effect_evidence": false,
+      "has_mode_specific_evidence": false,
+      "has_dolev_yao_compatibility": false,
+      "has_requirement_ids": false,
+      "has_causal_chain": false
+    },
+    "missing_evidence": [
+      {
+        "description": "State path from PowerDelivery to AC_ChargeLoop",
+        "target_type": "state",
+        "follow_up_query": "What is the state transition path from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+        "priority": "high"
+      },
+      {
+        "description": "Exact message definitions for states involved in the attack",
+        "target_type": "message",
+        "follow_up_query": "What are the message definitions for the PowerDelivery and AC_ChargeLoop states in ISO 15118-20?",
+        "priority": "high"
+      },
+      {
+        "description": "Timer/timeout rules for communication setup and message sequencing",
+        "target_type": "timer",
+        "follow_up_query": "What are the timer and timeout rules for communication setup in ISO 15118-20?",
+        "priority": "high"
+      },
+      {
+        "description": "Error-handling rules relevant to the charging process",
+        "target_type": "error",
+        "follow_up_query": "What are the error-handling rules in ISO 15118-20?",
+        "priority": "medium"
+      },
+      {
+        "description": "Evidence of downstream effects on charging performance",
+        "target_type": "physical",
+        "follow_up_query": "What are the downstream effects of communication timing on charging performance in ISO 15118-20?",
+        "priority": "medium"
+      },
+      {
+        "description": "Mode-specific evidence for AC, DC, WPT, and ACDP",
+        "target_type": "mode",
+        "follow_up_query": "What is the mode-specific evidence for AC, DC, WPT, and ACDP in ISO 15118-20?",
+        "priority": "medium"
+      },
+      {
+        "description": "Evidence that attacker action stays within Dolev-Yao assumptions",
+        "target_type": "dolev_yao",
+        "follow_up_query": "What evidence supports that the attacker's actions remain within Dolev-Yao assumptions in ISO 15118-20?",
+        "priority": "medium"
+      },
+      {
+        "description": "Requirement IDs for key claims related to performance degradation",
+        "target_type": "requirement",
+        "follow_up_query": "What are the relevant requirement IDs (V2G20-xxx) for performance degradation in ISO 15118-20?",
+        "priority": "high"
+      },
+      {
+        "description": "Causal chain evidence from entry state to bad effect",
+        "target_type": "causal_chain",
+        "follow_up_query": "What is the causal chain from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+        "priority": "high"
+      }
+    ],
+    "contradictions": [],
+    "reason": "The evidence pool is empty, and all required evidence is missing to support a grounded attack hypothesis."
+  },
+  "evidence_checklist": {
+    "has_state_path": false,
+    "has_message_definitions": false,
+    "has_timer_timeout_rules": false,
+    "has_error_handling_rules": false,
+    "has_downstream_effect_evidence": false,
+    "has_mode_specific_evidence": false,
+    "has_dolev_yao_compatibility": false,
+    "has_requirement_ids": false,
+    "has_causal_chain": false
+  },
+  "missing_evidence_if_any": [
+    {
+      "description": "State path from PowerDelivery to AC_ChargeLoop",
+      "target_type": "state",
+      "follow_up_query": "What is the state transition path from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+      "priority": "high"
+    },
+    {
+      "description": "Exact message definitions for states involved in the attack",
+      "target_type": "message",
+      "follow_up_query": "What are the message definitions for the PowerDelivery and AC_ChargeLoop states in ISO 15118-20?",
+      "priority": "high"
+    },
+    {
+      "description": "Timer/timeout rules for communication setup and message sequencing",
+      "target_type": "timer",
+      "follow_up_query": "What are the timer and timeout rules for communication setup in ISO 15118-20?",
+      "priority": "high"
+    },
+    {
+      "description": "Error-handling rules relevant to the charging process",
+      "target_type": "error",
+      "follow_up_query": "What are the error-handling rules in ISO 15118-20?",
+      "priority": "medium"
+    },
+    {
+      "description": "Evidence of downstream effects on charging performance",
+      "target_type": "physical",
+      "follow_up_query": "What are the downstream effects of communication timing on charging performance in ISO 15118-20?",
+      "priority": "medium"
+    },
+    {
+      "description": "Mode-specific evidence for AC, DC, WPT, and ACDP",
+      "target_type": "mode",
+      "follow_up_query": "What is the mode-specific evidence for AC, DC, WPT, and ACDP in ISO 15118-20?",
+      "priority": "medium"
+    },
+    {
+      "description": "Evidence that attacker action stays within Dolev-Yao assumptions",
+      "target_type": "dolev_yao",
+      "follow_up_query": "What evidence supports that the attacker's actions remain within Dolev-Yao assumptions in ISO 15118-20?",
+      "priority": "medium"
+    },
+    {
+      "description": "Requirement IDs for key claims related to performance degradation",
+      "target_type": "requirement",
+      "follow_up_query": "What are the relevant requirement IDs (V2G20-xxx) for performance degradation in ISO 15118-20?",
+      "priority": "high"
+    },
+    {
+      "description": "Causal chain evidence from entry state to bad effect",
+      "target_type": "causal_chain",
+      "follow_up_query": "What is the causal chain from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+      "priority": "high"
+    }
+  ],
+  "final_evidence_bundle": {
+    "top_evidence": [],
+    "all_requirement_refs": [],
+    "all_sections_covered": [],
+    "modality_distribution": {},
+    "total_evidence_items": 0,
+    "confidence": 0.0
+  },
+  "next_stage_instruction": "Generate a grounded attack hypothesis for attack family 'performance_degradation'. Goal: The attacker wants to reduce effective charging performance without altering negotiated limits or causing protocol errors. Modes: AC, DC, WPT, ACDP. Entry state: PowerDelivery. Bad-effect state: AC_ChargeLoop. Evidence pool contains 0 items with 0 requirement references. Evidence confidence: 0.00. Note: some evidence may still be missing: State path from PowerDelivery to AC_ChargeLoop; Exact message definitions for states involved in the attack; Timer/timeout rules for communication setup and message sequencing Use ONLY the provided evidence to build the attack hypothesis. Cite requirement IDs (V2G20-xxx) and evidence IDs for every claim. Do NOT assume broken cryptography or capabilities outside the Dolev-Yao model.",
+  "pipeline_meta": {
+    "elapsed_seconds": 70.16,
+    "total_retrieval_calls": 15,
+    "queries_tried": [
+      "how do ac-specific message handling and delays affect charging performance in iso 15118-20?",
+      "how do wpt-specific message handling and timing affect charging performance in iso 15118-20?",
+      "how does the communication setup timer in section 3.10 affect charging performance?",
+      "what are the charging limits defined in iso 15118-20 section 3.6?",
+      "what are the consequences of message reordering on dc charging performance in iso 15118-20?",
+      "what are the definitions and structures of messages exchanged during the powerdelivery state in iso 15118-20?",
+      "what are the message definitions relevant to charging performance in iso 15118-20?",
+      "what are the security concepts related to message integrity and performance in iso 15118-20?",
+      "what are the timer and timeout rules for communication in iso 15118-20?",
+      "what are the timing requirements for acdp message exchanges that could impact charging performance?",
+      "what are the timing requirements for communication setup and message sequencing in iso 15118-20?",
+      "what are the timing requirements for v2g communication in section 8.5?",
+      "what error handling mechanisms are defined in iso 15118-20 that relate to performance degradation?",
+      "what is the impact of message sequencing on charging performance as described in section 8.6?",
+      "what is the state transition path from powerdelivery to ac_chargeloop in iso 15118-20?"
+    ],
+    "reflection_rounds": 2,
+    "model": "gpt-4o-mini"
+  }
+}

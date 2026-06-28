@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003160",
+  "parsed": {
+    "proxy_description": "AuthorizationRes message contains WARNING_eMSPUnknown response code when SECC doesn't recognize eMSP from EMAID in ContractCertificate.",
+    "concepts": [
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_eMSPUnknown",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EMAID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ContractCertificate",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AuthorizationRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "AuthorizationReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "WARNING_eMSPUnknown",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "ContractCertificate",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ContractCertificate",
+        "target": "EMAID",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2211",
+        "target": "AuthorizationRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationRes",
+      "WARNING_eMSPUnknown",
+      "SECC",
+      "EMAID",
+      "ContractCertificate",
+      "eMSP"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The requirement is part of common specifications."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationRes",
+        "confidence": 0.8
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_eMSPUnknown",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "AuthorizationReq and AuthorizationRes",
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "response_code": "WARNING_eMSPUnknown",
+        "evidence_quote": "The message AuthorizationRes shall contain the ResponseCode WARNING_eMSPUnknown if the SECC does not recognize the eMSP indicated by the EMAID included in the ContractCertificate it received in AuthorizationReq message, in attribute ContractSignatureCertChain.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

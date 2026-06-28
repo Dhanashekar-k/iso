@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001513",
+  "parsed": {
+    "proxy_description": "SECC sends new SessionID and ResponseCode in SessionSetupRes when resumption fails",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [
+          "SessionSetupRes message"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [
+          "SessionSetupReq message"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OK_NewSessionEstablished",
+        "type": "response_code",
+        "aliases": [
+          "OK_NewSessionEstablished"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "SessionSetupRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "SessionID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "SessionSetupReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "OK_NewSessionEstablished",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "SessionSetupRes",
+      "SessionID",
+      "ResponseCode",
+      "OK_NewSessionEstablished",
+      "V2G20-2626",
+      "V2G20-2627",
+      "V2G20-2621",
+      "V2G20-462"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Session resumption failure handling is a common scenario in V2G communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionSetupRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "OK_NewSessionEstablished",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SessionSetupReq and SessionSetupRes",
+        "message": "SessionSetupReq",
+        "request": "SessionSetupReq",
+        "response": "SessionSetupRes",
+        "evidence_quote": "SECC shall send a SessionID value in the SessionSetupRes message that is unequal to zero and unequal to the SessionID value received in SessionSetupReq message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "OK_NewSessionEstablished",
+        "response_code": "OK_NewSessionEstablished",
+        "evidence_quote": "ResponseCode in the SessionSetupRes message set to \"OK_NewSessionEstablished\"",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

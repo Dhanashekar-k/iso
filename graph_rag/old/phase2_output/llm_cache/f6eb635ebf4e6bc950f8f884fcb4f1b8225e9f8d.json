@@ -1,0 +1,208 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000699",
+  "parsed": {
+    "proxy_description": "TLS certificate validation by public SECC",
+    "concepts": [
+      {
+        "name": "public SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1001",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2324",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2325",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2432",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS handshake",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "revocation status",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "security",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "validation",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate validation",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "public SECC",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Transport layer security usage",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "public SECC",
+        "target": "certificate chain",
+        "relation": "validates",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "certificate chain",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provided_by"
+      },
+      {
+        "source": "V2G20-1001",
+        "target": "public SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "V2G20-2324",
+        "target": "public SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "V2G20-2325",
+        "target": "public SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "V2G20-2432",
+        "target": "public SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "certificate",
+      "validation",
+      "SECC",
+      "EVCC",
+      "revocation",
+      "security",
+      "V2G20-1001",
+      "V2G20-2324",
+      "V2G20-2325",
+      "V2G20-2432"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "TLS and certificate validation are common across charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2432",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2432",
+        "evidence_quote": "The public SECC shall validate, according to [V2G20-1001], [V2G20-2324] and [V2G20-2325], the certificate chain that was provided by the EVCC during the TLS handshake. During the EVCC certificate chain validation the public SECC shall check revocation status of the certificates in the EVCC's certificate chain.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

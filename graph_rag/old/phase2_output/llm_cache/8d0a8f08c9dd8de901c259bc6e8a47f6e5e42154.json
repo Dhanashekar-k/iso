@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003485",
+  "parsed": {
+    "proxy_description": "SECC responds to ScheduleExchangeReq with ScheduleExchangeRes, setting EVSEProcessing to 'Finished' and using timeouts from Table 217.",
+    "concepts": [
+      {
+        "name": "ScheduleExchangeReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 204",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 217",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ScheduleExchangeReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ScheduleExchangeRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "V2G20-1611",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "Table 217",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ScheduleExchangeReq",
+      "ScheduleExchangeRes",
+      "EVSEProcessing",
+      "V2G_SECC_Sequence_Timeout",
+      "Table 215",
+      "Table 204",
+      "Table 217"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Explicitly mentions DC message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ScheduleExchangeReq",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ScheduleExchangeRes",
+        "confidence": 0.8
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Sequence_Timeout",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "DC",
+        "name": "ScheduleExchangeReq and ScheduleExchangeRes",
+        "message": "ScheduleExchangeReq",
+        "request": "ScheduleExchangeReq",
+        "response": "ScheduleExchangeRes",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "evidence_quote": "After receiving the ScheduleExchangeReq, the SECC shall respond with a ScheduleExchangeRes with EVSEProcessing set to 'Finished' within V2G_SECC_Msg_Performance_Time according to Table 215, if the process is finished.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "timer",
+        "name": "V2G_SECC_Sequence_Timeout",
+        "timer": "V2G_SECC_Sequence_Timeout",
+        "evidence_quote": "The V2G_SECC_Sequence_Timeout is set according to Table 217.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

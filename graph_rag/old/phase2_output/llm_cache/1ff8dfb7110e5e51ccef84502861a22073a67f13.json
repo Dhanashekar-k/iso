@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001351",
+  "parsed": {
+    "proxy_description": "Details of supportedAppProtocolReq message structure and constraints.",
+    "concepts": [
+      {
+        "name": "supportedAppProtocolReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ProtocolNamespace",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMajor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMinor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SchemaID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "priority",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-167",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "ProtocolNamespace",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "VersionNumberMajor",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "VersionNumberMinor",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "SchemaID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "priority",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "V2G20-167",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-167",
+        "target": "supportedAppProtocolReq",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "supportedAppProtocolReq",
+      "ProtocolNamespace",
+      "VersionNumberMajor",
+      "VersionNumberMinor",
+      "SchemaID",
+      "priority",
+      "V2G20-167"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Relevant to multiple charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "supportedAppProtocolReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "multi",
+        "name": "supportedAppProtocolReq",
+        "message": "supportedAppProtocolReq",
+        "request": "supportedAppProtocolReq",
+        "evidence_quote": "Each entry in the list of supported EVCC protocols shall include the ProtocolNamespace, the VersionNumberMajor and VersionNumberMinor, the unique SchemaID dynamically assigned by the EVCC and the priority of the protocol entry.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "priority",
+        "field": "priority",
+        "value": "1 to 20",
+        "evidence_quote": "The priority in the EVCC request message enables the EVCC to announce the preferred application layer protocol where priority equal to \"1\" indicates the highest priority and priority equal to \"20\" indicates the lowest priority.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "number of protocols",
+        "field": "number of protocols",
+        "value": "20",
+        "evidence_quote": "The number of protocols included in the request message is limited to 20.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

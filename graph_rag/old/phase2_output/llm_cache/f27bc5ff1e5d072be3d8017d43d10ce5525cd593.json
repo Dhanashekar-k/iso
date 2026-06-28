@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002165",
+  "parsed": {
+    "proxy_description": "CertificateChainType stores leaf and intermediate certificates, excluding root.",
+    "concepts": [
+      {
+        "name": "CertificateChainType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SubCertificates",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "leaf certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateChainType",
+        "target": "SubCertificates",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateChainType",
+        "target": "root certificate",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateChainType",
+        "target": "leaf certificate",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateChainType",
+      "SubCertificates",
+      "root certificate",
+      "leaf certificate"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateChainType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SubCertificates",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateChainType",
+        "message": "CertificateChainType",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "SubCertificates",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1309"
+        ],
+        "evidence_quote": "This data type stores the leaf certificate, and all certificates in the chain up to the root.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SubCertificates",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "SubCertificates",
+        "value": "The root certificate is not included in this data type.",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1309"
+        ],
+        "evidence_quote": "The root certificate is not included in this data type.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

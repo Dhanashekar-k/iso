@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001935",
+  "parsed": {
+    "proxy_description": "WPT pairing process following SDP, SessionSetup, and vehicle positioning to identify EVSE and primary device.",
+    "concepts": [
+      {
+        "name": "WPT Pairing",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP process",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetup",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle positioning",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "primary device",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP process",
+        "target": "WPT Pairing",
+        "relation": "precedes",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT Pairing",
+      "SDP process",
+      "SessionSetup",
+      "vehicle positioning",
+      "EVSE",
+      "primary device"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Context is about WPT pairing process"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "SessionSetup",
+        "message": "SessionSetup",
+        "evidence_quote": "After the SDP process, SessionSetup and vehicle positioning have been finished the pairing shall be applied in order to identify the EVSE and the primary device, over which the EV has been positioned.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002170",
+  "parsed": {
+    "proxy_description": "CertificateChainType constraints on SubCertificates when signed by root CA",
+    "concepts": [
+      {
+        "name": "CertificateChainType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SubCertificates",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root CA certificate",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateChainType",
+        "target": "SubCertificates",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateChainType",
+      "Certificate",
+      "SubCertificates",
+      "root CA certificate"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Certificate chain handling is common across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SubCertificates",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SubCertificates",
+        "field": "SubCertificates",
+        "value": "excluded if directly signed by root CA",
+        "evidence_quote": "NOTE If the certificate included in element \"Certificate\" is directly signed by a root CA certificate, element \"SubCertificates\" is not included in the parameter of \"CertificateChainType\".",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2683"
+        ]
+      }
+    ]
+  }
+}

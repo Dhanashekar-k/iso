@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001293",
+  "parsed": {
+    "proxy_description": "SDP client stops SECC discovery after 50 unanswered requests.",
+    "concepts": [
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC discovery",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC discovery response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC discovery request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP client",
+        "target": "SECC discovery request message",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP client",
+        "target": "SECC discovery response message",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP client",
+        "target": "SECC discovery",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SDP client",
+      "SECC discovery",
+      "50 consecutive",
+      "stop",
+      "V2G20-161"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common error handling for unanswered requests"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard_candidate",
+        "value": "50 consecutive SECC discovery request messages without response",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "Max SECC discovery attempts reached",
+        "guard": "after sending 50 consecutive SECC discovery request messages without a valid response",
+        "action": "stop SECC discovery",
+        "requirement_ids": [
+          "V2G20-161"
+        ],
+        "evidence_quote": "after sending in maximum 50 consecutive SECC discovery request messages it shall stop the SECC discovery",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003131",
+  "parsed": {
+    "proxy_description": "Definition of FAILED response code as a fatal error leading to session termination.",
+    "concepts": [
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [
+          "FAILED_",
+          "FAILED_<additional info>"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Basic definitions for error handling",
+        "target": "FAILED",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "FAILED",
+        "target": "communication session",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "FAILED",
+      "fatal error",
+      "termination",
+      "response code"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General error handling mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "FAILED",
+        "response_code": "FAILED",
+        "evidence_quote": "Any value starting with \"FAILED\" or \"FAILED_\" indicates a negative response. This response is considered a fatal error. The SECC and EVCC will terminate the communication session after sending/receiving this response code.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:75:row_3",
+  "parsed": {
+    "proxy_description": "WPT_ChargeParameterDiscoveryRes message field SDMinOutputPower definition",
+    "concepts": [
+      {
+        "name": "SDMinOutputPower",
+        "type": "field",
+        "aliases": [
+          "complexType:RationalNumberType"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_ChargeParameterDiscoveryRes",
+        "target": "SDMinOutputPower",
+        "relation": "contains_field",
+        "confidence": 0.5
+      }
+    ],
+    "keywords": [
+      "SDMinOutputPower",
+      "WPT_ChargeParameterDiscoveryRes",
+      "RationalNumberType",
+      "MinimumPower"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Table relates to WPT charge parameter discovery response"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SDMinOutputPower:RationalNumberType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "SDMinOutputPower",
+        "message": "WPT_ChargeParameterDiscoveryRes",
+        "field": "SDMinOutputPower",
+        "type": "RationalNumberType",
+        "value": "Minimum power in watts drawn by the secondary device",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Element Name: SDMinOutputPower | Type: complexType:RationalNumberType | Semantics: Minimum power in watts drawn by the secondary device",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:93",
+  "parsed": {
+    "proxy_description": "ACDP error handling on EVSE error during DC_ChargeLoop message exchange between EVCC and SECC.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_DisconnectReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SystemStatusReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SystemStatusRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV_Status_ReadyToCharge",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEReadyToCharge",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "DC_ChargeLoopRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "FAILED",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_value"
+      },
+      {
+        "source": "EVCC",
+        "target": "ACDP_DisconnectReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionStopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SystemStatusReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "SystemStatusRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SystemStatusReq",
+        "target": "EV_Status_ReadyToCharge",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EV_Status_ReadyToCharge",
+        "target": "True",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_value"
+      },
+      {
+        "source": "SystemStatusRes",
+        "target": "EVSEReadyToCharge",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEReadyToCharge",
+        "target": "False",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_value"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "DC_ChargeLoop",
+      "ResponseCode",
+      "FAILED",
+      "ACDP_DisconnectReq",
+      "SessionStopReq",
+      "SystemStatusReq",
+      "SystemStatusRes",
+      "EV_Status_ReadyToCharge",
+      "EVSEReadyToCharge"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General ACDP error handling scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoopReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoopRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_DisconnectReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SystemStatusReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SystemStatusRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "DC_ChargeLoop",
+        "message": "DC_ChargeLoopReq",
+        "request": "DC_ChargeLoopReq",
+        "response": "DC_ChargeLoopRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "DC_ChargeLoop message pair",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SystemStatus",
+        "message": "SystemStatusReq",
+        "request": "SystemStatusReq",
+        "response": "SystemStatusRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "SystemStatus Payloadtype Messages",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

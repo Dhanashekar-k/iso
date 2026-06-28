@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001449",
+  "parsed": {
+    "proxy_description": "EVCC sends PowerDeliveryReq and SessionStopReq to pause V2G session",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [
+          "PowerDeliveryReq"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [
+          "SessionStopReq"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargingSession",
+        "type": "field",
+        "aliases": [
+          "ChargingSession"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "PowerDeliveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionStopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "PowerDeliveryReq",
+      "SessionStopReq",
+      "ChargingSession",
+      "Pause",
+      "V2G",
+      "session",
+      "pausing"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "V2G communication session"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "Pause session",
+        "message": "PowerDeliveryReq",
+        "request": "PowerDeliveryReq",
+        "response": "SessionStopReq",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "Active V2G session",
+        "action": "Pause session",
+        "evidence_quote": "If an EVCC wants to pause an active V2G communication session, it shall do so by sending PowerDeliveryReq with ChargeProgress set to \"Stop\" followed by SessionStopReq message with the parameter ChargingSession set to value \"Pause\".",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

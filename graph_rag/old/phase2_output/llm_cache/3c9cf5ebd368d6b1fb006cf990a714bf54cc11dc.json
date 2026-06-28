@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000826",
+  "parsed": {
+    "proxy_description": "TLS session resumption mechanism using Session Tickets as per IETF RFC 8446",
+    "concepts": [
+      {
+        "name": "TLS session resumption",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "server"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "client"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8446",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Session Tickets",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "TLS session resumption",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "TLS session resumption",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS session resumption",
+        "target": "IETF RFC 8446",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS session resumption",
+        "target": "Session Tickets",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS session resumption",
+      "SECC",
+      "EVCC",
+      "IETF RFC 8446",
+      "Session Tickets"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS session resumption is a common TLS feature"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "TLS Session Resumption",
+        "request": "SECC provides session information",
+        "response": "EVCC resumes session",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "A closed TLS session can be restarted/resumed if the server (SECC) provided the client (EVCC) with the necessary information to resume the TLS session.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

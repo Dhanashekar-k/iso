@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:217:row_9",
+  "parsed": {
+    "proxy_description": "DC EVCC and SECC timeout for sequence",
+    "concepts": [
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "V2G_SECC_Sequence_Timeout",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_SECC_Sequence_Timeout",
+      "DC_ChargeLoopRes",
+      "0.5"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "DC specific message sequence"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Sequence_Timeout",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "0.5",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer/timeout_rule",
+        "mode": "DC",
+        "name": "V2G_SECC_Sequence_Timeout",
+        "message": "DC_ChargeLoopRes",
+        "value": "0.5",
+        "row_id": "row_9",
+        "requirement_ids": [],
+        "evidence_quote": "V2G_SECC_Sequence_Timeout | DC_ChargeLoopRes | 0,5",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

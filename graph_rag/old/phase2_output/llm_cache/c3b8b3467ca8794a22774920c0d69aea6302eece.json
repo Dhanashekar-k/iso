@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003520",
+  "parsed": {
+    "proxy_description": "ACDP message flow with SECC response and timeout setting.",
+    "concepts": [
+      {
+        "name": "ACDP_ConnectReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_ConnectRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ACDP",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 196",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 204",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ACDP_ConnectRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_ConnectRes",
+        "target": "ACDP_ConnectReq",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "Table 215",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_ConnectReq",
+      "ACDP_ConnectRes",
+      "V2G_SECC_Sequence_Timeout",
+      "V2G_SECC_Msg_Performance_Time",
+      "DC_ACDP",
+      "Table 196",
+      "Table 204",
+      "Table 215"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_ConnectReq and ACDP_ConnectRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "ACDP_ConnectReq and ACDP_ConnectRes",
+        "message": "ACDP_ConnectReq",
+        "request": "ACDP_ConnectReq",
+        "response": "ACDP_ConnectRes",
+        "sender": "SECC",
+        "receiver": "EVSE",
+        "response_code": "None",
+        "evidence_quote": "V2G_SECC_Msg_Performance_Time according to Table 196, if the charge parameter discovery process is finished. The next allowed request shall be ACDP_ConnectReq if ServiceName = DC_ACDP, in Table 204 was selected. The V2G_SECC_Sequence_Timeout is set according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

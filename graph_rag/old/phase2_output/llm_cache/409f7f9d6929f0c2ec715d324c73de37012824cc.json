@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:24:row_0",
+  "parsed": {
+    "proxy_description": "Table row describing bit coding for Byte No.3 and 4 of SDP request in SECC discovery message per ISO 15118-8.",
+    "concepts": [
+      {
+        "name": "Byte No.3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Byte No.4",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP request message",
+        "target": "Byte No.3",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP request message",
+        "target": "Byte No.4",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Byte No.3",
+        "target": "Byte No.3",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Byte No.4",
+        "target": "Byte No.4",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Byte No.3",
+      "Byte No.4",
+      "SDP request",
+      "bit coding"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Standard SECC discovery request message"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Byte No.3",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Byte No.4",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "Byte No.3",
+        "message": "SDP request message",
+        "request": "SDP request",
+        "evidence_quote": "Byte No.: Bit | 3: 7 | : 6 | : 5 | : 4 | : 3 | : 2 | : 1 | : 0 | 4: 7 | : 6 | : 5 | : 4 | : 3 | : 2 | : 1 | : 0",
+        "confidence": 0.8,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "Byte No.4",
+        "message": "SDP request message",
+        "request": "SDP request",
+        "evidence_quote": "Byte No.: Bit | 3: 7 | : 6 | : 5 | : 4 | : 3 | : 2 | : 1 | : 0 | 4: 7 | : 6 | : 5 | : 4 | : 3 | : 2 | : 1 | : 0",
+        "confidence": 0.8,
+        "row_id": "row_0"
+      }
+    ]
+  }
+}

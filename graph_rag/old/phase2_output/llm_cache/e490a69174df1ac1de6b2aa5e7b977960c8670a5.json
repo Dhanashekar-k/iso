@@ -1,0 +1,143 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000602",
+  "parsed": {
+    "proxy_description": "Public SECC sends ServerHello with certificate chain as per EVCC roots.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "field",
+        "aliases": [
+          "SECC certificate chain"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ServerHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "ClientHello",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "certificate chain",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-1007",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "ServerHello",
+      "ClientHello",
+      "certificate chain",
+      "V2G20-1007"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServerHello",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "certificate chain",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServerHello",
+        "message": "ServerHello",
+        "request": "ClientHello",
+        "response": "ServerHello",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "A public SECC shall send in the ServerHello message its own certificate chain...",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "ClientHello-ServerHello",
+        "message": "ClientHello",
+        "request": "ClientHello",
+        "response": "ServerHello",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ClientHello message is empty",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Chain Handling",
+        "evidence_quote": "including any necessary cross-certificates up to a root...",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

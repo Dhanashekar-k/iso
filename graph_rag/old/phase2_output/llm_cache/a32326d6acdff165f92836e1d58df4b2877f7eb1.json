@@ -1,0 +1,130 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:78:row_4",
+  "parsed": {
+    "proxy_description": "WPT_ChargeLoopReq message field EVPCChargeDiagnostics with its type and possible values.",
+    "concepts": [
+      {
+        "name": "EVPCChargeDiagnostics",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeDiagnosticsType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPCNoIssue",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPCTempOverheatDetected",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPCPowerTransferAnomalyDetected",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPCAnomalyDetected",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_ChargeDiagnosticsType",
+        "target": "EVPCChargeDiagnostics",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPCNoIssue",
+        "target": "EVPCChargeDiagnostics",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPCTempOverheatDetected",
+        "target": "EVPCChargeDiagnostics",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPCPowerTransferAnomalyDetected",
+        "target": "EVPCChargeDiagnostics",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPCAnomalyDetected",
+        "target": "EVPCChargeDiagnostics",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPCChargeDiagnostics",
+      "WPT_ChargeDiagnosticsType",
+      "EVPCNoIssue",
+      "EVPCTempOverheatDetected",
+      "EVPCPowerTransferAnomalyDetected",
+      "EVPCAnomalyDetected"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "enum_domain_candidate",
+        "value": "EVPCChargeDiagnostics",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "enum_value",
+        "mode": "unknown",
+        "name": "EVPCNoIssue",
+        "evidence_quote": "no anomaly detected, Power Control is running normally",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "unknown",
+        "name": "EVPCTempOverheatDetected",
+        "evidence_quote": "EVPC has detected a temperature anomaly",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "unknown",
+        "name": "EVPCPowerTransferAnomalyDetected",
+        "evidence_quote": "EVPC has detected an unexpected behavior of the magnetic power transfer",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "unknown",
+        "name": "EVPCAnomalyDetected",
+        "evidence_quote": "EVPC has detected an unexpected system behavior",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

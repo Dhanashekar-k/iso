@@ -1,0 +1,126 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003542",
+  "parsed": {
+    "proxy_description": "SECC responds with ScheduleExchangeRes when ready to provide schedules.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleRenegotiationPayloadID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ScheduleExchangeRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "ScheduleRenegotiationPayloadID",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "ScheduleExchangeReq",
+      "ScheduleExchangeRes",
+      "EVSEProcessing",
+      "Finished",
+      "ScheduleRenegotiationPayloadID",
+      "PowerSchedule",
+      "PriceSchedule"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general schedule renegotiation scenario."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ScheduleExchangeRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ScheduleExchangeRes",
+        "message": "ScheduleExchangeRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "has_payload_type": "ScheduleRenegotiationPayloadID",
+        "contains_field": "EVSEProcessing",
+        "value": "Finished",
+        "evidence_quote": "respond to the ScheduleExchangeReq with ScheduleExchangeRes with EVSEProcessing set to 'Finished' on V2GTP payload type ScheduleRenegotiationPayloadID.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

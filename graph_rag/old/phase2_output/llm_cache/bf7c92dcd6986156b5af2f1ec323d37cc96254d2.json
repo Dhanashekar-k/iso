@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000134",
+  "parsed": {
+    "proxy_description": "Discussion on handling updates and errata for TLS 1.3 and TLS 1.4 post-publication.",
+    "concepts": [
+      {
+        "name": "TLS 1.3",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS 1.4",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8446",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "errata",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS 1.3",
+        "target": "errata",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "corrects"
+      },
+      {
+        "source": "TLS 1.4",
+        "target": "TLS 1.3",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "updates"
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "IETF",
+      "RFC",
+      "errata",
+      "implementation",
+      "protocol",
+      "updates"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General consideration of protocol updates"
+      },
+      {
+        "tag": "security",
+        "confidence": 0.7,
+        "reason": "Implications of protocol changes on security"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Consideration of errata and major updates",
+        "confidence": 0.6
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "errata consideration",
+        "evidence_quote": "that errata can be considered during implementation of this document",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

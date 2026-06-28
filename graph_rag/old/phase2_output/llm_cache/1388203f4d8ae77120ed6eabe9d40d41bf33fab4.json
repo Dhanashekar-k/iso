@@ -1,0 +1,128 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002403",
+  "parsed": {
+    "proxy_description": "EVPowerScheduleEntryListType contains 1-1024 EVPowerScheduleEntry instances for ISO 15118-20 communication between EVCC and SECC.",
+    "concepts": [
+      {
+        "name": "EVPowerScheduleEntryListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerScheduleEntry",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 139",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 136",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1882",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerScheduleEntryListType",
+        "target": "EVPowerScheduleEntry",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerScheduleEntryListType",
+        "target": "V2G20-1882",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerScheduleEntryListType",
+      "EVPowerScheduleEntry",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20",
+      "Figure 139",
+      "Table 136",
+      "V2G20-1882"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol structure"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Relevant across multiple charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "1-1024",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "EVPowerScheduleEntryListType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPowerScheduleEntry count",
+        "field": "EVPowerScheduleEntry",
+        "value": "1 to 1024",
+        "requirement_ids": [
+          "V2G20-1882"
+        ],
+        "evidence_quote": "contains between 1 and 1024 instances of EVPowerScheduleEntry",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

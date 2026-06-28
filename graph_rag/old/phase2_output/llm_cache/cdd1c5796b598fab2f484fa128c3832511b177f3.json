@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002332",
+  "parsed": {
+    "proxy_description": "EVSEStatusType message structure and elements",
+    "concepts": [
+      {
+        "name": "EVSEStatusType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NotificationMaxDelay",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSENotification",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVSENotification",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVSENotification",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEStatusType",
+        "target": "NotificationMaxDelay",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEStatusType",
+        "target": "EVSENotification",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEStatusType",
+      "NotificationMaxDelay",
+      "EVSENotification",
+      "SECC",
+      "EVCC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "relevant to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "relevant to DC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "NotificationMaxDelay",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSENotification",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "NotificationMaxDelay",
+        "type": "xs:unsignedShort",
+        "semantics": "Time in seconds for EVCC reaction",
+        "evidence_quote": "This value is the time in seconds from the point in time this message is sent",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSENotification",
+        "type": "EVSENotificationType",
+        "semantics": "Action requested by SECC",
+        "evidence_quote": "This value is used by the SECC to influence the behavior of the EVCC",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "EVSEStatus",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "The SECC uses the NotificationMaxDelay element in the EVSEStatus to indicate the time until it expects the EVCC to react",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

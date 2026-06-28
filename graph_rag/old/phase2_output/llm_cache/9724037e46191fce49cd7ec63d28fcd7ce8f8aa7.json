@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:45:row_3",
+  "parsed": {
+    "proxy_description": "Table row defining the GoToPause element in ScheduleExchangeRes message",
+    "concepts": [
+      {
+        "name": "GoToPause",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "GoToPause",
+        "target": "ScheduleExchangeRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of_message"
+      },
+      {
+        "source": "GoToPause",
+        "target": "PowerDeliveryReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "triggers"
+      }
+    ],
+    "keywords": [
+      "GoToPause",
+      "EVSE",
+      "EVCC",
+      "PowerDeliveryReq",
+      "boolean",
+      "ScheduleExchangeRes"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol element"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "GoToPause",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "GoToPause",
+        "message": "ScheduleExchangeRes",
+        "request": "ScheduleExchangeRes",
+        "response": "PowerDeliveryReq",
+        "sender": "EVSE",
+        "receiver": "EVCC",
+        "guard": "GoToPause is TRUE",
+        "action": "EVCC can send PowerDeliveryReq",
+        "field": "GoToPause",
+        "value": "TRUE",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "When GoToPause is set to TRUE, this indicates that the EVSE does not have any power available and the EVCC can therefore directly go to PowerDeliveryReq.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

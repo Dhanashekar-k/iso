@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003121",
+  "parsed": {
+    "proxy_description": "EV applies energy transfer limits during HLC-C as per ISO 15118 and IEC 61980-2.",
+    "concepts": [
+      {
+        "name": "HLC-C",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IEC 61980-2",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "energy transfer limits",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EV applies energy transfer limits."
+      },
+      {
+        "source": "energy transfer limits",
+        "target": "ISO 15118",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "energy transfer limits",
+        "target": "IEC 61980-2",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "HLC-C",
+      "EV",
+      "energy transfer limits",
+      "ISO 15118",
+      "IEC 61980-2"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General requirement applicable across scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "HLC-C",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "HLC-C",
+        "evidence_quote": "[V2G20-5072] During HLC-C, the EV shall apply all energy transfer limits as negotiated by the ISO 15118 series in addition to the limits defined by IEC 61980-2.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

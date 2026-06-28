@@ -1,0 +1,158 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:75",
+  "parsed": {
+    "proxy_description": "Schema diagram of WPT_FinePositioningResType message structure",
+    "concepts": [
+      {
+        "name": "WPT_FinePositioningResType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GResponseType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VendorSpecificDataContainer",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_LF_DataPackageList",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "v2gci_ct:V2GResponseType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "Header",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "ResponseCode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "EVSEProcessing",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "EVSEProcessing",
+        "target": "VendorSpecificDataContainer",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "WPT_FinePositioningResType",
+        "target": "WPT_LF_DataPackageList",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      }
+    ],
+    "keywords": [
+      "WPT_FinePositioningResType",
+      "V2GResponseType",
+      "Header",
+      "ResponseCode",
+      "EVSEProcessing",
+      "VendorSpecificDataContainer",
+      "WPT_LF_DataPackageList"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Focus on wireless power transfer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_FinePositioningResType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "WPT_LF_DataPackageList",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "WPT_FinePositioningResType",
+        "message": "WPT_FinePositioningResType",
+        "request": null,
+        "response": "WPT_FinePositioningResType",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "WPT_LF_DataPackageList",
+        "value": "up to 16 instances",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "up to 16 instances of WPT_LF_DataPackageList",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

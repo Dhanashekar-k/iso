@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002920__text-unit:002921",
+  "parsed": {
+    "proxy_description": "Parking status service as a VAS for EVs approaching or leaving parking lots, requiring wireless communication and separate sessions for charging and parking status.",
+    "concepts": [
+      {
+        "name": "Parking status service",
+        "type": "service",
+        "aliases": [
+          "VAS"
+        ],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "Parking status service",
+        "target": "EV",
+        "relation": "mentions_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "Parking status service",
+        "target": "EVSE",
+        "relation": "mentions_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "EV",
+        "target": "EVSE",
+        "relation": "candidate_relation",
+        "confidence": 0.7,
+        "original_relation": "communicates_with"
+      }
+    ],
+    "keywords": [
+      "VAS",
+      "wireless communication",
+      "EV",
+      "EVSE",
+      "parking status",
+      "separate sessions"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General VAS applicable to EV parking scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "session_rule",
+        "value": "separate sessions for parking status and charging",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "session_rule",
+        "mode": "common",
+        "name": "separate sessions",
+        "evidence_quote": "covers separate sessions between parking status and charging",
+        "confidence": 0.7
+      }
+    ]
+  }
+}

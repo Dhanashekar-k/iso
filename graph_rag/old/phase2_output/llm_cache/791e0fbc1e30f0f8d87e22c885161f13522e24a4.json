@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000719",
+  "parsed": {
+    "proxy_description": "Private SECC in CPM4PE stores OEM/V2G root CA certificate for TLS sessions.",
+    "concepts": [
+      {
+        "name": "V2G20-2444",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private SECC",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPM4PE",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM/V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "H.2.2.3",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC",
+        "target": "CPM4PE",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "stores"
+      },
+      {
+        "source": "V2G20-2444",
+        "target": "OEM/V2G root CA certificate",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2444",
+        "target": "V2G20-2445",
+        "relation": "precedes",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "private SECC",
+      "CPM4PE",
+      "root CA certificate",
+      "OEM/V2G root CA certificate",
+      "TLS",
+      "H.2.2.3"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS is a common security protocol."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Store root CA for TLS",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Store root CA certificate",
+        "evidence_quote": "store the received root CA certificate as an OEM/V2G root CA certificate that it trusts for TLS session setup only",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

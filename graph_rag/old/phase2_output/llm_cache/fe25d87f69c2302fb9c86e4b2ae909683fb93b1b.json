@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001354",
+  "parsed": {
+    "proxy_description": "SECC confirms EVCC-supported protocol with ResponseCode OK_SuccessfulNegotiation even if VersionNumberMinor differs, governed by V2G20-170.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMajor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMinor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OK_SuccessfulNegotiation",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ResponseCode",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "OK_SuccessfulNegotiation",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "V2G20-170",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "ResponseCode",
+      "VersionNumberMajor",
+      "VersionNumberMinor",
+      "OK_SuccessfulNegotiation",
+      "V2G20-170"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G protocol negotiation scenario."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ResponseCode",
+        "message": "ResponseCode",
+        "request": null,
+        "response": "OK_SuccessfulNegotiation",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "OK_SuccessfulNegotiation",
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-170"
+        ],
+        "evidence_quote": "The SECC shall confirm (positively respond with ResponseCode \"OK_SuccessfulNegotiation\") an EVCC supported protocol even if the values of the VersionNumberMinor in EVCC request message does not match with the VersionNumberMinor of an SECC supported protocol where the VersionNumberMajor matches.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

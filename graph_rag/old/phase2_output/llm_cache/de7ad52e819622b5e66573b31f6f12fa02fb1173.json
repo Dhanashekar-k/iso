@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:164:row_7",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEPresentActivePower field with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVSEPresentActivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 164",
+        "target": "EVSEPresentActivePower",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEPresentActivePower",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEPresentActivePower",
+      "RationalNumberType",
+      "active power",
+      "EVSE"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General EVSE control mode"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEPresentActivePower",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSEPresentActivePower",
+        "value": "Optional: Active power as presently measured by the EVSE. This value is based on the actual voltage and not the EVSENominalVoltage.",
+        "evidence_quote": "Optional: Active power as presently measured by the EVSE. This value is based on the actual voltage and not the EVSENominalVoltage.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

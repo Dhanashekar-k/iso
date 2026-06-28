@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003956",
+  "parsed": {
+    "proxy_description": "Certificate cross-signing in ISO 15118-20 for secure EV charging communications",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Vehicle Certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G Root CA Certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM Root CA Certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS session setup",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "Vehicle Certificate",
+        "relation": "validates",
+        "confidence": 0.0
+      },
+      {
+        "source": "Vehicle Certificate",
+        "target": "V2G Root CA Certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "cross signed by"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "Vehicle Certificate",
+      "V2G Root CA Certificate",
+      "TLS session setup",
+      "cross signing",
+      "certificate validation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Involves common security practices in EV charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC validates Vehicle Certificate using V2G Root CA Certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC validates Vehicle Certificate using V2G Root CA Certificate",
+        "evidence_quote": "allows the SECC to validate the vehicle certificate using the V2G root CA certificate during TLS session setup",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

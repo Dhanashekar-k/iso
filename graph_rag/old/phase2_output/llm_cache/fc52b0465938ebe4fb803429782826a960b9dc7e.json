@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_23",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatus message details and handling",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatus",
+        "type": "message",
+        "aliases": [
+          "SYSS"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP-Restart",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "ACDP_SystemStatus",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "SDP-Restart",
+        "relation": "triggers_timeout",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatus",
+      "SYSS",
+      "SDP-Restart",
+      "Msg Looped",
+      "Next message(s) on success",
+      "Exception handling on msg timeout"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP message overview"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_SystemStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_SystemStatus",
+        "message": "ACDP_SystemStatus",
+        "request": "ACDP_SystemStatus",
+        "response": "ACDP_SystemStatus",
+        "sender": "EVCC",
+        "receiver": "EVCU",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "row_23",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Message/Action: ACDP_SystemStatus | Abbr: SYSS | ACDP: x | Msg Looped: Y | Next message(s) on success: SYSS | Exception handling on msg timeout: SDP-Restart",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

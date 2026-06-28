@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000451",
+  "parsed": {
+    "proxy_description": "RADIUS provides authenticated and encrypted channel for EV and infrastructure communication.",
+    "concepts": [
+      {
+        "name": "RADIUS",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "RADIUS",
+        "target": "integrity",
+        "relation": "protects",
+        "confidence": 1.0
+      },
+      {
+        "source": "RADIUS",
+        "target": "confidentiality",
+        "relation": "protects",
+        "confidence": 1.0
+      }
+    ],
+    "keywords": [
+      "RADIUS",
+      "authenticated",
+      "encrypted",
+      "integrity",
+      "confidentiality",
+      "data link layer",
+      "EV",
+      "infrastructure"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security mechanism applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "RADIUS",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "RADIUS",
+        "evidence_quote": "RADIUS enables the establishment of an authenticated and encrypted channel on the data link layer, which guarantees the integrity and confidentiality between the EV and the infrastructure.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000235",
+  "parsed": {
+    "proxy_description": "Certificate chain origination and signing relationships in V2G context",
+    "concepts": [
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA1",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "contract certificate chain",
+        "target": "V2G root CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "originates_from"
+      },
+      {
+        "source": "sub-CA1",
+        "target": "V2G root CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      }
+    ],
+    "keywords": [
+      "eMSP",
+      "V2G root CA",
+      "contract certificate chain",
+      "sub-CA1",
+      "sub-CA2",
+      "certificate chain",
+      "originate",
+      "signed"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Involves certificate chains and CAs relevant to ACDP"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_issuance_candidate",
+        "value": "V2G root CA issues contract certificate chain",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

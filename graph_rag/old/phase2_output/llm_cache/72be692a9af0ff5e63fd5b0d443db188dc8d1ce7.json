@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000913",
+  "parsed": {
+    "proxy_description": "TLS backwards compatibility and certificate request handling",
+    "concepts": [
+      {
+        "name": "TLS 1.2",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS 1.3",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS 1.3",
+        "target": "ClientHello",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS 1.2",
+        "target": "ClientHello",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2067",
+        "target": "CertificateRequest",
+        "relation": "prohibits",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS 1.2",
+      "TLS 1.3",
+      "ClientHello",
+      "ServerHello",
+      "SECC",
+      "EVCC",
+      "CertificateRequest",
+      "V2G20-2067"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.5,
+        "reason": "Mentions both TLS 1.2 and TLS 1.3 compatibility"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2067",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2067",
+        "message": "CertificateRequest",
+        "request": "CertificateRequest",
+        "response": "None",
+        "state": "None",
+        "source_state": "None",
+        "target_state": "None",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "None",
+        "action": "None",
+        "timer": "None",
+        "response_code": "None",
+        "field": "None",
+        "value": "None",
+        "row_id": "None",
+        "requirement_ids": [
+          "V2G20-2067"
+        ],
+        "evidence_quote": "[V2G20-2067] An SECC trying to establish legacy ISO 15118-2 communication shall not request EVCC to send the EVCC's certificate via \"CertificateRequest\" message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

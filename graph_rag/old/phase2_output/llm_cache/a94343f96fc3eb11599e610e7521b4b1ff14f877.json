@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:66",
+  "parsed": {
+    "proxy_description": "Table 66 defines the semantics and type for DC_WeldingDetectionReq, including Header and EVProcessing fields.",
+    "concepts": [
+      {
+        "name": "DC_WeldingDetectionReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [
+          "complexType:MessageHeaderType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [
+          "simpleType:processingType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_WeldingDetectionReq",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_WeldingDetectionReq",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_WeldingDetectionReq",
+      "Header",
+      "EVProcessing",
+      "complexType:MessageHeaderType",
+      "simpleType:processingType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General welding detection requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_WeldingDetectionReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "field": "Header",
+        "type": "complexType:MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVProcessing",
+        "field": "EVProcessing",
+        "type": "simpleType:processingType",
+        "evidence_quote": "Parameter that indicates the stop of the DC_WeldingDetection process by the EV.",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      },
+      {
+        "fact_type": "governed_by_requirement",
+        "mode": "common",
+        "name": "DC_WeldingDetectionReq",
+        "requirement_ids": [
+          "V2G20-1285"
+        ],
+        "evidence_quote": "Table 66 — Semantics and type definition for DC_WeldingDetectionReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

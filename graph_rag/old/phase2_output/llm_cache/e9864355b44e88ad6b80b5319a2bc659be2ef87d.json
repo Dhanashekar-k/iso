@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:220",
+  "parsed": {
+    "proxy_description": "Table 220 describes common timing parameters for EVCC and SECC in V2G communication setup.",
+    "concepts": [
+      {
+        "name": "V2G_EVCC_CommunicationSetup_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_CommunicationSetup_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 220",
+        "target": "V2G_EVCC_CommunicationSetup_Timer",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 220",
+        "target": "V2G_SECC_CommunicationSetup_Timer",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_CommunicationSetup_Timer",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_CommunicationSetup_Timer",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_EVCC_CommunicationSetup_Timer",
+      "V2G_SECC_CommunicationSetup_Timer",
+      "EVCC",
+      "SECC",
+      "timer",
+      "communication setup"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to both EVCC and SECC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_CommunicationSetup_Timer",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_CommunicationSetup_Timer",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_EVCC_CommunicationSetup_Timer",
+        "evidence_quote": "Communication setup timer in the EVCC",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_SECC_CommunicationSetup_Timer",
+        "evidence_quote": "Communication setup timer in the SVCC",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

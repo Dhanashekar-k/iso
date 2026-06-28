@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:213",
+  "parsed": {
+    "proxy_description": "Table 213 defines configuration parameters for parking status service, including IntendedService and ParkingStatusType with their respective values and descriptions.",
+    "concepts": [
+      {
+        "name": "IntendedService",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ParkingStatusType",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 213",
+        "target": "IntendedService",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 213",
+        "target": "ParkingStatusType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "IntendedService",
+        "target": "ParkingStatusService",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "ParkingStatusType",
+        "target": "ParkingStatusService",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "IntendedService",
+      "ParkingStatusType",
+      "configuration parameters",
+      "parking status"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The parameters are general and not specific to a particular charging type."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "IntendedService",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ParkingStatusType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "IntendedService",
+        "field": "IntendedService",
+        "value": "1: VehicleCheckIn; 2: VehicleCheckOut",
+        "description": "intended service during parking status session",
+        "requirement_ids": [
+          "V2G20-1365"
+        ],
+        "evidence_quote": "1: VehicleCheckIn2: VehicleCheckOut",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ParkingStatusType",
+        "field": "ParkingStatusType",
+        "value": "1: Auto/Internal; 2: Auto/External; 3: Manual/Internal; 4: Manual/External",
+        "description": "Type parking status;Auto: auto parkingManual: manual parkingInternal: information exchange inside ISO 15118External: information exchange outside ISO 15118",
+        "requirement_ids": [
+          "V2G20-1365"
+        ],
+        "evidence_quote": "1: Auto/Internal2: Auto/External3: Manual/Internal4: Manual/External",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

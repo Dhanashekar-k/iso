@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003172",
+  "parsed": {
+    "proxy_description": "PowerDeliveryRes message contains FAILED_EVPowerProfileInvalid ResponseCode when EVPowerProfile is invalid.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_EVPowerProfileInvalid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryRes",
+        "target": "V2G20-478",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "EVPowerProfile",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryRes",
+      "FAILED_EVPowerProfileInvalid",
+      "EVPowerProfile",
+      "V2G20-478"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Common requirement for response codes in messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryRes",
+        "confidence": 0.8
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_EVPowerProfileInvalid",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerDeliveryRes",
+        "evidence_quote": "The message \"PowerDeliveryRes\" shall contain the ResponseCode \"FAILED_EVPowerProfileInvalid\" if the content of attribute \"EVPowerProfile\" in the",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "response_code",
+        "mode": "common",
+        "name": "FAILED_EVPowerProfileInvalid",
+        "evidence_quote": "The message \"PowerDeliveryRes\" shall contain the ResponseCode \"FAILED_EVPowerProfileInvalid\" if the content of attribute \"EVPowerProfile\" in the",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

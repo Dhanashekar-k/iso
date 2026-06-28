@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001785",
+  "parsed": {
+    "proxy_description": "EVCC sends MeteringConfirmationReq with same SelectedScheduleTupleID as PowerDeliveryReq.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "MeteringConfirmationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SelectedScheduleTupleID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "MeteringConfirmationReq",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "SelectedScheduleTupleID",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "SelectedScheduleTupleID",
+        "target": "V2G20-776",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "MeteringConfirmationReq",
+      "SelectedScheduleTupleID",
+      "PowerDeliveryReq",
+      "V2G20-776"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General requirement applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SelectedScheduleTupleID must be same as in PowerDeliveryReq",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SelectedScheduleTupleID",
+        "message": "MeteringConfirmationReq",
+        "request": "MeteringConfirmationReq",
+        "field": "SelectedScheduleTupleID",
+        "value": "same as in PowerDeliveryReq",
+        "requirement_ids": [
+          "V2G20-776"
+        ],
+        "evidence_quote": "[V2G20-776] The EVCC shall send the same value of SelectedScheduleTupleID, as it sent it in the PowerDeliveryReq.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

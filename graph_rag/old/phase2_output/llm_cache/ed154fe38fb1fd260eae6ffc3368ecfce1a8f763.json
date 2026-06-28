@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002197",
+  "parsed": {
+    "proxy_description": "EVPowerProfileType contains EVPowerProfileEntryListType which contains multiple EVPowerProfileEntry elements with cardinality constraint.",
+    "concepts": [
+      {
+        "name": "EVPowerProfileType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfileEntryListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfileEntry",
+        "type": "protocol_object",
+        "aliases": [
+          "EVPowerProfileEntry"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerProfileType",
+        "target": "EVPowerProfileEntryListType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "EVPowerProfileEntryListType",
+        "target": "EVPowerProfileEntry",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      }
+    ],
+    "keywords": [
+      "EVPowerProfileType",
+      "EVPowerProfileEntryListType",
+      "EVPowerProfileEntry",
+      "cardinality",
+      "constraint"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General EV charging session definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "number of EVPowerProfileEntry elements",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPowerProfileEntry",
+        "value": "Maximum number of elements: 2048",
+        "evidence_quote": "The number of EVPowerProfileEntry elements is limited to 2048.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

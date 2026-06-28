@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000244",
+  "parsed": {
+    "proxy_description": "OEM discretion in selecting V2G root CA",
+    "concepts": [
+      {
+        "name": "V2G root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OEM",
+        "target": "V2G root CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "depends_on"
+      }
+    ],
+    "keywords": [
+      "V2G root CA",
+      "OEM",
+      "discretion"
+    ],
+    "classification": "authorization_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General V2G root CA selection"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "OEM discretion",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "authorization_rule",
+        "mode": "common",
+        "name": "OEM V2G root CA selection",
+        "evidence_quote": "it is up to the OEM's discretion (while being aware of the applicable local/regional/state/federal/international rules/regulations/laws)",
+        "requirement_ids": [
+          "V2G20-2333"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

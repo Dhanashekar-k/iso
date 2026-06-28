@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:48:row_2",
+  "parsed": {
+    "proxy_description": "CertificateInstallationReq row defining ListOfRootCertificateIDs",
+    "concepts": [
+      {
+        "name": "ListOfRootCertificateIDs",
+        "type": "identifier",
+        "aliases": [
+          "complexType"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G root CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G",
+        "type": "acronym",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateInstallationReq",
+        "target": "ListOfRootCertificateIDs",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "defines"
+      },
+      {
+        "source": "ListOfRootCertificateIDs",
+        "target": "CertificateInstallationReq",
+        "relation": "part_of_sequence",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationReq",
+      "ListOfRootCertificateIDs",
+      "V2G",
+      "root CA",
+      "certificate IDs"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Relates to certificate installation, a common requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "ListOfRootCertificateIDs",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "ListOfRootCertificateIDs",
+        "type": "complexType",
+        "evidence_quote": "This list contains the certificate IDs of all V2G root CA certificates currently installed in the",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

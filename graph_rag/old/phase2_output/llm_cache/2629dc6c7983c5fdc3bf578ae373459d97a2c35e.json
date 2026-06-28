@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002106",
+  "parsed": {
+    "proxy_description": "VehicleCheckOutReq message structure in ISO 15118-20 standard",
+    "concepts": [
+      {
+        "name": "VehicleCheckOutReq",
+        "type": "message",
+        "aliases": [
+          "VehicleCheckOutReqType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GRequestType",
+        "type": "message",
+        "aliases": [
+          "v2gci_ct:V2GRequestType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCheckOutStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CheckOutTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "VehicleCheckOutReq",
+        "target": "V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "VehicleCheckOutReq",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckOutReq",
+        "target": "EVCheckOutStatus",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckOutReq",
+        "target": "CheckOutTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "VehicleCheckOutReq",
+      "V2GRequestType",
+      "Header",
+      "EVCheckOutStatus",
+      "CheckOutTime",
+      "ISO 15118-20",
+      "schema diagram",
+      "message structure"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "The message is part of a standard and commonly used in charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "VehicleCheckOutReq",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "VehicleCheckOutReq",
+        "message": "VehicleCheckOutReq",
+        "evidence_quote": "This schema diagram illustrates the structure of the VehicleCheckOutReq message within the ISO 15118-20 standard. It shows how the VehicleCheckOutReqType extends the v2gci_ct:V2GRequestType through an extension mechanism. The diagram includes a Header element and two specific elements: EVCheckOutStatus and CheckOutTime, which are part of the extended request type.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

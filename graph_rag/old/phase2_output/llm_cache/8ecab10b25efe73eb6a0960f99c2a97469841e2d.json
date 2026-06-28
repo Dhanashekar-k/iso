@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002848",
+  "parsed": {
+    "proxy_description": "Description of Dynamic and Scheduled control modes in the context of EV charging protocol.",
+    "concepts": [
+      {
+        "name": "Dynamic control mode",
+        "type": "mode_membership",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Scheduled control mode",
+        "type": "mode_membership",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1460",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Control modes",
+        "target": "Dynamic control mode",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Control modes",
+        "target": "Scheduled control mode",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic control mode",
+        "target": "V2G20-1460",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled control mode",
+        "target": "V2G20-1460",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVPowerProfile",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Dynamic control mode",
+      "Scheduled control mode",
+      "EVCC",
+      "SECC",
+      "V2G20-1460",
+      "EVPowerProfile"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Relevant to general EV charging control modes."
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.6,
+        "reason": "Applicable to both AC and DC power systems."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Dynamic control mode",
+        "confidence": 0.8
+      },
+      {
+        "tag": "state_candidate",
+        "value": "Scheduled control mode",
+        "confidence": 0.8
+      },
+      {
+        "tag": "requirement",
+        "value": "V2G20-1460",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "Dynamic control mode",
+        "evidence_quote": "Dynamic: In the dynamic control mode, the control is fully delegated to an off-board system.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "Scheduled control mode",
+        "evidence_quote": "Scheduled: In the scheduled control mode, the SECC and the EVCC negotiate a power profile based on the information exchanged in the ScheduleList element.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "requirement",
+        "mode": "common",
+        "name": "V2G20-1460",
+        "evidence_quote": "EVCC shall support dynamic and scheduled control mode for all supported energy transfer services.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

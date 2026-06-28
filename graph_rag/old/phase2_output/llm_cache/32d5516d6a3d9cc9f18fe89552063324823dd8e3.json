@@ -1,0 +1,146 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002083",
+  "parsed": {
+    "proxy_description": "Usage of ACDP_SystemStatusReq/Res on EVCC error",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatusRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEEmergencyShutdown",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEMalfunction",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVInChargePosition",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVAssociationStatus",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatusRes",
+        "target": "EVSEEmergencyShutdown",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusRes",
+        "target": "EVSEMalfunction",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusRes",
+        "target": "EVInChargePosition",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusRes",
+        "target": "EVAssociationStatus",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatusReq/Res",
+      "EVCC",
+      "EVSEEmergencyShutdown",
+      "EVSEMalfunction",
+      "EVInChargePosition",
+      "EVAssociationStatus"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "The evidence discusses ACDP_SystemStatusReq/Res usage."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "EVSEEmergencyShutdown",
+        "confidence": 0.8
+      },
+      {
+        "tag": "property_candidate",
+        "value": "EVSEMalfunction",
+        "confidence": 0.8
+      },
+      {
+        "tag": "property_candidate",
+        "value": "EVInChargePosition",
+        "confidence": 0.8
+      },
+      {
+        "tag": "property_candidate",
+        "value": "EVAssociationStatus",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_SystemStatusRes",
+        "message": "ACDP_SystemStatusRes",
+        "evidence_quote": "– EVSEEmergencyShutdown = False; – EVSEMalfunction = False; – EVInChargePosition = True; EVAssociationStatus = True.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVSEEmergencyShutdown",
+        "value": "False",
+        "evidence_quote": "– EVSEEmergencyShutdown = False;",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVSEMalfunction",
+        "value": "False",
+        "evidence_quote": "– EVSEMalfunction = False;",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVInChargePosition",
+        "value": "True",
+        "evidence_quote": "– EVInChargePosition = True;",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVAssociationStatus",
+        "value": "True",
+        "evidence_quote": "EVAssociationStatus = True.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

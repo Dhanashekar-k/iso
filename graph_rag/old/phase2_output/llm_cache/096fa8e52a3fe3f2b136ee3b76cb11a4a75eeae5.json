@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003463",
+  "parsed": {
+    "proxy_description": "SECC responds to ServiceSelectionReq with ServiceSelectionRes within a specified time.",
+    "concepts": [
+      {
+        "name": "ServiceSelectionReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ServiceSelectionRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ServiceSelectionReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Msg_Performance_Time",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      }
+    ],
+    "keywords": [
+      "ServiceSelectionReq",
+      "ServiceSelectionRes",
+      "V2G_SECC_Msg_Performance_Time",
+      "Table 215"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common message flow in the protocol."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelectionReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelectionRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Msg_Performance_Time",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "ServiceSelectionReq and ServiceSelectionRes",
+        "message": "ServiceSelectionReq",
+        "request": "ServiceSelectionReq",
+        "response": "ServiceSelectionRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "timer": "V2G_SECC_Msg_Performance_Time",
+        "requirement_ids": [
+          "V2G20-1983"
+        ],
+        "evidence_quote": "After receiving the ServiceSelectionReq, the SECC shall respond with ServiceSelectionRes within V2G_SECC_Msg_Performance_Time according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

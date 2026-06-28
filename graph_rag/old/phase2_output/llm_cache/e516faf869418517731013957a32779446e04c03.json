@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001793",
+  "parsed": {
+    "proxy_description": "MeteringConfirmationRes message sent by SECC in response to MeteringConfirmationReq.",
+    "concepts": [
+      {
+        "name": "MeteringConfirmationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeteringConfirmationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "MeteringConfirmationReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmationRes",
+      "MeteringConfirmationReq",
+      "SECC",
+      "EVCC",
+      "signed data",
+      "success"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Metering is a common functionality across multiple scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "0",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "MeteringConfirmationRes",
+        "response_code": "0",
+        "evidence_quote": "informing the EVCC whether the signed data was successfully received and accepted by the SECC",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

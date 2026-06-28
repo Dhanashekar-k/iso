@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000675",
+  "parsed": {
+    "proxy_description": "EVCC determining SECC certificate chain validity from V2G root CA",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "V2G root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "connects_to"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "V2G root CA certificate",
+      "certificate chain",
+      "public SECC"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security protocol"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Relevant to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Relevant to DC charging"
+      },
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Relevant to Wireless charging"
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Relevant to ACDP protocol"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC determines SECC certificate chain validity",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC determines SECC certificate chain validity",
+        "evidence_quote": "NOTE 40 The EVCC can determine that the received certificate chain is linked to a V2G root CA certificate. In that case, the received certificate is an SECC certificate and the EVCC is connected to a public SECC.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

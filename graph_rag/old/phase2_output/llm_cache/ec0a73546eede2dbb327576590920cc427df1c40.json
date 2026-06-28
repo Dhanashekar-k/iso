@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003240",
+  "parsed": {
+    "proxy_description": "EVCC stops V2G communication after timeout.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Msg_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G communication",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "V2G communication",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "stops"
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_Msg_Timeout",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "V2G_EVCC_Msg_Timeout",
+      "ResponseCode",
+      "V2G communication",
+      "timeout"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general V2G communication error handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Msg_Timeout",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timeout_rule",
+        "mode": "common",
+        "name": "V2G_EVCC_Msg_Timeout",
+        "timer": "V2G_EVCC_Msg_Timeout",
+        "action": "stop V2G communication",
+        "evidence_quote": "after V2G_EVCC_Msg_Timeout according to Table 215",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

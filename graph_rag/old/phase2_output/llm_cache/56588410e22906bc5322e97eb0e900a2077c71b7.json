@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001461__text-unit:001462",
+  "parsed": {
+    "proxy_description": "V2G session pausing causes EVCC to turn off transport layer connection, stopping communication and power transfer.",
+    "concepts": [
+      {
+        "name": "V2G session pausing",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "transport layer connection",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "transport layer connection",
+        "relation": "sent_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session pausing",
+      "EVCC",
+      "transport layer connection",
+      "pause",
+      "communication",
+      "power transfer"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G session management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "paused",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "paused",
+        "state": "paused",
+        "evidence_quote": "EVCC turns OFF its transport layer connection which induces a phase of no active communication and no power transfer",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

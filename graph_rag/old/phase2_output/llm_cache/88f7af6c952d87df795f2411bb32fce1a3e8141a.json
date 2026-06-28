@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_14",
+  "parsed": {
+    "proxy_description": "ACDP message PowerDelivery(Start) with responses DCCL, DISA, and ESDW.",
+    "concepts": [
+      {
+        "name": "PowerDelivery(Start)",
+        "type": "message",
+        "aliases": [
+          "PD(Start)"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDelivery(Start)",
+        "target": "DC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDelivery(Start)",
+        "target": "ACDP",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDelivery(Start)",
+        "target": "DCCL",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDelivery(Start)",
+        "target": "DISA",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDelivery(Start)",
+        "target": "ESDW",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDelivery(Start)",
+      "PD(Start)",
+      "DCCL",
+      "DISA",
+      "ESDW",
+      "DC",
+      "ACDP"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 1.0,
+        "reason": "Message is part of ACDP communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDelivery(Start)",
+        "confidence": 1.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "PowerDelivery(Start)",
+        "message": "PowerDelivery(Start)",
+        "sender": "DC",
+        "receiver": "ACDP",
+        "response": "DCCL",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Message/Action: PowerDelivery(Start)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_response",
+        "mode": "ACDP",
+        "name": "PowerDelivery(Start)",
+        "message": "PowerDelivery(Start)",
+        "response": "DISA",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Exception handling on app level failure: DISA",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_response",
+        "mode": "ACDP",
+        "name": "PowerDelivery(Start)",
+        "message": "PowerDelivery(Start)",
+        "response": "ESDW",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Exception handling on msg timeout: ESDW",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

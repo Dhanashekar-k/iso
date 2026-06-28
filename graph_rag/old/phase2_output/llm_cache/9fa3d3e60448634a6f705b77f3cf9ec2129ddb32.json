@@ -1,0 +1,179 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003047",
+  "parsed": {
+    "proxy_description": "EVCC processing rules for PowerDelivery messages in standby mode.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeProgress",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfo",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Receipt",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "PowerDeliveryRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "ResponseCode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "ChargeProgress",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "EVCC",
+        "target": "PowerDeliveryReq",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "ChargeLoopRes",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "PowerDeliveryReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "PowerDeliveryReq",
+      "PowerDeliveryRes",
+      "ChargeLoopRes",
+      "ResponseCode",
+      "ChargeProgress",
+      "Standby",
+      "Start",
+      "Stop",
+      "Renegotiate"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to both AC and DC charging."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Standby",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Start, Stop, Renegotiate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerDeliveryReq",
+        "request": "PowerDeliveryReq",
+        "evidence_quote": "PowerDeliveryReq message with ChargeProgress equal to 'Standby'",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerDeliveryRes",
+        "response": "PowerDeliveryRes",
+        "evidence_quote": "PowerDeliveryRes with ResponseCode equal to 'OK'",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "PowerDeliveryReq to PowerDeliveryRes",
+        "request": "PowerDeliveryReq",
+        "response": "PowerDeliveryRes",
+        "evidence_quote": "response to the previous PowerDeliveryReq message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "Standby to Start/Stop/Renegotiate",
+        "guard": "ResponseCode equal to 'OK'",
+        "evidence_quote": "after receiving a PowerDeliveryRes with ResponseCode equal to 'OK'",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

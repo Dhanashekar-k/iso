@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001202",
+  "parsed": {
+    "proxy_description": "EVCC uses 448 bits of DHPublicKey for session key when ECDHCurve is X448.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DHPublicKey",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHCurve",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2532",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2535",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ECDHCurve",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ECDHCurve",
+        "target": "X448",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "DHPublicKey",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "session key",
+        "target": "V2G20-2532",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "session key",
+        "target": "V2G20-2535",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "ECDHCurve",
+      "X448",
+      "DHPublicKey",
+      "session key",
+      "V2G20-2532",
+      "V2G20-2535"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Encryption key generation applies to all scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "ECDH key length",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "ECDHCurve X448 handling",
+        "evidence_quote": "[V2G20-2532] When the EVCC receives the parameter ECDHCurve set to 'X448', it shall use the 448 least significant bits of the DHPublicKey as the public key in calculation of the session key as defined by [V2G20-2535].",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

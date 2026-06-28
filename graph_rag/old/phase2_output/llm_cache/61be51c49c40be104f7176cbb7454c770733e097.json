@@ -1,0 +1,164 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001951",
+  "parsed": {
+    "proxy_description": "SECC responds with WPT_PairingRes upon failed pairing with ResponseCode FAILED or WARNING_WPT.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_WPT",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WPT_PairingRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingRes",
+        "target": "ResponseCode",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "FAILED",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "WARNING_WPT",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "WPT_PairingReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingRes",
+        "target": "WPT_PairingReq",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "WPT_PairingReq",
+      "WPT_PairingRes",
+      "ResponseCode",
+      "FAILED",
+      "WARNING_WPT"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General procedure for handling pairing failures"
+      },
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Specific to Wireless Power Transfer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_PairingReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "WPT_PairingRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_WPT",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "WPT_PairingReq and WPT_PairingRes",
+        "message": "WPT_PairingRes",
+        "request": "WPT_PairingReq",
+        "response": "WPT_PairingRes",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "evidence_quote": "respond with a WPT_PairingRes message with the parameter ResponseCode equal to FAILED or WARNING_WPT",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "ResponseCode values",
+        "field": "ResponseCode",
+        "value": "FAILED",
+        "evidence_quote": "ResponseCode equal to FAILED or WARNING_WPT",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "ResponseCode values",
+        "field": "ResponseCode",
+        "value": "WARNING_WPT",
+        "evidence_quote": "ResponseCode equal to FAILED or WARNING_WPT",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

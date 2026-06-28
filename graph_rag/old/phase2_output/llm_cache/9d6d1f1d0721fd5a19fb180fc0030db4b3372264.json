@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000410",
+  "parsed": {
+    "proxy_description": "Vulnerability in SDP transmission before TLS establishment and lack of authentication in WLAN connections.",
+    "concepts": [
+      {
+        "name": "SDP",
+        "type": "protocol_object",
+        "aliases": [
+          "Service Discovery Protocol"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WLAN",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sniffing",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "spoofing",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP",
+        "target": "TLS",
+        "relation": "precedes",
+        "confidence": 0.0
+      },
+      {
+        "source": "WLAN",
+        "target": "authentication",
+        "relation": "prohibits",
+        "confidence": 0.0
+      },
+      {
+        "source": "authentication",
+        "target": "sniffing",
+        "relation": "allows",
+        "confidence": 0.0
+      },
+      {
+        "source": "authentication",
+        "target": "spoofing",
+        "relation": "allows",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SDP",
+      "TLS",
+      "EV",
+      "EVSE",
+      "WLAN",
+      "ISO 15118",
+      "sniffing",
+      "spoofing",
+      "authentication"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security considerations for EV and EVSE communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "attacker_relevant_rule_candidate",
+        "value": "Vulnerability in SDP transmission before TLS establishment",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SDP Vulnerability",
+        "evidence_quote": "Although this document mandates TLS for most communications, SDP is sent before TLS is established. As such SDP is vulnerable to sniffing, spoofing, etc.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

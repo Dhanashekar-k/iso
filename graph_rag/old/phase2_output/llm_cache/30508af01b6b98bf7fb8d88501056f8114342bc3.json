@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002561",
+  "parsed": {
+    "proxy_description": "Example explaining how NumberOfPriceLevels is calculated based on multiple PriceLevelSchedules.",
+    "concepts": [
+      {
+        "name": "PriceLevelScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NumberOfPriceLevels",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceLevelSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleTuple",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EXAMPLE 3",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "NumberOfPriceLevels",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EXAMPLE 3",
+        "target": "PriceLevelScheduleType",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceLevelScheduleType",
+      "NumberOfPriceLevels",
+      "PriceLevelSchedule",
+      "ScheduleTuple",
+      "EXAMPLE 3"
+    ],
+    "classification": "example",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General example of price level scheduling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "NumberOfPriceLevels calculation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "EXAMPLE 3",
+        "message": "EXAMPLE 3 describes how NumberOfPriceLevels is set based on multiple PriceLevelSchedules.",
+        "request": "unknown",
+        "response": "unknown",
+        "state": "unknown",
+        "source_state": "unknown",
+        "target_state": "unknown",
+        "sender": "unknown",
+        "receiver": "unknown",
+        "guard": "unknown",
+        "action": "unknown",
+        "timer": "unknown",
+        "response_code": "unknown",
+        "field": "unknown",
+        "value": "unknown",
+        "row_id": "unknown",
+        "requirement_ids": [],
+        "evidence_quote": "EXAMPLE 3 If two PriceLevelSchedule are provided as part of the ScheduleTuple element, where the first PriceLevelSchedule S1 has three different price levels and the second PriceLevelSchedule S2 has another two differing price levels, the corresponding NumberOfPriceLevels element shall be set to 5.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

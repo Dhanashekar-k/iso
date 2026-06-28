@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002423__text-unit:002424",
+  "parsed": {
+    "proxy_description": "EVAbsolutePriceScheduleType section describes constraints on EVPriceRules governed by V2G20-2143.",
+    "concepts": [
+      {
+        "name": "V2G20-2143",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPriceRules",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MaximumSupportingPoints",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceAlgorithm",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2143",
+        "target": "EVPriceRules",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVAbsolutePriceScheduleType",
+      "EVPriceRules",
+      "MaximumSupportingPoints",
+      "PriceAlgorithm",
+      "V2G20-2143"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to general charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPriceRules count",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPriceRules",
+        "value": "MaximumSupportingPoints",
+        "evidence_quote": "The number of EVPriceRules shall not exceed value of MaximumSupportingPoints.",
+        "requirement_ids": [
+          "V2G20-2143"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

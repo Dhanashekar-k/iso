@@ -1,0 +1,143 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000735",
+  "parsed": {
+    "proxy_description": "Vehicle certificate revocation check via CRL",
+    "concepts": [
+      {
+        "name": "CRL issuer",
+        "type": "security",
+        "aliases": [
+          "CRL issuer"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA",
+        "type": "security",
+        "aliases": [
+          "sub-CA"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root CA",
+        "type": "security",
+        "aliases": [
+          "root CA"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 5280",
+        "type": "definition",
+        "aliases": [
+          "IETF RFC 5280"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 6818",
+        "type": "definition",
+        "aliases": [
+          "IETF RFC 6818"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8398",
+        "type": "definition",
+        "aliases": [
+          "IETF RFC 8398"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8399",
+        "type": "definition",
+        "aliases": [
+          "IETF RFC 8399"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CRL issuer",
+        "target": "sub-CA",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "CRL issuer",
+        "target": "root CA",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "CRL issuer",
+        "target": "IETF RFC 5280",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CRL issuer",
+        "target": "IETF RFC 6818",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CRL issuer",
+        "target": "IETF RFC 8398",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CRL issuer",
+        "target": "IETF RFC 8399",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CRL issuer",
+      "sub-CA",
+      "root CA",
+      "IETF RFC 5280",
+      "IETF RFC 6818",
+      "IETF RFC 8398",
+      "IETF RFC 8399"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The context is about certificate revocation, which is a common security measure across different charging scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "CRL issuer definition",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CRL issuer definition",
+        "evidence_quote": "NOTE 2 As defined in IETF RFC 5280 (as updated by IETF RFC 6818, IETF RFC 8398 and IETF RFC 8399), a CRL issuer can either be the sub-CA itself, or it can be an entity which is directly signed by the corresponding sub-CA/root CA using a key pair with a special extended key usage flag in the certificate.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

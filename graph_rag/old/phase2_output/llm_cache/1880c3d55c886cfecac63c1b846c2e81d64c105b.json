@@ -1,0 +1,142 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002714",
+  "parsed": {
+    "proxy_description": "Dynamic DC CLRes Control Mode Type semantics and fields from Table 175",
+    "concepts": [
+      {
+        "name": "Dynamic_DC_CLResControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MinimumSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TargetSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Dynamic_DC_CLResControlModeType",
+        "target": "DepartureTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_DC_CLResControlModeType",
+        "target": "MinimumSOC",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_DC_CLResControlModeType",
+        "target": "TargetSOC",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Dynamic_DC_CLResControlModeType",
+      "DepartureTime",
+      "MinimumSOC",
+      "TargetSOC",
+      "MobilityNeedsMode",
+      "Table 175"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Section about DC control mode type"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "DepartureTime",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MinimumSOC",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TargetSOC",
+        "confidence": 0.8
+      },
+      {
+        "tag": "state_candidate",
+        "value": "MobilityNeedsMode=2",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "DepartureTime",
+        "field": "DepartureTime",
+        "value": "unsignedInt",
+        "evidence_quote": "simpleType: xs:unsignedInt",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "MinimumSOC",
+        "field": "MinimumSOC",
+        "value": "percentValueType",
+        "evidence_quote": "simpleType: percentValueType",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "TargetSOC",
+        "field": "TargetSOC",
+        "value": "percentValueType",
+        "evidence_quote": "simpleType: percentValueType",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "state_candidate",
+        "mode": "DC",
+        "name": "MobilityNeedsMode=2",
+        "state": "MobilityNeedsMode=2",
+        "evidence_quote": "service parameter MobilityNeedsMode was set to 2",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "requirement",
+        "mode": "DC",
+        "name": "V2G20-1291",
+        "requirement_ids": [
+          "V2G20-1291"
+        ],
+        "evidence_quote": "[V2G20-1291] If the EVCC selected the service parameter MobilityNeedsMode set to 2 and the SECC received new values for departure time, target SOC or minimum SOC from a secondary actor, the SECC shall include those updated values in DepartureTime, TargetSOC or MinimumSOC, respectively. If TargetSOC or MinimumSOC are included, then the SECC shall also include AckMaxDelay.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

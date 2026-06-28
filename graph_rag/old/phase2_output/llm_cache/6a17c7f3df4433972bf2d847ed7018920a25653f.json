@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003419",
+  "parsed": {
+    "proxy_description": "SECC response to supportedAppProtocolReq with timeout setting.",
+    "concepts": [
+      {
+        "name": "supportedAppProtocolReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "supportedAppProtocolRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "supportedAppProtocolRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_Sequence_Timeout",
+        "relation": "starts_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "supportedAppProtocolRes",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "supportedAppProtocolReq",
+      "supportedAppProtocolRes",
+      "SECC",
+      "V2G_SECC_Sequence_Timeout",
+      "V2G20-1484",
+      "Table 215"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Part of common message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "supportedAppProtocolReq and supportedAppProtocolRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "supportedAppProtocolReq and supportedAppProtocolRes",
+        "message": "supportedAppProtocolReq",
+        "request": "supportedAppProtocolReq",
+        "response": "supportedAppProtocolRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "After receiving supportedAppProtocolReq",
+        "action": "Respond with supportedAppProtocolRes",
+        "timer": "V2G_SECC_Sequence_Timeout",
+        "response_code": "not specified",
+        "field": "not specified",
+        "value": "not specified",
+        "row_id": "not specified",
+        "requirement_ids": [
+          "V2G20-1484"
+        ],
+        "evidence_quote": "[V2G20-1484] After receiving a supportedAppProtocolReq, the SECC shall respond with a supportedAppProtocolRes within V2G_SECC_Msg_Performance_Time according to Table 215. The allowed next request shall be SessionSetupReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

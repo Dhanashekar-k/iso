@@ -1,0 +1,142 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:20",
+  "parsed": {
+    "proxy_description": "Figure 20 describes the structure of an encrypted 448-bit contract certificate private key for EVCC without TPM 2.0, showing the encryption process using AES-GCM-256.",
+    "concepts": [
+      {
+        "name": "encrypted448bitPrivateKeyType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "encryption",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Initialization Vector (IV)",
+        "type": "field",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication tag",
+        "type": "field",
+        "aliases": [
+          "tag"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "encrypted448bitPrivateKeyType",
+        "target": "AES-GCM-256",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produced_by"
+      },
+      {
+        "source": "encrypted448bitPrivateKeyType",
+        "target": "Initialization Vector (IV)",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "encrypted448bitPrivateKeyType",
+        "target": "ciphertext",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "encrypted448bitPrivateKeyType",
+        "target": "authentication tag",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "encrypted448bitPrivateKeyType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      },
+      {
+        "source": "ISO 15118-20",
+        "target": "encrypted448bitPrivateKeyType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "specifies"
+      }
+    ],
+    "keywords": [
+      "encrypted private key",
+      "AES-GCM-256",
+      "IV",
+      "ciphertext",
+      "authentication tag",
+      "ISO 15118-20"
+    ],
+    "classification": "encryption",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "encryption",
+        "value": "AES-GCM-256",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "encrypted private key structure",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "encryption_process",
+        "mode": "unknown",
+        "name": "AES-GCM-256 encryption",
+        "message": "encrypted private key",
+        "request": "private key",
+        "response": "IV, ciphertext, authentication tag",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "none",
+        "action": "encrypt private key",
+        "timer": "none",
+        "response_code": "none",
+        "field": "X448_EncryptedPrivateKey",
+        "value": "IV || ciphertext || tag",
+        "row_id": "none",
+        "requirement_ids": [
+          "V2G20-2502"
+        ],
+        "evidence_quote": "The IV, ciphertext, and authentication tag are combined to form the encrypted private key.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

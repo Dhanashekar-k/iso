@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003164",
+  "parsed": {
+    "proxy_description": "Requirement for AuthorizationRes message to include WARNING_CertificateRevoked code when certificate is revoked.",
+    "concepts": [
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateRevoked",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ContractCertificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ContractSignatureCertChain",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2214",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationRes",
+        "target": "WARNING_CertificateRevoked",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2214",
+        "target": "AuthorizationRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationRes",
+      "WARNING_CertificateRevoked",
+      "ContractCertificate",
+      "ContractSignatureCertChain",
+      "V2G20-2214"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applicable across multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateRevoked",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateRevoked",
+        "message": "AuthorizationRes",
+        "evidence_quote": "The message \"AuthorizationRes\" shall contain the ResponseCode \"WARNING_CertificateRevoked\" if the SECC (or SA) deduces (using OCSP responses or CRL) that one (or more) of the certificates in the ContractCertificate chain is received in AuthorizationReq message, in attribute ContractSignatureCertChain, is revoked.",
+        "requirement_ids": [
+          "V2G20-2214"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

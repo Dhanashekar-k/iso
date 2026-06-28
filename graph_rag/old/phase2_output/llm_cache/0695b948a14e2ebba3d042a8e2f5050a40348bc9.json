@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001366",
+  "parsed": {
+    "proxy_description": "Handshake sequence rule about failed protocol negotiation.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "communication session",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "communication session",
+        "relation": "prohibits",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "protocol negotiation",
+      "Failed_NoNegotiation",
+      "EVCC",
+      "communication session"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general protocol negotiation failure."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "If no successful protocol negotiation can be achieved the EVCC shall not initialize a communication session.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Failed protocol negotiation",
+        "evidence_quote": "If no successful protocol negotiation can be achieved the EVCC shall not initialize a communication session.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:27",
+  "parsed": {
+    "proxy_description": "Ephemeral-static Diffie-Hellman key agreement between EV and eMSP for secure communication key derivation.",
+    "concepts": [
+      {
+        "name": "Party V (EV)",
+        "type": "actor",
+        "aliases": [
+          "EV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Party U (eMSP)",
+        "type": "actor",
+        "aliases": [
+          "eMSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private keys",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "static key pair",
+        "type": "key",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ephemeral key pairs",
+        "type": "key",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "shared secret value Z",
+        "type": "key",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "secp521r1",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NIST.SP.800-56Ar3",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Party V (EV)",
+        "target": "OEM provisioning certificate",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM provisioning certificate",
+        "target": "Party U (eMSP)",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "shared secret value Z",
+        "target": "contract certificate private keys",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "shared secret value Z",
+        "target": "contract certificate private keys",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "decrypts"
+      },
+      {
+        "source": "ephemeral-static Diffie-Hellman key agreement",
+        "target": "NIST.SP.800-56Ar3",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Diffie-Hellman",
+      "key agreement",
+      "EV",
+      "eMSP",
+      "encryption",
+      "decryption",
+      "secp521r1",
+      "NIST.SP.800-56Ar3"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Key agreement process for secure communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "ephemeral-static Diffie-Hellman key agreement",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:60",
+  "parsed": {
+    "proxy_description": "Table 60 defines the DC_CableCheckReq message type, which extends V2GRequestType and includes a Header field of type MessageHeaderType.",
+    "concepts": [
+      {
+        "name": "DC_CableCheckReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GRequestType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MessageHeaderType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_CableCheckReq",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Header",
+        "target": "MessageHeaderType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheckReq",
+        "target": "V2G20-1279",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_CableCheckReq",
+      "Header",
+      "MessageHeaderType",
+      "V2GRequestType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General message type for cable check request"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheckReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "message": "DC_CableCheckReq",
+        "field": "Header",
+        "type": "MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

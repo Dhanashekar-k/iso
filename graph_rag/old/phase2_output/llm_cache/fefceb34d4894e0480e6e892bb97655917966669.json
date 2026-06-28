@@ -1,0 +1,143 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001952",
+  "parsed": {
+    "proxy_description": "SECC response to WPT_PairingReq with failure handling",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_WPT",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5065",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WPT_PairingRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingRes",
+        "target": "ResponseCode",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "FAILED",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "WARNING_WPT",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-5065",
+        "target": "WPT_PairingRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "WPT_PairingReq",
+      "WPT_PairingRes",
+      "ResponseCode",
+      "FAILED",
+      "WARNING_WPT",
+      "V2G20-5065"
+    ],
+    "classification": "response_code_rule",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Wireless power transfer context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_WPT",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "WPT",
+        "name": "WPT_PairingRes",
+        "message": "WPT_PairingRes",
+        "response": "WPT_PairingRes",
+        "response_code": "FAILED",
+        "value": "FAILED",
+        "evidence_quote": "In case of FAILED, the communication is terminated.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "WPT",
+        "name": "WPT_PairingRes",
+        "message": "WPT_PairingRes",
+        "response": "WPT_PairingRes",
+        "response_code": "WARNING_WPT",
+        "value": "WARNING_WPT",
+        "evidence_quote": "In case of WARNING_WPT, the system allows to repeat the positioning and pairing procedure.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

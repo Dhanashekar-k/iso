@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000053",
+  "parsed": {
+    "proxy_description": "eMobility account identifier (EMAID) definition and usage",
+    "concepts": [
+      {
+        "name": "eMobility account identifier (EMAID)",
+        "type": "identifier",
+        "aliases": [
+          "contract identification",
+          "contract ID"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [
+          "3.20"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "3.47"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "eMobility account identifier (EMAID)",
+        "target": "eMSP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "eMobility account identifier (EMAID)",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "SECTION: eMobility account identifier (EMAID)",
+        "target": "eMobility account identifier (EMAID)",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EMAID",
+      "contract identification",
+      "contract ID",
+      "eMSP",
+      "SECC",
+      "energy transfer",
+      "billing"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General identifier for eMobility services"
+      },
+      {
+        "tag": "billing",
+        "confidence": 0.0,
+        "reason": "Used for billing services"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "energy transfer state",
+        "confidence": 0.0
+      },
+      {
+        "tag": "property_candidate",
+        "value": "billing identifier",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "identifier",
+        "mode": "common",
+        "name": "eMobility account identifier (EMAID)",
+        "evidence_quote": "contract identification for the contract that is issued by the eMSP (3.20) and used by the SECC (3.47) or secondary actor to enable energy transfer and related services (including billing)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "EMAID usage",
+        "evidence_quote": "Note 1 to entry: The term contract ID is not used anymore in this document. It has been replaced by the term EMAID.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:192",
+  "parsed": {
+    "proxy_description": "Schema diagram showing AlternativeSECCListType containing up to eight AlternativeSECC elements with specific fields.",
+    "concepts": [
+      {
+        "name": "AlternativeSECCListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AlternativeSECC",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Smart Energy Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SSID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BSSID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IPAddress",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Port",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5102",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AlternativeSECCListType",
+        "target": "AlternativeSECC",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AlternativeSECC",
+        "target": "SSID",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "AlternativeSECC",
+        "target": "BSSID",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "AlternativeSECC",
+        "target": "IPAddress",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "AlternativeSECC",
+        "target": "Port",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-5102",
+        "target": "AlternativeSECCListType",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AlternativeSECCListType",
+      "AlternativeSECC",
+      "SECC",
+      "EVCC",
+      "SSID",
+      "BSSID",
+      "IPAddress",
+      "Port",
+      "ISO 15118-20",
+      "V2G20-5102"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Common in EV charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Common in EV charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Maximum cardinality of 8",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SSID, BSSID, IPAddress, Port",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AlternativeSECCListType",
+        "field": "AlternativeSECC",
+        "value": "Maximum 8 instances",
+        "evidence_quote": "a container that can hold up to eight instances of AlternativeSECC",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AlternativeSECC",
+        "field": "SSID",
+        "evidence_quote": "fields for SSID",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AlternativeSECC",
+        "field": "BSSID",
+        "evidence_quote": "fields for BSSID",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AlternativeSECC",
+        "field": "IPAddress",
+        "evidence_quote": "fields for IPAddress",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AlternativeSECC",
+        "field": "Port",
+        "evidence_quote": "fields for Port",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

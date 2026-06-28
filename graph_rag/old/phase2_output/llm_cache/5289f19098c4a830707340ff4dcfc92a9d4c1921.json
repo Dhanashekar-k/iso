@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000379",
+  "parsed": {
+    "proxy_description": "EVCC terminates TLS after stopping V2G session",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS connection",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G communication session",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "TLS connection",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "TLS",
+      "V2G",
+      "terminate",
+      "session"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication procedure"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVCC stops session then terminates TLS",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "EVCC stops session then terminates TLS",
+        "evidence_quote": "The EVCC shall terminate the TLS connection after stopping the V2G communication session.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

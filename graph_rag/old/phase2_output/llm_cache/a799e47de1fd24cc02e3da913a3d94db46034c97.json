@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000470",
+  "parsed": {
+    "proxy_description": "CSO's authentication server validates certificate per V2G20-1001 with vehicle profile from Annex B.",
+    "concepts": [
+      {
+        "name": "CSO’s authentication server",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate",
+        "type": "certificate",
+        "aliases": [
+          "vehicle certificate profile as defined in Annex B"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CSO’s authentication server",
+        "target": "certificate",
+        "relation": "validates",
+        "confidence": 0.0
+      },
+      {
+        "source": "CSO’s authentication server",
+        "target": "V2G20-1001",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CSO",
+      "authentication server",
+      "certificate",
+      "V2G20-1001",
+      "Annex B"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security setup for WLAN connection."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "validate certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Validation",
+        "evidence_quote": "The CSO’s authentication server shall validate the provided certificate per [V2G20-1001] (with the vehicle certificate profile as defined in Annex B).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

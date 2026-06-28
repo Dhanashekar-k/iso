@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001164",
+  "parsed": {
+    "proxy_description": "Contract certificate private key encryption mechanism using TPM 2.0 with references to key profiles and ISO standards.",
+    "concepts": [
+      {
+        "name": "contract certificate private key encryption mechanism",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM 2.0",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "asymmetric contract key",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "policyDigest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "contract certificate private key encryption mechanism",
+        "target": "TPM storage key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "contract certificate private key encryption mechanism",
+        "target": "session key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "contract certificate private key encryption mechanism",
+        "target": "Table 19",
+        "relation": "references_table",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key encryption mechanism",
+        "target": "ISO/IEC 11889-1:2015, Clause 16",
+        "relation": "references_clause",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "contract certificate",
+      "private key",
+      "encryption",
+      "TPM 2.0",
+      "asymmetric key",
+      "policyDigest",
+      "Table 19",
+      "ISO/IEC 11889-1:2015"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General encryption mechanism for EVCC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "contract certificate private key encryption",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "contract certificate private key encryption",
+        "evidence_quote": "NOTE 2 The values from Table 19 are necessary to calculate the \"Name\" (see ISO/IEC 11889-1:2015, Clause 16) of the asymmetric contract key in TPM 2.0 or when parameter selection is based on the \"new parent\" (in this context the new parent would be the storage key).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

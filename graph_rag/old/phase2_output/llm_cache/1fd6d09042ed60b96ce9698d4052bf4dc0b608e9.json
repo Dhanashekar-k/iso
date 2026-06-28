@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001067",
+  "parsed": {
+    "proxy_description": "Details contract certificate installation in EVCC without TPM 2.0, focusing on AAD calculation using PCID and SKI from CertificateInstallationReq and Res messages.",
+    "concepts": [
+      {
+        "name": "Additional Authenticated Data (AAD)",
+        "type": "security",
+        "aliases": [
+          "AAD"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PCID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SKI",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "PCID",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "SKI",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PCID",
+        "target": "CertificateInstallationReq",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SKI",
+        "target": "CertificateInstallationRes",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AAD",
+      "PCID",
+      "SKI",
+      "CertificateInstallationReq",
+      "CertificateInstallationRes",
+      "contract certificate",
+      "EVCC",
+      "TPM 2.0"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Focus on contract certificate installation in EVCC without TPM 2.0"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "AAD calculation using PCID and SKI",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "AAD calculation",
+        "message": "CertificateInstallationReq",
+        "request": "CertificateInstallationReq",
+        "response": "CertificateInstallationRes",
+        "evidence_quote": "Additional authenticated data (AAD) shall be calculated by concatenating the PCID received/used in the CertificateInstallationReq message with capital letters and digits without separators (18 bytes), followed by the SKI value of the contract certificate included in the CertificateInstallationRes encoded as a hexa-decimal string with capital letters and digits according to IETF RFC 5234 (16 bytes).",
+        "requirement_ids": [
+          "V2G20-2492"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

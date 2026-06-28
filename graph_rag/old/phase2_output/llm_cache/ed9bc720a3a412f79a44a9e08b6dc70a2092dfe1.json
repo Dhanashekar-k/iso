@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001227__text-unit:001228",
+  "parsed": {
+    "proxy_description": "Single SECC communication architecture description",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Access Point (AP)",
+        "type": "actor",
+        "aliases": [
+          "AP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVSE",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SECC is connected to multiple EVSEs"
+      },
+      {
+        "source": "EVSE",
+        "target": "EV",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVSEs are connected to EVs"
+      },
+      {
+        "source": "EVSE",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVSEs are connected to EVCCs"
+      },
+      {
+        "source": "SECC",
+        "target": "Access Point (AP)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SECC connects to a shared Access Point (AP)"
+      },
+      {
+        "source": "SECC",
+        "target": "ISO 15118-20",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0,
+        "explanation": "The setup operates under the ISO 15118-20 framework"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVSE",
+      "EV",
+      "EVCC",
+      "AP",
+      "ISO 15118-20",
+      "communication architecture"
+    ],
+    "classification": "architecture_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General EV charging communication setup"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "architecture_description",
+        "value": "single SECC",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "other",
+        "mode": "common",
+        "name": "Single SECC communication architecture",
+        "evidence_quote": "The diagram depicts a single SECC communication architecture within an EV charging system.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

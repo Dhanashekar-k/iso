@@ -1,0 +1,141 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001359",
+  "parsed": {
+    "proxy_description": "EVCC adding AppProtocol for ACDP service in handshake sequence.",
+    "concepts": [
+      {
+        "name": "AppProtocol",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "supportedAppProtocolReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "urn:iso:std:iso:15118:20:ACDP",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMajor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMinor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "supportedAppProtocolReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "AppProtocol",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocol",
+        "target": "urn:iso:std:iso:15118:20:ACDP",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocol",
+        "target": "VersionNumberMajor",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "AppProtocol",
+        "target": "VersionNumberMinor",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolReq",
+        "target": "V2G20-4107",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "ACDP",
+      "AppProtocol",
+      "supportedAppProtocolReq",
+      "1",
+      "0"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "The evidence specifically mentions the ACDP service."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "supportedAppProtocolReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "supportedAppProtocolReq",
+        "message": "supportedAppProtocolReq",
+        "sender": "EVCC",
+        "receiver": "unknown",
+        "guard": "EVCC supports ACDP service",
+        "action": "Add AppProtocol element",
+        "timer": "none",
+        "response_code": "none",
+        "field": "AppProtocol",
+        "value": "urn:iso:std:iso:15118:20:ACDP",
+        "row_id": "none",
+        "requirement_ids": [
+          "V2G20-4107"
+        ],
+        "evidence_quote": "[V2G20-4107] If an EVCC supports the service ACDP and intends to offer it for this V2G communication session, it shall add an AppProtocol element to the supportedAppProtocolReq with ProtocolNamespace set to \"urn:iso:std:iso:15118:20:ACDP\", VersionNumberMajor set to \"1\" and VersionNumberMinor set to \"0\".",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

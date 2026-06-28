@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001491",
+  "parsed": {
+    "proxy_description": "V2G session resumption rules and requirements.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2628",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2627",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2547",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1844",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G session",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionID",
+        "target": "V2G20-2627",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionID",
+        "target": "V2G20-2547",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session resumption",
+      "SessionID",
+      "SECC",
+      "EVCC",
+      "authorization"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G session management."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "session_rule",
+        "value": "New SessionID requires new authorizations.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "session_rule",
+        "mode": "common",
+        "name": "New SessionID requires new authorizations",
+        "evidence_quote": "If a new SessionID was assigned per [V2G20-2627] or [V2G20-2547], the SECC shall consider this as a new V2G session. The SECC shall not apply any previously stored authorizations to this new V2G session.",
+        "requirement_ids": [
+          "V2G20-2628",
+          "V2G20-2627",
+          "V2G20-2547"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

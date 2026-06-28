@@ -1,0 +1,138 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001071",
+  "parsed": {
+    "proxy_description": "Contract certificate installation in EVCC without TPM 2.0 with reference to Figure 16 and V2G20-2493 requirement.",
+    "concepts": [
+      {
+        "name": "Contract certificate installation",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM 2.0",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 16",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2493",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECP521_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "X448_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Contract certificate installation",
+        "target": "CertificateInstallationRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "SECP521_EncryptedPrivateKey",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "X448_EncryptedPrivateKey",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Contract certificate installation",
+      "EVCC",
+      "TPM 2.0",
+      "Figure 16",
+      "V2G20-2493",
+      "CertificateInstallationRes",
+      "SECP521_EncryptedPrivateKey",
+      "X448_EncryptedPrivateKey"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to contract certificate installation without TPM 2.0"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Private key encryption in CertificateInstallationRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "SECP521_EncryptedPrivateKey, X448_EncryptedPrivateKey",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2493"
+        ],
+        "evidence_quote": "The private key corresponding to the contract certificate shall be transmitted only in encrypted format within SECP521_EncryptedPrivateKey or X448_EncryptedPrivateKey element in the SignedInstallationData parameter of the CertificateInstallationRes message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

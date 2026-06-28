@@ -1,0 +1,180 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002208__text-unit:002209",
+  "parsed": {
+    "proxy_description": "Dynamic_EVPPTControlModeType definition and implementation requirements",
+    "concepts": [
+      {
+        "name": "Dynamic_EVPPTControlModeType",
+        "type": "protocol_object",
+        "aliases": [
+          "Dynamic EVPPT Control Mode Type"
+        ],
+        "is_definition": true,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SelectedScheduleTupleID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PowerToleranceAcceptance",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Table 105",
+        "type": "artifact",
+        "aliases": [
+          "Semantics and type definition for Dynamic_EVPPTControlModeType"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Figure 108",
+        "type": "artifact",
+        "aliases": [
+          "Schema diagram - Dynamic EVPPT Control Mode Type"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-1875",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "Dynamic_EVPPTControlModeType",
+        "target": "V2G20-1875",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "Dynamic_EVPPTControlModeType",
+        "target": "SECC",
+        "relation": "processed_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "Dynamic_EVPPTControlModeType",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "Dynamic_EVPPTControlModeType",
+        "target": "Table 105",
+        "relation": "references_table",
+        "confidence": 0.8
+      },
+      {
+        "source": "Dynamic_EVPPTControlModeType",
+        "target": "Figure 108",
+        "relation": "references_figure",
+        "confidence": 0.8
+      },
+      {
+        "source": "Dynamic_EVPPTControlModeType",
+        "target": "EVPowerProfile",
+        "relation": "part_of_sequence",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "Dynamic_EVPPTControlModeType",
+      "SECC",
+      "EVCC",
+      "EVPowerProfile",
+      "SelectedScheduleTupleID",
+      "PowerToleranceAcceptance",
+      "Table 105",
+      "Figure 108",
+      "V2G20-1875"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General control mode type applicable across multiple scenarios"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Part of a broader control mode framework"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Dynamic Control Mode",
+        "confidence": 0.8
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Control Mode Transition",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "Dynamic_EVPPTControlModeType",
+        "message": "Dynamic_EVPPTControlModeType",
+        "request": "Dynamic_EVPPTControlModeType",
+        "response": "Dynamic_EVPPTControlModeType",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "Control mode is Dynamic",
+        "action": "Implement Dynamic EVPPTControlModeType",
+        "timer": "None",
+        "response_code": "None",
+        "field": "SelectedScheduleTupleID, PowerToleranceAcceptance",
+        "value": "As defined in Table 105 and Figure 108",
+        "row_id": "None",
+        "requirement_ids": [
+          "V2G20-1875"
+        ],
+        "evidence_quote": "[V2G20-1875] The SECC and the EVCC shall implement this type as defined in Table 105 and Figure 108.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

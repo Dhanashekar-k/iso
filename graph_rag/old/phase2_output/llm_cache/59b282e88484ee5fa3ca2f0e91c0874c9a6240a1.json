@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:11:row_19",
+  "parsed": {
+    "proxy_description": "V2GTP message structure with Header and Payload fields",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Payload",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDPResponseWirelessPayloadID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Header",
+        "target": "Payload",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Payload",
+        "target": "SDPResponseWirelessPayloadID",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "Header",
+      "Payload",
+      "SDPResponseWirelessPayloadID",
+      "wireless",
+      "communication"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "References wireless communication, which is part of the AC scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Payload",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Header",
+        "value": "0x9003",
+        "field": "Payload",
+        "row_id": "row_19",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Header: 0x9003 | Payload: SDPResponseWirelessPayloadID",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

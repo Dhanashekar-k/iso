@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002137",
+  "parsed": {
+    "proxy_description": "Rule for AC services with SinglePhase connector regarding element usage.",
+    "concepts": [
+      {
+        "name": "V2G20-1815",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SinglePhase",
+        "type": "connector",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower",
+        "type": "base_element",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "L2",
+        "type": "suffix",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "L3",
+        "type": "suffix",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC services",
+        "type": "services",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1815",
+        "target": "SinglePhase",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "V2G20-1815",
+        "target": "L2",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1815",
+        "target": "L3",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC services",
+      "SinglePhase",
+      "EVMaximumChargePower",
+      "L2",
+      "L3"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 1.0,
+        "reason": "Directly related to AC services with SinglePhase connector."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "V2G20-1815",
+        "field": "EVMaximumChargePower",
+        "value": "L2 and L3 elements shall not be used",
+        "evidence_quote": "Elements with the suffix 'L2' and 'L3' shall not be used.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

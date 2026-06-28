@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:231:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "Table defining the EVInChargePosition field in the ACDP_VehiclePositioningRes schema.",
+    "concepts": [
+      {
+        "name": "EVInChargePosition",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVNotInChargePosition",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVInChargePosition",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVInChargePosition",
+        "target": "EVNotInChargePosition",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVInChargePosition",
+        "target": "EVInChargePosition",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVInChargePosition",
+        "target": "V2G20-4006",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVInChargePosition",
+      "simpleType:xs:boolean",
+      "EVNotInChargePosition",
+      "EVInChargePosition"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The evidence does not specify a particular scenario tag."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVInChargePosition",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVInChargePosition",
+        "type": "simpleType:xs:boolean",
+        "value": "0 or 1",
+        "requirement_ids": [
+          "V2G20-4006"
+        ],
+        "evidence_quote": "Option in case of positioning supported: Indicates whether the EV is positioned within allowed tolerances to ACDP. States: • EVNotInChargePosition = 0 • EVInChargePosition = 1",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

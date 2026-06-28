@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003265",
+  "parsed": {
+    "proxy_description": "ACDP error handling requirement for EVCC to send disconnect request on non-OK PreChargeRes response",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_DisconnectReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PreChargeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ACDP",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 204",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ACDP_DisconnectReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_DisconnectReq",
+        "target": "PreChargeRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "PreChargeRes",
+        "target": "ResponseCode",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-4041",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "DisconnectReq",
+      "PreChargeRes",
+      "ResponseCode",
+      "DC_ACDP",
+      "Table 204"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP error handling section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_DisconnectReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "ACDP_DisconnectReq",
+        "request": "PreChargeRes",
+        "response": "ACDP_DisconnectReq",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "evidence_quote": "EVCC shall send ACDP_DisconnectReq when ResponseCode ≠ OK of PreChargeRes",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-4041"
+        ]
+      }
+    ]
+  }
+}

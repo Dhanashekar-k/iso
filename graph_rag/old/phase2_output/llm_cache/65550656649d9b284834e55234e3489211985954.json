@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001526",
+  "parsed": {
+    "proxy_description": "V2G session example with SECC and vehicle certificate binding note",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Service Electric Charge Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SHA512",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G20-2630",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "vehicle certificate",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session",
+      "SECC",
+      "vehicle certificate",
+      "SHA512",
+      "TLS",
+      "certificate binding"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "V2G session to vehicle/SECC certificate binding example"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC methodology for capturing vehicle certificate not in scope",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "authorization_rule",
+        "mode": "common",
+        "name": "SECC certificate capture methodology",
+        "evidence_quote": "NOTE 1 It is not in the scope of this document to define a methodology for the SECC to capture the vehicle certificate from the TLS handshake for the purposes of calculating the hash per this requirement.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

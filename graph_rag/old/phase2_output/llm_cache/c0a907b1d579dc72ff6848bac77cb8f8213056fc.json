@@ -1,0 +1,129 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002717",
+  "parsed": {
+    "proxy_description": "EVCC handling DC_ChargeLoopRes with unacceptable parameters in MobilityNeedsMode 2",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TargetSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MinimumSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AckMaxDelay",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MobilityNeedsMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "DC_ChargeLoopRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "DC_ChargeLoopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReq",
+        "target": "DC_ChargeLoopRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "DC_ChargeLoopRes",
+      "DC_ChargeLoopReq",
+      "DepartureTime",
+      "TargetSOC",
+      "MinimumSOC",
+      "AckMaxDelay",
+      "MobilityNeedsMode"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC charging scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoopReq and DC_ChargeLoopRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "DC",
+        "name": "EVCC handling unacceptable parameters",
+        "request": "DC_ChargeLoopRes",
+        "response": "DC_ChargeLoopReq",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "EVCC cannot accept DepartureTime, TargetSOC, or MinimumSOC",
+        "action": "Send DC_ChargeLoopReq with different values",
+        "timer": "AckMaxDelay",
+        "confidence": 0.0,
+        "evidence_quote": "EVCC shall send different values in a DC_ChargeLoopReq within the number of seconds stated in AckMaxDelay of the DC_ChargeLoopRes",
+        "requirement_ids": [
+          "V2G20-1294"
+        ]
+      }
+    ]
+  }
+}

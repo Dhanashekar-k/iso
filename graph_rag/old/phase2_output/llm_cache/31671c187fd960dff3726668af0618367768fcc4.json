@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001155",
+  "parsed": {
+    "proxy_description": "OEM provisioning certificate policies for EVCC with TPM 2.0",
+    "concepts": [
+      {
+        "name": "policy",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning key",
+        "type": "key",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "nameAlg",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authPolicy",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "policy",
+        "target": "TPM",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "policy",
+        "target": "OEM provisioning key",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "authPolicy",
+        "target": "OEM provisioning key",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "policy",
+        "target": "nameAlg",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "policy",
+      "TPM",
+      "EVCC",
+      "OEM",
+      "provisioning",
+      "key",
+      "authorization",
+      "authPolicy",
+      "nameAlg"
+    ],
+    "classification": [
+      "definition",
+      "security_note"
+    ],
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "EVCC and TPM are central to V2G communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Policies are part of the TPM's enhanced authorization capability",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "OEM provisioning key policy",
+        "message": "NOTE 5",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-2515"
+        ],
+        "evidence_quote": "Policies are part of the TPM's enhanced authorization capability. A policy is a set of assertions that can be validated before authorizing key usage and can be used to, e.g. ensure that the EVCC booted into a trusted software state before authorizing the usage of the OEM provisioning key.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

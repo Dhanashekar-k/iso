@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001869",
+  "parsed": {
+    "proxy_description": "DC charging control message handling for current and voltage parameters.",
+    "concepts": [
+      {
+        "name": "DC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "DC_ChargeLoopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSE",
+        "target": "DC_ChargeLoopRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReq",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "EV",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReq",
+        "target": "target voltage",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReq",
+        "target": "current",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReq",
+        "target": "voltage difference",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC charging",
+      "current",
+      "voltage",
+      "EV",
+      "EVSE",
+      "DC_ChargeLoopReq",
+      "DC_ChargeLoopRes"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Evidence discusses DC charging control messages."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoopReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoopRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_ChargeLoopReq",
+        "message": "DC_ChargeLoopReq",
+        "sender": "EV",
+        "receiver": "EVSE",
+        "evidence_quote": "For DC charging control cyclic exchange of the requested current from EV side is necessary.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_ChargeLoopRes",
+        "message": "DC_ChargeLoopRes",
+        "sender": "EVSE",
+        "receiver": "EV",
+        "evidence_quote": "For DC charging control cyclic exchange of the requested current from EV side is necessary.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

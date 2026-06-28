@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002900",
+  "parsed": {
+    "proxy_description": "DC BPT section discussing BPT Channel parameter and power transfer modes",
+    "concepts": [
+      {
+        "name": "DC energy transfer mode",
+        "type": "mode_membership",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT Channel",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "scheduled control mode",
+        "type": "mode_membership",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "negotiated power profile",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "switch control operation",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "performs"
+      },
+      {
+        "source": "EVCC",
+        "target": "BPT Channel",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "BPT Channel",
+        "target": "DC energy transfer mode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "DC energy transfer",
+      "BPT Channel",
+      "SECC",
+      "EVCC",
+      "scheduled control",
+      "negotiated power profile"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "Discusses DC energy transfer mode and BPT Channel parameter"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "0 kW steps",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "DC",
+        "name": "0 kW application",
+        "evidence_quote": "the SECC shall apply a power of 0 kW until contactors position are ready for the new phase",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

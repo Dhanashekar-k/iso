@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003404",
+  "parsed": {
+    "proxy_description": "ACDP error handling requirement for SECC and EVCC communication during exceptions",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "message pair",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-4058",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "message pair",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "message pair",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-4058",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-4058",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "message pair",
+      "exception handling",
+      "communication"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP error handling context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "message pair",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "message pair",
+        "request": "message",
+        "response": "message",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "In case of any exception handling the SECC shall continue the communication to the EVCC until the last message pair of the exception handling procedure has been executed.",
+        "requirement_ids": [
+          "V2G20-4058"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

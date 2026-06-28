@@ -1,0 +1,146 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000647",
+  "parsed": {
+    "proxy_description": "Specifies the structure and content of DistinguishedName in CertificateRequest message for V2G root and OEM root CA certificates.",
+    "concepts": [
+      {
+        "name": "DistinguishedName (DN)",
+        "type": "definition",
+        "aliases": [
+          "DN"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authorities",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate_authorities",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "authorities",
+        "target": "DistinguishedName (DN)",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateRequest",
+        "target": "certificate_authorities",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "certificate_authorities",
+        "target": "authorities",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "DistinguishedName (DN)",
+        "target": "Country",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DistinguishedName (DN)",
+        "target": "Organization",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DistinguishedName (DN)",
+        "target": "Organization Unit",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DistinguishedName (DN)",
+        "target": "Common Name",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DistinguishedName (DN)",
+        "target": "CertificateSerialNumber",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DistinguishedName",
+      "DN",
+      "CertificateRequest",
+      "V2G root CA",
+      "OEM root CA",
+      "authorities",
+      "certificate_authorities",
+      "RDN",
+      "X501",
+      "X509"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Relevant to AC charging scenarios"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Relevant to DC charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "DistinguishedName (DN) includes Country, Organization, Organization Unit, Common Name, CertificateSerialNumber",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "DistinguishedName (DN)",
+        "evidence_quote": "The \"DistinguishedName\" (DN) of the V2G root CA certificate(s) and/or OEM root CA certificate(s)...",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

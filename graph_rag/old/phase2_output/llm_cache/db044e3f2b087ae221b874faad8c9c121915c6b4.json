@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003207",
+  "parsed": {
+    "proxy_description": "WPT response handling for fine positioning requests",
+    "concepts": [
+      {
+        "name": "WPT_FinePositioningReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_WPT",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WPT_FinePositioningRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningRes",
+        "target": "ResponseCode",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "FAILED",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "WARNING_WPT",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "response code",
+      "SECC",
+      "fine positioning",
+      "FAILED",
+      "WARNING_WPT"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "The evidence specifically discusses WPT fine positioning requirements"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_FinePositioningReq and WPT_FinePositioningRes messages",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "WPT",
+        "name": "WPT_FinePositioningReq",
+        "message": "WPT_FinePositioningReq",
+        "request": "WPT_FinePositioningReq",
+        "response": "WPT_FinePositioningRes",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "guard": "EVResultCode set to EVResultFailed",
+        "action": "Respond with WPT_FinePositioningRes",
+        "timer": null,
+        "response_code": "FAILED or WARNING_WPT",
+        "field": "ResponseCode",
+        "value": "FAILED or WARNING_WPT",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-5056"
+        ],
+        "evidence_quote": "If the SECC has received the WPT_FinePositioningReq message with the parameter EVResultCode set to a \"EVResultFailed\" it shall respond with a WPT_FinePositioningRes message with the parameter ResponseCode equal to FAILED or WARNING_WPT",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

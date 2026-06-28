@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:160:row_3",
+  "parsed": {
+    "proxy_description": "EVSEMinimumChargePower field definition in AC_CPDResEnergyTransferModeType",
+    "concepts": [
+      {
+        "name": "EVSEMinimumChargePower",
+        "type": "field",
+        "aliases": [
+          "complexType:RationalNumberType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_CPDResEnergyTransferModeType",
+        "target": "EVSEMinimumChargePower",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEMinimumChargePower",
+      "complexType",
+      "RationalNumberType",
+      "target power"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Section title indicates AC-specific content"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEMinimumChargePower",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSEMinimumChargePower",
+        "evidence_quote": "Any target power between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

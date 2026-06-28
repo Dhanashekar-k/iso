@@ -1,0 +1,162 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:108",
+  "parsed": {
+    "proxy_description": "Table 108 defines the semantics and type definitions for scheduled_SEReqControlModeType, including elements like DepartureTime and various energy requests.",
+    "concepts": [
+      {
+        "name": "scheduled_SEReqControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTargetEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVEnergyOffer",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "scheduled_SEReqControlModeType",
+        "target": "DepartureTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "scheduled_SEReqControlModeType",
+        "target": "EVTargetEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "scheduled_SEReqControlModeType",
+        "target": "EVMaximumEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "scheduled_SEReqControlModeType",
+        "target": "EVMinimumEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "scheduled_SEReqControlModeType",
+        "target": "EVEnergyOffer",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "scheduled_SEReqControlModeType",
+      "DepartureTime",
+      "EVTargetEnergyRequest",
+      "EVMaximumEnergyRequest",
+      "EVMinimumEnergyRequest",
+      "EVEnergyOffer"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol component"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "DepartureTime",
+        "field": "DepartureTime",
+        "value": "simpleType:xs:unsignedInt",
+        "evidence_quote": "Optional:This element is used to indicate when the EV intends to finish the energy transfer process.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2104"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVTargetEnergyRequest",
+        "field": "EVTargetEnergyRequest",
+        "value": "complexType:RationalNumberType",
+        "evidence_quote": "Optional:The energy request of the EV it needs to fulfil the target SOC as specified by the owner.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2104"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMaximumEnergyRequest",
+        "field": "EVMaximumEnergyRequest",
+        "value": "complexType:RationalNumberType",
+        "evidence_quote": "Optional:Maximum acceptable energy level of the EV.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2104"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumEnergyRequest",
+        "field": "EVMinimumEnergyRequest",
+        "value": "complexType:RationalNumberType",
+        "evidence_quote": "Optional:The energy request of the EV it needs to fulfil the minimum SOC as specified by the owner.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2104"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVEnergyOffer",
+        "field": "EVEnergyOffer",
+        "value": "complexType:EVEnergyOfferType",
+        "evidence_quote": "Optional:Includes several tuples of schedules from the EV.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2104"
+        ]
+      }
+    ]
+  }
+}

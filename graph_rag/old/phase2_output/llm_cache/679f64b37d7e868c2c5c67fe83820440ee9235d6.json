@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:201:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining PackageIndex field in WPT_LF_DataPackageType",
+    "concepts": [
+      {
+        "name": "PackageIndex",
+        "type": "field",
+        "aliases": [
+          "simpleType:xs:unsignedByte"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_LF_DataPackageType",
+        "target": "PackageIndex",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "PackageIndex",
+      "unsignedByte",
+      "signal package"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "WPT component"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "simpleType:xs:unsignedByte",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PackageIndex",
+        "type": "unsignedByte",
+        "evidence_quote": "Index number of the signal package (consecutive numbered for each positioning process)",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

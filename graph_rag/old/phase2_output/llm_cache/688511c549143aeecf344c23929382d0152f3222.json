@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:117",
+  "parsed": {
+    "proxy_description": "Schema diagram showing PowerScheduleEntryType structure with Duration, Power, Power_L2, and Power_L3 elements.",
+    "concepts": [
+      {
+        "name": "PowerScheduleEntryType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "Duration",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "Power",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "Power_L2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "Power_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerScheduleEntryType",
+        "target": "Duration",
+        "relation": "contains_field",
+        "confidence": 0.9
+      },
+      {
+        "source": "PowerScheduleEntryType",
+        "target": "Power",
+        "relation": "contains_field",
+        "confidence": 0.9
+      },
+      {
+        "source": "PowerScheduleEntryType",
+        "target": "Power_L2",
+        "relation": "contains_field",
+        "confidence": 0.9
+      },
+      {
+        "source": "PowerScheduleEntryType",
+        "target": "Power_L3",
+        "relation": "contains_field",
+        "confidence": 0.9
+      },
+      {
+        "source": "PowerScheduleEntryType",
+        "target": "V2G20-1035",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "PowerScheduleEntryType",
+      "Duration",
+      "Power",
+      "Power_L2",
+      "Power_L3",
+      "schema",
+      "ISO 15118-20"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.7,
+        "reason": "General power scheduling for charging sessions"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Power values in DischargingSchedule must be negative or zero",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "PowerScheduleEntryType",
+        "evidence_quote": "PowerScheduleEntryType contains a mandatory 'Duration' element and a 'Power' element. Additionally, it includes optional phase-specific power values labeled as 'Power_L2' and 'Power_L3'.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

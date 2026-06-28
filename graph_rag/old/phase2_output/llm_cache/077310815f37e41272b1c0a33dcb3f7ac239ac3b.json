@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002236",
+  "parsed": {
+    "proxy_description": "EVCC sends updated ChargeLoopReq with new TargetSOC, MinimumSOC, or DepartureTime after receiving ScheduleExchangeRes.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TargetSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MinimumSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1649",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ChargeLoopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "ScheduleExchangeRes",
+      "ChargeLoopReq",
+      "TargetSOC",
+      "MinimumSOC",
+      "DepartureTime",
+      "V2G20-1649"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The evidence does not specify a particular charging mode."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EVCC sends updated ChargeLoopReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "EVCC sends updated ChargeLoopReq",
+        "message": "ChargeLoopReq",
+        "request": "ScheduleExchangeRes",
+        "response": "ChargeLoopReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "EVCC receives ScheduleExchangeRes with TargetSOC, MinimumSOC, or DepartureTime",
+        "action": "Send updated values in ChargeLoopReq",
+        "requirement_ids": [
+          "V2G20-1649"
+        ],
+        "evidence_quote": "EVCC shall send updated DepartureTime, TargetSOC or MinimumSOC in the subsequent ChargeLoopReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

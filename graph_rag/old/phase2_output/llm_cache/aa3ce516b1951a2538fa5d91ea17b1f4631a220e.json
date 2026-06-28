@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003189",
+  "parsed": {
+    "proxy_description": "AC_ChargeParameterDiscoveryRes message contains FAILED_WrongChargeParameter ResponseCode when EV_EnergyTransferParameter is invalid.",
+    "concepts": [
+      {
+        "name": "AC_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_WrongChargeParameter",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV_EnergyTransferParameter",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_ChargeParameterDiscoveryRes",
+        "target": "FAILED_WrongChargeParameter",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "FAILED_WrongChargeParameter",
+        "target": "V2G20-1619",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeParameterDiscoveryRes",
+        "target": "EV",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeParameterDiscoveryRes",
+        "target": "Charging Station",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeParameterDiscoveryRes",
+      "FAILED_WrongChargeParameter",
+      "EV_EnergyTransferParameter",
+      "AC_ChargeParameterDiscoveryReq"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Part of AC requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeParameterDiscoveryRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_WrongChargeParameter",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "AC_ChargeParameterDiscoveryRes",
+        "message": "AC_ChargeParameterDiscoveryRes",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "response": "AC_ChargeParameterDiscoveryRes",
+        "sender": "EV",
+        "receiver": "Charging Station",
+        "guard": "content of attribute EV_EnergyTransferParameter is not valid",
+        "action": "contain ResponseCode FAILED_WrongChargeParameter",
+        "requirement_ids": [
+          "V2G20-1619"
+        ],
+        "evidence_quote": "The message AC_ChargeParameterDiscoveryRes shall contain the ResponseCode FAILED_WrongChargeParameter if the content of attribute EV_EnergyTransferParameter in the AC_ChargeParameterDiscoveryReq message is not valid",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

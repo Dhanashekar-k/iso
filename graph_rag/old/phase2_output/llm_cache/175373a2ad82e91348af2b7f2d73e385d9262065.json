@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003338",
+  "parsed": {
+    "proxy_description": "EVCC sends DC_PreChargeReq with EVProcessing set to Ongoing after receiving DC_PreChargeRes with OK ResponseCode during DC charging.",
+    "concepts": [
+      {
+        "name": "DC_PreChargeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_PreChargeReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Ongoing",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "DC_PreChargeReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreChargeRes",
+        "target": "DC_PreChargeReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_PreChargeRes",
+      "ResponseCode",
+      "OK",
+      "EVCC",
+      "DC_PreChargeReq",
+      "EVProcessing",
+      "Ongoing",
+      "V2G_EVCC_Sequence_Performance_Timeout",
+      "Table 217"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_PreChargeReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "DC_PreChargeRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "DC",
+        "name": "DC_PreChargeReq",
+        "message": "DC_PreChargeReq",
+        "request": "DC_PreChargeReq",
+        "response": "DC_PreChargeRes",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "precharge process is not finished",
+        "action": "send DC_PreChargeReq with EVProcessing set to Ongoing",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "response_code": "OK",
+        "field": "EVProcessing",
+        "value": "Ongoing",
+        "row_id": "003338",
+        "requirement_ids": [
+          "V2G20-1433"
+        ],
+        "evidence_quote": "After receiving the DC_PreChargeRes with \"ResponseCode = OK\", the EVCC shall send a DC_PreChargeReq with EVProcessing set to \"Ongoing\" within V2G_EVCC_Sequence_Performance_Timeout according to Table 217 while the precharge process is not finished.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

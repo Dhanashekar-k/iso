@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002428",
+  "parsed": {
+    "proxy_description": "EVPriceRuleStack activation condition based on V2G20-2144",
+    "concepts": [
+      {
+        "name": "EVPriceRuleStack",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVAbsolutePriceSchedule",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPriceRuleStack",
+        "target": "EVPriceRuleStack",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPriceRuleStack",
+      "EVAbsolutePriceSchedule",
+      "activation",
+      "expire"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General state transition rule"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVPriceRuleStack becomes active when previous expires or is first",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "EVPriceRuleStack activation",
+        "state": "active",
+        "source_state": "inactive",
+        "target_state": "active",
+        "guard": "previous EVPriceRuleStack has expired or is first in EVAbsolutePriceSchedule",
+        "evidence_quote": "[V2G20-2144] An EVPriceRuleStack shall become active when the previous EVPriceRuleStack has expired, or when it is the first EVPriceRuleStack in the EVAbsolutePriceSchedule.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

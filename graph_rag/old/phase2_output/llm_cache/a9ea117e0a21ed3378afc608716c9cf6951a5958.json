@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000970",
+  "parsed": {
+    "proxy_description": "EXI settings for WPT application layer messages using specific XML schema namespace",
+    "concepts": [
+      {
+        "name": "urn:iso:std:iso:15118:-20:WPT",
+        "type": "identifier",
+        "aliases": [
+          "urn:iso:std:iso:15118:-20:WPT"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5125",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Part20WPTMainstreamPayloadID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EXI streams",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "XML schema",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EXI coder",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-5125",
+        "target": "urn:iso:std:iso:15118:-20:WPT",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "XML schema",
+        "target": "EXI streams",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EXI settings",
+      "application layer messages",
+      "XML schema",
+      "namespace",
+      "WPT",
+      "V2G20-5125",
+      "Part20WPTMainstreamPayloadID",
+      "EXI streams",
+      "EXI coder"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Evidence specifically mentions WPT namespace and Part20WPTMainstreamPayloadID"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "identifier_candidate",
+        "value": "urn:iso:std:iso:15118:-20:WPT",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "identifier",
+        "mode": "WPT",
+        "name": "urn:iso:std:iso:15118:-20:WPT",
+        "requirement_ids": [
+          "V2G20-5125"
+        ],
+        "evidence_quote": "The XML schema with the namespace \"urn:iso:std:iso:15118:-20:WPT\" shall be used for encoding and decoding EXI streams sent or received with Part20WPTMainstreamPayloadID and defined in 8.3.4.6.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

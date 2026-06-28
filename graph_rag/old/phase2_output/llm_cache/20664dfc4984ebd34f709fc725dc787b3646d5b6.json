@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000873",
+  "parsed": {
+    "proxy_description": "TLS session resumption failure due to invalid PSK identity",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "pre_shared_key",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2042",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "TLS session",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "fails_to_set_up"
+      },
+      {
+        "source": "V2G20-2042",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS session resumption",
+      "pre_shared_key",
+      "ClientHello",
+      "SECC",
+      "EVCC",
+      "PSK identity",
+      "V2G20-2042"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS session resumption is a common security feature"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "TLS session fails if PSK identity is invalid",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session resumption failure",
+        "evidence_quote": "[V2G20-2042] During the authentication of the EVCC using the credentials provided in \"pre_shared_key\" extension of the \"ClientHello\" message, the SECC shall simply fail to set up a TLS session if it is unable to successfully validate the PSK identity provided by the EVCC in the \"pre_shared_key\" extension of the \"ClientHello\" message.",
+        "requirement_ids": [
+          "V2G20-2042"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

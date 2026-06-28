@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000570",
+  "parsed": {
+    "proxy_description": "EVCC sends nonce with 231 bits entropy in ClientHello",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [
+          "ClientHello message"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "nonce",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2609",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8446",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "Annex C.1",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "entropy",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "bits",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "7.3.7",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ClientHello",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ClientHello",
+        "target": "nonce",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2609",
+        "target": "nonce",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "ClientHello",
+      "nonce",
+      "entropy",
+      "bits",
+      "V2G20-2609",
+      "IETF RFC 8446",
+      "Annex C.1",
+      "7.3.7"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General security requirement for nonce entropy"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "nonce",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "nonce",
+        "message": "ClientHello",
+        "field": "nonce",
+        "value": "minimum of 231 bits of entropy",
+        "requirement_ids": [
+          "V2G20-2609"
+        ],
+        "evidence_quote": "The 'nonce' sent by the EVCC in the 'ClientHello' message shall have a minimum of 231 bits of entropy",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

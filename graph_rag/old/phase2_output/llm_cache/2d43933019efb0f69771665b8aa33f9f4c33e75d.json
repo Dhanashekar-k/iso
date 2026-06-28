@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003217",
+  "parsed": {
+    "proxy_description": "SECC triggers renegotiation when V2G20-1413 is no longer satisfied.",
+    "concepts": [
+      {
+        "name": "V2G20-1009",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1413",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "schedule renegotiation procedure",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1009",
+        "target": "V2G20-1413",
+        "relation": "triggered_by",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "schedule renegotiation",
+      "V2G20-1009",
+      "V2G20-1413"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General requirement for SECC behavior"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard_candidate",
+        "value": "V2G20-1413 can no longer be satisfied",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "V2G20-1009",
+        "guard": "V2G20-1413 can no longer be satisfied",
+        "action": "trigger a proper schedule renegotiation procedure",
+        "evidence_quote": "[V2G20-1009] As soon as the SECC becomes aware of the fact that [V2G20-1413] can no longer be satisfied it shall trigger a proper schedule renegotiation procedure.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

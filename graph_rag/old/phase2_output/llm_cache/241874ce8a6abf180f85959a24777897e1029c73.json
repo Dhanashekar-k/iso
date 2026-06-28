@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002277",
+  "parsed": {
+    "proxy_description": "Definition of ScheduleTupleType with pricing consistency requirement",
+    "concepts": [
+      {
+        "name": "ScheduleTupleType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleTupleID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1869",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1869",
+        "target": "ScheduleTupleType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleTupleType",
+        "target": "ScheduleTupleID",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ScheduleTupleType",
+      "ScheduleTupleID",
+      "consistent"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.5,
+        "reason": "Pricing schedules are relevant to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.5,
+        "reason": "Pricing schedules are also relevant to DC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "pricing_consistency",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "property_candidate",
+        "mode": "common",
+        "name": "pricing_consistency",
+        "evidence_quote": "The pricing within one ScheduleTupleID shall be consistent.",
+        "requirement_ids": [
+          "V2G20-1869"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

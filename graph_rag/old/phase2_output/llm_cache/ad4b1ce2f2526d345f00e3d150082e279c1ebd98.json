@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002282",
+  "parsed": {
+    "proxy_description": "PowerScheduleType responses for power profile violations",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "WARNING_EVPowerProfileViolation",
+        "type": "response_code",
+        "aliases": []
+      },
+      {
+        "name": "FAILED_EVPowerProfileViolation",
+        "type": "response_code",
+        "aliases": []
+      },
+      {
+        "name": "PowerTolerance",
+        "type": "parameter",
+        "aliases": []
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "parameter",
+        "aliases": []
+      },
+      {
+        "name": "V2G20-1863",
+        "type": "requirement_topic",
+        "aliases": []
+      },
+      {
+        "name": "V2G20-1547",
+        "type": "requirement_topic",
+        "aliases": []
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WARNING_EVPowerProfileViolation",
+        "relation": "responds_with"
+      },
+      {
+        "source": "SECC",
+        "target": "EVPowerProfile renegotiation",
+        "relation": "processed_by"
+      },
+      {
+        "source": "EVCC",
+        "target": "FAILED_EVPowerProfileViolation",
+        "relation": "responds_with"
+      },
+      {
+        "source": "PowerTolerance",
+        "target": "V2G20-1547",
+        "relation": "governed_by_requirement"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "WARNING_EVPowerProfileViolation",
+      "FAILED_EVPowerProfileViolation",
+      "PowerTolerance",
+      "EVPowerProfile",
+      "V2G20-1863",
+      "V2G20-1547"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Power profile violation handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_EVPowerProfileViolation"
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_EVPowerProfileViolation"
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "WARNING_EVPowerProfileViolation",
+        "response_code": "WARNING_EVPowerProfileViolation",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "respond with the response code WARNING_EVPowerProfileViolation",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "FAILED_EVPowerProfileViolation",
+        "response_code": "FAILED_EVPowerProfileViolation",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "respond with the response code FAILED_EVPowerProfileViolation",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

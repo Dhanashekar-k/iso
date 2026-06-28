@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003154",
+  "parsed": {
+    "proxy_description": "Requirement specifying response code for certificate retrieval failure.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_NoCertificateAvailable",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "secondary actor",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2207",
+        "target": "CertificateInstallationRes",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_NoCertificateAvailable",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2207",
+        "target": "V2G_SECC_Msg_Performance_Time",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2207",
+        "target": "Table 215",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "references_artifact"
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationRes",
+      "WARNING_NoCertificateAvailable",
+      "V2G_SECC_Msg_Performance_Time",
+      "Table 215",
+      "secondary actor"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Part of common requirements section."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_NoCertificateAvailable",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_NoCertificateAvailable",
+        "message": "CertificateInstallationRes",
+        "evidence_quote": "[V2G20-2207] The message \"CertificateInstallationRes\" shall contain the ResponseCode \"WARNING_NoCertificateAvailable\" if a new contract certificate cannot be retrieved from secondary actor within V2G_SECC_Msg_Performance_Time according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

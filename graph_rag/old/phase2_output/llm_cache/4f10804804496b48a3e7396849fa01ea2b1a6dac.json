@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002154",
+  "parsed": {
+    "proxy_description": "EV energy request values and their updates for energy management.",
+    "concepts": [
+      {
+        "name": "EVTargetEnergyRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumEnergyRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumEnergyRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "EV Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "EVTargetEnergyRequest",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVMinimumEnergyRequest",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVMaximumEnergyRequest",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVTargetEnergyRequest",
+        "target": "EV",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMinimumEnergyRequest",
+        "target": "EV",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumEnergyRequest",
+        "target": "EV",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVTargetEnergyRequest",
+      "EVMinimumEnergyRequest",
+      "EVMaximumEnergyRequest",
+      "EVCC",
+      "SECC",
+      "energy request",
+      "auxiliary energy demand",
+      "cabin heating",
+      "cabin cooling",
+      "energy leakage"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General energy request handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EVTargetEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "EVMinimumEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "EVMaximumEnergyRequest",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "EVTargetEnergyRequest",
+        "message": "EVTargetEnergyRequest",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "EVTargetEnergyRequest is used to indicate the amount of energy requested by the EV before departure time.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "EVMinimumEnergyRequest",
+        "message": "EVMinimumEnergyRequest",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "EVMinimumEnergyRequest value is equal to zero or negative",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "EVMaximumEnergyRequest",
+        "message": "EVMaximumEnergyRequest",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "EVMaximumEnergyRequest value is equal to zero or positive",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

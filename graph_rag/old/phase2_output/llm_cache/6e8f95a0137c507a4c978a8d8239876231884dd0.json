@@ -1,0 +1,211 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002842__text-unit:002844",
+  "parsed": {
+    "proxy_description": "Service detail, selection, and charge parameter discovery between EVCC and SECC",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetailReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetailRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelectionReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ServiceDetailReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ServiceDetailRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailReq",
+        "target": "ServiceDetailRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "ServiceSelectionReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ServiceSelectionRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceSelectionReq",
+        "target": "ServiceSelectionRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "ChargeParameterDiscoveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ChargeParameterDiscoveryRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeParameterDiscoveryReq",
+        "target": "ChargeParameterDiscoveryRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Service detail",
+      "Service selection",
+      "Charge parameter discovery",
+      "EVCC",
+      "SECC",
+      "ServiceID",
+      "ParameterSetID",
+      "parameter list",
+      "physical limitations",
+      "energy transfer service"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General service discovery and selection process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetailReq",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetailRes",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelectionReq",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelectionRes",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ChargeParameterDiscoveryReq",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ChargeParameterDiscoveryRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "ServiceDetailReq",
+        "message": "ServiceDetailReq",
+        "request": "ServiceDetailReq",
+        "response": "ServiceDetailRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "EVCC sends service IDs to SECC for detailed information",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "ServiceSelectionReq",
+        "message": "ServiceSelectionReq",
+        "request": "ServiceSelectionReq",
+        "response": "ServiceSelectionRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "EVCC sends selected ServiceID and ParameterSetID",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "ChargeParameterDiscoveryReq",
+        "message": "ChargeParameterDiscoveryReq",
+        "request": "ChargeParameterDiscoveryReq",
+        "response": "ChargeParameterDiscoveryRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "EVCC and SECC exchange physical limitations",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

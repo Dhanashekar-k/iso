@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001851",
+  "parsed": {
+    "proxy_description": "DC_CableCheckReq message semantics and response handling.",
+    "concepts": [
+      {
+        "name": "DC_CableCheckReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_CableCheckRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "DC_CableCheckReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "DC_CableCheckReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheckReq",
+        "target": "DC_CableCheckRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheckReq",
+        "target": "Table 60",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_CableCheckReq",
+      "DC_CableCheckRes",
+      "EVCC",
+      "SECC",
+      "Table 60"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC charging scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheckReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheckRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_CableCheckReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "After receiving the DC_CableCheckReq from the EVCC the SECC sends the DC_CableCheckRes informing the EVCC about the result of the cable check and EVSE status.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_CableCheckRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "After receiving the DC_CableCheckReq from the EVCC the SECC sends the DC_CableCheckRes informing the EVCC about the result of the cable check and EVSE status.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

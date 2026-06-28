@@ -1,0 +1,148 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002130",
+  "parsed": {
+    "proxy_description": "Common rules for EVSETargetActivePower and EVSETargetReactivePower based on EVSENominalVoltage and grid voltage fluctuations.",
+    "concepts": [
+      {
+        "name": "EVSETargetActivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetReactivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "power factor (phi angle)",
+        "type": "field",
+        "aliases": [
+          "phi angle"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "grid voltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NOTE",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "NOTE",
+        "target": "EVSETargetActivePower",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "NOTE",
+        "target": "EVSETargetReactivePower",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSETargetActivePower",
+        "target": "V2G20-1823",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSETargetReactivePower",
+        "target": "V2G20-1823",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSETargetActivePower",
+      "EVSETargetReactivePower",
+      "EV",
+      "power factor",
+      "phi angle",
+      "grid voltage",
+      "V2G20-1823"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The section title and context indicate common rules for physical values."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetActivePower",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetReactivePower",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "power factor (phi angle)",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "grid voltage",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSETargetActivePower",
+        "evidence_quote": "EVSETargetActivePower and EVSETargetReactivePower shall always be based on EVSENominalVoltage.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSETargetReactivePower",
+        "evidence_quote": "EVSETargetActivePower and EVSETargetReactivePower shall always be based on EVSENominalVoltage.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "power factor (phi angle)",
+        "evidence_quote": "resulting phi angle (power factor)",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "grid voltage",
+        "evidence_quote": "grid's voltage can and will be fluctuating",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

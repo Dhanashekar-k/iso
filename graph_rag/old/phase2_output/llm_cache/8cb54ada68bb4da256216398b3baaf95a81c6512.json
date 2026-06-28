@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:11:row_4",
+  "parsed": {
+    "proxy_description": "V2GTP message structure with Header and Payload fields",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Payload",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Part20MainstreamPayloadID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GTP message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Header",
+        "target": "V2GTP message",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "Header",
+        "target": "0x8002",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "Payload",
+        "target": "V2GTP message",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "Payload",
+        "target": "Part20MainstreamPayloadID",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "Header",
+      "Payload",
+      "EXI",
+      "namespace"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_structure",
+        "mode": "common",
+        "name": "V2GTP message",
+        "message": "V2GTP message",
+        "request": "V2GTP message",
+        "response": "V2GTP message",
+        "field": "Header",
+        "value": "0x8002",
+        "row_id": "row_4",
+        "requirement_ids": [],
+        "evidence_quote": "Header: 0x8002 | Payload: Part20MainstreamPayloadID",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

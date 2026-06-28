@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:148:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining ParkingFeePeriod as an unsignedInt type with semantics for parking fee duration.",
+    "concepts": [
+      {
+        "name": "ParkingFeePeriod",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.5
+      }
+    ],
+    "relations": [
+      {
+        "source": "ParkingFeePeriod",
+        "target": "PriceRuleType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "ParkingFeePeriod",
+      "PriceRuleType",
+      "unsignedInt",
+      "seconds"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "simpleType:xs:unsignedInt",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ParkingFeePeriod",
+        "field": "ParkingFeePeriod",
+        "evidence_quote": "Optional:The duration of the parking fee period (in seconds). When the time enters into a ParkingFeePeriod, the ParkingFee will apply to the session.Note that this is 32 bits to allow for legal requirements.",
+        "value": "simpleType:xs:unsignedInt",
+        "row_id": "row_2",
+        "requirement_ids": [],
+        "confidence": 0.5
+      }
+    ]
+  }
+}

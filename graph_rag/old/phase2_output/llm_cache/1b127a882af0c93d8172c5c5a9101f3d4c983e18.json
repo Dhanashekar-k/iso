@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002133",
+  "parsed": {
+    "proxy_description": "EV adjusts energy transfer based on setpoints from EVSETargetActivePower and EVSETargetReactive.",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVSETargetActivePower",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVSETargetReactive",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSETargetActivePower",
+        "target": "EV",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "EVSETargetReactive",
+        "target": "EV",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "EVSETargetActivePower",
+        "target": "EV",
+        "relation": "triggered_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "EVSETargetReactive",
+        "target": "EV",
+        "relation": "triggered_by",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EV",
+      "EVSETargetActivePower",
+      "EVSETargetReactive",
+      "energy transfer",
+      "setpoints"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The requirement applies to common energy transfer behavior."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "EV adjusts energy transfer behavior",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_candidate",
+        "mode": "common",
+        "name": "EV adjusts energy transfer behavior",
+        "message": "EVSETargetActivePower and EVSETargetReactive",
+        "sender": "EVSETargetActivePower, EVSETargetReactive",
+        "receiver": "EV",
+        "action": "Adjust energy transfer behavior to new setpoints",
+        "requirement_ids": [
+          "V2G20-1825"
+        ],
+        "evidence_quote": "[V2G20-1825] The EV shall adjust its energy transfer behavior to the new setpoints, that have been communicated by the EVSETargetActivePower and/or the EVSETargetReactive elements, as fast as technically feasible.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:402:block:1:uncaptioned:row_6",
+  "parsed": {
+    "proxy_description": "Table row defining response codes for SessionSetupRes and CertificateInstallationRes messages based on specific conditions.",
+    "concepts": [
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OK_OldSessionJoined",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateValidationError",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionSetupRes",
+        "target": "OK_OldSessionJoined",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "V2G20-463",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_CertificateValidationError",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-2205",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionSetupRes",
+      "OK_OldSessionJoined",
+      "SessionSetupReq",
+      "CertificateInstallationRes",
+      "WARNING_CertificateValidationError"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "OK_OldSessionJoined",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateValidationError",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "OK_OldSessionJoined",
+        "message": "SessionSetupRes",
+        "request": "SessionSetupReq",
+        "response": "SessionSetupRes",
+        "evidence_quote": "The message 'SessionSetupRes' shall contain the specific ResponseCode 'OK_OldSessionJoined' if processing of the SessionSetupReq message was successful and the same SessionID as used in the request message is contained in the response message.",
+        "requirement_ids": [
+          "V2G20-463"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateValidationError",
+        "message": "CertificateInstallationRes",
+        "request": "CertificateInstallationReq",
+        "response": "CertificateInstallationRes",
+        "evidence_quote": "The message 'CertificateInstallationRes' shall contain the ResponseCode 'WARNING_CertificateValidationError' if certificate validation of one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message fails due to any issue other than those identified by [V2G20-2203], [V2G20-1412] and [V2G20-2204].",
+        "requirement_ids": [
+          "V2G20-2205"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

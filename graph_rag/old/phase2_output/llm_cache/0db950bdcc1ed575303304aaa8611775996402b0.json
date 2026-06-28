@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001706",
+  "parsed": {
+    "proxy_description": "Certificate installation requirements and constraints",
+    "concepts": [
+      {
+        "name": "CertificateInstallationReq/Res",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OEM provisioning certificate",
+        "target": "CertificateInstallationReq/Res",
+        "relation": "constrains",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationReq/Res",
+      "OEM provisioning certificate",
+      "EVCC",
+      "contract certificate",
+      "installation procedure"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Involves certificate installation relevant to AC scenarios"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Involves certificate installation relevant to DC scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "If no OEM provisioning certificate is available in the EVCC, the procedure described in 8.3.4.3.3.2 cannot be used for contract certificate installation.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "OEM provisioning certificate requirement",
+        "message": "CertificateInstallationReq/Res",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "If no OEM provisioning certificate is available in the EVCC, the procedure described in 8.3.4.3.3.2 (and its sub clauses) cannot be used for contract certificate installation.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000400",
+  "parsed": {
+    "proxy_description": "SECC handling of SessionStopReq with Terminate parameter",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Data-Link",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "2 s",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "SessionStopReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "SessionStopRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "Data-Link",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "2 s",
+        "relation": "expires_after",
+        "confidence": 0.0
+      },
+      {
+        "source": "2 s",
+        "target": "Data-Link",
+        "relation": "triggers_timeout",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "SessionStopReq",
+      "SessionStopRes",
+      "Data-Link",
+      "terminate",
+      "2 s"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Handling of terminate command for data link"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "2 s",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_guard",
+        "value": "2 s after sending SessionStopRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "SessionStopReq handling",
+        "message": "SessionStopReq",
+        "request": "SessionStopReq",
+        "response": "SessionStopRes",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "guard": "ChargingSession == \"Terminate\"",
+        "action": "Terminate Data-Link after 2 s",
+        "timer": "2 s",
+        "response_code": "OK",
+        "field": "ChargingSession",
+        "value": "Terminate",
+        "requirement_ids": [
+          "V2G20-1776"
+        ],
+        "evidence_quote": "If the SECC received the message SessionStopReq with parameter ChargingSession equal to \"Terminate\" it shall terminate the Data-Link (D-LINK_TERMINATE.request()) 2 s after sending the message SessionStopRes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

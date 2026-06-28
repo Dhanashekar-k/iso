@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002131",
+  "parsed": {
+    "proxy_description": "Definition of EVSETargetReactivePower values",
+    "concepts": [
+      {
+        "name": "EVSETargetReactivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1824",
+        "target": "EVSETargetReactivePower",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSETargetReactivePower",
+      "positive values",
+      "inductive",
+      "negative values",
+      "capacitive",
+      "reactive power"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The evidence discusses a common rule for physical values"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetReactivePower positive values represent inductive and negative values represent capacitive reactive power",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSETargetReactivePower",
+        "evidence_quote": "[V2G20-1824] For the EVSETargetReactivePower positive values shall represent inductive and negative values shall represent capacitive reactive power.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002142",
+  "parsed": {
+    "proxy_description": "EV energy request parameters and their usage in DynamicControlMode",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "EVMinimumEnergyRequest",
+        "type": "field",
+        "aliases": []
+      },
+      {
+        "name": "EVTargetEnergyRequest",
+        "type": "field",
+        "aliases": []
+      },
+      {
+        "name": "EVMaximumEnergyRequest",
+        "type": "field",
+        "aliases": []
+      },
+      {
+        "name": "DynamicControlMode",
+        "type": "mode",
+        "aliases": []
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "EVMinimumEnergyRequest",
+        "relation": "sent_by"
+      },
+      {
+        "source": "EV",
+        "target": "EVTargetEnergyRequest",
+        "relation": "sent_by"
+      },
+      {
+        "source": "EV",
+        "target": "EVMaximumEnergyRequest",
+        "relation": "sent_by"
+      },
+      {
+        "source": "EV",
+        "target": "EVSE",
+        "relation": "sent_by"
+      },
+      {
+        "source": "EVMinimumEnergyRequest",
+        "target": "DynamicControlMode",
+        "relation": "part_of_sequence"
+      },
+      {
+        "source": "EVTargetEnergyRequest",
+        "target": "DynamicControlMode",
+        "relation": "part_of_sequence"
+      },
+      {
+        "source": "EVMaximumEnergyRequest",
+        "target": "DynamicControlMode",
+        "relation": "part_of_sequence"
+      }
+    ],
+    "keywords": [
+      "EV",
+      "EVSE",
+      "energy request parameters",
+      "DynamicControlMode",
+      "energy transfer loop"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general energy transfer"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.6,
+        "reason": "Relevant to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.6,
+        "reason": "Relevant to DC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumEnergyRequest ≤ EVTargetEnergyRequest ≤ EVMaximumEnergyRequest",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EV energy request value ordering",
+        "value": "EVMinimumEnergyRequest ≤ EVTargetEnergyRequest ≤ EVMaximumEnergyRequest",
+        "evidence_quote": "EVMinimumEnergyRequest ≤ EVTargetEnergyRequest ≤ EVMaximumEnergyRequest",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002148__text-unit:002150",
+  "parsed": {
+    "proxy_description": "EV energy request values and their implications on charging behavior.",
+    "concepts": [
+      {
+        "name": "EVMinimumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVMinimumEnergyRequest",
+        "target": "immediate charge",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumEnergyRequest",
+        "target": "maximum energy level",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVMinimumEnergyRequest",
+      "EVMaximumEnergyRequest",
+      "energy transfer",
+      "immediate charge",
+      "delayed charging",
+      "discharging"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general EV energy management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumEnergyRequest",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumEnergyRequest",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumEnergyRequest",
+        "value": "positive",
+        "evidence_quote": "NOTE 3 When the EVMinimumEnergyRequest value is positive then an immediate charge is requested by the EV.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumEnergyRequest",
+        "value": "zero or negative",
+        "evidence_quote": "NOTE 4 When the EVMinimumEnergyRequest value is equal to zero or negative then charging can be delayed or discharging can be applied.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

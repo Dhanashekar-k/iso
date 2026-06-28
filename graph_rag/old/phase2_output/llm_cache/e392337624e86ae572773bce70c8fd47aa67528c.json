@@ -1,0 +1,122 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000984",
+  "parsed": {
+    "proxy_description": "Contract certificates are XML signature credentials bound to EMAID, used for EV charging authorization, with SECC handling verification and revocation checks via OCSP.",
+    "concepts": [
+      {
+        "name": "ContractCertificate",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EMAID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Secure Embedded Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ContractCertificate",
+        "target": "EMAID",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "binds_to"
+      },
+      {
+        "source": "ContractCertificate",
+        "target": "EV",
+        "relation": "authorizes",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ContractCertificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "verifies"
+      },
+      {
+        "source": "SECC",
+        "target": "OCSP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "ContractCertificate",
+      "EMAID",
+      "XML",
+      "signature",
+      "authorize",
+      "EV",
+      "charging",
+      "SECC",
+      "OCSP",
+      "verification",
+      "revocation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security mechanism for authorization."
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Related to EV charging authorization."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Certificate verification and revocation",
+        "confidence": 0.0
+      },
+      {
+        "tag": "authorization_rule_candidate",
+        "value": "EV charging authorization",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "ContractCertificateVerification",
+        "evidence_quote": "Contract certificate's attributes can be verified even if the SECC is offline.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "RevocationCheck",
+        "evidence_quote": "For checking the revocation status via OCSP, the SECC needs to be online.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

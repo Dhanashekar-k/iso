@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001139",
+  "parsed": {
+    "proxy_description": "TPM 2.0 protected storage hierarchy for EVCC's keys, describing key import and storage requirements.",
+    "concepts": [
+      {
+        "name": "TPM 2.0",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract key",
+        "type": "identifier",
+        "aliases": [
+          "asymmetric contract key"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "storage key",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [
+          "System Architect"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [
+          "eMSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "contract key",
+        "target": "storage key",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA",
+        "target": "contract key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "generates"
+      },
+      {
+        "source": "eMSP",
+        "target": "contract key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "generates"
+      },
+      {
+        "source": "contract key",
+        "target": "TPM 2.0",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "imported_into"
+      }
+    ],
+    "keywords": [
+      "TPM 2.0",
+      "EVCC",
+      "contract key",
+      "storage key",
+      "SA",
+      "eMSP",
+      "asymmetric key",
+      "protected storage"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Related to EVCC and key management for charging."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "contract key",
+        "confidence": 0.7
+      },
+      {
+        "tag": "state_candidate",
+        "value": "storage key",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "ACDP",
+        "name": "contract key",
+        "evidence_quote": "contract key in TPM 2.0 hierarchy",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "state_candidate",
+        "mode": "ACDP",
+        "name": "storage key",
+        "evidence_quote": "parent storage key",
+        "confidence": 0.7
+      }
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002544__text-unit:002546",
+  "parsed": {
+    "proxy_description": "DetailedTaxType definition and implementation requirements for SECC and EVCC with references to Figure 163 and Table 154.",
+    "concepts": [
+      {
+        "name": "DetailedTaxType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TaxRuleID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Amount",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 163",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 154",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1920",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "DetailedTaxType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "EVCC",
+        "target": "DetailedTaxType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "DetailedTaxType",
+        "target": "Figure 163",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_by"
+      },
+      {
+        "source": "DetailedTaxType",
+        "target": "Table 154",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_by"
+      },
+      {
+        "source": "DetailedTaxType",
+        "target": "TaxRuleID",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "DetailedTaxType",
+        "target": "Amount",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1920",
+        "target": "DetailedTaxType",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DetailedTaxType",
+      "SECC",
+      "EVCC",
+      "Figure 163",
+      "Table 154",
+      "TaxRuleID",
+      "Amount",
+      "V2G20-1920"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TaxRuleID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Amount",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "DetailedTaxType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "DetailedTaxType",
+        "message": "DetailedTaxType",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "TaxRuleID",
+        "value": "numericIDType",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1920"
+        ],
+        "evidence_quote": "The SECC and the EVCC shall implement this type as defined in Figure 163 and Table 154.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "DetailedTaxType",
+        "message": "DetailedTaxType",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "Amount",
+        "value": "RationalNumberType",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1920"
+        ],
+        "evidence_quote": "The elements of this message are used according to Table 154.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

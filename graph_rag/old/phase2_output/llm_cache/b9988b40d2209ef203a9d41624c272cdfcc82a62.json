@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:72:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining the Header element in WPT_PairingReq message",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "complexType:MessageHeaderType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingReq",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_PairingReq",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Header",
+        "target": "complexType:MessageHeaderType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Header",
+      "MessageHeaderType",
+      "general information"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General message header applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "type": "complexType:MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

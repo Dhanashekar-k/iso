@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003111",
+  "parsed": {
+    "proxy_description": "Requirement for SECC conformance to IEC 61851-1 in charging and discharging modes.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1409",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "IEC 61851-1",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVSE",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ISO 15118",
+      "IEC 61851-1",
+      "SECC",
+      "EVSE",
+      "charging",
+      "discharging"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Applies to both AC and DC charging modes"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "SECC conformance in charging and discharging",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "multi",
+        "name": "SECC conformance",
+        "evidence_quote": "[V2G20-1409] ISO 15118 enabled SECC shall confirm to IEC 61851-1 in case of charging. Also ISO 15118 enabled SECC shall similarly work as the EVSE defined in IEC 61851-1 in case of discharging.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

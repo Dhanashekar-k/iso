@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000971__text-unit:000972",
+  "parsed": {
+    "proxy_description": "EXI coder settings for ISO 15118 communication using default EXI options with exceptions from Table 15",
+    "concepts": [
+      {
+        "name": "EXI coder",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EXI coding options",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 15",
+        "type": "artifact",
+        "aliases": [
+          "EXI option settings"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "valuePartitionCapacity",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EXI coder",
+        "target": "EXI coding options",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "configures"
+      },
+      {
+        "source": "EXI coding options",
+        "target": "valuePartitionCapacity",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-099",
+        "target": "EXI coder",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      }
+    ],
+    "keywords": [
+      "EXI settings",
+      "application layer",
+      "ISO 15118",
+      "EXI coder",
+      "EXI options",
+      "Table 15",
+      "valuePartitionCapacity"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General EXI settings for application layer messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "valuePartitionCapacity",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "valuePartitionCapacity",
+        "value": "0",
+        "evidence_quote": "valuePartitionCapacity set to 0",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

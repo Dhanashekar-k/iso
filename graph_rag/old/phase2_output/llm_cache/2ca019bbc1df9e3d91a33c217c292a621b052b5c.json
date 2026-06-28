@@ -1,0 +1,173 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:163",
+  "parsed": {
+    "proxy_description": "Schema structure of DetailedTaxType in ISO 15118-20 showing TaxRuleID and Amount fields used by EVCC and SECC.",
+    "concepts": [
+      {
+        "name": "DetailedTaxType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TaxRuleID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Amount",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DetailedTaxType",
+        "target": "TaxRuleID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DetailedTaxType",
+        "target": "Amount",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "DetailedTaxType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "SECC",
+        "target": "DetailedTaxType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      }
+    ],
+    "keywords": [
+      "DetailedTaxType",
+      "TaxRuleID",
+      "Amount",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General schema structure relevant to multiple scenarios"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "common",
+        "name": "DetailedTaxType",
+        "message": "DetailedTaxType",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "TaxRuleID",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1920"
+        ],
+        "evidence_quote": "DetailedTaxType contains multiple instances of a composite element, each consisting of TaxRuleID and Amount.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "TaxRuleID",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "TaxRuleID",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1920"
+        ],
+        "evidence_quote": "TaxRuleID is part of the composite element in DetailedTaxType.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Amount",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "Amount",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1920"
+        ],
+        "evidence_quote": "Amount is part of the composite element in DetailedTaxType.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

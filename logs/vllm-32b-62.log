@@ -1,0 +1,129 @@
+Job started
+Hostname: core-hgx.prescient.internal
+Date: Sun Jun 21 17:45:38 EDT 2026
+Checking srun:
+/usr/bin/srun
+slurm-wlm 23.11.4
+Checking GPU:
+Sun Jun 21 17:45:38 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          Off |   00000000:64:00.0 Off |                    0 |
+| N/A   26C    P0             73W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Starting vLLM container
+pyxis: importing docker image: docker://vllm/vllm-openai:latest
+pyxis: imported docker image: docker://vllm/vllm-openai:latest
+Inside container
+PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+/usr/bin/python3
+/usr/local/bin/vllm
+Python 3.12.13
+usage: vllm [-h] [-v]
+            {chat,complete,serve,launch,bench,collect-env,run-batch} ...
+
+vLLM CLI
+
+positional arguments:
+  {chat,complete,serve,launch,bench,collect-env,run-batch}
+    chat                Generate chat completions via the running API server.
+    complete            Generate text completions based on the given prompt
+                        via the running API server.
+(APIServer pid=2648846) INFO 06-21 17:51:31 [api_utils.py:339] 
+(APIServer pid=2648846) INFO 06-21 17:51:31 [api_utils.py:339]        █     █     █▄   ▄█
+(APIServer pid=2648846) INFO 06-21 17:51:31 [api_utils.py:339]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.23.0
+(APIServer pid=2648846) INFO 06-21 17:51:31 [api_utils.py:339]   █▄█▀ █     █     █     █  model   Qwen/Qwen2.5-32B-Instruct
+(APIServer pid=2648846) INFO 06-21 17:51:31 [api_utils.py:339]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=2648846) INFO 06-21 17:51:31 [api_utils.py:339] 
+(APIServer pid=2648846) INFO 06-21 17:51:31 [api_utils.py:273] non-default args: {'model_tag': 'Qwen/Qwen2.5-32B-Instruct', 'host': '0.0.0.0', 'model': 'Qwen/Qwen2.5-32B-Instruct', 'max_model_len': 4096, 'max_num_batched_tokens': 4096, 'max_num_seqs': 12}
+(APIServer pid=2648846) WARNING 06-21 17:51:31 [envs.py:2088] Unknown vLLM environment variable detected: VLLM_BUILD_URL
+(APIServer pid=2648846) WARNING 06-21 17:51:31 [envs.py:2088] Unknown vLLM environment variable detected: VLLM_IMAGE_TAG
+(APIServer pid=2648846) WARNING 06-21 17:51:31 [envs.py:2088] Unknown vLLM environment variable detected: VLLM_BUILD_PIPELINE
+(APIServer pid=2648846) WARNING 06-21 17:51:31 [envs.py:2088] Unknown vLLM environment variable detected: VLLM_BUILD_COMMIT
+(APIServer pid=2648846) Traceback (most recent call last):
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py", line 437, in cached_files
+(APIServer pid=2648846)     hf_hub_download(
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+(APIServer pid=2648846)     return fn(*args, **kwargs)
+(APIServer pid=2648846)            ^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/file_download.py", line 1015, in hf_hub_download
+(APIServer pid=2648846)     return _hf_hub_download_to_cache_dir(
+(APIServer pid=2648846)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/file_download.py", line 1221, in _hf_hub_download_to_cache_dir
+(APIServer pid=2648846)     Path(lock_path).parent.mkdir(parents=True, exist_ok=True)
+(APIServer pid=2648846)   File "/usr/lib/python3.12/pathlib.py", line 1311, in mkdir
+(APIServer pid=2648846)     os.mkdir(self, mode)
+(APIServer pid=2648846) PermissionError: [Errno 13] Permission denied: '/cache/hf/.locks/models--Qwen--Qwen2.5-32B-Instruct'
+(APIServer pid=2648846) 
+(APIServer pid=2648846) The above exception was the direct cause of the following exception:
+(APIServer pid=2648846) 
+(APIServer pid=2648846) Traceback (most recent call last):
+(APIServer pid=2648846)   File "/usr/local/bin/vllm", line 10, in <module>
+(APIServer pid=2648846)     sys.exit(main())
+(APIServer pid=2648846)              ^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/main.py", line 95, in main
+(APIServer pid=2648846)     args.dispatch_function(args)
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 148, in cmd
+(APIServer pid=2648846)     uvloop.run(run_server(args))
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 96, in run
+(APIServer pid=2648846)     return __asyncio.run(
+(APIServer pid=2648846)            ^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+(APIServer pid=2648846)     return runner.run(main)
+(APIServer pid=2648846)            ^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=2648846)     return self._loop.run_until_complete(task)
+(APIServer pid=2648846)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=2648846)     return await main
+(APIServer pid=2648846)            ^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 665, in run_server
+(APIServer pid=2648846)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 679, in run_server_worker
+(APIServer pid=2648846)     async with build_async_engine_client(
+(APIServer pid=2648846)                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=2648846)     return await anext(self.gen)
+(APIServer pid=2648846)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 99, in build_async_engine_client
+(APIServer pid=2648846)     async with build_async_engine_client_from_engine_args(
+(APIServer pid=2648846)                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=2648846)     return await anext(self.gen)
+(APIServer pid=2648846)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 123, in build_async_engine_client_from_engine_args
+(APIServer pid=2648846)     vllm_config = engine_args.create_engine_config(usage_context=usage_context)
+(APIServer pid=2648846)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py", line 1725, in create_engine_config
+(APIServer pid=2648846)     maybe_override_with_speculators(
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/vllm/transformers_utils/config.py", line 660, in maybe_override_with_speculators
+(APIServer pid=2648846)     config_dict, _ = PretrainedConfig.get_config_dict(
+(APIServer pid=2648846)                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 687, in get_config_dict
+(APIServer pid=2648846)     config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+(APIServer pid=2648846)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 742, in _get_config_dict
+(APIServer pid=2648846)     resolved_config_file = cached_file(
+(APIServer pid=2648846)                            ^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py", line 293, in cached_file
+(APIServer pid=2648846)     file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+(APIServer pid=2648846)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=2648846)   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py", line 482, in cached_files
+(APIServer pid=2648846)     raise OSError(
+(APIServer pid=2648846) OSError: PermissionError at /cache/hf/.locks/models--Qwen--Qwen2.5-32B-Instruct when downloading Qwen/Qwen2.5-32B-Instruct. Check cache directory permissions. Common causes: 1) another user is downloading the same model (please wait); 2) a previous download was canceled and the lock file needs manual removal.
+srun: error: core-hgx: task 0: Exited with exit code 1

@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000430",
+  "parsed": {
+    "proxy_description": "RADIUS implementation as pass-through peer for RFC 3748 by CSO/PE operator",
+    "concepts": [
+      {
+        "name": "RADIUS",
+        "type": "protocol",
+        "aliases": [
+          "Remote Authentication Dial-In User Service"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 3579",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 3748",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CSO/PE operator",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2243",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "RADIUS",
+        "target": "IETF RFC 3748",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "CSO/PE operator",
+        "target": "RADIUS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2G20-2243",
+        "target": "RADIUS",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2243",
+        "target": "CSO/PE operator",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "RADIUS",
+      "IETF RFC 3579",
+      "IETF RFC 3748",
+      "CSO/PE operator",
+      "V2G20-2243",
+      "pass-through peer",
+      "authentication"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General authentication requirement not specific to a charging mode"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "RADIUS implementation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "RADIUS as pass-through peer",
+        "evidence_quote": "[V2G20-2243] Remote authentication dial-in user service (RADIUS) as specified by IETF RFC 3579 shall be used as \"pass-through peer\" implementation of IETF RFC 3748 by the CSO/PE operator.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

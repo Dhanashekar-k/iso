@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000683",
+  "parsed": {
+    "proxy_description": "EVCC validation of SECC certificate chain using out-of-band mechanism",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE private root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SCVP",
+        "type": "protocol_object",
+        "aliases": [
+          "server based certificate validation protocol"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "V2G root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "accepts"
+      },
+      {
+        "source": "EVCC",
+        "target": "PE private root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "accepts"
+      },
+      {
+        "source": "EVCC",
+        "target": "SCVP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "V2G root CA certificate",
+      "PE private root CA certificate",
+      "SCVP",
+      "certificate validation",
+      "out-of-band"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to general certificate validation scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2421",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Validation Rule",
+        "evidence_quote": "If the SECC has provided a certificate chain that does not trace up to a V2G root CA certificate or a PE private root CA certificate that the EVCC contains/possesses, the EVCC shall only accept such a certificate, if it successfully validated the certificate chain using an out of band validation mechanism.",
+        "requirement_ids": [
+          "V2G20-2421"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000469",
+  "parsed": {
+    "proxy_description": "CSO's authentication server authenticates EVCC using provided certificate.",
+    "concepts": [
+      {
+        "name": "CSO’s authentication server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CSO’s authentication server",
+        "target": "EVCC",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "CSO’s authentication server",
+        "target": "certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CSO’s authentication server",
+      "EVCC",
+      "certificate",
+      "authenticate"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General authentication process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Authentication using certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CSO’s authentication server authenticates EVCC using certificate",
+        "evidence_quote": "The CSO’s authentication server shall authenticate the EVCC using the certificate provided by the EVCC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

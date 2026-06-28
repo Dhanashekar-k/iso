@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000694",
+  "parsed": {
+    "proxy_description": "EVCC determines PE certificate connection to private SECC",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE private root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private environment",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "PE private root CA certificate",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "PE private root CA certificate",
+        "target": "private environment",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "PE private root CA certificate",
+      "private environment"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "private",
+        "confidence": 0.0,
+        "reason": "private environment context"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC authentication",
+        "message": "Certificate",
+        "sender": "EVCC",
+        "action": "determine certificate chain",
+        "evidence_quote": "NOTE 47 The EVCC can determine that the received certificate chain is linked to a PE private root CA certificate.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

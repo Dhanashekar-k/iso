@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002518",
+  "parsed": {
+    "proxy_description": "OverstayRuleType structure in ISO 15118-20 standard",
+    "concepts": [
+      {
+        "name": "OverstayRuleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OverstayRuleType",
+        "target": "OverstayRuleDescription",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "OverstayRuleDescription",
+        "target": "StartTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "OverstayRuleDescription",
+        "target": "OverstayFee",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "OverstayRuleDescription",
+        "target": "OverstayFeePeriod",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OverstayRuleType",
+      "OverstayRuleDescription",
+      "StartTime",
+      "OverstayFee",
+      "OverstayFeePeriod",
+      "ISO 15118-20"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Part of ISO 15118-20 standard for electric vehicle charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "OverstayRuleType",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "StartTime",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "OverstayFee",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "OverstayFeePeriod",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "StartTime",
+        "evidence_quote": "Each OverstayRuleDescription includes StartTime, OverstayFee, and OverstayFeePeriod elements.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "OverstayFee",
+        "evidence_quote": "Each OverstayRuleDescription includes StartTime, OverstayFee, and OverstayFeePeriod elements.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "OverstayFeePeriod",
+        "evidence_quote": "Each OverstayRuleDescription includes StartTime, OverstayFee, and OverstayFeePeriod elements.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

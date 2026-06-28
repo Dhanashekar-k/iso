@@ -1,0 +1,211 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:187",
+  "parsed": {
+    "proxy_description": "Schema diagram for BPT_DC_CPDResEnergyTransferModeType showing charge and discharge parameters.",
+    "concepts": [
+      {
+        "name": "BPT_DC_CPDResEnergyTransferModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_CPDResEnergyTransferModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1459",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "charge power",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "current",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "voltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "power ramp limitation",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "discharge power",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "discharge current",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "DC_CPDResEnergyTransferModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implemented_by"
+      },
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implemented_by"
+      },
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "charge power",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "current",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "voltage",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "power ramp limitation",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "discharge power",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "BPT_DC_CPDResEnergyTransferModeType",
+        "target": "discharge current",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1459",
+        "target": "BPT_DC_CPDResEnergyTransferModeType",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "BPT_DC_CPDResEnergyTransferModeType",
+      "DC_CPDResEnergyTransferModeType",
+      "EVCC",
+      "SECC",
+      "charge power",
+      "current",
+      "voltage",
+      "power ramp limitation",
+      "discharge power",
+      "discharge current"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "The figure describes DC charging parameters."
+      },
+      {
+        "tag": "bidirectional",
+        "confidence": 0.0,
+        "reason": "The parameters are for bidirectional DC charging sessions."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "BPT_DC_CPDResEnergyTransferModeType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "charge power, current, voltage, power ramp limitation, discharge power, discharge current",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "DC",
+        "name": "BPT_DC_CPDResEnergyTransferModeType",
+        "evidence_quote": "The schema diagram represents the data structure of BPT_DC_CPDResEnergyTransferModeType, which extends DC_CPDResEnergyTransferModeType.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint_candidate",
+        "mode": "DC",
+        "name": "charge power",
+        "evidence_quote": "The diagram shows two main branches: one for charge-related parameters including maximum and minimum charge power...",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint_candidate",
+        "mode": "DC",
+        "name": "discharge power",
+        "evidence_quote": "and another for discharge-related parameters including maximum and minimum discharge power and current.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

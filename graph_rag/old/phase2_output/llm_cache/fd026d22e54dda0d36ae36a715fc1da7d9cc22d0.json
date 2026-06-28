@@ -1,0 +1,185 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:3",
+  "parsed": {
+    "proxy_description": "OSI layered architecture principles in V2G communication context",
+    "concepts": [
+      {
+        "name": "OSI layered architecture",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G entities",
+        "type": "actor",
+        "aliases": [
+          "m",
+          "m+1"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "layer i",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "layer i+1",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "I-DATA.request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "I-DATA.confirmation",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "I-DATA.indication",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "I-DATA.response",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PDUs (Protocol Data Units)",
+        "type": "protocol_object",
+        "aliases": [
+          "PDUs"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PCI (Protocol Control Information)",
+        "type": "protocol_object",
+        "aliases": [
+          "PCI"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDU (Service Data Units)",
+        "type": "protocol_object",
+        "aliases": [
+          "SDU"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "layer i",
+        "target": "PDUs (Protocol Data Units)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "layer i+1",
+        "target": "request and response data",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "manages"
+      },
+      {
+        "source": "V2G entities",
+        "target": "layer i",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "interacts_through"
+      },
+      {
+        "source": "V2G entities",
+        "target": "layer i+1",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "interacts_through"
+      },
+      {
+        "source": "I-DATA.request",
+        "target": "OSI layered architecture",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "I-DATA.confirmation",
+        "target": "OSI layered architecture",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "I-DATA.indication",
+        "target": "OSI layered architecture",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "I-DATA.response",
+        "target": "OSI layered architecture",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "OSI layered architecture",
+      "V2G",
+      "PDUs",
+      "PCI",
+      "SDU",
+      "I-DATA.request",
+      "I-DATA.confirmation",
+      "I-DATA.indication",
+      "I-DATA.response"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Applies to general V2G communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "layer interaction",
+        "confidence": 0.8
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "data encapsulation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": []
+  }
+}

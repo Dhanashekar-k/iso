@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:192",
+  "parsed": {
+    "proxy_description": "Table 192 defines the semantics and type definitions for WPT_TxRxPackageSpecDataType, including fields like PulseSequenceOrder, PulseSeparationTime, PulseDuration, and PackageSeparationTime.",
+    "concepts": [
+      {
+        "name": "WPT_TxRxPackageSpecDataType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PulseSequenceOrder",
+        "type": "field",
+        "aliases": [
+          "complexType:WPT_TxRxPulseOrderTypeSee 8.3.5.6.4.7"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PulseSeparationTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PulseDuration",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PackageSeparationTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_TxRxPackageSpecDataType",
+        "target": "PulseSequenceOrder",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "WPT_TxRxPackageSpecDataType",
+        "target": "PulseSeparationTime",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "WPT_TxRxPackageSpecDataType",
+        "target": "PulseDuration",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "WPT_TxRxPackageSpecDataType",
+        "target": "PackageSeparationTime",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "WPT_TxRxPackageSpecDataType",
+      "PulseSequenceOrder",
+      "PulseSeparationTime",
+      "PulseDuration",
+      "PackageSeparationTime"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Table pertains to Wireless Power Transfer specifications"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PulseSequenceOrder",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PulseSeparationTime",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PulseDuration",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PackageSeparationTime",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "PulseSequenceOrder",
+        "type": "complexType:WPT_TxRxPulseOrderTypeSee 8.3.5.6.4.7",
+        "semantics": "Ordered list of the antenna identifiers, which describes the order with which the transmitters send out a signal as one pulse package.",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-5112"
+        ],
+        "evidence_quote": "Ordered list of the antenna identifiers, which describes the order with which the transmitters send out a signal as one pulse package.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "PulseSeparationTime",
+        "type": "simpleType:xs:unsignedShort",
+        "semantics": "Time in ms between the individual pulses within the pulse package",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-5112"
+        ],
+        "evidence_quote": "Time in ms between the individual pulses within the pulse package",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "PulseDuration",
+        "type": "simpleType:xs:unsignedShort",
+        "semantics": "Time duration in ms of each individual pulse within the pulse package",
+        "row_id": "row_2",
+        "requirement_ids": [
+          "V2G20-5112"
+        ],
+        "evidence_quote": "Time duration in ms of each individual pulse within the pulse package",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "PackageSeparationTime",
+        "type": "simpleType:xs:unsignedShort",
+        "semantics": "Time in ms between two subsequent pulse packages",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-5112"
+        ],
+        "evidence_quote": "Time in ms between two subsequent pulse packages",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000321",
+  "parsed": {
+    "proxy_description": "Root CAs and their restrictions on issuing leaf certificates",
+    "concepts": [
+      {
+        "name": "V2G root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE private root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Leaf certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G root CA",
+        "target": "Leaf certificate",
+        "relation": "prohibits",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM root CA",
+        "target": "Leaf certificate",
+        "relation": "prohibits",
+        "confidence": 0.0
+      },
+      {
+        "source": "eMSP root CA",
+        "target": "Leaf certificate",
+        "relation": "prohibits",
+        "confidence": 0.0
+      },
+      {
+        "source": "PE private root CA",
+        "target": "Leaf certificate",
+        "relation": "allows",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "root CA",
+      "leaf certificate",
+      "V2G",
+      "OEM",
+      "eMSP",
+      "PE",
+      "private environment"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "V2G",
+        "confidence": 0.8,
+        "reason": "Mentions V2G root CA"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "root CA cannot issue leaf certificates, except PE private root CA",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "V2G root CA",
+        "value": "cannot issue leaf certificates",
+        "requirement_ids": [
+          "V2G20-867"
+        ],
+        "evidence_quote": "NOTE 7 This applies to all root CAs including V2G root CA, OEM root CA, eMSP root CA, etc. except PE private root CA. A PE private root CA can issue a leaf certificate.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "OEM root CA",
+        "value": "cannot issue leaf certificates",
+        "requirement_ids": [
+          "V2G20-867"
+        ],
+        "evidence_quote": "NOTE 7 This applies to all root CAs including V2G root CA, OEM root CA, eMSP root CA, etc. except PE private root CA. A PE private root CA can issue a leaf certificate.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "eMSP root CA",
+        "value": "cannot issue leaf certificates",
+        "requirement_ids": [
+          "V2G20-867"
+        ],
+        "evidence_quote": "NOTE 7 This applies to all root CAs including V2G root CA, OEM root CA, eMSP root CA, etc. except PE private root CA. A PE private root CA can issue a leaf certificate.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "PE private root CA",
+        "value": "can issue leaf certificates",
+        "requirement_ids": [
+          "V2G20-867"
+        ],
+        "evidence_quote": "NOTE 7 This applies to all root CAs including V2G root CA, OEM root CA, eMSP root CA, etc. except PE private root CA. A PE private root CA can issue a leaf certificate.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

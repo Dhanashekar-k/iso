@@ -1,0 +1,208 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:3",
+  "parsed": {
+    "proxy_description": "Firewall rules for wireless communication between EVCC, SECC, and SDP server.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "UDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "allow",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "deny",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ff02:01",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP server",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "all",
+        "target": "all",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "firewall",
+      "wireless communication",
+      "EVCC",
+      "SECC",
+      "SDP server",
+      "UDP",
+      "TCP",
+      "allow",
+      "deny"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General wireless communication firewall rules"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "firewall rules",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVCC to ff02:01 UDP allow",
+        "source": "EVCC",
+        "destination": "ff02:01",
+        "protocol": "UDP",
+        "inbound_interface": "untrusted",
+        "outbound_interface": "trusted",
+        "action": "allow",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-1013",
+          "V2G20-1014"
+        ],
+        "evidence_quote": "all | EVCC Port (dynamic range) | ff02:01 | 15118 | UDP | untrusted | trusted | allow",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVCC to SECC TCP allow",
+        "source": "EVCC",
+        "destination": "SECC",
+        "protocol": "TCP",
+        "inbound_interface": "untrusted",
+        "outbound_interface": "trusted",
+        "action": "allow",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-1013",
+          "V2G20-1014"
+        ],
+        "evidence_quote": "all | EVCC Port (dynamic range) | SECC IP address | SECC Port (V2G_DST_TCP_DATA) | TCP | untrusted | trusted | allow",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SDP server to EVCC UDP allow",
+        "source": "SDP server",
+        "destination": "EVCC",
+        "protocol": "UDP",
+        "inbound_interface": "trusted",
+        "outbound_interface": "untrusted",
+        "action": "allow",
+        "row_id": "row_4",
+        "requirement_ids": [
+          "V2G20-1013",
+          "V2G20-1014"
+        ],
+        "evidence_quote": "SDP server IP address | 15118 | EVCC IP address | EVCC port | UDP | trusted | untrusted | allow",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SECC to EVCC TCP allow",
+        "source": "SECC",
+        "destination": "EVCC",
+        "protocol": "TCP",
+        "inbound_interface": "trusted",
+        "outbound_interface": "untrusted",
+        "action": "allow",
+        "row_id": "row_5",
+        "requirement_ids": [
+          "V2G20-1013",
+          "V2G20-1014"
+        ],
+        "evidence_quote": "SECC IP address | SECC Port (V2G_DST_TCP_DATA) | EVCC IP address | EVCC port | TCP | trusted | untrusted | allow",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Default deny",
+        "source": "all",
+        "destination": "all",
+        "protocol": "all",
+        "inbound_interface": "all",
+        "outbound_interface": "all",
+        "action": "deny",
+        "row_id": "row_8",
+        "requirement_ids": [
+          "V2G20-1013",
+          "V2G20-1014"
+        ],
+        "evidence_quote": "all | all | all | all | all | all | all | deny",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:88:row_8",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatusRes message field EVSEEmergencyShutdown is a boolean indicating EVSE emergency shutdown or E-Stop press.",
+    "concepts": [
+      {
+        "name": "EVSEEmergencyShutdown",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_SystemStatusRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatusRes",
+        "target": "EVSEEmergencyShutdown",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEEmergencyShutdown",
+      "boolean",
+      "emergency shutdown",
+      "E-Stop"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Table 88 defines ACDP_SystemStatusRes message elements"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "boolean",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVSEEmergencyShutdown",
+        "type": "boolean",
+        "evidence_quote": "This element indicates a charging system emergency shutdown or \"E-Stop\" button pressed at EVSE.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

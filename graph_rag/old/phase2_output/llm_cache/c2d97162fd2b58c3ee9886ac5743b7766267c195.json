@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002541",
+  "parsed": {
+    "proxy_description": "ReceiptType requires MeterInfo when based on kWh measurements.",
+    "concepts": [
+      {
+        "name": "ReceiptType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfo",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ReceiptType",
+        "target": "MeterInfo",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfo",
+        "target": "V2G20-1919",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ReceiptType",
+      "MeterInfo",
+      "kWh",
+      "V2G20-1919"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Relevant to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Relevant to DC charging"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Relevant to multiple charging scenarios"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "MeterInfo",
+        "message": "MeterInfo",
+        "evidence_quote": "[V2G20-1919] If the receipt is based on kWh measurements, then the associated MeterInfo shall be sent as well.",
+        "requirement_ids": [
+          "V2G20-1919"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

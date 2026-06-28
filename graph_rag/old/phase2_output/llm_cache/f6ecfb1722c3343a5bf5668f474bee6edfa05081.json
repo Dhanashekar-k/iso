@@ -1,0 +1,481 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:17",
+  "parsed": {
+    "proxy_description": "Table 17 describes the application of XML-based signatures in V2G communications, detailing which messages are signed, by whom, and who verifies them, along with encryption details.",
+    "concepts": [
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeteringConfirmationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC_AReqIdentificationMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SignedInstallationData",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AbsolutePriceSchedule",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECP521_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "X448_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "secondary actor",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provision certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP sub-CA2 certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "contract certificate",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "secondary actor",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "OEM provision certificate",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "secondary actor",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "contract certificate",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeParameterDiscoveryRes",
+        "target": "secondary actor",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeParameterDiscoveryRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeParameterDiscoveryRes",
+        "target": "eMSP sub-CA2 certificate",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "secondary actor",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECP521_EncryptedPrivateKey",
+        "target": "secondary actor",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECP521_EncryptedPrivateKey",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "secondary actor",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "TPM_EncryptedPrivateKey",
+        "target": "secondary actor",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "TPM_EncryptedPrivateKey",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "XML message",
+      "Protected fields",
+      "Signing entity",
+      "Verifying entity",
+      "Encrypting entity",
+      "Decrypting entity",
+      "EVCC",
+      "SECC",
+      "secondary actor",
+      "contract certificate",
+      "OEM provision certificate",
+      "eMSP sub-CA2 certificate"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security mechanism application"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "MeteringConfirmationReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ChargeParameterDiscoveryRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "AuthorizationReq",
+        "message": "AuthorizationReq",
+        "request": "AuthorizationReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "",
+        "action": "signed with private key associated with the contract certificate",
+        "timer": "",
+        "response_code": "",
+        "field": "PnC_AReqIdentificationMode",
+        "value": "",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-2312"
+        ],
+        "evidence_quote": "EVCC; signed with private key associated with the contract certificate provided within PnC_AReqIdentificationMode",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationReq",
+        "message": "CertificateInstallationReq",
+        "request": "CertificateInstallationReq",
+        "sender": "EVCC",
+        "receiver": "secondary actor",
+        "guard": "",
+        "action": "signed with private key associated with OEM provision certificate",
+        "timer": "",
+        "response_code": "",
+        "field": "message body/all fields",
+        "value": "",
+        "row_id": "row_2",
+        "requirement_ids": [
+          "V2G20-2312"
+        ],
+        "evidence_quote": "EVCC; signed with private key associated with OEM provision certificate (transmitted in message body element)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": "CertificateInstallationRes",
+        "sender": "secondary actor",
+        "receiver": "EVCC",
+        "guard": "",
+        "action": "signed with private key associated with the leaf certificate of the certificate provisioning service",
+        "timer": "",
+        "response_code": "",
+        "field": "SignedInstallationData",
+        "value": "",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-2312"
+        ],
+        "evidence_quote": "secondary actor; signed with the private key associated with the leaf certificate of the certificate provisioning service",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "MeteringConfirmationReq",
+        "message": "MeteringConfirmationReq",
+        "request": "MeteringConfirmationReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "",
+        "action": "signed with private key associated with the contract certificate",
+        "timer": "",
+        "response_code": "",
+        "field": "message body / all fields",
+        "value": "",
+        "row_id": "row_4",
+        "requirement_ids": [
+          "V2G20-2312"
+        ],
+        "evidence_quote": "EVCC; signed with private key associated with the contract certificate (certificate is transmitted in AuthorizationReq message)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ChargeParameterDiscoveryRes",
+        "message": "ChargeParameterDiscoveryRes",
+        "request": "ChargeParameterDiscoveryRes",
+        "sender": "secondary actor",
+        "receiver": "EVCC",
+        "guard": "",
+        "action": "signed with private key associated with the eMSP sub-CA2 certificate",
+        "timer": "",
+        "response_code": "",
+        "field": "AbsolutePriceSchedule",
+        "value": "",
+        "row_id": "row_5",
+        "requirement_ids": [
+          "V2G20-2312"
+        ],
+        "evidence_quote": "secondary actor; signed with the private key associated with the eMSP sub-CA2 certificate",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": "CertificateInstallationRes",
+        "sender": "secondary actor",
+        "receiver": "EVCC",
+        "guard": "",
+        "action": "encrypted",
+        "timer": "",
+        "response_code": "",
+        "field": "SECP521_EncryptedPrivateKey",
+        "value": "",
+        "row_id": "row_6",
+        "requirement_ids": [
+          "V2G20-2312"
+        ],
+        "evidence_quote": "secondary actor",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": "CertificateInstallationRes",
+        "sender": "secondary actor",
+        "receiver": "EVCC",
+        "guard": "",
+        "action": "encrypted",
+        "timer": "",
+        "response_code": "",
+        "field": "X448_EncryptedPrivateKey",
+        "value": "",
+        "row_id": "row_7",
+        "requirement_ids": [
+          "V2G20-2312"
+        ],
+        "evidence_quote": "secondary actor",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": "CertificateInstallationRes",
+        "sender": "secondary actor",
+        "receiver": "EVCC",
+        "guard": "",
+        "action": "encrypted",
+        "timer": "",
+        "response_code": "",
+        "field": "TPM_EncryptedPrivateKey",
+        "value": "",
+        "row_id": "row_8",
+        "requirement_ids": [
+          "V2G20-2312"
+        ],
+        "evidence_quote": "secondary actor",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000722",
+  "parsed": {
+    "proxy_description": "SECC support for maximum fragment length negotiation.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Smart Electric Charging Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "maximum fragment length negotiation",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 6066",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2447",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "maximum fragment length negotiation",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-2447",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "maximum fragment length",
+      "IETF RFC 6066",
+      "V2G20-2447"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General security requirement for SECC."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "maximum fragment length",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "maximum fragment length",
+        "value": "2^9 bytes",
+        "requirement_ids": [
+          "V2G20-2447"
+        ],
+        "evidence_quote": "support, but not be limited to, a maximum fragment length of $ 2^{9} $ bytes",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

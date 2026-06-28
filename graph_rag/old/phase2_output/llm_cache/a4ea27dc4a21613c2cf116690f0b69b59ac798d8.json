@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:166:row_15",
+  "parsed": {
+    "proxy_description": "Table row defining EVSENominalFrequency field with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVSENominalFrequency",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSENominalFrequency",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSENominalFrequency",
+        "target": "field_constraint",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      }
+    ],
+    "keywords": [
+      "EVSENominalFrequency",
+      "RationalNumberType",
+      "target power",
+      "phase L3",
+      "zero watts"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSENominalFrequency",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSENominalFrequency",
+        "field": "EVSENominalFrequency",
+        "value": "Any target power on phase L3 between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "evidence_quote": "Any target power on phase L3 between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "requirement_ids": [
+          "V2G20-166"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

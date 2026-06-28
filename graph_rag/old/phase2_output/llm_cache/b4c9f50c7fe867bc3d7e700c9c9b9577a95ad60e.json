@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:121",
+  "parsed": {
+    "proxy_description": "Schema diagram showing SelectedServiceListType structure in ISO 15118-20 protocol, containing 1-16 SelectedService instances.",
+    "concepts": [
+      {
+        "name": "SelectedServiceListType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SelectedService",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SelectedServiceListType",
+        "target": "SelectedService",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SelectedServiceListType",
+      "SelectedService",
+      "ISO 15118-20",
+      "cardinality",
+      "1 to 16"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "Describes a common setup process for EV charging sessions"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SelectedServiceListType",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SelectedService[1..16]",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SelectedService",
+        "value": "1 to 16",
+        "evidence_quote": "contains multiple instances of SelectedService, with a cardinality of 1 to 16",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

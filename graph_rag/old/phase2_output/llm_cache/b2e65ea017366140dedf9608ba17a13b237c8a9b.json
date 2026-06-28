@@ -1,0 +1,219 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:177",
+  "parsed": {
+    "proxy_description": "Table 177 defines the semantics and type definitions for BPT_DC_CPDReqEnergyTransferModeType, specifying various parameters for EV charging and discharging modes.",
+    "concepts": [
+      {
+        "name": "BPT_DC_CPDReqEnergyTransferModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumChargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargeCurrent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumChargeCurrent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "EVMaximumChargePower",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "EVMinimumChargePower",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "EVMaximumChargeCurrent",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "EVMinimumChargeCurrent",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "EVMaximumVoltage",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "EVMinimumVoltage",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      }
+    ],
+    "keywords": [
+      "BPT_DC_CPDReqEnergyTransferModeType",
+      "EVMaximumChargePower",
+      "EVMinimumChargePower",
+      "EVMaximumChargeCurrent",
+      "EVMinimumChargeCurrent",
+      "EVMaximumVoltage",
+      "EVMinimumVoltage"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Table pertains to DC charging parameters"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumChargePower",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumChargePower",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumChargeCurrent",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumChargeCurrent",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumVoltage",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumVoltage",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumChargePower",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Maximum charge power supported by the EV.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1458"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMinimumChargePower",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Any target power between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1458"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumChargeCurrent",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Maximum charge current supported by the EV.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1458"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMinimumChargeCurrent",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Any target current between this level and zero may, for technical reasons, result in a drop of the actual current to zero ampere.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1458"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumVoltage",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Maximum voltage supported by the EV.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1458"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMinimumVoltage",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Minimum voltage supported by the EV.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1458"
+        ]
+      }
+    ]
+  }
+}

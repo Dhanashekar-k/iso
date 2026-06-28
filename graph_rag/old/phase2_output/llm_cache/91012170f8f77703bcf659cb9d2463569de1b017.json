@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001478",
+  "parsed": {
+    "proxy_description": "V2G session resumption using SessionID comparison",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1613",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionSetupReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupReq",
+        "target": "SessionID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionID",
+        "target": "V2G20-1613",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G",
+      "session",
+      "resumption",
+      "SessionID",
+      "EVCC",
+      "SECC",
+      "SessionSetupReq"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Session resumption is a common requirement across charging scenarios"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "Session resumption request and response",
+        "message": "SessionSetupReq",
+        "request": "SessionSetupReq",
+        "response": "SessionSetupRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "If an EVCC chooses to resume an energy transfer session by sending a SessionSetupReq with a message header including the SessionID value from the previously paused V2G communication session, the SECC shall compare this value to the value stored from the preceding V2G communication session.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

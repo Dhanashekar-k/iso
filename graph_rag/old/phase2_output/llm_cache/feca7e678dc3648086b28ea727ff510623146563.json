@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003362",
+  "parsed": {
+    "proxy_description": "EVCC sends AuthorizationSetupReq after receiving OK response",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "WPT_PairingReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "AuthorizationSetupReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingReq",
+        "target": "AuthorizationSetupReq",
+        "relation": "precedes",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "AuthorizationSetupReq",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "EVCC",
+      "AuthorizationSetupReq",
+      "ResponseCode"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "WPT message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_PairingReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationSetupReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "WPT_PairingReq followed by AuthorizationSetupReq",
+        "message": "WPT_PairingReq",
+        "request": "WPT_PairingReq",
+        "response": "AuthorizationSetupReq",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "Receiving response with ResponseCode = OK",
+        "action": "Send AuthorizationSetupReq",
+        "requirement_ids": [
+          "V2G20-5032"
+        ],
+        "evidence_quote": "After sending a WPT_PairingReq... send an AuthorizationSetupReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

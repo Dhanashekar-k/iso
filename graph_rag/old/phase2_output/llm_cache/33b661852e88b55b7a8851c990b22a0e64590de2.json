@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000157",
+  "parsed": {
+    "proxy_description": "Figure 4 describes a PnC scenario with TLS-protected TCP/IP communication between EVCC and SECC.",
+    "concepts": [
+      {
+        "name": "TLS",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP/IP",
+        "type": "network_protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS",
+        "target": "TCP/IP",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "TLS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "connected_via"
+      },
+      {
+        "source": "SECC",
+        "target": "TLS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "connected_via"
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "TCP/IP",
+      "PnC",
+      "EVCC",
+      "SECC",
+      "mutually authenticated",
+      "communication"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security mechanism applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "TLS",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS",
+        "evidence_quote": "mutually authenticated TLS channel",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

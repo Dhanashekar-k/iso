@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002308",
+  "parsed": {
+    "proxy_description": "ServiceParameterListType contains up to 32 ParameterSetType elements for EV charging parameters.",
+    "concepts": [
+      {
+        "name": "ServiceParameterListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ParameterSetType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceParameterListType",
+        "target": "ParameterSetType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "ParameterSetType",
+        "target": "ServiceParameterListType",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceParameterListType",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceParameterListType",
+      "ParameterSetType",
+      "EVCC",
+      "SECC",
+      "service parameters",
+      "EV charging"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol structure"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Multiple parameters"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Maximum of 32 ParameterSetType elements",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ServiceParameterListType",
+        "field": "ParameterSetType",
+        "value": "32",
+        "evidence_quote": "up to 32 ParameterSetType elements",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:214:row_8",
+  "parsed": {
+    "proxy_description": "Timer for message performance time depending on MessageType from Table 215",
+    "concepts": [
+      {
+        "name": "V2G_SECC_Msg_Performance_Time (MessageType)",
+        "type": "timer",
+        "aliases": [
+          "MessageType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 214",
+        "target": "V2G_SECC_Msg_Performance_Time (MessageType)",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Msg_Performance_Time (MessageType)",
+        "target": "Table 215",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Msg_Performance_Time (MessageType)",
+        "target": "EVCC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Msg_Performance_Time (MessageType)",
+        "target": "SECC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "timer",
+      "performance",
+      "message",
+      "MessageType",
+      "Table 215"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applicable for both EVCC and SECC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Msg_Performance_Time",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "evidence_quote": "Performance time for the message timer The value is defined depending on the parameter MessageType as defined in Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:30:row_0",
+  "parsed": {
+    "proxy_description": "SchemaID element in supportedAppProtocolRes message",
+    "concepts": [
+      {
+        "name": "SchemaID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.5
+      }
+    ],
+    "relations": [
+      {
+        "source": "SchemaID",
+        "target": "supportedAppProtocolRes",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "explanation": "part_of_message"
+      }
+    ],
+    "keywords": [
+      "SchemaID",
+      "SECC",
+      "supportedAppProtocolRes",
+      "ResponseCode"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SchemaID",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SchemaID",
+        "message": "supportedAppProtocolRes",
+        "constraint": "Optional, used by SECC to reference supported protocols, mandatory unless ResponseCode is FAILED_NoNegotiation",
+        "evidence_quote": "Optional: This message element is used by the SECC to reference one of the EVCC supported protocols received in the request message. Always mandatory, only not used in case ResponseCode is equal to FAILED_NoNegotiation",
+        "confidence": 0.5
+      }
+    ]
+  }
+}

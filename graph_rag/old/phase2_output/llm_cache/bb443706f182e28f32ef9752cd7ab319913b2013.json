@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:10:row_1",
+  "parsed": {
+    "proxy_description": "V2G_DST_TCP_DATA port details for V2GTP communication.",
+    "concepts": [
+      {
+        "name": "V2G_DST_TCP_DATA",
+        "type": "port",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP",
+        "type": "protocol",
+        "aliases": [
+          "TCP (unicast)"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Dynamic Ports (49152-65535)",
+        "type": "port",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 6335",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP mechanism",
+        "type": "mechanism",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "7.10.1",
+        "type": "section",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Primary Actor (e.g. SECC)",
+        "type": "actor",
+        "aliases": [
+          "SECC"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_DST_TCP_DATA",
+        "target": "TCP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2G_DST_TCP_DATA",
+        "target": "Dynamic Ports (49152-65535)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "Dynamic Ports (49152-65535)",
+        "target": "IETF RFC 6335",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_by"
+      },
+      {
+        "source": "V2G_DST_TCP_DATA",
+        "target": "SDP mechanism",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "assigned_by"
+      },
+      {
+        "source": "SDP mechanism",
+        "target": "7.10.1",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "describes"
+      },
+      {
+        "source": "V2G_DST_TCP_DATA",
+        "target": "Primary Actor (e.g. SECC)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      }
+    ],
+    "keywords": [
+      "V2G_DST_TCP_DATA",
+      "TCP",
+      "Dynamic Ports",
+      "IETF RFC 6335",
+      "SDP mechanism",
+      "Primary Actor",
+      "SECC"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Standard port definition for V2GTP communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "V2G_DST_TCP_DATA port",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "port",
+        "mode": "common",
+        "name": "V2G_DST_TCP_DATA",
+        "description": "V2GTP destination port at a Primary Actor (e.g. SECC)",
+        "protocol": "TCP",
+        "port_number": "Dynamic Ports (49152-65535)",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "V2GTP destination port at a Primary Actor (e.g. SECC)",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

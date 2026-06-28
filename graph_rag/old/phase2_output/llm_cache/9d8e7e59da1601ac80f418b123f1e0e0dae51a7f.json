@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003975",
+  "parsed": {
+    "proxy_description": "SECC requests EVCC's vehicle certificate and provides root CA certificates for validation.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "request",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "request",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "certificate chain",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate chain",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "vehicle certificate",
+      "root CA certificates",
+      "TLS session setup",
+      "certificate chain"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "TLS session setup with certificate exchange"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SECC requests EVCC's vehicle certificate",
+        "request": "SECC requests vehicle certificate",
+        "response": "EVCC provides certificate chain",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "When an SECC requests the EVCC to send its vehicle certificate for TLS session setup, the SECC provides the list of root CA certificates that it supports. The EVCC provides the appropriate vehicle certificate chain that the SECC can validate using the root CA certificates available to it.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

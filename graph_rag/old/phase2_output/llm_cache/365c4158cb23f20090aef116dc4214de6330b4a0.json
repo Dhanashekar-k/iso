@@ -1,0 +1,200 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003373",
+  "parsed": {
+    "proxy_description": "WPT message flow describing EVCC responses to PowerDeliveryRes with WARNING_WPT",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [
+          "ResponseCode = WARNING_WPT"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 204",
+        "type": "artifact",
+        "aliases": [
+          "Table 204"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 218",
+        "type": "artifact",
+        "aliases": [
+          "Table 218"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5061",
+        "type": "requirement",
+        "aliases": [
+          "V2G20-5061"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionStopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupReq",
+        "target": "V2G20-5061",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "V2G20-5061",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Sequence_Performance_Timeout",
+        "target": "V2G20-5061",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "EVCC",
+      "PowerDeliveryRes",
+      "ResponseCode",
+      "WARNING_WPT",
+      "WPT_FinePositioningSetupReq",
+      "SessionStopReq",
+      "V2G_EVCC_Sequence_Performance_Timeout",
+      "Table 204",
+      "Table 218",
+      "V2G20-5061"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Evidence specifically discusses WPT message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_FinePositioningSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Sequence_Performance_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "WPT_FinePositioningSetupReq",
+        "request": "WPT_FinePositioningSetupReq",
+        "response": "",
+        "sender": "EVCC",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-5061"
+        ],
+        "evidence_quote": "send a WPT_FinePositioningSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "SessionStopReq",
+        "request": "SessionStopReq",
+        "response": "",
+        "sender": "EVCC",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-5061"
+        ],
+        "evidence_quote": "terminate by sending a SessionStopReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

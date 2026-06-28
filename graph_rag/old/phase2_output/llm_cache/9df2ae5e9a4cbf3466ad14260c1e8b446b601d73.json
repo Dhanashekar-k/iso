@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000504",
+  "parsed": {
+    "proxy_description": "DHCPv6 client implementation requirement for EVCC",
+    "concepts": [
+      {
+        "name": "DHCPV6",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8415",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "DHCPV6 client",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "DHCPV6 client",
+        "target": "V2G20-1242",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DHCPv6",
+      "EVCC",
+      "IETF RFC 8415",
+      "V2G20-1242"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General DHCPv6 implementation requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "client_candidate",
+        "value": "DHCPv6 client",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "DHCPv6 client implementation",
+        "evidence_quote": "[V2G20-1242] If an EVCC chooses to implement a DHCPv6 client, it shall implement it according to IETF RFC 8415.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

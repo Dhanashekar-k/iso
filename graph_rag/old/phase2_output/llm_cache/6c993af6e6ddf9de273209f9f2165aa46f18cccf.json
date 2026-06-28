@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001767",
+  "parsed": {
+    "proxy_description": "EVCC sends MeteringConfirmationReq to acknowledge receipt of SessionID, MeterInfo, receipt, and ScheduleTupleID from SECC.",
+    "concepts": [
+      {
+        "name": "MeteringConfirmationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeteringConfirmationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfo",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "receipt",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleTupleID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "MeteringConfirmationReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "MeteringConfirmationReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "SessionID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "MeterInfo",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "receipt",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationReq",
+        "target": "ScheduleTupleID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmationReq",
+      "EVCC",
+      "SECC",
+      "SessionID",
+      "MeterInfo",
+      "receipt",
+      "ScheduleTupleID"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication procedure"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "MeteringConfirmationReq/Res",
+        "message": "MeteringConfirmationReq",
+        "request": "MeteringConfirmationReq",
+        "response": "MeteringConfirmationRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "When sending a MeteringConfirmationReq message the EVCC acknowledges that the data elements SessionID, MeterInfo, receipt and the ScheduleTupleID included in the charge loop message prior to this request have been received from the SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

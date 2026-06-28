@@ -1,0 +1,208 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:55",
+  "parsed": {
+    "proxy_description": "Table 55 defines the semantics and type definitions for the AC_ChargeParameterDiscoveryRes message, including Header, ResponseCode, AC_CPDResEnergyTransferMode, and BPT_AC_CPDResEnergyTransferMode elements.",
+    "concepts": [
+      {
+        "name": "AC_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [
+          "complexType:MessageHeaderType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [
+          "simpleType:responseCodeType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_CPDResEnergyTransferMode",
+        "type": "field",
+        "aliases": [
+          "complexType:AC_CPDResEnergyTransferMode"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_AC_CPDResEnergyTransferMode",
+        "type": "field",
+        "aliases": [
+          "complexType:BPT_AC_CPDResEnergyTransferMode"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 55",
+        "target": "AC_ChargeParameterDiscoveryRes",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Header",
+        "target": "AC_ChargeParameterDiscoveryRes",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "AC_ChargeParameterDiscoveryRes",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_CPDResEnergyTransferMode",
+        "target": "AC_ChargeParameterDiscoveryRes",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "BPT_AC_CPDResEnergyTransferMode",
+        "target": "AC_ChargeParameterDiscoveryRes",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 55",
+        "target": "V2G20-1206",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeParameterDiscoveryRes",
+      "Header",
+      "ResponseCode",
+      "AC_CPDResEnergyTransferMode",
+      "BPT_AC_CPDResEnergyTransferMode",
+      "SECC",
+      "energy transfer"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "The message is specific to AC charging."
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.6,
+        "reason": "Used in multiple energy transfer modes."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "AC_CPDResEnergyTransferMode",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "BPT_AC_CPDResEnergyTransferMode",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Header",
+        "message": "AC_ChargeParameterDiscoveryRes",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "response": "AC_ChargeParameterDiscoveryRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "field": "Header",
+        "value": "complexType:MessageHeaderType",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-1206"
+        ],
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "ResponseCode",
+        "message": "AC_ChargeParameterDiscoveryRes",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "response": "AC_ChargeParameterDiscoveryRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "field": "ResponseCode",
+        "value": "simpleType:responseCodeType",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-1206"
+        ],
+        "evidence_quote": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "AC_CPDResEnergyTransferMode",
+        "message": "AC_ChargeParameterDiscoveryRes",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "response": "AC_ChargeParameterDiscoveryRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "field": "AC_CPDResEnergyTransferMode",
+        "value": "complexType:AC_CPDResEnergyTransferMode",
+        "row_id": "row_2",
+        "requirement_ids": [
+          "V2G20-1206"
+        ],
+        "evidence_quote": "This element is used by the SECC for initiating the target setting process for AC energy transfer.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "BPT_AC_CPDResEnergyTransferMode",
+        "message": "AC_ChargeParameterDiscoveryRes",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "response": "AC_ChargeParameterDiscoveryRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "field": "BPT_AC_CPDResEnergyTransferMode",
+        "value": "complexType:BPT_AC_CPDResEnergyTransferMode",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-1206"
+        ],
+        "evidence_quote": "This element is used by the SECC for initiating the target setting process for AC bidirectional energy transfer.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

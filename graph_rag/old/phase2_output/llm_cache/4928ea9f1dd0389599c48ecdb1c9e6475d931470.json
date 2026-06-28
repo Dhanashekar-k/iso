@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000634",
+  "parsed": {
+    "proxy_description": "Private SECC omitting OCSP response in ServerHello message under specific conditions",
+    "concepts": [
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [
+          "ServerHello message"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP response",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2397",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1006",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2385",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC",
+        "target": "V2G20-2397",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "ServerHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "OCSP response",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-1006",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-2385",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "private SECC",
+      "ServerHello",
+      "OCSP response",
+      "EVCC",
+      "V2G20-2397",
+      "V2G20-1006",
+      "V2G20-2385"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Security protocol details"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Omit OCSP response if unavailable from trusted responder",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Omit OCSP response in ServerHello if unavailable",
+        "message": "ServerHello",
+        "sender": "private SECC",
+        "receiver": "EVCC",
+        "guard": "OCSP response not available from trusted responder",
+        "action": "Omit OCSP response",
+        "requirement_ids": [
+          "V2G20-2397"
+        ],
+        "evidence_quote": "private SECC shall omit providing OCSP response for that certificate in the ServerHello message",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

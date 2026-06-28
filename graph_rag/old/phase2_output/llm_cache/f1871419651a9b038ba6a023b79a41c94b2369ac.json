@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002992",
+  "parsed": {
+    "proxy_description": "SECC sets communication setup timer and timeout based on Table 221 values after successful TCP/TLS connection.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_CommunicationSetup_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_CommunicationSetup_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP/TLS connection",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_CommunicationSetup_Performance_Time",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_CommunicationSetup_Timer",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2G_SECC_CommunicationSetup_Timer",
+        "target": "TCP/TLS connection",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "started_by"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "V2G_SECC_CommunicationSetup_Performance_Time",
+      "V2G_SECC_CommunicationSetup_Timer",
+      "TCP/TLS",
+      "connection",
+      "timer",
+      "timeout"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Applies to general communication setup timing"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_CommunicationSetup_Timer",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_SECC_CommunicationSetup_Timer",
+        "timer": "V2G_SECC_CommunicationSetup_Timer",
+        "value": "V2G_SECC_CommunicationSetup_Performance_Time",
+        "requirement_ids": [
+          "V2G20-2303"
+        ],
+        "evidence_quote": "reset the V2G_SECC_CommunicationSetup_Timer and start monitoring the V2G_SECC_CommunicationSetup_Timer",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

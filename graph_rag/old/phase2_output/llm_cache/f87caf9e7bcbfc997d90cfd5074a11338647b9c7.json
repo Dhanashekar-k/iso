@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000224",
+  "parsed": {
+    "proxy_description": "Certificate structure in V2G protocol with optional sub-CA1 and sub-CA2 certificates signed by V2G Root CA or sub-CA1.",
+    "concepts": [
+      {
+        "name": "sub-CA1",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "sub-CA1",
+        "target": "sub-CA2",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G Root CA",
+        "target": "sub-CA2",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "certificate",
+      "V2G",
+      "sub-CA1",
+      "sub-CA2",
+      "V2G Root CA",
+      "optional"
+    ],
+    "classification": "certificate_rule",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Discusses certificate structure relevant to ACDP scenario."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule",
+        "value": "Optional sub-CA1 signs sub-CA2 or V2G Root CA signs sub-CA2 if sub-CA1 is absent.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "ACDP",
+        "name": "sub-CA1 and sub-CA2 certificate signing",
+        "evidence_quote": "Key a Optional certificate – If the sub-CA1 is not present, the sub-CA2 is signed by the V2G root CA. b Direct certification – The use of sub-CA1 is optional.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

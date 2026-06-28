@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002656",
+  "parsed": {
+    "proxy_description": "EVCC sends EVMaximumV2XEnergyRequest and EVMinimumV2XEnergyRequest to SECC to indicate preferred V2X range for bidirectional cycling.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumV2XEnergyRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumV2XEnergyRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "EVMaximumV2XEnergyRequest",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVMinimumV2XEnergyRequest",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumV2XEnergyRequest",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMinimumV2XEnergyRequest",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "EVMaximumV2XEnergyRequest",
+      "EVMinimumV2XEnergyRequest",
+      "V2X",
+      "bidirectional",
+      "energy",
+      "request"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "The evidence pertains to AC charging parameters."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EVMaximumV2XEnergyRequest and EVMinimumV2XEnergyRequest",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "AC",
+        "request": "EVMaximumV2XEnergyRequest",
+        "response": "EVMinimumV2XEnergyRequest",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "NOTE If the EVCC sends the parameters EVMaximumV2XEnergyRequest and EVMinimumV2XEnergyRequest, it is indicating a preferred operational V2X range (i.e. for bidirectional cycling) and the SECC can attempt to stay within these limits as long as possible.",
+        "requirement_ids": [
+          "V2G20-2124"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

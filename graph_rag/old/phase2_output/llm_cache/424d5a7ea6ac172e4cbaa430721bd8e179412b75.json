@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:402:block:1:uncaptioned:row_3",
+  "parsed": {
+    "proxy_description": "Table row defining response codes for SessionSetupRes and CertificateInstallationRes messages based on specific requirements.",
+    "concepts": [
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OK_OldSessionJoined",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateExpired",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-463",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2203",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionSetupRes",
+        "target": "V2G20-463",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "V2G20-2203",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "OK_OldSessionJoined",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-463",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-2203",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_CertificateExpired",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionSetupRes",
+      "CertificateInstallationRes",
+      "ResponseCode",
+      "OK_OldSessionJoined",
+      "WARNING_CertificateExpired",
+      "V2G20-463",
+      "V2G20-2203"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The section title is Common requirements."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "SessionSetupRes",
+        "message": "SessionSetupRes",
+        "response": "OK_OldSessionJoined",
+        "requirement_ids": [
+          "V2G20-463",
+          "V2G20-2203"
+        ],
+        "evidence_quote": "The message SessionSetupRes shall contain the specific ResponseCode OK_OldSessionJoined if processing of the SessionSetupReq message was successful and the same SessionID as used in the request message is contained in the response message.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "response": "WARNING_CertificateExpired",
+        "requirement_ids": [
+          "V2G20-463",
+          "V2G20-2203"
+        ],
+        "evidence_quote": "The message CertificateInstallationRes shall contain the ResponseCode WARNING_CertificateExpired if the SECC (or SA) deduces that one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message has expired.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

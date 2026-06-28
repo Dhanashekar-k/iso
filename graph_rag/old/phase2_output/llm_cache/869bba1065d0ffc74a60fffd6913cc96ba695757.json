@@ -1,0 +1,219 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001653",
+  "parsed": {
+    "proxy_description": "Handling of ScheduleExchangeReq and Res messages, including their structure and usage in energy transfer scenarios.",
+    "concepts": [
+      {
+        "name": "ScheduleExchangeReqType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GRequestType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MaximumSupportingPoints",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Dynamic_SEReqControlMode",
+        "type": "control_mode",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Scheduled_SEReqControlMode",
+        "type": "control_mode",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ScheduleExchangeReqType",
+        "target": "v2gci_ct:V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "ScheduleExchangeReqType",
+        "target": "Header",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "includes"
+      },
+      {
+        "source": "ScheduleExchangeReqType",
+        "target": "MaximumSupportingPoints",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "specifies"
+      },
+      {
+        "source": "ScheduleExchangeReqType",
+        "target": "Dynamic_SEReqControlMode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "specifies"
+      },
+      {
+        "source": "ScheduleExchangeReqType",
+        "target": "Scheduled_SEReqControlMode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "specifies"
+      },
+      {
+        "source": "Dynamic_SEReqControlMode",
+        "target": "ScheduleExchangeReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "indicates"
+      },
+      {
+        "source": "Scheduled_SEReqControlMode",
+        "target": "ScheduleExchangeReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "indicates"
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "ScheduleExchangeReqType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "renegotiation",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ScheduleExchangeReqType",
+      "v2gci_ct:V2GRequestType",
+      "Header",
+      "MaximumSupportingPoints",
+      "Dynamic_SEReqControlMode",
+      "Scheduled_SEReqControlMode",
+      "ScheduleExchangeReq",
+      "EVCC",
+      "SECC",
+      "renegotiation"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Relevant to general energy transfer scenarios"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.6,
+        "reason": "Mentioned in context of energy transfer which can be AC"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.6,
+        "reason": "Mentioned in context of energy transfer which can be DC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "ScheduleExchangeReq",
+        "confidence": 0.7
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ScheduleExchangeReqType",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ScheduleExchangeReq",
+        "message": "ScheduleExchangeReq",
+        "request": "ScheduleExchangeReq",
+        "response": "ScheduleExchangeRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "Available energy may change during transfer",
+        "action": "Renegotiate schedule",
+        "field": "Header, MaximumSupportingPoints",
+        "value": "Header, MaximumSupportingPoints",
+        "evidence_quote": "The diagram illustrates the schema structure of ScheduleExchangeReqType...",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "ScheduleRenegotiation",
+        "state": "EnergyTransfer",
+        "source_state": "EnergyTransfer",
+        "target_state": "Renegotiation",
+        "guard": "Available energy may change during transfer",
+        "evidence_quote": "available energy may change once the energy transfer has started...",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

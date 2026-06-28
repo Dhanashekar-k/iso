@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000713",
+  "parsed": {
+    "proxy_description": "Security rule for certificate revocation handling in private SECC not supporting PnC.",
+    "concepts": [
+      {
+        "name": "V2G20-2433",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-2441",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2441",
+        "target": "V2G20-2433",
+        "relation": "references_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "certificate revocation",
+      "private SECC",
+      "PnC",
+      "validation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security measure for certificate handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Revocation status handling for private SECC.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Revocation status handling for private SECC not supporting PnC.",
+        "evidence_quote": "If the revocation status of any certificate in vehicle certificate chain is not available or cannot be determined, per [V2G20-2433], the private SECC not supporting PnC can continue validation of the received vehicle certificate chain.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

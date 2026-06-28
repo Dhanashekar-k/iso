@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001229",
+  "parsed": {
+    "proxy_description": "Multiple SECC communication architecture where each EVSE has its own SECC connected to a common WLAN AP with individual SSID.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WLAN AP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SSID",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSE",
+        "target": "SECC",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "WLAN AP",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "WLAN AP",
+        "target": "SSID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVSE",
+      "WLAN AP",
+      "SSID",
+      "multiple",
+      "communication",
+      "architecture"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.9,
+        "reason": "Multiple SECCs are part of the architecture."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Multiple SECC communication architecture",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "multi",
+        "name": "Multiple SECC communication architecture",
+        "message": "Each EVSE has its own SECC connected to a common WLAN AP with individual SSID.",
+        "evidence_quote": "Within a multiple SECC communication architecture, every EVSE has its own SECC. All the SECCs share a common WLAN AP with an individual SSID.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

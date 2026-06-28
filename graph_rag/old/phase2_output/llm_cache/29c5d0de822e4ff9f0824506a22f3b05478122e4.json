@@ -1,0 +1,235 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:272:block:1:uncaptioned:row_1",
+  "parsed": {
+    "proxy_description": "EVSENotification message semantics and possible actions",
+    "concepts": [
+      {
+        "name": "EVSENotification",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSENotificationType",
+        "type": "enum",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVSENotification",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSENotification",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSENotification",
+      "SECC",
+      "EVCC",
+      "Enumeration",
+      "actions",
+      "NotificationMaxDelay"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Common EV charging communication scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EVSENotification",
+        "confidence": 0.8
+      },
+      {
+        "tag": "enum_domain_candidate",
+        "value": "EVSENotificationType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "ScheduleRenegotiation",
+        "message": "EVSENotification",
+        "request": "EVSENotification",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": "ScheduleRenegotiation",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Requestable actions are: ScheduleRenegotiation",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "ServiceRenegotiation",
+        "message": "EVSENotification",
+        "request": "EVSENotification",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": "ServiceRenegotiation",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Requestable actions are: ServiceRenegotiation",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "MeteringConfirmation",
+        "message": "EVSENotification",
+        "request": "EVSENotification",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": "MeteringConfirmation",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Requestable actions are: MeteringConfirmation",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "Pause",
+        "message": "EVSENotification",
+        "request": "EVSENotification",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": "Pause",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Requestable actions are: Pause",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "ExitStandby",
+        "message": "EVSENotification",
+        "request": "EVSENotification",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": "ExitStandby",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Requestable actions are: ExitStandby",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "Terminate",
+        "message": "EVSENotification",
+        "request": "EVSENotification",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": "Terminate",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Requestable actions are: Terminate",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

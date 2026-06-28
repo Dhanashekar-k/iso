@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:004001",
+  "parsed": {
+    "proxy_description": "Certificate chain options for sub-CA1 and sub-CA2 in V2G protocol",
+    "concepts": [
+      {
+        "name": "sub-CA1",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "sub-CA1",
+        "target": "all certificate chains",
+        "relation": "prohibits",
+        "confidence": 0.0
+      },
+      {
+        "source": "sub-CA2",
+        "target": "private environments",
+        "relation": "allows",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "sub-CA1",
+      "sub-CA2",
+      "certificate chains",
+      "optional",
+      "private environments"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate structure discussion"
+      },
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Pertains to certificate management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "sub-CA1 optionality",
+        "confidence": 0.0
+      },
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "sub-CA2 optionality",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "sub-CA1 optionality",
+        "evidence_quote": "Additionally sub-CA1 for all certificate chains could be bypassed",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "sub-CA2 optionality",
+        "evidence_quote": "Similarly, sub-CA2 for private environments is optional",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

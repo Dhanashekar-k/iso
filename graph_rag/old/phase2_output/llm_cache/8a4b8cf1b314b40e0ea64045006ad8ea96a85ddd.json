@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003218",
+  "parsed": {
+    "proxy_description": "SECC sends termination notification to EV",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSENotification",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Terminate",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVSENotification",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSENotification",
+        "target": "EV",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSENotification",
+        "target": "Terminate",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EV",
+      "EVSENotification",
+      "Terminate",
+      "session termination"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General session termination mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EVSENotification",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "EVSENotification",
+        "sender": "SECC",
+        "receiver": "EV",
+        "parameter": "EVSENotification",
+        "value": "Terminate",
+        "requirement_ids": [
+          "V2G20-1402"
+        ],
+        "evidence_quote": "set the parameter EVSENotification to \"Terminate\" and send the parameter until the awaited action has been processed by the EV",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000728",
+  "parsed": {
+    "proxy_description": "Vehicle certificate revocation check via OCSP with SECC handling OCSP responses signed by root certificates.",
+    "concepts": [
+      {
+        "name": "OCSP response",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OCSP response",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "OCSP response",
+        "target": "root certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OCSP response",
+      "SECC",
+      "root certificate",
+      "signed",
+      "certificate revocation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The section discusses certificate revocation, a common security aspect across scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "OCSP responses must be signed by supported root certificates.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2450 OCSP Response Signing",
+        "evidence_quote": "[V2G20-2450] Each of the OCSP responses received by the SECC should be signed by a certificate derived from one of the root certificates supported by the SECC.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

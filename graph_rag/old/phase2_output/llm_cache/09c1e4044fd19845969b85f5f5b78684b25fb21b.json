@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:5:row_3",
+  "parsed": {
+    "proxy_description": "Table row indicating TLS version and supported communication protocols",
+    "concepts": [
+      {
+        "name": "No TLS",
+        "type": "protocol_detail",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-2 EIM",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DIN SPEC 70121",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "No TLS",
+        "target": "ISO 15118-2 EIM",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "No TLS",
+        "target": "DIN SPEC 70121",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS version",
+      "ISO 15118-2 EIM",
+      "DIN SPEC 70121",
+      "No TLS"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Involves ISO 15118-2 which is related to electric vehicle charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Involves DIN SPEC 70121 which is related to electric vehicle charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "TLS version",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "TLS version",
+        "value": "No TLS",
+        "evidence_quote": "TLS version: No TLS | Communication protocols supported: - ISO 15118-2 EIM only- Communication specified in DIN SPEC 70121",
+        "confidence": 0.0,
+        "row_id": "row_3"
+      }
+    ]
+  }
+}

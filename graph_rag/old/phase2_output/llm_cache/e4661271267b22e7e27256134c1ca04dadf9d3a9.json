@@ -1,0 +1,239 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002682__text-unit:002684",
+  "parsed": {
+    "proxy_description": "DC_CPDReqEnergyTransferModeType message structure and parameters as per ISO 15118-20 protocol",
+    "concepts": [
+      {
+        "name": "DC_CPDReqEnergyTransferModeType",
+        "type": "message",
+        "aliases": [
+          "DC_CPDReqEnergyTransferModeType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower",
+        "type": "field",
+        "aliases": [
+          "EVMaximumChargePower"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumChargePower",
+        "type": "field",
+        "aliases": [
+          "EVMinimumChargePower"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargeCurrent",
+        "type": "field",
+        "aliases": [
+          "EVMaximumChargeCurrent"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumChargeCurrent",
+        "type": "field",
+        "aliases": [
+          "EVMinimumChargeCurrent"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "type",
+        "aliases": [
+          "RationalNumberType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "EVCC"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "SECC"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 171",
+        "type": "table",
+        "aliases": [
+          "Table 171"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 180",
+        "type": "figure",
+        "aliases": [
+          "Figure 180"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_CPDReqEnergyTransferModeType",
+        "target": "EVMaximumChargePower",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CPDReqEnergyTransferModeType",
+        "target": "EVMinimumChargePower",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CPDReqEnergyTransferModeType",
+        "target": "EVMaximumChargeCurrent",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CPDReqEnergyTransferModeType",
+        "target": "EVMinimumChargeCurrent",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumChargePower",
+        "target": "RationalNumberType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_type"
+      },
+      {
+        "source": "EVMinimumChargePower",
+        "target": "RationalNumberType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_type"
+      },
+      {
+        "source": "EVMaximumChargeCurrent",
+        "target": "RationalNumberType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_type"
+      },
+      {
+        "source": "EVMinimumChargeCurrent",
+        "target": "RationalNumberType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_type"
+      },
+      {
+        "source": "DC_CPDReqEnergyTransferModeType",
+        "target": "Table 171",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CPDReqEnergyTransferModeType",
+        "target": "Figure 180",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_CPDReqEnergyTransferModeType",
+      "EVMaximumChargePower",
+      "EVMinimumChargePower",
+      "EVMaximumChargeCurrent",
+      "EVMinimumChargeCurrent",
+      "RationalNumberType",
+      "EVCC",
+      "SECC",
+      "Table 171",
+      "Figure 180"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "The message type DC_CPDReqEnergyTransferModeType is specific to DC charging"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_CPDReqEnergyTransferModeType",
+        "message": "DC_CPDReqEnergyTransferModeType",
+        "requirement_ids": [
+          "V2G20-1348"
+        ],
+        "evidence_quote": "The EVCC and the SECC shall implement this type as defined in Table 171 and Figure 180.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVMaximumChargePower",
+        "value": "RationalNumberType",
+        "requirement_ids": [
+          "V2G20-1348"
+        ],
+        "evidence_quote": "EVMaximumChargePower of type RationalNumberType",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVMinimumChargePower",
+        "value": "RationalNumberType",
+        "requirement_ids": [
+          "V2G20-1348"
+        ],
+        "evidence_quote": "EVMinimumChargePower of type RationalNumberType",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVMaximumChargeCurrent",
+        "value": "RationalNumberType",
+        "requirement_ids": [
+          "V2G20-1348"
+        ],
+        "evidence_quote": "EVMaximumChargeCurrent of type RationalNumberType",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVMinimumChargeCurrent",
+        "value": "RationalNumberType",
+        "requirement_ids": [
+          "V2G20-1348"
+        ],
+        "evidence_quote": "EVMinimumChargeCurrent of type RationalNumberType",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

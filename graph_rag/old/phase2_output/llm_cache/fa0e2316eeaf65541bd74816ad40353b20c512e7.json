@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001404",
+  "parsed": {
+    "proxy_description": "The evidence discusses the necessity of coordinating activities between two sides of a charging cable, emphasizing the importance of certificate validity and time synchronization with UTC.",
+    "concepts": [
+      {
+        "name": "coordinated activities",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "power schedules",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "price schedules",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "external secondary actors",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "local communication network",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "coordinated universal time (UTC)",
+        "type": "definition",
+        "aliases": [
+          "UTC"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "coordinated activities",
+        "target": "certificates",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The evidence mentions ensuring the validity of certificates as part of coordinated activities, suggesting a security-related relationship."
+      },
+      {
+        "source": "coordinated activities",
+        "target": "external secondary actors",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "Coordinated activities are based on schedules created by external secondary actors."
+      }
+    ],
+    "keywords": [
+      "certificates",
+      "power schedules",
+      "price schedules",
+      "external secondary actors",
+      "coordinated universal time",
+      "UTC"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "The context applies to both AC and DC charging scenarios as it discusses general coordination activities."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "certificate validity",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "multi",
+        "name": "certificate validity and UTC synchronization",
+        "evidence_quote": "ensure the validity of certificates or to coordinate activities based on power or price schedules which have been created by external secondary actors outside the local communication network. So a clear definition of a relationship to coordinated universal time (UTC) is required.",
+        "confidence": 0.7
+      }
+    ]
+  }
+}

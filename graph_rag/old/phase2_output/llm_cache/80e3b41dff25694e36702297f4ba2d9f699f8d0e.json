@@ -1,0 +1,140 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001400__text-unit:001401",
+  "parsed": {
+    "proxy_description": "Message header elements and their definitions from Figure 35 and Table 31.",
+    "concepts": [
+      {
+        "name": "MessageHeader",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TimeStamp",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "xmlsig:Signature",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MessageHeader",
+        "target": "SessionID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "MessageHeader",
+        "target": "TimeStamp",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "MessageHeader",
+        "target": "xmlsig:Signature",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionID",
+        "target": "simpleType: sessionIDType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "TimeStamp",
+        "target": "simpleType xs:unsignedLong",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "xmlsig:Signature",
+        "target": "separate namespace: http://www.w3.org/2000/09/xmldig#",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MessageHeader",
+      "SessionID",
+      "TimeStamp",
+      "xmlsig:Signature",
+      "V2G20-2676",
+      "Table 31",
+      "Figure 35"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General message header elements applicable across scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "SessionID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "xmlsig:Signature",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "MessageHeader",
+        "evidence_quote": "The message elements of the message header shall be used as defined in Table 31.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SessionID",
+        "field": "SessionID",
+        "value": "simpleType: sessionIDType",
+        "evidence_quote": "This message element is used by EVCC and SECC for uniquely identifying a V2G communication session.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "TimeStamp",
+        "field": "TimeStamp",
+        "value": "simpleType xs:unsignedLong",
+        "evidence_quote": "Timestamp that marks the time of message creation.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "xmlsig:Signature",
+        "field": "xmlsig:Signature",
+        "value": "Optional: This element is used if a certain V2G message requires to be signed.",
+        "evidence_quote": "Optional: This element is used if a certain V2G message requires to be signed.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

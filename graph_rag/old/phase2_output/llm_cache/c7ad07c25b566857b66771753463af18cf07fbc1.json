@@ -1,0 +1,147 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003055",
+  "parsed": {
+    "proxy_description": "SECC processing restrictions during standby state",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfoRequested",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DisplayParameters",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeProgress",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "PowerDeliveryRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "ResponseCode",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ChargeLoopReq",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeProgress",
+        "target": "Standby",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeProgress",
+        "target": "Start",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeProgress",
+        "target": "Stop",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeProgress",
+        "target": "Renegotiate",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "PowerDeliveryReq",
+      "PowerDeliveryRes",
+      "ChargeLoopReq",
+      "MeterInfoRequested",
+      "DisplayParameters",
+      "ResponseCode",
+      "ChargeProgress"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The requirement applies to both AC and DC charging."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Standby",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "Standby State Processing Restriction",
+        "guard": "SECC is in standby state and only processes MeterInfoRequested and DisplayParameters.",
+        "action": "Restrict processing of ChargeLoopReq elements until next PowerDeliveryReq with ChargeProgress set to Start, Stop, or Renegotiate.",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "evidence_quote": "After sending a PowerDeliveryRes with ResponseCode equal to 'OK' as a response to the previous PowerDeliveryReq message with ChargeProgress equal to 'Standby', the SECC shall not process any elements in the ChargeLoopReq except MeterInfoRequested and DisplayParameters, until the next PowerDeliveryReq message with ChargeProgress set to 'Start', 'Stop', or 'Renegotiate' is received.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

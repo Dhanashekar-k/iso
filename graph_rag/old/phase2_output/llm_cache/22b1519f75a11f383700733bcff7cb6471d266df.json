@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001458",
+  "parsed": {
+    "proxy_description": "V2G session pausing explanation",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "controls"
+      }
+    ],
+    "keywords": [
+      "V2G",
+      "session",
+      "pausing",
+      "dynamic control mode",
+      "SECC",
+      "EVCC"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The explanation applies to general V2G control modes"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "SECC controls power profile",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "SECC control of power profile",
+        "evidence_quote": "NOTE 1 In dynamic control mode the SECC needs to dynamically adjust the power profile based on grid demands, etc. A pause initiated by the EVCC contradicts the intent of dynamic control mode where the SECC controls the power profile, not the EVCC.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002288__text-unit:002289",
+  "parsed": {
+    "proxy_description": "PowerTolerance band conflict with PowerSchedule in ScheduleExchangeRes message",
+    "concepts": [
+      {
+        "name": "PowerTolerance",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEMaximumChargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "PowerTolerance",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerProfile",
+        "target": "PowerTolerance",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "NOTE 1",
+        "target": "PowerTolerance",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerTolerance",
+      "PowerSchedule",
+      "ScheduleExchangeRes",
+      "EVPowerProfile",
+      "EVSEMaximumChargePower"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Power scheduling and tolerance discussion"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PowerTolerance band (18.5 - 21.5) kW",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PowerTolerance",
+        "value": "18.5 - 21.5 kW",
+        "evidence_quote": "NOTE 1 For example, if the requested charge power for a time segment within the EVPowerProfile is 20 kW and PowerTolerance is set to 1.5 kW, the acceptable PowerTolerance band for charging during that segment is (18.5 - 21.5) kW.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

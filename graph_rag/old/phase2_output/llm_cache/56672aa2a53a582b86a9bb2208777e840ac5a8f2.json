@@ -1,0 +1,130 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:75:row_2",
+  "parsed": {
+    "proxy_description": "WPT_ChargeParameterDiscoveryRes message field PDInputPowerClass with type WPT_PowerClassType and possible values MF-WPT1 to MF-WPT4.",
+    "concepts": [
+      {
+        "name": "PDInputPowerClass",
+        "type": "field",
+        "aliases": [
+          "WPT_PowerClassType"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "WPT_PowerClassType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "MF-WPT1",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "MF-WPT2",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "MF-WPT3",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "MF-WPT4",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "PDInputPowerClass",
+        "target": "WPT_PowerClassType",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "PDInputPowerClass",
+        "target": "MF-WPT1",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "has_enum_value"
+      },
+      {
+        "source": "PDInputPowerClass",
+        "target": "MF-WPT2",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "has_enum_value"
+      },
+      {
+        "source": "PDInputPowerClass",
+        "target": "MF-WPT3",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "has_enum_value"
+      },
+      {
+        "source": "PDInputPowerClass",
+        "target": "MF-WPT4",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "has_enum_value"
+      }
+    ],
+    "keywords": [
+      "PDInputPowerClass",
+      "WPT_PowerClassType",
+      "MF-WPT1",
+      "MF-WPT2",
+      "MF-WPT3",
+      "MF-WPT4",
+      "power class",
+      "WPT"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Table relates to WPT_ChargeParameterDiscoveryRes"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PDInputPowerClass",
+        "confidence": 0.8
+      },
+      {
+        "tag": "enum_domain_candidate",
+        "value": "MF-WPT1, MF-WPT2, MF-WPT3, MF-WPT4",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "PDInputPowerClass",
+        "type": "WPT_PowerClassType",
+        "value": "MF-WPT1, MF-WPT2, MF-WPT3, MF-WPT4",
+        "evidence_quote": "Power class supported by the primary device. Possible values for MF-WPT input power classes are: MF-WPT1, MF-WPT2, MF-WPT3 and MF-WPT4 according to IEC TS 61980-3",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

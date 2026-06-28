@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000434",
+  "parsed": {
+    "proxy_description": "Network architecture and protocol flows for secure WLAN connection in ISO 15118-20 context",
+    "concepts": [
+      {
+        "name": "IEEE 802.1X",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP-TTLS",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "UDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA2 Enterprise",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "IEEE 802.1X",
+        "target": "EAP-TTLS",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      },
+      {
+        "source": "IP + UDP + SDP",
+        "target": "IP",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "IP + TLS + V2GP",
+        "target": "TLS",
+        "relation": "contains_field",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "IEEE 802.1X",
+      "EAP-TTLS",
+      "IP",
+      "UDP",
+      "SDP",
+      "TLS",
+      "V2GP",
+      "WPA2 Enterprise"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "V2G",
+        "confidence": 0.8,
+        "reason": "Mentions EVs and EVSEs in the context of ISO 15118-20"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "IEEE 802.1X with EAP-TTLS",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": []
+  }
+}

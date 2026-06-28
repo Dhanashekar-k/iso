@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002065",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatusReq/Res handling and error cases",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatusReq",
+        "type": "message",
+        "aliases": [
+          "ACDP_SystemStatusReq"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_SystemStatusRes",
+        "type": "message",
+        "aliases": [
+          "ACDP_SystemStatusRes"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "EVCC"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "SECC"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatusReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "ACDP_SystemStatusReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ACDP_SystemStatusRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusReq/Res",
+        "target": "error handling",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatusReq",
+      "ACDP_SystemStatusRes",
+      "EVCC",
+      "SECC",
+      "error cases"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Specific to ACDP protocol messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_SystemStatusReq/Res",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "ACDP_SystemStatusReq/Res",
+        "request": "ACDP_SystemStatusReq",
+        "response": "ACDP_SystemStatusRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "For the usage of ACDP_SystemStatus in error cases see 8.3.4.7.8.5 and 8.3.4.7.8.7",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

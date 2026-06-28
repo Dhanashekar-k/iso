@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000222",
+  "parsed": {
+    "proxy_description": "CPS leaf certificate uses V2G root CA as trust anchor, with regional regulation consideration.",
+    "concepts": [
+      {
+        "name": "V2G root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS leaf certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CPS leaf certificate",
+        "target": "V2G root CA",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G root CA",
+      "CPS leaf certificate",
+      "trust anchor",
+      "regional regulations"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General certificate structure description"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "CPS leaf certificate uses V2G root CA as trust anchor",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "CPS leaf certificate structure",
+        "evidence_quote": "NOTE 4 This document does not mandate usage of a particular V2G root CA. In case multiple V2G root CAs are available in a region, it is up to the CPS' discretion (while being aware of the applicable local/regional/state/federal/international rules/regulations/laws) to decide which V2G root CA they use as the trust anchor for their CPS leaf certificate.",
+        "requirement_ids": [],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

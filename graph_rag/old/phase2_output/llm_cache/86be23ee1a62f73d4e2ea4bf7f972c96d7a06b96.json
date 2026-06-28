@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:167:row_20",
+  "parsed": {
+    "proxy_description": "Table row defining EVMinimumDischargePower field with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVMinimumDischargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVMinimumDischargePower",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVMinimumDischargePower",
+      "RationalNumberType",
+      "target power",
+      "zero watts"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The element applies to common charging scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumDischargePower",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumDischargePower",
+        "field": "EVMinimumDischargePower",
+        "value": "RationalNumberType",
+        "row_id": "row_20",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Any target power between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

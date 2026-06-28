@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:87:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining the Header element in ACDP_SystemStatusReq message",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [
+          "complexType:MessageHeaderType"
+        ],
+        "is_definition": true,
+        "confidence": 0.5
+      },
+      {
+        "name": "ACDP_SystemStatusReq",
+        "type": "message",
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Header",
+        "target": "ACDP_SystemStatusReq",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of_message"
+      }
+    ],
+    "keywords": [
+      "Header",
+      "MessageHeaderType",
+      "general information"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General message header applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "type": "complexType:MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.5
+      }
+    ]
+  }
+}

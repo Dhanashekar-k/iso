@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001822",
+  "parsed": {
+    "proxy_description": "AC_ChargeLoopRes message definition with fields Header and ResponseCode",
+    "concepts": [
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "ResponseCode",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeLoopRes",
+      "Header",
+      "ResponseCode",
+      "MessageHeaderType",
+      "responseCodeType"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Message is part of AC charging loop"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeLoopRes",
+        "confidence": 0.9
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Header",
+        "type": "complexType:MessageHeaderType",
+        "evidence_quote": "Header of type MessageHeaderType",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "ResponseCode",
+        "type": "simpleType:responseCodeType",
+        "evidence_quote": "ResponseCode indicating acknowledgment status",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

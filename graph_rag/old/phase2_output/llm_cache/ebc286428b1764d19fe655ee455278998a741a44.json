@@ -1,0 +1,126 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:H.8",
+  "parsed": {
+    "proxy_description": "Certificate structure in ISO 15118-20 with cross-signing example",
+    "concepts": [
+      {
+        "name": "V2G Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SalesTariff",
+        "type": "data",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP signer certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G Root CA",
+        "target": "vehicle sub-CA2",
+        "relation": "signs",
+        "confidence": 0.8
+      },
+      {
+        "source": "OEM Root CA",
+        "target": "vehicle sub-CA2",
+        "relation": "signs",
+        "confidence": 0.8
+      },
+      {
+        "source": "eMSP Root CA",
+        "target": "eMSP sub-CA2",
+        "relation": "signs",
+        "confidence": 0.8
+      },
+      {
+        "source": "eMSP sub-CA2",
+        "target": "SalesTariff",
+        "relation": "signs",
+        "confidence": 0.8
+      },
+      {
+        "source": "vehicle sub-CA2",
+        "target": "OCSP signer certificates",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "Certificate Authorities",
+      "cross-signing",
+      "ISO 15118-20",
+      "SalesTariff",
+      "OCSP"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General certificate structure example"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "certificate structure",
+        "confidence": 0.8
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "cross-signing",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": []
+  }
+}

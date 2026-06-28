@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002502",
+  "parsed": {
+    "proxy_description": "PriceRuleType section defines PriceRule and PowerRangeStart field constraint.",
+    "concepts": [
+      {
+        "name": "PriceRule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerRangeStart",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceRule",
+        "target": "PowerRangeStart",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      }
+    ],
+    "keywords": [
+      "PriceRule",
+      "PowerRangeStart",
+      "zero"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General PriceRule constraint"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PowerRangeStart == 0",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PowerRangeStart",
+        "value": "0",
+        "evidence_quote": "[V2G20-1908] At least one active PriceRule shall have a PowerRangeStart with a value of zero.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

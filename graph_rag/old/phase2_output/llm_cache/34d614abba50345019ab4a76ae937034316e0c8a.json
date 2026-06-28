@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:42",
+  "parsed": {
+    "proxy_description": "Schema diagram showing ServiceDiscoveryReqType structure and its components.",
+    "concepts": [
+      {
+        "name": "ServiceDiscoveryReqType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GRequestType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedServiceIDs",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDiscoveryReqType",
+        "target": "V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "ServiceDiscoveryReqType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryReqType",
+        "target": "SupportedServiceIDs",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "ServiceDiscoveryReqType",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceDiscoveryReqType",
+      "V2GRequestType",
+      "Header",
+      "SupportedServiceIDs",
+      "ServiceDiscoveryReq"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol structure"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDiscoveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_structure",
+        "mode": "common",
+        "name": "ServiceDiscoveryReqType",
+        "message": "ServiceDiscoveryReq",
+        "has_parameter": "Header",
+        "has_parameter_type": "HeaderType",
+        "evidence_quote": "The diagram highlights two main components: Header and SupportedServiceIDs.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_structure",
+        "mode": "common",
+        "name": "ServiceDiscoveryReqType",
+        "message": "ServiceDiscoveryReq",
+        "has_parameter": "SupportedServiceIDs",
+        "has_parameter_type": "SupportedServiceIDsType",
+        "evidence_quote": "The diagram highlights two main components: Header and SupportedServiceIDs.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "requirement",
+        "mode": "common",
+        "name": "Table 38",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "The elements of this message are used according to Table 38.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

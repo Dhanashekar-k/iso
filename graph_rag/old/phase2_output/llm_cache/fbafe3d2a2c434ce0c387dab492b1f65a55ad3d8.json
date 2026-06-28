@@ -1,0 +1,205 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:20",
+  "parsed": {
+    "proxy_description": "Figure 20 describes the structure of an encrypted 448-bit contract certificate private key using AES-GCM-256 encryption, detailing the IV, ciphertext, and authentication tag segments.",
+    "concepts": [
+      {
+        "name": "V2G20-2502",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2497",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2494",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "X448_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IV",
+        "type": "field",
+        "aliases": [
+          "Initialization Vector"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "field",
+        "aliases": [
+          "encrypted private key"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication tag",
+        "type": "field",
+        "aliases": [
+          "tag"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "encryption",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "IV",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "ciphertext",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "authentication tag",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "encryption",
+        "target": "AES-GCM-256",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "V2G20-2502",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "IV",
+        "target": "V2G20-2497",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "authentication tag",
+        "target": "V2G20-2494",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AES-GCM-256",
+      "IV",
+      "ciphertext",
+      "authentication tag",
+      "X448_EncryptedPrivateKey",
+      "EVCC",
+      "encryption"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "The figure describes encryption mechanisms for secure private key handling."
+      },
+      {
+        "tag": "encryption",
+        "confidence": 0.0,
+        "reason": "The figure focuses on encryption of a private key."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "IV",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ciphertext",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "authentication tag",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "AES-GCM-256 encryption",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "encryption_process",
+        "mode": "common",
+        "name": "AES-GCM-256 encryption",
+        "message": "encrypted private key",
+        "request": "private key",
+        "response": "encrypted private key",
+        "state": "encrypted",
+        "source_state": "plaintext",
+        "target_state": "encrypted",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "private key data available",
+        "action": "encrypt private key using AES-GCM-256",
+        "timer": "none",
+        "response_code": "none",
+        "field": "X448_EncryptedPrivateKey",
+        "value": "IV || ciphertext || authentication tag",
+        "row_id": "none",
+        "requirement_ids": [
+          "V2G20-2502",
+          "V2G20-2497",
+          "V2G20-2494"
+        ],
+        "evidence_quote": "The IV shall be transmitted in the 12 most significant bytes of the X448_EncryptedPrivateKey field. The ciphertext shall be written after the IV. The tag shall make up the 16 least significant bytes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

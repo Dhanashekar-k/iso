@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002397",
+  "parsed": {
+    "proxy_description": "SECC provides AbsolutePriceSchedule or PriceLevelSchedule in ChargingScheduleType",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ChargingScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "AbsolutePriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PriceLevelSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AbsolutePriceSchedule",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "provides"
+      },
+      {
+        "source": "SECC",
+        "target": "PriceLevelSchedule",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "provides"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "ChargingScheduleType",
+      "AbsolutePriceSchedule",
+      "PriceLevelSchedule"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General charging schedule requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AbsolutePriceSchedule",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "PriceLevelSchedule",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "AbsolutePriceSchedule",
+        "message": "AbsolutePriceSchedule",
+        "request": "ChargingScheduleType",
+        "response": "AbsolutePriceSchedule",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "SECC shall provide",
+        "action": "Provide AbsolutePriceSchedule",
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2176"
+        ],
+        "evidence_quote": "[V2G20-2176] The SECC shall either provide an AbsolutePriceSchedule or a PriceLevelSchedule as part of the ChargingScheduleType.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

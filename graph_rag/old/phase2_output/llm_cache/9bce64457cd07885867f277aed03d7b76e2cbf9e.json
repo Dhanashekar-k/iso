@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000852",
+  "parsed": {
+    "proxy_description": "TLS session resumption security risk",
+    "concepts": [
+      {
+        "name": "TLS session resumption",
+        "type": "protocol_object",
+        "aliases": []
+      },
+      {
+        "name": "security risk",
+        "type": "security"
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS session resumption",
+        "target": "security risk",
+        "relation": "mentions_entity"
+      }
+    ],
+    "keywords": [
+      "TLS session resumption",
+      "security risk",
+      "certificate expiration",
+      "revocation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General security consideration for TLS sessions"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "TLS session continuation after certificate expiration or revocation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session resumption security risk",
+        "evidence_quote": "Indefinite TLS session extension can lead to security risks like TLS session continuation long (604 800 s (7 days)) after certificate expiration or revocation, etc.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

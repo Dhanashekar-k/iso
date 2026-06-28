@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000456",
+  "parsed": {
+    "proxy_description": "Secure WLAN connection setup using WPA3-Enterprise with PMF required by CSO's AP.",
+    "concepts": [
+      {
+        "name": "CSO",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA3-Enterprise",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AP",
+        "type": "device",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Protected Management Frames (PMF)",
+        "type": "security",
+        "aliases": [
+          "PMF"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CSO",
+        "target": "WPA3-Enterprise",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AP",
+        "target": "Protected Management Frames (PMF)",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "CSO",
+        "target": "AP",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CSO",
+      "WPA3-Enterprise",
+      "AP",
+      "Protected Management Frames",
+      "PMF",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Discusses secure WLAN setup."
+      },
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for WLAN."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "AP shall set PMF to required.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2250",
+        "evidence_quote": "If the CSO uses WPA3-Enterprise, its AP shall set protected management frames (PMF) to be required.",
+        "requirement_ids": [
+          "V2G20-2250"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

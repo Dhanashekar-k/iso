@@ -1,0 +1,165 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001126",
+  "parsed": {
+    "proxy_description": "Decryption process of 448-bit contract certificate private key using AES-GCM-256 for EVCC and SECC communication.",
+    "concepts": [
+      {
+        "name": "448-bit contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Initialization Vector (IV)",
+        "type": "field",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Ciphertext",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Additional Authenticated Data (AAD)",
+        "type": "field",
+        "aliases": [
+          "AAD"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Authentication Tag",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "448-bit contract certificate private key",
+        "target": "AES-GCM-256",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Initialization Vector (IV)",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Ciphertext",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Additional Authenticated Data (AAD)",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Authentication Tag",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "448-bit contract certificate private key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "448-bit contract certificate private key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "decryption",
+      "contract certificate",
+      "private key",
+      "AES-GCM-256",
+      "IV",
+      "Ciphertext",
+      "AAD",
+      "Authentication Tag",
+      "EVCC",
+      "SECC",
+      "secure communication"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for EVCC and SECC communication."
+      },
+      {
+        "tag": "security_note",
+        "confidence": 0.0,
+        "reason": "Describes decryption process and secure communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule",
+        "value": "decryption of 448-bit contract certificate private key",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule",
+        "value": "uses AES-GCM-256",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "decryption process",
+        "evidence_quote": "This diagram illustrates the composition of a 448-bit contract certificate private key following its decryption using AES-GCM-256.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

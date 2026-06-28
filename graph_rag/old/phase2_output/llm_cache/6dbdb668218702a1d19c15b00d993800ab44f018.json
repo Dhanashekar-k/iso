@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001946",
+  "parsed": {
+    "proxy_description": "EVCC sends WPT_PairingReq to start pairing process.",
+    "concepts": [
+      {
+        "name": "WPT_PairingReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5008",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "WPT_PairingReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingReq",
+        "target": "V2G20-5008",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_PairingReq",
+      "EVCC",
+      "send",
+      "pairing",
+      "process",
+      "V2G20-5008"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "WPT pairing message"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_PairingReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "WPT_PairingReq",
+        "message": "WPT_PairingReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "To start the pairing process the EVCC shall send a WPT_PairingReq message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

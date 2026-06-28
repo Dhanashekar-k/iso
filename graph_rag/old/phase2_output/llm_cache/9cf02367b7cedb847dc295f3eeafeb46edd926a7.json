@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002865",
+  "parsed": {
+    "proxy_description": "EVCC sends one ServiceDetailReq per ServiceID.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetailReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDetailReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailReq",
+        "target": "V2G20-1597",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "ServiceDetailReq",
+      "ServiceID",
+      "V2G20-1597"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General protocol constraint"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetailReq",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServiceDetailReq",
+        "message": "ServiceDetailReq",
+        "sender": "EVCC",
+        "evidence_quote": "[V2G20-1597] The EVCC shall only send one ServiceDetailReq per ServiceID.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002547__text-unit:002550",
+  "parsed": {
+    "proxy_description": "Detailed Cost Type message with Amount and CostPerUnit fields of RationalNumberType",
+    "concepts": [
+      {
+        "name": "Detailed Cost Type",
+        "type": "message",
+        "aliases": [
+          "DetailedCostType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Amount",
+        "type": "field",
+        "aliases": [
+          "Amount"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CostPerUnit",
+        "type": "field",
+        "aliases": [
+          "CostPerUnit"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "identifier",
+        "aliases": [
+          "RationalNumberType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Detailed Cost Type",
+        "target": "Amount",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Detailed Cost Type",
+        "target": "CostPerUnit",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Amount",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "CostPerUnit",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Detailed Cost Type",
+      "Amount",
+      "CostPerUnit",
+      "RationalNumberType",
+      "SECC",
+      "EVCC",
+      "Table 155",
+      "Figure 164"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Used by both SECC and EVCC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "Detailed Cost Type",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "Detailed Cost Type",
+        "message": "Detailed Cost Type",
+        "evidence_quote": "This type is used to indicate how much a transaction cost.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "Amount",
+        "value": "RationalNumberType",
+        "evidence_quote": "Amount",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "CostPerUnit",
+        "value": "RationalNumberType",
+        "evidence_quote": "CostPerUnit",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000633",
+  "parsed": {
+    "proxy_description": "Security rule for omitting OCSP responses in ServerHello message when unavailable.",
+    "concepts": [
+      {
+        "name": "OCSP response",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificates",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "public SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1006",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2396",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "public SECC",
+        "target": "ServerHello message",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "public SECC",
+        "target": "OCSP response",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "omits"
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G root CA certificates",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      },
+      {
+        "source": "V2G20-1006",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2396",
+        "target": "public SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "OCSP response",
+        "target": "certificate",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello message",
+        "target": "OCSP response",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OCSP response",
+      "certificate",
+      "V2G root CA certificates",
+      "EVCC",
+      "ServerHello message",
+      "public SECC",
+      "V2G20-1006",
+      "V2G20-2396"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for handling OCSP responses."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Omission of OCSP response in ServerHello",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Omission of OCSP response in ServerHello",
+        "sender": "public SECC",
+        "receiver": "EVCC",
+        "guard": "OCSP response unavailable",
+        "action": "Omit OCSP response in ServerHello message",
+        "requirement_ids": [
+          "V2G20-1006",
+          "V2G20-2396"
+        ],
+        "evidence_quote": "[V2G20-2396] If the OCSP response for a particular certificate is not available from an OCSP responder that has a certificate derived from one of the V2G root CA certificates supported by the EVCC (EVCC provided a list of the V2G certificates via [V2G20-1006]), the public SECC shall omit providing OCSP response for that certificate in the 'ServerHello' message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

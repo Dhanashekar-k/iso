@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:107",
+  "parsed": {
+    "proxy_description": "Schema diagram showing EVPowerProfileEntryListType containing multiple EVPowerProfileEntry elements with cardinality 1-2048.",
+    "concepts": [
+      {
+        "name": "EVPowerProfileEntryListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfileEntry",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerProfileEntryListType",
+        "target": "EVPowerProfileEntry",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "EVPowerProfileEntryListType",
+        "target": "V2G20-1861",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerProfileEntry",
+        "target": "V2G20-1559",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerProfileEntryListType",
+      "EVPowerProfileEntry",
+      "ISO 15118-20",
+      "cardinality",
+      "V2G20-1861",
+      "V2G20-1559"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVPowerProfileEntryListType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPowerProfileEntry",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "cardinality",
+        "field": "EVPowerProfileEntry",
+        "value": "1..2048",
+        "evidence_quote": "an EVPowerProfileEntryListType can contain between 1 and 2048 EVPowerProfileEntry elements",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003406",
+  "parsed": {
+    "proxy_description": "ACDP error handling when SECC experiences emergency",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceName",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ACDP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 204",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-4059",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSE",
+        "target": "CP",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-4059",
+        "target": "EVSE",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ACDP",
+        "target": "Table 204",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "EVSE",
+      "CP",
+      "ServiceName",
+      "DC_ACDP",
+      "Table 204",
+      "V2G20-4059"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP error handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "CP state to E",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "ACDP",
+        "name": "CP state to E",
+        "state": "E",
+        "evidence_quote": "[V2G20-4059] When SECC experiences an emergency situation, and EVCC is using ServiceName = DC_ACDP in Table 204 the EVSE shall set CP state to E.",
+        "requirement_ids": [
+          "V2G20-4059"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

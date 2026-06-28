@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002145__text-unit:002147",
+  "parsed": {
+    "proxy_description": "ServiceType element schema with attributes ServiceID and FreeService for EV charging sessions between EVCC and SECC.",
+    "concepts": [
+      {
+        "name": "ServiceType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FreeService",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceType",
+        "target": "ServiceID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceType",
+        "target": "FreeService",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "ServiceType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "ServiceType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVMaximumEnergyRequest",
+        "target": "EVMinimumEnergyRequest",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceType",
+      "ServiceID",
+      "FreeService",
+      "EVCC",
+      "SECC",
+      "EVMaximumEnergyRequest",
+      "EVMinimumEnergyRequest",
+      "ISO 15118-20"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General EV charging session scenario"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMaximumEnergyRequest",
+        "value": "negative",
+        "evidence_quote": "NOTE 2 When the EVMaximumEnergyRequest value is negative then an immediate discharge is requested by the EV.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumEnergyRequest",
+        "value": "positive",
+        "evidence_quote": "NOTE 3 When the EVMinimumEnergyRequest value is positive then an immediate charge is requested by the EV.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

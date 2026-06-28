@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000710",
+  "parsed": {
+    "proxy_description": "Rule for handling unavailable certificate revocation status in vehicle certificate chain",
+    "concepts": [
+      {
+        "name": "public SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "revocation status",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2439",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "public SECC",
+        "target": "vehicle certificate chain",
+        "relation": "validates",
+        "confidence": 0.0
+      },
+      {
+        "source": "vehicle certificate chain",
+        "target": "revocation status",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "checks"
+      },
+      {
+        "source": "V2G20-2439",
+        "target": "public SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "revocation status",
+      "certificate chain",
+      "validation",
+      "SECC"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general security validation processes"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Revocation Status Validation",
+        "evidence_quote": "[V2G20-2439] If the revocation status of any certificate in vehicle certificate chain is not available or cannot be determined, the public SECC shall consider that the received vehicle certificate chain has failed validation.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

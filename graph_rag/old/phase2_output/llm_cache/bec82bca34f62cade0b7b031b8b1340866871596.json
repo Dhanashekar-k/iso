@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:97:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining SubCertificates element in CertificateChainType",
+    "concepts": [
+      {
+        "name": "SubCertificates",
+        "type": "certificate",
+        "aliases": [
+          "complexType:SubCertificatesType refer to 8.3.5.3.6"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SubCertificates",
+        "target": "CertificateChainType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SubCertificates",
+      "certificate chain",
+      "CA certificate",
+      "complexType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate type"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SubCertificates",
+        "message": "CertificateChainType",
+        "field": "SubCertificates",
+        "value": "Optional:The certificate chain containing all sub-certificates leading up to the CA certificate, but not including the root CA certificate",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Optional:The certificate chain containing all sub-certificates leading up to the CA certificate, but not including the root CA certificate",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

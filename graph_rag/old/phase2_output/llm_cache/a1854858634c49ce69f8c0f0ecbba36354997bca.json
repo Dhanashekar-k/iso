@@ -1,0 +1,233 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:56",
+  "parsed": {
+    "proxy_description": "Table 56 defines the semantics and type definitions for the AC_ChargeLoopReq message, detailing its structure and elements.",
+    "concepts": [
+      {
+        "name": "AC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DisplayParameters",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfoRequested",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Dynamic_AC_CLReqControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_Dynamic_AC_CLReqControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Scheduled_AC_CLReqControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_Scheduled_AC_CLReqControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_ChargeLoopReq",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopReq",
+        "target": "DisplayParameters",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopReq",
+        "target": "MeterInfoRequested",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopReq",
+        "target": "Dynamic_AC_CLReqControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopReq",
+        "target": "BPT_Dynamic_AC_CLReqControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopReq",
+        "target": "Scheduled_AC_CLReqControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopReq",
+        "target": "BPT_Scheduled_AC_CLReqControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 56",
+        "target": "V2G20-1810",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeLoopReq",
+      "Header",
+      "DisplayParameters",
+      "MeterInfoRequested",
+      "Dynamic_AC_CLReqControlMode",
+      "BPT_Dynamic_AC_CLReqControlMode",
+      "Scheduled_AC_CLReqControlMode",
+      "BPT_Scheduled_AC_CLReqControlMode"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "The table pertains to AC charging."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeLoopReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "DisplayParameters",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MeterInfoRequested",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Dynamic_AC_CLReqControlMode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "BPT_Dynamic_AC_CLReqControlMode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Scheduled_AC_CLReqControlMode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "BPT_Scheduled_AC_CLReqControlMode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Header",
+        "type": "complexType:MessageHeaderTyperefer to 8.3.3",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "DisplayParameters",
+        "type": "complexType:DisplayParametersTyperefer to 8.3.5.3.28",
+        "evidence_quote": "Optional:Parameters that may be displayed on the EVSE or any other user interface which is connected directly or indirectly to the EVSE. They shall under no circumstances influence the V2G communication session.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "MeterInfoRequested",
+        "type": "simpleType:xs:boolean",
+        "evidence_quote": "When this parameter is set to true, the next AC_ChargeLoopRes shall include the MeterInfo.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Dynamic_AC_CLReqControlMode",
+        "type": "complexType:Dynamic_AC_CLReqControlModeTyperefer to 8.3.5.4.3",
+        "evidence_quote": "This element is used by the EVCC for offering and setting parameters for dynamic control mode energy transfer.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "BPT_Dynamic_AC_CLReqControlMode",
+        "type": "complexType:BPT_Dynamic_AC_CLReqControlModeTyperefer to 8.3.5.4.7.3",
+        "evidence_quote": "This element is used by the EVCC for offering and setting parameters for dynamic control mode BPT.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Scheduled_AC_CLReqControlMode",
+        "type": "complexType:Scheduled_AC_CLReqControlModeTyperefer to 8.3.5.4.4",
+        "evidence_quote": "This element is used by the EVCC for offering and setting parameters for scheduled control mode energy transfer.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "BPT_Scheduled_AC_CLReqControlMode",
+        "type": "complexType:BPT_Scheduled_AC_CLReqControlModeTyperefer to 8.3.5.4.7.4",
+        "evidence_quote": "This element is used by the EVCC for offering and setting parameters for scheduled control mode BPT.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

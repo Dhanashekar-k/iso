@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000482",
+  "parsed": {
+    "proxy_description": "EVCC uses ECDHE for EAP in secure WLAN setup.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHE",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2269",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ECDHE",
+        "relation": "candidate_relation",
+        "confidence": 0.9,
+        "original_relation": "uses"
+      },
+      {
+        "source": "ECDHE",
+        "target": "EAP",
+        "relation": "candidate_relation",
+        "confidence": 0.9,
+        "original_relation": "used_for"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "ECDHE",
+      "EAP",
+      "V2G20-2269"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security measure for WLAN setup"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC uses ECDHE for EAP",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "ECDHE usage for EAP",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-2269"
+        ],
+        "evidence_quote": "[V2G20-2269] The EVCC shall utilize ECDHE for EAP.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002159",
+  "parsed": {
+    "proxy_description": "ServiceType and ServiceListType definitions in ISO 15118-20",
+    "concepts": [
+      {
+        "name": "ServiceType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ServiceListType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Service",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Table 95",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Figure 98",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceType",
+        "target": "Table 95",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "ServiceType",
+        "target": "Figure 98",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "ServiceListType",
+        "target": "Service",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "SECC",
+        "target": "ServiceType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "explanation": "SECC implements ServiceType"
+      },
+      {
+        "source": "EVCC",
+        "target": "ServiceType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "explanation": "EVCC implements ServiceType"
+      }
+    ],
+    "keywords": [
+      "ServiceType",
+      "ServiceListType",
+      "Service",
+      "SECC",
+      "EVCC",
+      "ISO 15118-20",
+      "Table 95",
+      "Figure 98"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Relevant to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Relevant to DC charging"
+      },
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Relevant to Wireless Power Transfer"
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Relevant to ACDP charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceType",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceListType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServiceType",
+        "evidence_quote": "ServiceType as defined in Table 95 and Figure 98",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServiceListType",
+        "evidence_quote": "ServiceListType as a container that includes multiple Service elements",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

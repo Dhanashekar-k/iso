@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:003038__text-unit:003039",
+  "parsed": {
+    "proxy_description": "EVCC must mitigate error conditions before re-establishing V2G session per SECC requirements",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "V2G communication session",
+      "error",
+      "mitigate conditions"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common requirements for AC and DC"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Applies to both AC and DC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "V2G session termination and re-establishment",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "multi",
+        "name": "V2G communication session",
+        "message": "V2G communication session establishment",
+        "request": "EVCC",
+        "response": "SECC",
+        "evidence_quote": "Since the V2G session was terminated due to an error, the EVCC has to mitigate the conditions that resulted in the error before establishing a new V2G communication session.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

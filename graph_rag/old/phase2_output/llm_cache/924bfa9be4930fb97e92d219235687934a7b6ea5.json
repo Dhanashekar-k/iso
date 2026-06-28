@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001086",
+  "parsed": {
+    "proxy_description": "Encryption of 521-bit contract certificate private key for EVCC without TPM 2.0 with explicit padding and random number generation requirements.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM 2.0",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "explicit padding",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "random number generation",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "[V2G20-2497]",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "explicit padding",
+        "target": "[V2G20-2497]",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "encryption of 521-bit contract certificate private key",
+        "target": "random number generation",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "contract certificate private key",
+      "TPM 2.0",
+      "explicit padding",
+      "random number generation",
+      "V2G20-2497"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Relevant to EVCC and contract certificates."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "encryption of 521-bit contract certificate private key",
+        "evidence_quote": "NOTE 2 Explicit padding is required by [V2G20-2497] since the 521-bit private key is not byte aligned.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "random number generation",
+        "evidence_quote": "NOTE 3 Refer to 7.3.7 for further details on random number generation.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

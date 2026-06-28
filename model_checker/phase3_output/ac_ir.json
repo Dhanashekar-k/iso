@@ -1,0 +1,2115 @@
+{
+  "mode": "AC",
+  "fsm_id": "Figure 215",
+  "initial_state": "SupportedAppProtocol",
+  "terminal_states": [
+    "SessionStop"
+  ],
+  "has_renegotiation": true,
+  "states": [
+    {
+      "id": "SupportedAppProtocol",
+      "message_pair": {
+        "request": "SupportedAppProtocolReq",
+        "response": "SupportedAppProtocolRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": false
+      },
+      "is_initial": true,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Msg_Timeout(MessageType)"
+      ],
+      "incoming_transitions": [],
+      "outgoing_transitions": [
+        "t1"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "SessionSetup",
+      "message_pair": {
+        "request": "SessionSetupReq",
+        "response": "SessionSetupRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "TimeStamp",
+        "V2G_EVCC_Msg_Timeout(MessageType)",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_CommunicationSetup_Timer",
+        "V2G_SECC_Msg_Performance_Time",
+        "timer (3.61)"
+      ],
+      "incoming_transitions": [
+        "t1"
+      ],
+      "outgoing_transitions": [
+        "t2",
+        "t3"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "AuthorizationSetup",
+      "message_pair": {
+        "request": "AuthorizationSetupReq",
+        "response": "AuthorizationSetupRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "incoming_transitions": [
+        "t2"
+      ],
+      "outgoing_transitions": [
+        "t4",
+        "t5",
+        "t26"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "Authorization",
+      "message_pair": {
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G EVCC Sequence Performance Timeout",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t4",
+        "t7"
+      ],
+      "outgoing_transitions": [
+        "t8",
+        "t9",
+        "t10",
+        "t25"
+      ],
+      "self_loop_transitions": [
+        "t9"
+      ]
+    },
+    {
+      "id": "CertificateInstallation",
+      "message_pair": {
+        "request": "CertificateInstallationReq",
+        "response": "CertificateInstallationRes",
+        "sender": "secc",
+        "receiver": "evcc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t5",
+        "t8"
+      ],
+      "outgoing_transitions": [
+        "t6",
+        "t7",
+        "t27"
+      ],
+      "self_loop_transitions": [
+        "t6"
+      ]
+    },
+    {
+      "id": "ServiceDiscovery",
+      "message_pair": {
+        "request": "ServiceDiscoveryReq",
+        "response": "ServiceDiscoveryRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "incoming_transitions": [
+        "t10",
+        "t24"
+      ],
+      "outgoing_transitions": [
+        "t11",
+        "t12"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "ServiceDetail",
+      "message_pair": {
+        "request": "ServiceDetailReq",
+        "response": "ServiceDetailRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "incoming_transitions": [
+        "t12"
+      ],
+      "outgoing_transitions": [
+        "t13",
+        "t14",
+        "t28"
+      ],
+      "self_loop_transitions": [
+        "t13"
+      ]
+    },
+    {
+      "id": "ServiceSelection",
+      "message_pair": {
+        "request": "ServiceSelectionReq",
+        "response": "ServiceSelectionRes",
+        "sender": "secc",
+        "receiver": "evcc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [],
+      "incoming_transitions": [
+        "t14"
+      ],
+      "outgoing_transitions": [
+        "t15",
+        "t29"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "AC_ChargeParameterDiscovery",
+      "message_pair": {
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "response": "AC_ChargeParameterDiscoveryRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [],
+      "incoming_transitions": [
+        "t3",
+        "t15"
+      ],
+      "outgoing_transitions": [
+        "t16",
+        "t30"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "ScheduleExchange",
+      "message_pair": {
+        "request": "ScheduleExchangeReq",
+        "response": "ScheduleExchangeRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "incoming_transitions": [
+        "t16"
+      ],
+      "outgoing_transitions": [
+        "t17",
+        "t18",
+        "t31"
+      ],
+      "self_loop_transitions": [
+        "t17"
+      ]
+    },
+    {
+      "id": "PowerDelivery",
+      "message_pair": {
+        "request": "PowerDeliveryReq",
+        "response": "PowerDeliveryRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_EVCC_Sequence_Timer",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Msg_Timer"
+      ],
+      "incoming_transitions": [
+        "t18",
+        "t21"
+      ],
+      "outgoing_transitions": [
+        "t19",
+        "t20",
+        "t23"
+      ],
+      "self_loop_transitions": [
+        "t19"
+      ]
+    },
+    {
+      "id": "AC_ChargeLoop",
+      "message_pair": {
+        "request": "AC_ChargeLoopReq",
+        "response": "AC_ChargeLoopRes",
+        "sender": "secc",
+        "receiver": "evcc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "AckMaxDelay",
+        "V2G_EVCC_Msg_Timeout",
+        "V2G_EVCC_Sequence_Performance_Time",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t20"
+      ],
+      "outgoing_transitions": [
+        "t21",
+        "t22"
+      ],
+      "self_loop_transitions": [
+        "t22"
+      ]
+    },
+    {
+      "id": "SessionStop",
+      "message_pair": {
+        "request": "SessionStopReq",
+        "response": "SessionStopRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": true,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_EVCC_Sequence_Timer",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t11",
+        "t23",
+        "t25",
+        "t26",
+        "t27",
+        "t28",
+        "t29",
+        "t30",
+        "t31"
+      ],
+      "outgoing_transitions": [
+        "t24"
+      ],
+      "self_loop_transitions": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "from": "SupportedAppProtocol",
+      "to": "SessionSetup",
+      "is_self_loop": false,
+      "trigger": "SupportedAppProtocolRes",
+      "guard_conditions": [
+        {
+          "description": "allowed_next_request == SessionSetupReq",
+          "fact_id": "fact:8a43bf19c30d",
+          "requirement_ids": [
+            "V2G20-1484"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed",
+        "OK_SuccessfulNegotiation": "from_phase2"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1747"
+      ],
+      "secc_refs": [
+        "V2G20-1484"
+      ],
+      "enriched_from_phase2": [
+        "fact:88744ee4a7b5",
+        "fact:db4cd66f6cbc",
+        "fact:f59da44649c6",
+        "fact:50899d33398c",
+        "fact:b02f7b7fdcac",
+        "fact:8a43bf19c30d"
+      ]
+    },
+    {
+      "id": "t2",
+      "from": "SessionSetup",
+      "to": "AuthorizationSetup",
+      "is_self_loop": false,
+      "trigger": "SessionSetupRes",
+      "guard_conditions": [
+        {
+          "description": "if using \"PLC\" then allowed_next_request == AuthorizationSetupReq",
+          "fact_id": "fact:16d6f4aaa279",
+          "requirement_ids": [
+            "V2G20-1486"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1749"
+      ],
+      "secc_refs": [
+        "V2G20-1486"
+      ],
+      "enriched_from_phase2": [
+        "fact:6ed432d0453f",
+        "fact:3ecbf7f72ef1",
+        "fact:175a93f45b02",
+        "fact:16d6f4aaa279"
+      ]
+    },
+    {
+      "id": "t3",
+      "from": "SessionSetup",
+      "to": "AC_ChargeParameterDiscovery",
+      "is_self_loop": false,
+      "trigger": "SessionSetupRes",
+      "guard_conditions": [
+        {
+          "description": "V2G_EVCC_Sequence_Timer < V2G_EVCC_Sequence_Performance_Time",
+          "fact_id": "fact:09f2a0909c2f",
+          "requirement_ids": [
+            "V2G20-2097"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2097"
+      ],
+      "secc_refs": [],
+      "enriched_from_phase2": [
+        "fact:676ea752688e",
+        "fact:fb06bb361a4b",
+        "fact:c2388547fca6",
+        "fact:5e7acf6324ee",
+        "fact:09f2a0909c2f",
+        "fact:c7f38ab8201d"
+      ]
+    },
+    {
+      "id": "t4",
+      "from": "AuthorizationSetup",
+      "to": "Authorization",
+      "is_self_loop": false,
+      "trigger": "AuthorizationSetupRes",
+      "guard_conditions": [
+        {
+          "description": "CertificateInstallationService == \"True\"",
+          "fact_id": "fact:e8c88c82de16",
+          "requirement_ids": [
+            "V2G20-1970"
+          ]
+        },
+        {
+          "description": "CertificateInstallationService == \"False\"",
+          "fact_id": "fact:f97f8c30ebc1",
+          "requirement_ids": [
+            "V2G20-1971"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G EVCC Sequence Performance Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1577"
+      ],
+      "secc_refs": [
+        "V2G20-1970",
+        "V2G20-1971"
+      ],
+      "enriched_from_phase2": [
+        "fact:28ed71befd42",
+        "fact:0b353c2f1ba3",
+        "fact:e8c88c82de16",
+        "fact:4521975d725e",
+        "fact:45232a2fe19f",
+        "fact:afed2c309446",
+        "fact:c5942309713f",
+        "fact:4b8261efba87",
+        "fact:f97f8c30ebc1"
+      ]
+    },
+    {
+      "id": "t5",
+      "from": "AuthorizationSetup",
+      "to": "CertificateInstallation",
+      "is_self_loop": false,
+      "trigger": "AuthorizationSetupRes",
+      "guard_conditions": [
+        {
+          "description": "CertificateInstallationService == \"True\"",
+          "fact_id": "fact:e8c88c82de16",
+          "requirement_ids": [
+            "V2G20-1970"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1576"
+      ],
+      "secc_refs": [
+        "V2G20-1970"
+      ],
+      "enriched_from_phase2": [
+        "fact:28ed71befd42",
+        "fact:0b353c2f1ba3",
+        "fact:e8c88c82de16",
+        "fact:f07b9c2d6bdd"
+      ]
+    },
+    {
+      "id": "t6",
+      "from": "CertificateInstallation",
+      "to": "CertificateInstallation",
+      "is_self_loop": true,
+      "trigger": "CertificateInstallationRes",
+      "guard_conditions": [
+        {
+          "description": "data required for CertificateInstallationRes is not yet available",
+          "fact_id": "fact:82c7373b4c62",
+          "requirement_ids": [
+            "V2G20-1972"
+          ]
+        },
+        {
+          "description": "data required for CertificateInstallationRes is available and additional contract certificate chains are available",
+          "fact_id": "fact:d0c239c66b54",
+          "requirement_ids": [
+            "V2G20-1973"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "Ongoing": "self_loop",
+        "OK": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1578",
+        "V2G20-1579"
+      ],
+      "secc_refs": [
+        "V2G20-1972",
+        "V2G20-1973"
+      ],
+      "enriched_from_phase2": [
+        "fact:aeb64323fc56",
+        "fact:0f2ff8fc24f6",
+        "fact:a130f1040bb0",
+        "fact:1b455822c4de",
+        "fact:82c7373b4c62",
+        "fact:001fb584096d",
+        "fact:be7299ffacc8",
+        "fact:55ef27d6134c",
+        "fact:d0c239c66b54",
+        "fact:10ab4ef0a5c9",
+        "fact:c3570a24394f",
+        "fact:0ee3f2054548",
+        "fact:635950039418"
+      ]
+    },
+    {
+      "id": "t7",
+      "from": "CertificateInstallation",
+      "to": "Authorization",
+      "is_self_loop": false,
+      "trigger": "CertificateInstallationRes",
+      "guard_conditions": [
+        {
+          "description": "SECC does not recognize any one (or more) of the eMSPs indicated by the EMAID included in the PrioritizedEMAIDs list",
+          "fact_id": "fact:ce3ba07464df",
+          "requirement_ids": [
+            "V2G20-2224"
+          ]
+        },
+        {
+          "description": "issue detected with provided OEM provisioning certificate chain",
+          "fact_id": "fact:793abece241b",
+          "requirement_ids": [
+            "V2G20-2223"
+          ]
+        },
+        {
+          "description": "new contract certificate cannot be retrieved within V2G_SECC_Msg_Performance_Time",
+          "fact_id": "fact:068600443adc",
+          "requirement_ids": [
+            "V2G20-2225"
+          ]
+        },
+        {
+          "description": "data required for CertificateInstallationRes is available and additional contract certificate chains are available",
+          "fact_id": "fact:d0c239c66b54",
+          "requirement_ids": [
+            "V2G20-1973"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed",
+        "V2G20-2208": "from_phase2",
+        "WARNING": "from_phase2",
+        "ResponseCode per [V2G20-2207]": "from_phase2"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1579",
+        "V2G20-1580",
+        "V2G20-1581"
+      ],
+      "secc_refs": [
+        "V2G20-1973",
+        "V2G20-1975",
+        "V2G20-1976",
+        "V2G20-2223",
+        "V2G20-2224",
+        "V2G20-2225"
+      ],
+      "enriched_from_phase2": [
+        "fact:2c9424133039",
+        "fact:444f3b5969a4",
+        "fact:0965438b613c",
+        "fact:ce3ba07464df",
+        "fact:7e2be1a77d16",
+        "fact:bf30c908bcb2",
+        "fact:7c90b290a185",
+        "fact:02f5ba5fab6f",
+        "fact:793abece241b",
+        "fact:b2bb407c4aea",
+        "fact:4bba3ea217a3",
+        "fact:f74615cb4896",
+        "fact:013de0d68b75",
+        "fact:068600443adc",
+        "fact:74628cb7f5f9",
+        "fact:f13efd160583",
+        "fact:a329358cc736",
+        "fact:f4332cfaeab4",
+        "fact:a46ca0c594ce",
+        "fact:ef4c882875d2",
+        "fact:bb7f92d156b7",
+        "fact:55ef27d6134c",
+        "fact:d0c239c66b54",
+        "fact:10ab4ef0a5c9",
+        "fact:c3570a24394f",
+        "fact:0ee3f2054548",
+        "fact:635950039418"
+      ]
+    },
+    {
+      "id": "t8",
+      "from": "Authorization",
+      "to": "CertificateInstallation",
+      "is_self_loop": false,
+      "trigger": "AuthorizationRes",
+      "guard_conditions": [
+        {
+          "description": "SelectedAuthorizationService == \"EIM\"",
+          "fact_id": "fact:0aca7d5ca977",
+          "requirement_ids": [
+            "V2G20-2230"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed",
+        "ResponseCode per [V2G20-2219]": "from_phase2"
+      },
+      "timer_starts": [],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2221"
+      ],
+      "secc_refs": [
+        "V2G20-1978",
+        "V2G20-2226",
+        "V2G20-2228",
+        "V2G20-2230",
+        "V2G20-2232"
+      ],
+      "enriched_from_phase2": [
+        "fact:828484abb848",
+        "fact:0aca7d5ca977",
+        "fact:13d2e4c0981b",
+        "fact:0774e5bcc007",
+        "fact:847e41d20eb1",
+        "fact:1a30ae56b5d2",
+        "fact:7bf913cd9444",
+        "fact:0d9f1de38e1a",
+        "fact:aa668048dd62",
+        "fact:e84110d18709",
+        "fact:0a452a62b207"
+      ]
+    },
+    {
+      "id": "t9",
+      "from": "Authorization",
+      "to": "Authorization",
+      "is_self_loop": true,
+      "trigger": "AuthorizationRes",
+      "guard_conditions": [
+        {
+          "description": "authorization is still ongoing",
+          "fact_id": "fact:979ca9ca9d24",
+          "requirement_ids": [
+            "V2G20-1977"
+          ]
+        },
+        {
+          "description": "SelectedAuthorizationService == \"EIM\"",
+          "fact_id": "fact:0aca7d5ca977",
+          "requirement_ids": [
+            "V2G20-2230"
+          ]
+        },
+        {
+          "description": "ResponseCode = OK AND EVSEProcessing = Ongoing",
+          "fact_id": "fact:761216e95ec3",
+          "requirement_ids": [
+            "V2G20-1582"
+          ]
+        },
+        {
+          "description": "SelectedAuthorizationService set to \"PnC\" and challenge response in AuthorizationReq is invalid",
+          "fact_id": "fact:edac39b1887e",
+          "requirement_ids": [
+            "V2G20-2229"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "Ongoing": "self_loop",
+        "ResponseCode per [V2G20-1977]": "self_loop",
+        "ResponseCode per [V2G20-2219]": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [
+        {
+          "description": "Handling of issues with contract certificate provided via AuthorizationReq.",
+          "fact_id": "fact:9e568a3c4969",
+          "requirement_ids": [
+            "V2G20-1583"
+          ]
+        }
+      ],
+      "evcc_refs": [
+        "V2G20-1582",
+        "V2G20-1583"
+      ],
+      "secc_refs": [
+        "V2G20-1977",
+        "V2G20-1978",
+        "V2G20-2226",
+        "V2G20-2227",
+        "V2G20-2131",
+        "V2G20-2228",
+        "V2G20-2229",
+        "V2G20-2230",
+        "V2G20-2231"
+      ],
+      "enriched_from_phase2": [
+        "fact:821558975bce",
+        "fact:979ca9ca9d24",
+        "fact:fb61225eaa04",
+        "fact:f318907d9f4a",
+        "fact:a453634ceb02",
+        "fact:828484abb848",
+        "fact:0aca7d5ca977",
+        "fact:13d2e4c0981b",
+        "fact:0774e5bcc007",
+        "fact:847e41d20eb1",
+        "fact:e8210040b477",
+        "fact:761216e95ec3",
+        "fact:608beb44203f",
+        "fact:76779f64e2af",
+        "fact:edac39b1887e",
+        "fact:79fded7f8196",
+        "fact:9995b13dd656",
+        "fact:0950bc0c8bd0",
+        "fact:f30f86fa7c09",
+        "fact:43db5dd6e347",
+        "fact:9e568a3c4969",
+        "fact:f4b5bfa25714",
+        "fact:7bf913cd9444",
+        "fact:0d9f1de38e1a",
+        "fact:e84110d18709",
+        "fact:0a452a62b207"
+      ]
+    },
+    {
+      "id": "t10",
+      "from": "Authorization",
+      "to": "ServiceDiscovery",
+      "is_self_loop": false,
+      "trigger": "AuthorizationRes",
+      "guard_conditions": [
+        {
+          "description": "SelectedAuthorizationService == \"EIM\"",
+          "fact_id": "fact:f505deba5ba3",
+          "requirement_ids": [
+            "V2G20-2234"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [
+        {
+          "field": "",
+          "description": "startsWith(\"OK\")",
+          "fact_id": "fact:e8ebc89dad1e",
+          "requirement_ids": [
+            "V2G20-2234"
+          ]
+        }
+      ],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1584",
+        "V2G20-2221"
+      ],
+      "secc_refs": [
+        "V2G20-2232",
+        "V2G20-2233",
+        "V2G20-1979",
+        "V2G20-2234"
+      ],
+      "enriched_from_phase2": [
+        "fact:d1564c15f17d",
+        "fact:5d35a541d1bb",
+        "fact:f505deba5ba3",
+        "fact:e8ebc89dad1e",
+        "fact:ec2211a50e7d",
+        "fact:6c52dd04444d",
+        "fact:53f8a37b665a",
+        "fact:856b43636815",
+        "fact:1a30ae56b5d2",
+        "fact:aa668048dd62"
+      ]
+    },
+    {
+      "id": "t11",
+      "from": "ServiceDiscovery",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ServiceDiscoveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-1957",
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:c9f889c8485e"
+      ]
+    },
+    {
+      "id": "t12",
+      "from": "ServiceDiscovery",
+      "to": "ServiceDetail",
+      "is_self_loop": false,
+      "trigger": "ServiceDiscoveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1585"
+      ],
+      "secc_refs": [
+        "V2G20-1980"
+      ],
+      "enriched_from_phase2": [
+        "fact:c9eceb2c80ec",
+        "fact:b5095cdf3805",
+        "fact:3023edc4c6ac",
+        "fact:c368ca21883f",
+        "fact:8329cb93a44b"
+      ]
+    },
+    {
+      "id": "t13",
+      "from": "ServiceDetail",
+      "to": "ServiceDetail",
+      "is_self_loop": true,
+      "trigger": "ServiceDetailRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1586"
+      ],
+      "secc_refs": [
+        "V2G20-1981"
+      ],
+      "enriched_from_phase2": [
+        "fact:05996c81fd43",
+        "fact:ee6c3a402af9",
+        "fact:bca7e6db0b2e"
+      ]
+    },
+    {
+      "id": "t14",
+      "from": "ServiceDetail",
+      "to": "ServiceSelection",
+      "is_self_loop": false,
+      "trigger": "ServiceDetailRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1587"
+      ],
+      "secc_refs": [
+        "V2G20-1981"
+      ],
+      "enriched_from_phase2": [
+        "fact:05996c81fd43",
+        "fact:7de3d9493bd4"
+      ]
+    },
+    {
+      "id": "t15",
+      "from": "ServiceSelection",
+      "to": "AC_ChargeParameterDiscovery",
+      "is_self_loop": false,
+      "trigger": "ServiceSelectionRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1590"
+      ],
+      "secc_refs": [
+        "V2G20-1983"
+      ],
+      "enriched_from_phase2": [
+        "fact:f74d6bfffed5",
+        "fact:677abeaaa7d8",
+        "fact:f1c77e7be0ea",
+        "fact:a56df552c36f"
+      ]
+    },
+    {
+      "id": "t16",
+      "from": "AC_ChargeParameterDiscovery",
+      "to": "ScheduleExchange",
+      "is_self_loop": false,
+      "trigger": "AC_ChargeParameterDiscoveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2659"
+      ],
+      "secc_refs": [
+        "V2G20-2658"
+      ],
+      "enriched_from_phase2": [
+        "fact:802afbef24ba",
+        "fact:1ba01ed6a8b4",
+        "fact:5e1eee3cd19a",
+        "fact:9f2fdc0a10bf"
+      ]
+    },
+    {
+      "id": "t17",
+      "from": "ScheduleExchange",
+      "to": "ScheduleExchange",
+      "is_self_loop": true,
+      "trigger": "ScheduleExchangeRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [
+        {
+          "description": "SECC must respond to ScheduleExchangeReq with ScheduleExchangeRes (EVSEProcessing = \"Ongoing\") within V2G_SECC_Msg_Performance_Time. Next allowed request is ScheduleExchangeReq. V2G_SECC_Sequence_Timeout is set according to Table 215.",
+          "fact_id": "fact:9a875d9c853d",
+          "requirement_ids": [
+            "V2G20-1986"
+          ]
+        }
+      ],
+      "evcc_refs": [
+        "V2G20-1593"
+      ],
+      "secc_refs": [
+        "V2G20-1986",
+        "V2G20-1987"
+      ],
+      "enriched_from_phase2": [
+        "fact:ebaf9ee691a1",
+        "fact:e49cbfccbf30",
+        "fact:9a875d9c853d",
+        "fact:8d0f54b28146",
+        "fact:c4a9dbe9b15e"
+      ]
+    },
+    {
+      "id": "t18",
+      "from": "ScheduleExchange",
+      "to": "PowerDelivery",
+      "is_self_loop": false,
+      "trigger": "ScheduleExchangeRes",
+      "guard_conditions": [
+        {
+          "description": "DC was selected as the energy transfer mode and the first PowerScheduleEntry in the ScheduleExchangeRes is set to 0W and GoToPause is set to TRUE",
+          "fact_id": "fact:3c6500ff6b62",
+          "requirement_ids": [
+            "V2G20-2122"
+          ]
+        },
+        {
+          "description": "ServiceName == \"AC\" || ServiceName == \"AC_BPT\"",
+          "fact_id": "fact:c6bf75ba9846",
+          "requirement_ids": [
+            "V2G20-1989"
+          ]
+        },
+        {
+          "description": "EVSEProcessing = Finished AND ResponseCode = OK",
+          "fact_id": "fact:a7ca7cebfea3",
+          "requirement_ids": [
+            "V2G20-1596"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1596",
+        "V2G20-2123"
+      ],
+      "secc_refs": [
+        "V2G20-1989",
+        "V2G20-2122"
+      ],
+      "enriched_from_phase2": [
+        "fact:62fa7f0ad109",
+        "fact:d2b0cbb8c072",
+        "fact:e7a630e7db0e",
+        "fact:3c6500ff6b62",
+        "fact:ae7ee82cdf0a",
+        "fact:aa751b2d85e9",
+        "fact:fb41d4b4b631",
+        "fact:04fe2eb95bf7",
+        "fact:c6bf75ba9846",
+        "fact:a7ca7cebfea3"
+      ]
+    },
+    {
+      "id": "t19",
+      "from": "PowerDelivery",
+      "to": "PowerDelivery",
+      "is_self_loop": true,
+      "trigger": "PowerDeliveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop",
+        "WARNING_PowerToleranceNotConfirmed": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1436"
+      ],
+      "secc_refs": [
+        "V2G20-2007",
+        "V2G20-2008",
+        "V2G20-1601",
+        "V2G20-2018"
+      ],
+      "enriched_from_phase2": [
+        "fact:8427583319e3",
+        "fact:dea9e55687ac",
+        "fact:32b83ad6028b",
+        "fact:368169dee1c6",
+        "fact:8e54f86c32ba",
+        "fact:0500873fb0c7",
+        "fact:864e6062c006",
+        "fact:4c88276fb2ec",
+        "fact:8b3d8d03ae06",
+        "fact:e9482df3da35",
+        "fact:0ec78c31267e"
+      ]
+    },
+    {
+      "id": "t20",
+      "from": "PowerDelivery",
+      "to": "AC_ChargeLoop",
+      "is_self_loop": false,
+      "trigger": "PowerDeliveryRes",
+      "guard_conditions": [
+        {
+          "description": "ServiceRenegotiationSupported == 'True' and SECC decides to perform ServiceRenegotiation",
+          "fact_id": "fact:f4f413abaddf",
+          "requirement_ids": [
+            "V2G20-1642"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [
+        {
+          "description": "If ServiceRenegotiationSupported is 'True' and EVSENotification is 'ServiceRenegotiation', EVCC shall initiate ServiceRenegotiation within NotificationMaxDelay seconds.",
+          "fact_id": "fact:c3925ce8aa88",
+          "requirement_ids": [
+            "V2G20-1964",
+            "V2G20-1969"
+          ]
+        }
+      ],
+      "evcc_refs": [
+        "V2G20-1437",
+        "V2G20-1443",
+        "V2G20-2193",
+        "V2G20-1969"
+      ],
+      "secc_refs": [
+        "V2G20-2009",
+        "V2G20-1642",
+        "V2G20-2192",
+        "V2G20-2012"
+      ],
+      "enriched_from_phase2": [
+        "fact:1cd272a2bbbe",
+        "fact:994f50e661c0",
+        "fact:d538eb2ae0d5",
+        "fact:e37035ed6c03",
+        "fact:e34090fc9dcf",
+        "fact:e37434798101",
+        "fact:5e94091b035b",
+        "fact:c3925ce8aa88",
+        "fact:434a2c0420ba",
+        "fact:2c78935f3949",
+        "fact:6a1473389351",
+        "fact:0f8693769103",
+        "fact:1a891c7520dc",
+        "fact:37bd6ea7402a",
+        "fact:7b2f72beed3a",
+        "fact:e48f08519777",
+        "fact:f4f413abaddf",
+        "fact:b38d5ef6618c",
+        "fact:0938e171e6e2"
+      ]
+    },
+    {
+      "id": "t21",
+      "from": "AC_ChargeLoop",
+      "to": "PowerDelivery",
+      "is_self_loop": false,
+      "trigger": "AC_ChargeLoopRes",
+      "guard_conditions": [
+        {
+          "description": "ServiceRenegotiationSupported == 'True' and SECC decides to perform ServiceRenegotiation",
+          "fact_id": "fact:f4f413abaddf",
+          "requirement_ids": [
+            "V2G20-1642"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [
+        {
+          "description": "If ServiceRenegotiationSupported is 'True' and EVSENotification is 'ServiceRenegotiation', EVCC shall initiate ServiceRenegotiation within NotificationMaxDelay seconds.",
+          "fact_id": "fact:c3925ce8aa88",
+          "requirement_ids": [
+            "V2G20-1964",
+            "V2G20-1969"
+          ]
+        }
+      ],
+      "evcc_refs": [
+        "V2G20-1437",
+        "V2G20-1443",
+        "V2G20-2193",
+        "V2G20-1969"
+      ],
+      "secc_refs": [
+        "V2G20-2009",
+        "V2G20-1642",
+        "V2G20-2192",
+        "V2G20-2012"
+      ],
+      "enriched_from_phase2": [
+        "fact:1cd272a2bbbe",
+        "fact:994f50e661c0",
+        "fact:d538eb2ae0d5",
+        "fact:e37035ed6c03",
+        "fact:e34090fc9dcf",
+        "fact:e37434798101",
+        "fact:5e94091b035b",
+        "fact:c3925ce8aa88",
+        "fact:434a2c0420ba",
+        "fact:2c78935f3949",
+        "fact:6a1473389351",
+        "fact:0f8693769103",
+        "fact:1a891c7520dc",
+        "fact:37bd6ea7402a",
+        "fact:7b2f72beed3a",
+        "fact:e48f08519777",
+        "fact:f4f413abaddf",
+        "fact:b38d5ef6618c",
+        "fact:0938e171e6e2"
+      ]
+    },
+    {
+      "id": "t22",
+      "from": "AC_ChargeLoop",
+      "to": "AC_ChargeLoop",
+      "is_self_loop": true,
+      "trigger": "AC_ChargeLoopRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop",
+        "OK": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1440"
+      ],
+      "secc_refs": [
+        "V2G20-2012"
+      ],
+      "enriched_from_phase2": [
+        "fact:f09952efd34b",
+        "fact:ca67488b0858",
+        "fact:d538eb2ae0d5",
+        "fact:e37035ed6c03",
+        "fact:e34090fc9dcf",
+        "fact:e37434798101",
+        "fact:5e94091b035b"
+      ]
+    },
+    {
+      "id": "t23",
+      "from": "PowerDelivery",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "PowerDeliveryRes",
+      "guard_conditions": [
+        {
+          "description": "ChargeProgress = Stop",
+          "fact_id": "fact:b699d8f1a7f0",
+          "requirement_ids": [
+            "V2G20-1623"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "normal_to_session_stop"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [],
+      "secc_refs": [
+        "V2G20-1623"
+      ],
+      "enriched_from_phase2": [
+        "fact:b699d8f1a7f0",
+        "fact:aa3abe6613c1",
+        "fact:ccea7f4e091b"
+      ]
+    },
+    {
+      "id": "t24",
+      "from": "SessionStop",
+      "to": "ServiceDiscovery",
+      "is_self_loop": false,
+      "trigger": "SessionStopRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "renegotiation"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1477"
+      ],
+      "secc_refs": [
+        "V2G20-1643"
+      ],
+      "enriched_from_phase2": [
+        "fact:73ac3974e1b7",
+        "fact:5c31f3eaa107",
+        "fact:ee5ee925b7a7",
+        "fact:427ce8446f4f",
+        "fact:6a1473389351",
+        "fact:6e007dfc07bc"
+      ]
+    },
+    {
+      "id": "t25",
+      "from": "Authorization",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "AuthorizationRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    },
+    {
+      "id": "t26",
+      "from": "AuthorizationSetup",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "AuthorizationSetupRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    },
+    {
+      "id": "t27",
+      "from": "CertificateInstallation",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "CertificateInstallationRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    },
+    {
+      "id": "t28",
+      "from": "ServiceDetail",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ServiceDetailRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    },
+    {
+      "id": "t29",
+      "from": "ServiceSelection",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ServiceSelectionRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    },
+    {
+      "id": "t30",
+      "from": "AC_ChargeParameterDiscovery",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "AC_ChargeParameterDiscoveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    },
+    {
+      "id": "t31",
+      "from": "ScheduleExchange",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ScheduleExchangeRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    }
+  ],
+  "timers": [
+    {
+      "name": "V2G_EVCC_Sequence_Performance_Timeout",
+      "owner": "evcc",
+      "applies_to_states": [
+        "PowerDeliveryReq"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-1443"
+      ],
+      "fact_id": "fact:994f50e661c0"
+    },
+    {
+      "name": "V2G_SECC_Msg_Performance_Time",
+      "owner": "secc",
+      "applies_to_states": [
+        "response"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-2008"
+      ],
+      "fact_id": "fact:32b83ad6028b"
+    },
+    {
+      "name": "V2G_SECC_Sequence_Timeout",
+      "owner": "secc",
+      "applies_to_states": [
+        "sequence"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-2009"
+      ],
+      "fact_id": "fact:37bd6ea7402a"
+    },
+    {
+      "name": "V2G_EVCC_Sequence_Timer",
+      "owner": "evcc",
+      "applies_to_states": [
+        "V2G_EVCC_Sequence_Performance_Time"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-1969"
+      ],
+      "fact_id": "fact:434a2c0420ba"
+    },
+    {
+      "name": "V2G EVCC Sequence Performance Timeout",
+      "owner": "evcc",
+      "applies_to_states": [
+        "sending AuthorizationReq"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-1577"
+      ],
+      "fact_id": "fact:4521975d725e"
+    },
+    {
+      "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+      "owner": "evcc",
+      "applies_to_states": [
+        "SupportedAppProtocol"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:12ff58c93b95"
+    },
+    {
+      "name": "V2G_SECC_CommunicationSetup_Timer",
+      "owner": "secc",
+      "applies_to_states": [
+        "SessionSetup"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-716"
+      ],
+      "fact_id": "fact:41b8d28452fa"
+    },
+    {
+      "name": "timer (3.61)",
+      "owner": "evcc",
+      "applies_to_states": [
+        "SessionSetup"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:588ac28a939a"
+    },
+    {
+      "name": "TimeStamp",
+      "owner": "secc",
+      "applies_to_states": [
+        "SessionSetup"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:14262bbfd6ad"
+    },
+    {
+      "name": "V2G_EVCC_Msg_Timeout",
+      "owner": "evcc",
+      "applies_to_states": [
+        "AC_ChargeLoop"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:134ffec1f2ad"
+    },
+    {
+      "name": "V2G_EVCC_Sequence_Performance_Time",
+      "owner": "evcc",
+      "applies_to_states": [
+        "AC_ChargeLoop"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:5a44dbcaa876"
+    },
+    {
+      "name": "AckMaxDelay",
+      "owner": "evcc",
+      "applies_to_states": [
+        "AC_ChargeLoop"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-1368"
+      ],
+      "fact_id": "fact:2edaf033991a"
+    },
+    {
+      "name": "V2G_SECC_Msg_Timer",
+      "owner": "secc",
+      "applies_to_states": [
+        "PowerDelivery"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-862"
+      ],
+      "fact_id": "fact:108798324e2d"
+    }
+  ],
+  "properties": {
+    "safety": [
+      {
+        "id": "S_AC_PowerDelivery_before_AC_ChargeLoop",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching AC_ChargeLoop",
+        "ctl_template": "AG(evcc.state = AC_ChargeLoop -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "AC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_AC_PowerDelivery_before_AC_ChargeParameterDiscovery",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching AC_ChargeParameterDiscovery",
+        "ctl_template": "AG(evcc.state = AC_ChargeParameterDiscovery -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "AC_ChargeParameterDiscovery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_AC_ServiceSelection_before_AC_ChargeLoop",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching AC_ChargeLoop",
+        "ctl_template": "AG(evcc.state = AC_ChargeLoop -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "AC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_AC_ServiceSelection_before_AC_ChargeParameterDiscovery",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching AC_ChargeParameterDiscovery",
+        "ctl_template": "AG(evcc.state = AC_ChargeParameterDiscovery -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "AC_ChargeParameterDiscovery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_AC_SessionSetup_before_AC_ChargeLoop",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching AC_ChargeLoop",
+        "ctl_template": "AG(evcc.state = AC_ChargeLoop -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "AC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_AC_SessionSetup_before_AC_ChargeParameterDiscovery",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching AC_ChargeParameterDiscovery",
+        "ctl_template": "AG(evcc.state = AC_ChargeParameterDiscovery -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "AC_ChargeParameterDiscovery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_AC_deadlock_free",
+        "type": "safety",
+        "source": "structural",
+        "description": "From any reachable state, SessionStop is eventually reachable",
+        "ctl_template": "AG(EF(evcc.state = SessionStop))",
+        "related_states": [
+          "SessionStop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_AC_req_res_alternation",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC and SECC strictly alternate: no two consecutive requests without a response",
+        "ctl_template": "AG(channel = req_sent -> AX(channel != req_sent))",
+        "related_states": [],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_AC_initial_state",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC always starts in SupportedAppProtocol",
+        "ctl_template": "INIT evcc.state = SupportedAppProtocol",
+        "related_states": [
+          "SupportedAppProtocol"
+        ],
+        "requirement_ids": [
+          "V2G20-1746",
+          "V2G20-1483"
+        ]
+      },
+      {
+        "id": "S_AC_PowerDelivery_before_stop",
+        "type": "safety",
+        "source": "structural",
+        "description": "PowerDelivery should be visited before normal SessionStop",
+        "ctl_template": "AG(evcc.state = SessionStop & !error_exit -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "SessionStop"
+        ],
+        "requirement_ids": [
+          "V2G20-1623"
+        ]
+      },
+      {
+        "id": "S_AC_sec_fact:be6278ba35bd",
+        "type": "safety",
+        "source": "phase2_security",
+        "description": "TLS is mandatory for transport communication between EVCC and SECC",
+        "ctl_template": "",
+        "related_states": [],
+        "requirement_ids": [],
+        "fact_id": "fact:be6278ba35bd"
+      },
+      {
+        "id": "S_AC_sec_fact:30b881b0dd62",
+        "type": "safety",
+        "source": "phase2_security",
+        "description": "EVCC and SECC authenticate each other via transport layer security (TLS)",
+        "ctl_template": "",
+        "related_states": [],
+        "requirement_ids": [],
+        "fact_id": "fact:30b881b0dd62"
+      },
+      {
+        "id": "S_AC_sec_fact:bb41aa5ea7b7",
+        "type": "safety",
+        "source": "phase2_security",
+        "description": "Prevent indefinite TLS session extension to mitigate security risks like prolonged session continuation post-certificate expiration or revocation.",
+        "ctl_template": "",
+        "related_states": [],
+        "requirement_ids": [],
+        "fact_id": "fact:bb41aa5ea7b7"
+      }
+    ],
+    "liveness": [
+      {
+        "id": "L_AC_exit_AC_ChargeLoop",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at AC_ChargeLoop must eventually exit",
+        "ctl_template": "AG(evcc.state = AC_ChargeLoop -> AF(evcc.state != AC_ChargeLoop))",
+        "related_states": [
+          "AC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_AC_exit_Authorization",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at Authorization must eventually exit",
+        "ctl_template": "AG(evcc.state = Authorization -> AF(evcc.state != Authorization))",
+        "related_states": [
+          "Authorization"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_AC_exit_CertificateInstallation",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at CertificateInstallation must eventually exit",
+        "ctl_template": "AG(evcc.state = CertificateInstallation -> AF(evcc.state != CertificateInstallation))",
+        "related_states": [
+          "CertificateInstallation"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_AC_exit_PowerDelivery",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at PowerDelivery must eventually exit",
+        "ctl_template": "AG(evcc.state = PowerDelivery -> AF(evcc.state != PowerDelivery))",
+        "related_states": [
+          "PowerDelivery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_AC_exit_ScheduleExchange",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at ScheduleExchange must eventually exit",
+        "ctl_template": "AG(evcc.state = ScheduleExchange -> AF(evcc.state != ScheduleExchange))",
+        "related_states": [
+          "ScheduleExchange"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_AC_exit_ServiceDetail",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at ServiceDetail must eventually exit",
+        "ctl_template": "AG(evcc.state = ServiceDetail -> AF(evcc.state != ServiceDetail))",
+        "related_states": [
+          "ServiceDetail"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_AC_session_terminates",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Every session eventually reaches SessionStop",
+        "ctl_template": "AF(evcc.state = SessionStop)",
+        "related_states": [
+          "SessionStop"
+        ],
+        "requirement_ids": []
+      }
+    ],
+    "fairness": [
+      {
+        "id": "F_AC_AC_ChargeLoop",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at AC_ChargeLoop is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = AC_ChargeLoop)",
+        "related_states": [
+          "AC_ChargeLoop"
+        ]
+      },
+      {
+        "id": "F_AC_Authorization",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at Authorization is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = Authorization)",
+        "related_states": [
+          "Authorization"
+        ]
+      },
+      {
+        "id": "F_AC_CertificateInstallation",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at CertificateInstallation is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = CertificateInstallation)",
+        "related_states": [
+          "CertificateInstallation"
+        ]
+      },
+      {
+        "id": "F_AC_PowerDelivery",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at PowerDelivery is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = PowerDelivery)",
+        "related_states": [
+          "PowerDelivery"
+        ]
+      },
+      {
+        "id": "F_AC_ScheduleExchange",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at ScheduleExchange is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange"
+        ]
+      },
+      {
+        "id": "F_AC_ServiceDetail",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at ServiceDetail is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = ServiceDetail)",
+        "related_states": [
+          "ServiceDetail"
+        ]
+      }
+    ]
+  },
+  "reconciliation_report": {
+    "mode": "AC",
+    "fsm_states": 13,
+    "fsm_transitions": 31,
+    "ir_transitions": 31,
+    "transitions_enriched": 31,
+    "transitions_with_guards": 14,
+    "transitions_with_timers": 25,
+    "fsm_v2g20_refs": 78,
+    "refs_matched_in_phase2": 72,
+    "ref_match_percent": 92.3,
+    "unmatched_refs": [
+      "V2G20-1437",
+      "V2G20-1976",
+      "V2G20-1978",
+      "V2G20-2131",
+      "V2G20-2227",
+      "V2G20-2233"
+    ]
+  }
+}

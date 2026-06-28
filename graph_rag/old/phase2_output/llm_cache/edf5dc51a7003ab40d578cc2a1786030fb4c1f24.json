@@ -1,0 +1,130 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003451",
+  "parsed": {
+    "proxy_description": "Common message flow after authorization with near-expired certificate",
+    "concepts": [
+      {
+        "name": "ServiceDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2218",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "V2G_SECC_Sequence_Timeout",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "V2G_SECC_Sequence_Timeout",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "V2G20-2218",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "V2G20-2218",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceDiscoveryReq",
+      "CertificateInstallationReq",
+      "ResponseCode",
+      "V2G_SECC_Msg_Performance_Time",
+      "V2G_SECC_Sequence_Timeout",
+      "V2G20-2218"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Describes common message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDiscoveryReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "ServiceDiscoveryReq",
+        "request": "ServiceDiscoveryReq",
+        "evidence_quote": "ServiceDiscoveryReq within the V2G_SECC_Sequence_Timeout according to Table 215",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "CertificateInstallationReq",
+        "request": "CertificateInstallationReq",
+        "evidence_quote": "CertificateInstallationReq within the V2G_SECC_Sequence_Timeout according to Table 215",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "response_code": "ResponseCode",
+        "evidence_quote": "Finished and ResponseCode per [V2G20-2218]",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

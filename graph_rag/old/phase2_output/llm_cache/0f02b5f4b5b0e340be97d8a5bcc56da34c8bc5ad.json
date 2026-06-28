@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:216",
+  "parsed": {
+    "proxy_description": "DC message sequence diagram showing EVCC and SECC interaction under ISO 15118-20 standard",
+    "concepts": [
+      {
+        "name": "Electric Vehicle Communication Controller (EVCC)",
+        "type": "actor",
+        "aliases": [
+          "EVCC"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Supply Equipment Communication Controller (SECC)",
+        "type": "actor",
+        "aliases": [
+          "SECC"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "Electric Vehicle Communication Controller (EVCC)",
+        "target": "Supply Equipment Communication Controller (SECC)",
+        "relation": "mentions_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "ISO 15118-20",
+        "target": "Electric Vehicle Communication Controller (EVCC)",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "ISO 15118-20",
+        "target": "Supply Equipment Communication Controller (SECC)",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "ISO 15118-20",
+      "DC charging",
+      "message sequence diagram"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.5,
+        "reason": "Describes DC charging session"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "session setup",
+        "confidence": 0.7
+      },
+      {
+        "tag": "state_candidate",
+        "value": "authorization",
+        "confidence": 0.7
+      },
+      {
+        "tag": "state_candidate",
+        "value": "service discovery",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": []
+  }
+}

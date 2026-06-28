@@ -1,0 +1,163 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:402:block:1:uncaptioned:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining response codes for SessionSetupRes and ServiceSelectionRes messages based on specific requirements.",
+    "concepts": [
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OK_OldSessionJoined",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_ServiceSelectionInvalid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-463",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-467",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionSetupRes",
+        "target": "OK_OldSessionJoined",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "V2G20-463",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceSelectionRes",
+        "target": "FAILED_ServiceSelectionInvalid",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceSelectionRes",
+        "target": "V2G20-467",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "OK_OldSessionJoined",
+        "target": "V2G20-463",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "FAILED_ServiceSelectionInvalid",
+        "target": "V2G20-467",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionSetupRes",
+      "OK_OldSessionJoined",
+      "ServiceSelectionRes",
+      "FAILED_ServiceSelectionInvalid",
+      "V2G20-463",
+      "V2G20-467"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The section title is 'Common requirements'."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "OK_OldSessionJoined",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_ServiceSelectionInvalid",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "OK_OldSessionJoined",
+        "message": "SessionSetupRes",
+        "request": "SessionSetupReq",
+        "response": "OK_OldSessionJoined",
+        "sender": "SessionSetupRes",
+        "receiver": "SessionSetupReq",
+        "guard": "processing of the SessionSetupReq message was successful",
+        "action": "contain the same SessionID as used in the request message",
+        "timer": null,
+        "response_code": "OK_OldSessionJoined",
+        "field": null,
+        "value": null,
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-463"
+        ],
+        "evidence_quote": "The message 'SessionSetupRes' shall contain the specific ResponseCode 'OK_OldSessionJoined' if processing of the SessionSetupReq message was successful and the same SessionID as used in the request message is contained in the response message.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "FAILED_ServiceSelectionInvalid",
+        "message": "ServiceSelectionRes",
+        "request": "ServiceSelectionReq",
+        "response": "FAILED_ServiceSelectionInvalid",
+        "sender": "ServiceSelectionRes",
+        "receiver": "ServiceSelectionReq",
+        "guard": "the SelectedServiceList contains a ServiceID not in the offered EnergyTransferServiceList or VASList of ServiceDiscoveryRes",
+        "action": "contain the ResponseCode 'FAILED_ServiceSelectionInvalid'",
+        "timer": null,
+        "response_code": "FAILED_ServiceSelectionInvalid",
+        "field": null,
+        "value": null,
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-467"
+        ],
+        "evidence_quote": "The message 'ServiceSelectionRes' shall contain the ResponseCode 'FAILED_ServiceSelectionInvalid' if the SelectedServiceList contained in the ServiceSelectionReq message contains a ServiceID which was not contained in the offered EnergyTransferServiceList or VASList of ServiceDiscoveryRes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

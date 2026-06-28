@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:226:row_4",
+  "parsed": {
+    "proxy_description": "ResponseCode FAILED applicable to multiple V2G application layer messages in DC context",
+    "concepts": [
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G application layer messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G application layer messages",
+        "target": "FAILED",
+        "relation": "responds_with",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ResponseCode",
+      "FAILED",
+      "V2G",
+      "application layer messages",
+      "DC"
+    ],
+    "classification": "response_code_rule",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Table context specifies DC requirements"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "DC",
+        "name": "FAILED",
+        "evidence_quote": "ResponseCode (Enumeration): FAILED | V2G application layer messages: X | V2G application layer messages: X | V2G application layer messages: X",
+        "requirement_ids": [
+          "V2G20-226"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

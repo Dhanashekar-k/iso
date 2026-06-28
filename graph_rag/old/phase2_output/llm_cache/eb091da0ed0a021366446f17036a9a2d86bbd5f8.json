@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:11:row_2",
+  "parsed": {
+    "proxy_description": "V2GTP message structure with Header field range 0x0000-0x8000",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [
+          "0x0000-0x8000"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GTP message",
+        "type": "message",
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2GTP message",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "Header",
+      "0x0000-0x8000",
+      "Reserved"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "value": "0x0000-0x8000",
+        "row_id": "row_2",
+        "evidence_quote": "Header: 0x0000-0x8000 | Payload: Not applicable | Reserved for future use",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

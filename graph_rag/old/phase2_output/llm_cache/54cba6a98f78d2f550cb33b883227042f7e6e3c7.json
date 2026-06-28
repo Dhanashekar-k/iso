@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:256:block:1:uncaptioned:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining EVPowerProfileEntries element with a count limit of 2048.",
+    "concepts": [
+      {
+        "name": "EVPowerProfileEntries",
+        "type": "field",
+        "aliases": [
+          "complexType:EVPowerProfileEntryListType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfileEntryCountLimit",
+        "type": "field_constraint",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "table:page:256:block:1:uncaptioned",
+        "target": "EVPowerProfileEntries",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerProfileEntryCountLimit",
+        "target": "EVPowerProfileEntries",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerProfileEntries",
+      "complexType:EVPowerProfileEntryListType",
+      "2048"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPowerProfileEntryCountLimit",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPowerProfileEntryCountLimit",
+        "value": "2048",
+        "evidence_quote": "The number of EVPowerProfileEntry elements is limited to 2048.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

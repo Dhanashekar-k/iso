@@ -1,0 +1,168 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003565",
+  "parsed": {
+    "proxy_description": "WPT message sequence diagram describing EVCC and SECC interaction with specific messages and steps.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedAppProtocol",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetup",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_Pairing",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SupportedAppProtocol",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SupportedAppProtocol",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetup",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetup",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_Pairing",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_Pairing",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SupportedAppProtocol",
+        "target": "SessionSetup",
+        "relation": "precedes",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetup",
+        "target": "WPT_Pairing",
+        "relation": "precedes",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "SupportedAppProtocol",
+      "SessionSetup",
+      "WPT_Pairing",
+      "ISO 15118-20",
+      "WPT",
+      "message sequence"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Explicit mention of WPT message exchange process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SupportedAppProtocol",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionSetup",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "WPT_Pairing",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "SupportedAppProtocol negotiation",
+        "message": "SupportedAppProtocol",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "confidence": 0.8,
+        "evidence_quote": "SupportedAppProtocol negotiation"
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "SessionSetup",
+        "message": "SessionSetup",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "confidence": 0.8,
+        "evidence_quote": "SessionSetup"
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "WPT_Pairing",
+        "message": "WPT_Pairing",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "confidence": 0.8,
+        "evidence_quote": "WPT_Pairing"
+      }
+    ]
+  }
+}

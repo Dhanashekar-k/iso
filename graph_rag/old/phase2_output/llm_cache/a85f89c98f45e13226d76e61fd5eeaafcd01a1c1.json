@@ -1,0 +1,144 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:8",
+  "parsed": {
+    "proxy_description": "State machine diagram of V2G communication states from EVCC viewpoint, including error handling and references to ISO 15118-20 framework.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "D-LINK_ERROR.request()",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-014",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "D-LINK_ERROR.request()",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "D-LINK_ERROR.request()",
+        "target": "V2G20-014",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-014",
+        "target": "D-LINK_ERROR.request()",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G communication states",
+      "EVCC",
+      "D-LINK_ERROR.request()",
+      "V2G20-014",
+      "ISO 15118-20"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "IP address assignment",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "SECC discovery",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "TCP/TLS connection establishment",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "EVCC V2G communication session",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "TCP/TLS connection termination",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "D-LINK_ERROR.request()",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_transition",
+        "mode": "common",
+        "name": "IP address assignment",
+        "source_state": "Start",
+        "target_state": "SECC discovery",
+        "evidence_quote": "begins with IP address assignment, followed by SECC discovery",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "state_transition",
+        "mode": "common",
+        "name": "SECC discovery",
+        "source_state": "IP address assignment",
+        "target_state": "TCP/TLS connection establishment",
+        "evidence_quote": "followed by SECC discovery, TCP/TLS connection establishment",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "state_transition",
+        "mode": "common",
+        "name": "TCP/TLS connection establishment",
+        "source_state": "SECC discovery",
+        "target_state": "EVCC V2G communication session",
+        "evidence_quote": "TCP/TLS connection establishment, and then enters the EVCC V2G communication session",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "state_transition",
+        "mode": "common",
+        "name": "EVCC V2G communication session",
+        "source_state": "TCP/TLS connection establishment",
+        "target_state": "TCP/TLS connection termination",
+        "evidence_quote": "enters the EVCC V2G communication session. The process concludes with TCP/TLS connection termination",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "error_handling",
+        "mode": "common",
+        "name": "D-LINK_ERROR.request()",
+        "message": "D-LINK_ERROR.request()",
+        "sender": "EVCC",
+        "evidence_quote": "If the EVCC identifies any error it shall indicate a Data-Link error (D-LINK_ERROR.request())",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

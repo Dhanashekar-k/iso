@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:003067__text-unit:003069",
+  "parsed": {
+    "proxy_description": "EVCC measures PWM before sending ChargeParameterDiscoveryReq in AC scenario.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PWM",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "HLC",
+        "type": "acronym",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ChargeParameterDiscoveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeParameterDiscoveryReq",
+        "target": "PWM",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "NOTE 1",
+        "target": "HLC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "PWM",
+      "ChargeParameterDiscoveryReq",
+      "AC",
+      "HLC"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Mention of AC energy transfer in the note."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ChargeParameterDiscoveryReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PWM",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "ChargeParameterDiscoveryReq",
+        "message": "ChargeParameterDiscoveryReq",
+        "sender": "EVCC",
+        "evidence_quote": "The EVCC shall measure a PWM of 5% duty cycle before sending the message ChargeParameterDiscoveryReq.",
+        "requirement_ids": [
+          "V2G20-1396"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

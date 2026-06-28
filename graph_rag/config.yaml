@@ -1,0 +1,101 @@
+# ============================================================================
+# graph_rag — project-wide configuration (all phases read this one file)
+# ============================================================================
+# Stable, NON-SECRET settings live here. The API key does NOT belong here; it is
+# read from .env (OPENAI_API_KEY). For every value the precedence is:
+#     CLI flag  >  .env  >  this file  >  built-in default
+# Relative paths are resolved against THIS file's directory, so the commands work
+# regardless of where you launch them from.
+#
+# Cross-phase paths are defined ONCE using YAML anchors (&name) and referenced
+# with aliases (*name) — e.g. Phase 1's output is Phase 2's input.
+# ============================================================================
+
+# --- shared roots, defined once -------------------------------------------
+paths:
+  spec_md:       &spec_md       iso_summaries.md
+  fsm_dir:       &fsm_dir       ../message_sequence_diagram
+  phase1_out:    &phase1_out    phase1_output
+  phase2_out:    &phase2_out    phase2_output
+  phase3_corpus: &phase3_corpus phase3_corpus
+  phase3_index:  &phase3_idx    phase3_index
+
+# --- shared LLM endpoint (Phase 2 now; Phase 4 later) ---------------------
+llm:
+  provider:    server                       # 'server' (vLLM/TGI/Ollama) or 'openai'
+  api_base:    http://localhost:8000/v1      # vLLM OpenAI-compatible endpoint (URL + port)
+  model:       Qwen/Qwen2.5-72B-Instruct     # served model id (NOT from OPENAI_MODEL)
+  concurrency: 8                            # in-flight requests; thread + conn pool size
+  timeout:     240                           # per-request seconds
+
+# --- Phase 1: structural build over the stitched spec ---------------------
+phase1:
+  input:           *spec_md
+  output_root:     *phase1_out
+  no_section_text: false
+
+# --- Phase 2: layered protocol graph --------------------------------------
+phase2:
+  phase1_root: *phase1_out        # <- Phase 1's output is Phase 2's input
+  md:          *spec_md
+  fsm_dir:     *fsm_dir
+  output_root: *phase2_out        # override per run, e.g. --output-root phase2_pilot50
+  limit:       null               # null = all requirements; set N for a pilot
+
+
+
+# --- Retrieval models (embedding + reranker) ------------------------------
+retrieval:
+  embedding_backend:    local            # local (in-process) | server (HTTP endpoint)
+  embedding_model:      Qwen/Qwen3-Embedding-4B
+  embedding_device:     cuda             # cuda | cpu
+  embedding_batch_size: 32
+  query_prompt_name:    query            # sentence-transformers query prompt (Qwen3 asymmetric)
+
+  bm25_backend:         local            # fastembed Qdrant/bm25, in-process (CPU)
+
+  reranker_backend:     local            # local | server
+  reranker_model:       BAAI/bge-reranker-v2-m3   # small local cross-encoder (NOT a 4B reranker)
+  use_reranker:         true
+
+  # optional server backend (only used when *_backend: server) ------------
+  embedding_api_base:   http://localhost:8001/v1
+  reranker_api_base:    http://localhost:8002
+
+# --- Stores: LOCAL-FIRST (embedded files, no DB servers) ------------------
+stores:
+  vector_backend:    qdrant_local        # qdrant_local (embedded folder) | qdrant_server
+  graph_backend:     local               # local (NetworkX .pkl asset) | neo4j
+  qdrant_path:       phase3_index/qdrant   # embedded Qdrant store (under index_root)
+  graph_path:        phase3_index/graph.pkl  # precomputed NetworkX graph asset
+  qdrant_collection: iso15118_nodes
+  # BM25 sparse vectors live INSIDE the local Qdrant collection (qdrant_path),
+  # so there is no separate BM25 file to manage.
+
+  # optional server endpoints (only when *_backend: *_server / neo4j) ------
+  qdrant_url:        http://localhost:6333
+  neo4j_uri:         bolt://localhost:7687
+  neo4j_user:        neo4j
+
+# --- Phase 3: corpus + local index + seed retrieval -----------------------
+phase3:
+  phase1_root:  *phase1_out         # for figure detailed_description + chunk text
+  phase2_root:  phase2_full         # unified nodes/edges (your Phase 2 run dir)
+  corpus_out:   *phase3_corpus      # Stage 3.0 output (retrieval_units.jsonl)
+  index_root:   *phase3_idx
+  embed_fields: false               # embed the ~1k bare field nodes? (low signal -> off)
+  include_notes: true               # include requirement informative_notes in indexed text
+  # seed-selection policy (online retrieval) -------------------------------
+  top_seeds:        10              # total fuzzy seeds returned (exact seeds are extra)
+  max_common_seeds: 4               # cap COMMON candidates so they don't dominate
+  candidate_limit:  40              # per-retriever (dense / bm25) candidate pool before fusion
+
+# --- Phase 4: graph expansion + local reflection (NOT implemented here) ----
+# Phase 4 loads the prebuilt graph_path + queries the same local index.
+phase4:
+  corpus_root:      *phase3_corpus
+  index_root:       *phase3_idx
+  graph_path:       phase3_index/graph.pkl
+  hard_max_rounds:  4
+  max_bundle_nodes: 60
+  temperature:      0.0

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002087",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatusReq response with FAILED when EVSE status cannot be represented",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_SystemStatusReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ACDP_SystemStatusReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ResponseCode=FAILED",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "ACDP_SystemStatusReq",
+      "ResponseCode",
+      "FAILED",
+      "EVSE status"
+    ],
+    "classification": "response_code_rule",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 1.0,
+        "reason": "Directly related to ACDP system status requirements"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "ACDP",
+        "name": "ResponseCode=FAILED",
+        "message": "ACDP_SystemStatusReq",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "response_code": "FAILED",
+        "requirement_ids": [
+          "V2G20-4018"
+        ],
+        "evidence_quote": "respond with \"ResponseCode = FAILED\" when it is not able to represent the current EVSE status",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

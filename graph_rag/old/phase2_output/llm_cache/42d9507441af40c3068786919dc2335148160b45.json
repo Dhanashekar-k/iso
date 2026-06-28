@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:169:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining MinimumSOC field semantics and type for BPT_Dynamic_AC_CLResControlModeType",
+    "concepts": [
+      {
+        "name": "MinimumSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "percentValueType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MobilityNeedsMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MinimumSOC",
+        "target": "BPT_Dynamic_AC_CLResControlModeType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MinimumSOC",
+        "target": "percentValueType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "MinimumSOC",
+        "target": "MobilityNeedsMode",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MinimumSOC",
+      "percentValueType",
+      "MobilityNeedsMode",
+      "EVSE"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MinimumSOC",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "MinimumSOC",
+        "type": "percentValueType",
+        "value": "Optional: New MinimumSOC value updated by the user from EVSE's side. Only used when service parameter MobilityNeedsMode was set to 2.",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Optional: New MinimumSOC value updated by the user from EVSE's side. Only used when service parameter MobilityNeedsMode was set to 2.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

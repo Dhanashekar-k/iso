@@ -1,0 +1,185 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:66",
+  "parsed": {
+    "proxy_description": "Schema diagram for DC_PreChargeReqType message structure.",
+    "concepts": [
+      {
+        "name": "DC_PreChargeReqType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GRequestType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPresentVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTargetVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "v2gci_ct:V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "EVPresentVoltage",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "EVTargetVoltage",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "EV",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "Pre-Charge process",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "initiates"
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "voltage alignment",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "ensures"
+      },
+      {
+        "source": "EVSEProcessing",
+        "target": "processing status",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "indicates"
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "schema diagram",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_in"
+      }
+    ],
+    "keywords": [
+      "DC_PreChargeReqType",
+      "V2GRequestType",
+      "Header",
+      "EVProcessing",
+      "EVPresentVoltage",
+      "EVTargetVoltage",
+      "EVSEProcessing",
+      "Pre-Charge",
+      "voltage alignment"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "The figure describes DC_PreChargeReqType used in DC charging sessions."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_PreChargeReqType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_PreChargeReqType",
+        "message": "DC_PreChargeReqType",
+        "request": "DC_PreChargeReqType",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EV",
+        "receiver": "EVSE",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1281"
+        ],
+        "evidence_quote": "This schema diagram illustrates the structure of the DC_PreChargeReqType message, which is an extension of v2gci_ct:V2GRequestType.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

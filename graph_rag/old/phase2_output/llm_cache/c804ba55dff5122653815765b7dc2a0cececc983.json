@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001320",
+  "parsed": {
+    "proxy_description": "SDP communication in ACDP context with EVCC, EVSE, and PPD interactions.",
+    "concepts": [
+      {
+        "name": "SDP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-8",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PPD",
+        "type": "actor",
+        "aliases": [
+          "Pairing and Positioning Device"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVID",
+        "type": "identifier",
+        "aliases": [
+          "EVSE Identification"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SDP request message",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PPD",
+        "target": "SDP response message",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP response message",
+        "target": "EVID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SDP",
+      "ACDP",
+      "ISO 15118-8",
+      "SECC",
+      "EVSE",
+      "PPD",
+      "EVID",
+      "EVCC",
+      "SDP request",
+      "SDP response"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Focus on ACDP application"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SDP request message",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SDP response message",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "SDP request message",
+        "message": "SDP request message",
+        "request": "SDP request message",
+        "evidence_quote": "The EVCC uses the EVID information provided by the PPD within the SDP response message to initiate the correct associated communication between the EVCC and the related EVSE.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "SDP response message",
+        "message": "SDP response message",
+        "response": "SDP response message",
+        "evidence_quote": "The EVCC uses the EVID information provided by the PPD within the SDP response message to initiate the correct associated communication between the EVCC and the related EVSE.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

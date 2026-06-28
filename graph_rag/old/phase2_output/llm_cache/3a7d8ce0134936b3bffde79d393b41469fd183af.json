@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000840",
+  "parsed": {
+    "proxy_description": "TLS session resumption ticket_lifetime constraints",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NewSessionTicket",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ticket_lifetime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Minimum_TLS_SessionTicket_Lifetime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Maximum_TLS_SessionTicket_Lifetime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "NewSessionTicket",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "NewSessionTicket",
+        "target": "ticket_lifetime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ticket_lifetime",
+        "target": "Minimum_TLS_SessionTicket_Lifetime",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "ticket_lifetime",
+        "target": "Maximum_TLS_SessionTicket_Lifetime",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "session",
+      "resumption",
+      "ticket_lifetime",
+      "SECC",
+      "NewSessionTicket"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "TLS session resumption is a common security feature"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ticket_lifetime",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ticket_lifetime",
+        "field": "ticket_lifetime",
+        "value": ">= Minimum_TLS_SessionTicket_Lifetime and <= Maximum_TLS_SessionTicket_Lifetime",
+        "requirement_ids": [
+          "V2G20-2024"
+        ],
+        "evidence_quote": "The SECC shall set \"ticket_lifetime\" in \"NewSessionTicket\" message to be greater than or equal to Minimum_TLS_SessionTicket_Lifetime and less than or equal to Maximum_TLS_SessionTicket_Lifetime.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

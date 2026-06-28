@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001204",
+  "parsed": {
+    "proxy_description": "Note referencing OEM provisioning certificate profile and requirement V2G20-2674 for key generation.",
+    "concepts": [
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-2674",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "OEM provisioning certificate",
+        "target": "V2G20-2674",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "OEM provisioning certificate",
+      "V2G20-2674",
+      "encryption",
+      "key generation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security measure for key distribution."
+      },
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Related to encryption and certificate profiles."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "V2G20-2674",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "OEM provisioning certificate",
+        "requirement_ids": [
+          "V2G20-2674"
+        ],
+        "evidence_quote": "NOTE 7 Refer to B.7.1 for the OEM provisioning certificate profile associated with the algorithm specified by [V2G20-2674].",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001739",
+  "parsed": {
+    "proxy_description": "CertificateInstallationRes message handling and verification.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPSCertificateChain",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate provisioning service",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "certificate provisioning service",
+        "target": "CertificateInstallationRes",
+        "relation": "signs",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "CertificateInstallationRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "verifies"
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "CPSCertificateChain",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate provisioning service",
+        "target": "V2G20-1077",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationRes",
+      "CPSCertificateChain",
+      "EVCC",
+      "certificate provisioning service",
+      "sign",
+      "verify",
+      "signature",
+      "certificate chain"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Involves certificate verification and signature."
+      },
+      {
+        "tag": "authorization",
+        "confidence": 0.0,
+        "reason": "Relates to authenticating messages."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "signature verification and certificate chain validation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": "CertificateInstallationRes",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "certificate provisioning service",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "CPSCertificateChain",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1077"
+        ],
+        "evidence_quote": "The certificate provisioning service shall sign the SignedInstallationData element of the CertificateInstallationRes using the private key associated with the CPS leaf certificate.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

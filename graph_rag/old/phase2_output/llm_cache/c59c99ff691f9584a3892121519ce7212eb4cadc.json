@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002505",
+  "parsed": {
+    "proxy_description": "PriceRuleType constraints on CarbonDioxideEmission and RenewableGenerationPercentage usage",
+    "concepts": [
+      {
+        "name": "CarbonDioxideEmission",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RenewableGenerationPercentage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AbsolutePriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargingSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerRangeStart",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2158",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2158",
+        "target": "CarbonDioxideEmission",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2158",
+        "target": "RenewableGenerationPercentage",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "CarbonDioxideEmission",
+        "target": "AbsolutePriceSchedule",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "RenewableGenerationPercentage",
+        "target": "AbsolutePriceSchedule",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceSchedule",
+        "target": "ChargingSchedule",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerRangeStart",
+        "target": "AbsolutePriceSchedule",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CarbonDioxideEmission",
+      "RenewableGenerationPercentage",
+      "AbsolutePriceSchedule",
+      "ChargingSchedule",
+      "PowerRangeStart",
+      "V2G20-2158"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Pricing rules for charging schedules"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "CarbonDioxideEmission",
+        "value": "allowed when AbsolutePriceSchedule is part of ChargingSchedule and PowerRangeStart is zero",
+        "evidence_quote": "[V2G20-2158] CarbonDioxideEmission and RenewableGenerationPercentage shall only be used when the enclosing AbsolutePriceSchedule is used as a sub-element of a ChargingSchedule and the PowerRangeStart is equal to zero.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "RenewableGenerationPercentage",
+        "value": "allowed when AbsolutePriceSchedule is part of ChargingSchedule and PowerRangeStart is zero",
+        "evidence_quote": "[V2G20-2158] CarbonDioxideEmission and RenewableGenerationPercentage shall only be used when the enclosing AbsolutePriceSchedule is used as a sub-element of a ChargingSchedule and the PowerRangeStart is equal to zero.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

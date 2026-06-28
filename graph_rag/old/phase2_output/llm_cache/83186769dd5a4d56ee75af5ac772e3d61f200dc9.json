@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000177",
+  "parsed": {
+    "proxy_description": "Certificate and key management with cryptographic agility requirements.",
+    "concepts": [
+      {
+        "name": "V2G20-2319",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2674",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G entity",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2320",
+        "target": "V2G20-2319",
+        "relation": "depends_on_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-2320",
+        "target": "V2G20-2674",
+        "relation": "depends_on_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "cryptographic agility",
+      "EC algorithm",
+      "security mechanism"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security requirement for V2G entities."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Algorithm switch mechanism",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Algorithm switch mechanism",
+        "evidence_quote": "Each V2G entity shall implement a secure configurable mechanism to securely switch usage of (elliptic curve) EC from that defined in [V2G20-2674] to the one defined by [V2G20-2319]",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

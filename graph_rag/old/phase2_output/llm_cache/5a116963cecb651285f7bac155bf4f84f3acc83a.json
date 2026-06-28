@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:003058__text-unit:003059",
+  "parsed": {
+    "proxy_description": "PowerDeliveryRes message with WARNING_StandbyNotAllowed response code when standby not allowed.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "WARNING_StandbyNotAllowed",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "PowerDeliveryRes",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "WARNING_StandbyNotAllowed",
+        "relation": "has_response_code",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "V2G20-1700",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryRes",
+      "WARNING_StandbyNotAllowed",
+      "SECC",
+      "EVCC",
+      "standby",
+      "response code"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to both AC and DC scenarios"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Common AC requirement"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Common DC requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerDeliveryRes",
+        "message": "PowerDeliveryRes",
+        "request": "PowerDeliveryReq",
+        "response": "PowerDeliveryRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "response_code": "WARNING_StandbyNotAllowed",
+        "requirement_ids": [
+          "V2G20-1700"
+        ],
+        "evidence_quote": "The message PowerDeliveryRes shall contain the ResponseCode 'WARNING_StandbyNotAllowed' if the EVCC has sent a PowerDeliveryReq containing the parameter ChargeProgress set to 'Standby' and the SECC does not allow for a standby period.",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

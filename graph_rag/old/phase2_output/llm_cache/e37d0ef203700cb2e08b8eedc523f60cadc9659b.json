@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:166:row_36",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEMinimumDischargePower_L3 semantics and type for BPT_AC_CPDResEnergyTransferModeType",
+    "concepts": [
+      {
+        "name": "EVSEMinimumDischargePower_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSEMinimumDischargePower_L3",
+        "target": "complexTypeRationalNumberTyperefer to 8.3.5.3.8",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEMinimumDischargePower_L3",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEMinimumDischargePower_L3",
+      "complexTypeRationalNumberType",
+      "phase L3",
+      "target power",
+      "technical reasons"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Context is BPT_AC_CPDResEnergyTransferModeType"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEMinimumDischargePower_L3",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSEMinimumDischargePower_L3",
+        "type": "complexTypeRationalNumberType",
+        "evidence_quote": "Optional:Any target power on phase L3 between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:78:row_7",
+  "parsed": {
+    "proxy_description": "WPT_ChargeLoopReq message field ManufacturerSpecificDataContainer semantics",
+    "concepts": [
+      {
+        "name": "ManufacturerSpecificDataContainer",
+        "type": "field",
+        "aliases": [
+          "manufacturer specific parameters"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_ChargeLoopReq",
+        "target": "ManufacturerSpecificDataContainer",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ManufacturerSpecificDataContainer",
+      "WPT_ChargeLoopReq",
+      "proprietary"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Element is part of WPT_ChargeLoopReq"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ManufacturerSpecificDataContainer",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "ManufacturerSpecificDataContainer",
+        "message": "WPT_ChargeLoopReq",
+        "evidence_quote": "Optional:Manufacturer specific parameters: additional field for proprietary manufacturer specific information during power transfer",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

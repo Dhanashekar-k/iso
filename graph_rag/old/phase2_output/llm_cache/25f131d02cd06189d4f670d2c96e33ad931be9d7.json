@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003987",
+  "parsed": {
+    "proxy_description": "SECC requests EVCC's vehicle certificate for TLS setup, providing root CA certificates for validation.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS session setup",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "request",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "request",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "request",
+        "target": "vehicle certificate",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "vehicle certificate",
+        "target": "request",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "vehicle certificate",
+      "root CA certificates",
+      "TLS session setup"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Applies to multiple scenarios involving certificate exchange"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "request for vehicle certificate",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "multi",
+        "name": "SECC requests EVCC's vehicle certificate",
+        "request": "request",
+        "response": "vehicle certificate",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "When an SECC requests the EVCC to send its vehicle certificate for TLS session setup...",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

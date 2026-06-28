@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000643",
+  "parsed": {
+    "proxy_description": "Description of authorities field containing DistinguishedName in CertificateRequest message.",
+    "concepts": [
+      {
+        "name": "authorities",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DistinguishedName",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "authorities",
+        "target": "DistinguishedName",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateRequest",
+        "target": "authorities",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "authorities",
+      "DistinguishedName",
+      "CertificateRequest"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "authorities contains DistinguishedName",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "authorities",
+        "message": "CertificateRequest",
+        "field": "authorities",
+        "value": "DistinguishedName",
+        "requirement_ids": [
+          "V2G20-2401",
+          "V2G20-2402"
+        ],
+        "evidence_quote": "NOTE 25 The \"authorities\" element contains \"DistinguishedName\" of the V2G root CA certificate(s) and/or OEM root CA certificate(s) supported by the SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002986",
+  "parsed": {
+    "proxy_description": "EVCC sets communication setup timeout and starts timer upon successful TCP/TLS connection.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_CommunicationSetup_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_CommunicationSetup_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_CommunicationSetup_Timeout",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "sets"
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_CommunicationSetup_Timer",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "starts"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "V2G_EVCC_CommunicationSetup_Timeout",
+      "V2G_EVCC_CommunicationSetup_Timer",
+      "TCP/TLS",
+      "Table 221"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "EVCC communication setup applies across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_CommunicationSetup_Timer",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timeout_rule_candidate",
+        "value": "V2G_EVCC_CommunicationSetup_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_EVCC_CommunicationSetup_Timer",
+        "action": "reset and start V2G_EVCC_CommunicationSetup_Timer",
+        "timer": "V2G_EVCC_CommunicationSetup_Timer",
+        "evidence_quote": "[V2G20-2298] The EVCC shall set the timeout V2G_EVCC_CommunicationSetup_Timeout to the value as defined in Table 221, reset the V2G_EVCC_CommunicationSetup_Timer and start monitoring the V2G_EVCC_CommunicationSetup_Timer when a successful TCP/TLS connection has been established.",
+        "requirement_ids": [
+          "V2G20-2298"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002570__text-unit:002571",
+  "parsed": {
+    "proxy_description": "PriceLevelScheduleEntryListType implementation by SECC and EVCC as per Table 157 and Figure 166",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceLevelScheduleEntryListType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceLevelSchedule",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DischargingSchedule",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 157",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 166",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2168",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "PriceLevelScheduleEntryListType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "EVCC",
+        "target": "PriceLevelScheduleEntryListType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "PriceLevelScheduleEntryListType",
+        "target": "Table 157",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleEntryListType",
+        "target": "Figure 166",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelSchedule",
+        "target": "DischargingSchedule",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "PriceLevelScheduleEntryListType",
+      "Table 157",
+      "Figure 166",
+      "DischargingSchedule",
+      "V2G20-2168"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "References discharging schedules and energy transfer from EV to grid"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PriceLevelScheduleEntryListType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "PriceLevelScheduleEntryListType",
+        "message": "PriceLevelScheduleEntryListType",
+        "request": "PriceLevelSchedule",
+        "response": "DischargingSchedule",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "requirement_ids": [
+          "V2G20-2168"
+        ],
+        "evidence_quote": "The SECC and the EVCC shall implement this type as defined in Table 157 and Figure 166.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

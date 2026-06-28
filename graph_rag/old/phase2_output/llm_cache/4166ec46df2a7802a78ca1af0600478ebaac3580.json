@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:219:row_3",
+  "parsed": {
+    "proxy_description": "ACDP message timeout for SystemStatusReq is 2 seconds",
+    "concepts": [
+      {
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_SystemStatusReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "ACDP_SystemStatusReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "2",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_EVCC_Msg_Timeout",
+      "ACDP_SystemStatusReq",
+      "2"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 1.0,
+        "reason": "Table 219 is specific to ACDP timeouts"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Msg_Timeout",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer/timeout_rule",
+        "mode": "ACDP",
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "message": "ACDP_SystemStatusReq",
+        "value": "2",
+        "row_id": "row_3",
+        "requirement_ids": [],
+        "evidence_quote": "V2G_EVCC_Msg_Timeout(MessageType) | ACDP_SystemStatusReq | 2",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:25",
+  "parsed": {
+    "proxy_description": "Table 25 describes the SECC Discovery request message for wireless communication, defining EVID and EVSEID identifiers with their types and semantics.",
+    "concepts": [
+      {
+        "name": "EVID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 25",
+        "target": "EVID",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 25",
+        "target": "EVSEID",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "Discovery",
+      "request",
+      "message",
+      "wireless",
+      "communication",
+      "EVID",
+      "EVSEID",
+      "identifier",
+      "ASCII",
+      "string",
+      "max",
+      "Byte",
+      "ALPHA",
+      "DIGIT",
+      "IETF",
+      "RFC",
+      "5234",
+      "7405",
+      "temporary",
+      "uniquely",
+      "EV",
+      "EVSE",
+      "power",
+      "outlet"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "wireless",
+        "confidence": 0.5,
+        "reason": "Table pertains to wireless communication"
+      },
+      {
+        "tag": "communication",
+        "confidence": 0.5,
+        "reason": "Table describes communication message"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "identifier_candidate",
+        "value": "EVID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "identifier_candidate",
+        "value": "EVSEID",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "EVID",
+        "field": "EVID",
+        "value": "ASCII encoded string of max 20 Byte",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-135",
+          "V2G20-136",
+          "V2G20-137",
+          "V2G20-138",
+          "V2G20-139"
+        ],
+        "evidence_quote": "ASCII encoded string of max 20 Byte: $ ALPHA = %x41-5A / %x61-7A $; according to IETF RFC 5234 (7-Bit ASCII), case-insensitive (IETF RFC 7405) $ DIGIT = %x30-39 $; according to IETF RFC 5234 (7-Bit ASCII)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "EVSEID",
+        "field": "EVSEID",
+        "value": "ASCII encoded string of max 36 Byte",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-135",
+          "V2G20-136",
+          "V2G20-137",
+          "V2G20-138",
+          "V2G20-139"
+        ],
+        "evidence_quote": "ASCII encoded string of max 36 Byte: $ ALPHA = %x41-5A / %x61-7A $; according to IETF RFC 5234 (7-Bit ASCII), case-insensitive (IETF RFC 7405) $ DIGIT = %x30-39 $; according to IETF RFC 5234 (7-Bit ASCII)",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

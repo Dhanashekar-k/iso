@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000792",
+  "parsed": {
+    "proxy_description": "SECC support for pre-shared key exchange modes as per Table 9",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "pre-shared key exchange modes",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-1672",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "pre-shared key exchange modes",
+        "relation": "requires",
+        "confidence": 0.8
+      },
+      {
+        "source": "pre-shared key exchange modes",
+        "target": "V2G20-1672",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "pre-shared key exchange modes",
+      "Table 9",
+      "V2G20-1672",
+      "TLS",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Discusses TLS security credentials and cipher suites"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "[V2G20-1672] The SECC shall support all pre-shared key exchange modes defined in Table 9.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-1672",
+        "evidence_quote": "[V2G20-1672] The SECC shall support all pre-shared key exchange modes defined in Table 9.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:201",
+  "parsed": {
+    "proxy_description": "Schema diagram of WPT_TxRxPackageSpecDataType showing its components and their relationships.",
+    "concepts": [
+      {
+        "name": "WPT_TxRxPackageSpecDataType",
+        "type": "data_type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "PulseSequenceOrder",
+        "type": "data_type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "PulseSeparationTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "PulseDuration",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "PackageSeparationTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "V2G20-5113",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_TxRxPackageSpecDataType",
+        "target": "PulseSequenceOrder",
+        "relation": "contains_field",
+        "confidence": 1.0
+      },
+      {
+        "source": "PulseSequenceOrder",
+        "target": "PulseSeparationTime",
+        "relation": "contains_field",
+        "confidence": 1.0
+      },
+      {
+        "source": "PulseSequenceOrder",
+        "target": "PulseDuration",
+        "relation": "contains_field",
+        "confidence": 1.0
+      },
+      {
+        "source": "PulseSequenceOrder",
+        "target": "PackageSeparationTime",
+        "relation": "contains_field",
+        "confidence": 1.0
+      },
+      {
+        "source": "V2G20-5113",
+        "target": "WPT_TxRxPackageSpecDataType",
+        "relation": "governed_by_requirement",
+        "confidence": 1.0
+      }
+    ],
+    "keywords": [
+      "WPT_TxRxPackageSpecDataType",
+      "PulseSequenceOrder",
+      "PulseSeparationTime",
+      "PulseDuration",
+      "PackageSeparationTime",
+      "V2G20-5113"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PulseSeparationTime",
+        "confidence": 1.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PulseDuration",
+        "confidence": 1.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PackageSeparationTime",
+        "confidence": 1.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PulseSeparationTime",
+        "field": "PulseSeparationTime",
+        "value": "2..255",
+        "requirement_ids": [
+          "V2G20-5113"
+        ],
+        "evidence_quote": "PulseSeparationTime parameter",
+        "confidence": 1.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PulseDuration",
+        "field": "PulseDuration",
+        "value": "2..255",
+        "requirement_ids": [
+          "V2G20-5113"
+        ],
+        "evidence_quote": "PulseDuration parameter",
+        "confidence": 1.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PackageSeparationTime",
+        "field": "PackageSeparationTime",
+        "value": "2..255",
+        "requirement_ids": [
+          "V2G20-5113"
+        ],
+        "evidence_quote": "PackageSeparationTime parameter",
+        "confidence": 1.0
+      }
+    ]
+  }
+}

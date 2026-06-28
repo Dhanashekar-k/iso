@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001936",
+  "parsed": {
+    "proxy_description": "WPT pairing process and message exchange context",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "pairing messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "pairing messages",
+        "target": "EV",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "pairing messages",
+        "target": "EVSE",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP",
+        "target": "pairing",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SDP process context related to pairing"
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "pairing",
+      "EV",
+      "EVSE",
+      "SDP",
+      "messages"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Context specifically discusses WPT pairing"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "pairing messages",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "pairing messages",
+        "evidence_quote": "NOTE The identifier of the EV and the EVSE which are typically determined during pairing might already be exchanged during the SDP process.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

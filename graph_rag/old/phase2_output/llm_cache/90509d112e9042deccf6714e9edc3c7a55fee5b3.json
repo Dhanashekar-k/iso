@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:115",
+  "parsed": {
+    "proxy_description": "Schema diagram of PowerScheduleType showing its components and relationships.",
+    "concepts": [
+      {
+        "name": "PowerScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "TimeAnchor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "AvailableEnergy",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PowerTolerance",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PowerScheduleEntries",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerScheduleType",
+        "target": "TimeAnchor",
+        "relation": "candidate_relation",
+        "confidence": 0.9,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PowerScheduleType",
+        "target": "AvailableEnergy",
+        "relation": "candidate_relation",
+        "confidence": 0.9,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PowerScheduleType",
+        "target": "PowerTolerance",
+        "relation": "candidate_relation",
+        "confidence": 0.9,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PowerScheduleType",
+        "target": "PowerScheduleEntries",
+        "relation": "candidate_relation",
+        "confidence": 0.9,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PowerScheduleType",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.7,
+        "explanation": "PowerScheduleType is used by EVCC and SECC."
+      },
+      {
+        "source": "PowerScheduleType",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.7,
+        "explanation": "PowerScheduleType is used by EVCC and SECC."
+      }
+    ],
+    "keywords": [
+      "PowerScheduleType",
+      "TimeAnchor",
+      "AvailableEnergy",
+      "PowerTolerance",
+      "PowerScheduleEntries",
+      "schema",
+      "ISO 15118-20",
+      "EVCC",
+      "SECC"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General power scheduling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "PowerScheduleType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "property",
+        "mode": "common",
+        "name": "PowerScheduleType",
+        "evidence_quote": "The diagram illustrates the schema structure of PowerScheduleType...",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

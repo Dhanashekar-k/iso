@@ -1,0 +1,140 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001499",
+  "parsed": {
+    "proxy_description": "V2G session resumption requirements and constraints",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1540",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1541",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2301",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-3",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IEC 61851-1",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP state E",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP state F",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "V2G20-1540",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-1541",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-2301",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1541",
+        "target": "CP state E",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1541",
+        "target": "CP state F",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session",
+      "EVCC",
+      "V2G20-1540",
+      "V2G20-1541",
+      "V2G20-2301",
+      "ISO 15118-3",
+      "IEC 61851-1",
+      "CP state E",
+      "CP state F"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "V2G communication is part of AC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "CP state E",
+        "confidence": 0.7
+      },
+      {
+        "tag": "state_candidate",
+        "value": "CP state F",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "V2G session resumed successfully",
+        "message": "V2G session resumed successfully",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "[V2G20-2301] If [V2G20-1540] applies and a connection based on ISO 15118-3 has been established, the EVCC shall take care that [V2G20-1541] is fulfilled as long as no CP state E or F was detected in the EVCC as defined in IEC 61851-1.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002959",
+  "parsed": {
+    "proxy_description": "SECC stops waiting for request message and stops V2G_SECC_Sequence_Timer when timer exceeds timeout, stopping communication session.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timeout_rule",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G communication session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_Sequence_Timer",
+        "relation": "stops_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timer",
+        "target": "V2G communication session",
+        "relation": "triggers_timeout",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G communication session",
+        "relation": "stops_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "V2G_SECC_Sequence_Timer",
+      "V2G_SECC_Sequence_Timeout",
+      "V2G communication session",
+      "stop waiting",
+      "request message",
+      "monitoring",
+      "timer",
+      "timeout",
+      "communication session"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication timing rule"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Sequence_Timer",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timeout_rule",
+        "mode": "common",
+        "name": "V2G_SECC_Sequence_Timeout",
+        "timer": "V2G_SECC_Sequence_Timer",
+        "evidence_quote": "when V2G_SECC_Sequence_Timer is equal or larger than V2G_SECC_Sequence_Timeout and no request message was received",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

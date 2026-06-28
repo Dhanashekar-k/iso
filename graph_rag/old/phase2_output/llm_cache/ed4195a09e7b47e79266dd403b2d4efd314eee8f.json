@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000481",
+  "parsed": {
+    "proxy_description": "CSO uses ECDHE for EAP in secure WLAN setup.",
+    "concepts": [
+      {
+        "name": "CSO",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHE",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CSO",
+        "target": "ECDHE",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "CSO uses ECDHE for EAP"
+      }
+    ],
+    "keywords": [
+      "CSO",
+      "ECDHE",
+      "EAP",
+      "WLAN"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Related to WLAN connection setup for AC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2268",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "AC",
+        "name": "V2G20-2268",
+        "evidence_quote": "[V2G20-2268] The CSO shall utilize ECDHE for EAP.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

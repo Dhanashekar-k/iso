@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003281",
+  "parsed": {
+    "proxy_description": "Sending AuthorizationReq to EVSE using EIM within a timeout period.",
+    "concepts": [
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "V2G_EVCC_Sequence_Performance_Timeout",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "Table 215",
+        "relation": "references_table",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationReq",
+      "EVSE",
+      "EIM",
+      "V2G_EVCC_Sequence_Performance_Timeout",
+      "Table 215"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common message flow in V2G communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "AuthorizationReq",
+        "message": "AuthorizationReq",
+        "sender": "EVCC",
+        "receiver": "EVSE",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "evidence_quote": "Send an AuthorizationReq to authorize at the EVSE (using EIM) within V2G_EVCC_Sequence_Performance_Timeout according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

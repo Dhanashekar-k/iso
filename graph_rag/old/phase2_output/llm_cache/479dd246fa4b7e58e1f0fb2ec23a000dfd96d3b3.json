@@ -1,0 +1,163 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:46",
+  "parsed": {
+    "proxy_description": "Table 46 defines the semantics and type definitions for the PowerDeliveryReq message, detailing its elements and their purposes.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeProgress",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_ChannelSelection",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "ChargeProgress",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "EVPowerProfile",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "BPT_ChannelSelection",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryReq",
+      "Header",
+      "EVProcessing",
+      "ChargeProgress",
+      "EVPowerProfile",
+      "BPT_ChannelSelection"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General charging scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVProcessing",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ChargeProgress",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPowerProfile",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "BPT_ChannelSelection",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "evidence_quote": "Header | complexType: MessageHeaderType Refer to 8.3.3 | Contains general information, used for all messages.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVProcessing",
+        "evidence_quote": "EVProcessing | simpleType: processingType enumeration refer to Annex A for the type definition | Parameter indicating that the EV is Finished with the PowerDelivery and will send a different Message next. If set to ongoing, it indicates that the EVCC needs more time to calculate the EVPowerProfile.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ChargeProgress",
+        "evidence_quote": "ChargeProgress | simpleType: chargeProgressType enumeration refer to Annex A for the type definition | This message element is used to request the EVSE to fulfill all conditions that the energy transfer can start as soon as the EV onboard system begins to retrieve energy without any further action to be taken (i.e. the EVSE is requested to close its contactors successfully). If ChargeProgress is equal to \"Start\" the EVSE is requested to prepare the energy flow for an immediate start. If ChargeProgress is equal to \"Stop\" the EVSE is requested to stop the energy flow. If ChargeProgress is equal to \"ScheduleRenegotiation\" the energy flow is neither stopped nor started, instead the schedule renegotiation mechanisms defined in this document apply. If ChargeProgress is equal to \"Standby\", the EVSE is notified that EV wants to enter a standby period, and if accepted by EVSE, EVSE shall stop the energy flow. If ChargeProgress is equal to \"Pause\", the EVSE is notified that EV wants to enter a pause period, and if accepted by EVSE, EVSE shall stop the energy flow and shutdown the communication to be resumed at a later time (as indicated by the EVPowerProfile in scheduled control mode).",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPowerProfile",
+        "evidence_quote": "EVPowerProfile | complexType: EVPowerProfileType refer to 8.3.5.3.9 | Optional: Used by the EV to announce and reserve a specific energy transfer profile for the current charging session. In dynamic control mode it describes a simulation from the EVs perspective on the fastest charging profile in order to reach the EVMaximumEnergyRequest under the constraint of the minimum of the EVSEMaximumChargePower and EVMaximumChargePower as communicated during the charge parameter discovery.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "BPT_ChannelSelection",
+        "evidence_quote": "BPT_ChannelSelection | simpleType: channelSelectionType refer to Annex A for the type definition | Optional: Information Parameter from EV to show if \"Charging\" or \"Discharging\" is planned.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

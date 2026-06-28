@@ -1,0 +1,158 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002838",
+  "parsed": {
+    "proxy_description": "ISO 15118-1 defines use case elements for charging, WPT, and BPT scenarios, with EVCC and SECC transmitting specific messages and parameters based on the use case and service scenario.",
+    "concepts": [
+      {
+        "name": "ISO 15118-1",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "charging",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ISO 15118-1",
+        "target": "charging",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ISO 15118-1",
+        "target": "WPT",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ISO 15118-1",
+        "target": "BPT",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "messages",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "messages",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ISO 15118-1",
+      "EVCC",
+      "SECC",
+      "charging",
+      "WPT",
+      "BPT",
+      "messages",
+      "parameters",
+      "use case",
+      "service scenario"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General charging scenario"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "AC charging scenario"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC charging scenario"
+      },
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Wireless Power Transfer scenario"
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP scenario"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "messages",
+        "confidence": 0.0
+      },
+      {
+        "tag": "service_candidate",
+        "value": "services",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "messages",
+        "request": "messages",
+        "response": "messages",
+        "evidence_quote": "messages and parameters defined in this document are applied and transmitted by the EVCC and the SECC, respectively.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "service",
+        "mode": "common",
+        "name": "services",
+        "evidence_quote": "different services such as charging, WPT and BPT scenarios.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001883",
+  "parsed": {
+    "proxy_description": "DC_ChargeLoopRes message definition and its elements as per Table 65.",
+    "concepts": [
+      {
+        "name": "DC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 65",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "Table 65",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopRes",
+        "target": "DC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "scenario_tags"
+      }
+    ],
+    "keywords": [
+      "DC_ChargeLoopRes",
+      "Header",
+      "ResponseCode",
+      "MessageHeaderType"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Message is part of DC charging loop response."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoopRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_ChargeLoopRes",
+        "message": "DC_ChargeLoopRes",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "Header",
+        "value": "complexType:MessageHeaderType",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Header of type MessageHeaderType",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "ResponseCode",
+        "message": "DC_ChargeLoopRes",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "ResponseCode",
+        "value": "simpleType:responseCodeType",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "ResponseCode of type responseCodeType",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

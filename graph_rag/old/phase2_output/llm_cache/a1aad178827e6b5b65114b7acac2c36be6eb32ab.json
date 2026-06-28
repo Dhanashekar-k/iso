@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:150",
+  "parsed": {
+    "proxy_description": "Table 150 defines the OverstayRuleType with its elements and semantics.",
+    "concepts": [
+      {
+        "name": "OverstayRuleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OverstayRuleDescription",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "StartTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OverstayFee",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OverstayFeePeriod",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OverstayRuleType",
+        "target": "OverstayRuleDescription",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "OverstayRuleType",
+        "target": "StartTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "OverstayRuleType",
+        "target": "OverstayFee",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "OverstayRuleType",
+        "target": "OverstayFeePeriod",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 150",
+        "target": "V2G20-1914",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OverstayRuleType",
+      "OverstayRuleDescription",
+      "StartTime",
+      "OverstayFee",
+      "OverstayFeePeriod",
+      "ISO 15118-20"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General overstay rule type definition."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "OverstayRuleDescription",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "StartTime",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "OverstayFee",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "OverstayFeePeriod",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "OverstayRuleDescription",
+        "field": "OverstayRuleDescription",
+        "type": "simpleType:descriptionType",
+        "semantics": "Optional: Human readable string to identify the overstay rule.",
+        "row_id": "row_0",
+        "evidence_quote": "OverstayRuleDescription | simpleType:descriptionType | Optional: Human readable string to identify the overstay rule.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "StartTime",
+        "field": "StartTime",
+        "type": "simpleType:xs:unsignedInt",
+        "semantics": "Time in seconds after trigger of the parent OverstayRules for this particular fee to apply",
+        "row_id": "row_1",
+        "evidence_quote": "StartTime | simpleType:xs:unsignedInt | Time in seconds after trigger of the parent OverstayRules for this particular fee to apply",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "OverstayFee",
+        "field": "OverstayFee",
+        "type": "complexType:RationalNumberType",
+        "semantics": "Fee that applies with this overstay",
+        "row_id": "row_2",
+        "evidence_quote": "OverstayFee | complexType:RationalNumberType | Fee that applies with this overstay",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "OverstayFeePeriod",
+        "field": "OverstayFeePeriod",
+        "type": "simpleType:xs:unsignedInt",
+        "semantics": "Time till overstay will be reapplied",
+        "row_id": "row_3",
+        "evidence_quote": "OverstayFeePeriod | simpleType:xs:unsignedInt | Time till overstay will be reapplied",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

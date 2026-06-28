@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:93",
+  "parsed": {
+    "proxy_description": "Table 93 defines the VehicleCheckOutRes message, its components, and their data types.",
+    "concepts": [
+      {
+        "name": "VehicleCheckOutRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSECheckOutStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "VehicleCheckOutRes",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckOutRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckOutRes",
+        "target": "EVSECheckOutStatus",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckOutRes",
+        "target": "V2G20-1301",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "VehicleCheckOutRes",
+      "Header",
+      "ResponseCode",
+      "EVSECheckOutStatus",
+      "V2G20-1301"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol message definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSECheckOutStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ResponseCode",
+        "type": "responseCodeType",
+        "semantics": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "evidence_quote": "ResponseCode | simpleType:responseCodeTypeenumerationrefer to Annex A for the type definition | ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSECheckOutStatus",
+        "type": "evseCheckOutStatusType",
+        "semantics": "Set \"scheduled\" or \"completed\". This element is used to inform to the EVCC the CheckOut status.",
+        "evidence_quote": "EVSECheckOutStatus | simpleType:evseCheckOutStatusTypeenumerationrefer to Annex A for the type definition | Set \"scheduled\" or \"completed\". This element is used to inform to the EVCC the CheckOut status.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

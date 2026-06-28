@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002064",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatus message pair handling in ACDP scenario",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatus",
+        "type": "message",
+        "aliases": [
+          "ACDP_SystemStatusReq/Res"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "EV",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatus",
+      "synchronous",
+      "charging control",
+      "V2G messages"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Direct mention of ACDP_SystemStatus message pair"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_SystemStatus",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "ACDP_SystemStatus",
+        "request": "ACDP_SystemStatusReq",
+        "response": "ACDP_SystemStatusRes",
+        "evidence_quote": "NOTE 3 The ACDP_SystemStatus message pair can also be applied in a synchronous manner in between the charging control V2G messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

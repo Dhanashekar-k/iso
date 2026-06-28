@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:69:row_2",
+  "parsed": {
+    "proxy_description": "ResponseCode in WPT_FinePositioningSetupRes indicates acknowledgment status of V2G messages received by SECC.",
+    "concepts": [
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "responseCodeType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ResponseCode",
+        "target": "responseCodeType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupRes",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ResponseCode",
+      "responseCodeType",
+      "WPT_FinePositioningSetupRes",
+      "SECC",
+      "acknowledgment status",
+      "V2G messages"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "WPT_FinePositioningSetupRes is part of WPT profile."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "WPT",
+        "name": "ResponseCode",
+        "message": "WPT_FinePositioningSetupRes",
+        "evidence_quote": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

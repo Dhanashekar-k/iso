@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:62",
+  "parsed": {
+    "proxy_description": "Schema diagram of DC_ChargeParameterDiscoveryReq message structure.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [
+          "v2gci_ct:ChargeParameterDiscoveryReqType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "energy transfer parameters",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV status information",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1268",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "DC_ChargeParameterDiscoveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeParameterDiscoveryReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeParameterDiscoveryReq",
+        "target": "energy transfer parameters",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeParameterDiscoveryReq",
+        "target": "EV status information",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeParameterDiscoveryReq",
+        "target": "V2G20-1268",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_ChargeParameterDiscoveryReq",
+      "EVCC",
+      "SECC",
+      "energy transfer parameters",
+      "EV status information",
+      "V2G20-1268"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.5,
+        "reason": "Message related to DC charging parameters"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeParameterDiscoveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_ChargeParameterDiscoveryReq",
+        "message": "DC_ChargeParameterDiscoveryReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "requirement_ids": [
+          "V2G20-1268"
+        ],
+        "evidence_quote": "sent by the EVCC to the SECC to provide energy transfer parameters and EV status information",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

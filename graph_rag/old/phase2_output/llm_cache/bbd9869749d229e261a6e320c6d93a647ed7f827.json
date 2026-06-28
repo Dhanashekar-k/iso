@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:175:row_4",
+  "parsed": {
+    "proxy_description": "AckMaxDelay field in Dynamic DC CLRes Control Mode Type table row",
+    "concepts": [
+      {
+        "name": "AckMaxDelay",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AckMaxDelay",
+        "target": "SECC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AckMaxDelay",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AckMaxDelay",
+      "SECC",
+      "EVCC",
+      "Charge Loop",
+      "message",
+      "delay",
+      "seconds"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Related to DC charging scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "AckMaxDelay",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "AckMaxDelay",
+        "message": "Charge Loop",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "value": "maximum delay in seconds",
+        "row_id": "row_4",
+        "evidence_quote": "Optional:This value indicates the maximum delay in seconds that SECC expects the EVCC to apply new mobility needs (DepartureTime or TargetSOC or MinimumSOC) and send updated values in a Charge Loop message since the reception of the message stating the AckMaxDelay.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

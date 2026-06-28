@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002480",
+  "parsed": {
+    "proxy_description": "PriceRuleStackListType contains up to 1024 PriceRuleStack instances as per ISO 15118-20.",
+    "concepts": [
+      {
+        "name": "PriceRuleStackListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceRuleStack",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceRuleStackListType",
+        "target": "PriceRuleStack",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      }
+    ],
+    "keywords": [
+      "PriceRuleStackListType",
+      "PriceRuleStack",
+      "container",
+      "instances",
+      "ISO 15118-20"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General pricing rule structure applicable across charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "container_candidate",
+        "value": "PriceRuleStackListType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "container",
+        "mode": "common",
+        "name": "PriceRuleStackListType",
+        "evidence_quote": "a single PriceRuleStackListType can hold up to 1024 PriceRuleStacks",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

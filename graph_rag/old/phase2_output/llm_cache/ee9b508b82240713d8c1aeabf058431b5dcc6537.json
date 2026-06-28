@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001847",
+  "parsed": {
+    "proxy_description": "DC_CableCheckReq message structure in ISO 15118-20",
+    "concepts": [
+      {
+        "name": "DC_CableCheckReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_CableCheckReqType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GRequestType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_CableCheckReqType",
+        "target": "v2gci_ct:V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "DC_CableCheckReq",
+        "target": "DC_CableCheckReqType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_type"
+      },
+      {
+        "source": "DC_CableCheckReqType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_CableCheckReq",
+      "DC_CableCheckReqType",
+      "V2GRequestType",
+      "Header",
+      "ISO 15118-20",
+      "EVCC",
+      "SECC",
+      "cable check"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Discusses DC_CableCheckReq message specific to DC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheckReq",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_CableCheckReq",
+        "message": "DC_CableCheckReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "This diagram illustrates the structure of the DC_CableCheckReq message type as part of the ISO 15118-20 protocol.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

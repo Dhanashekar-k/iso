@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001961",
+  "parsed": {
+    "proxy_description": "Handling of WPT_ChargeParameterDiscoveryReq and Res messages for energy transfer parameter negotiation.",
+    "concepts": [
+      {
+        "name": "WPT_ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "WPT_ChargeParameterDiscoveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeParameterDiscoveryReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "WPT_ChargeParameterDiscoveryRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeParameterDiscoveryRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_ChargeParameterDiscoveryReq",
+      "WPT_ChargeParameterDiscoveryRes",
+      "energy transfer parameters",
+      "negotiation"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Discusses WPT charge parameter discovery messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_ChargeParameterDiscoveryReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "WPT_ChargeParameterDiscoveryRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

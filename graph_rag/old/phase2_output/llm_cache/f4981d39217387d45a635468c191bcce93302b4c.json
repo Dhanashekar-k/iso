@@ -1,0 +1,156 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:17",
+  "parsed": {
+    "proxy_description": "Figure 17 describes the AES-GCM-256 encryption process for a 521-bit contract certificate private key, detailing the structure of the ciphertext and its components.",
+    "concepts": [
+      {
+        "name": "AES-GCM-256",
+        "type": "encryption",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "initialization vector (IV)",
+        "type": "field",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication tag",
+        "type": "field",
+        "aliases": [
+          "tag"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20 protocol",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NIST Special Publication 800-38D",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AES-GCM-256",
+        "target": "contract certificate private key",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "initialization vector (IV)",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "authentication tag",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "NIST Special Publication 800-38D",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "AES-GCM-256",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ISO 15118-20 protocol",
+        "target": "AES-GCM-256",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "encryption",
+      "AES-GCM-256",
+      "private key",
+      "IV",
+      "authentication tag",
+      "ISO 15118-20",
+      "NIST 800-38D"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Related to EVCC and contract certificate encryption"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "private key extended to 528 bits",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "IV length of 96 bits",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "AES-GCM-256 encryption",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "private key padding",
+        "field": "contract certificate private key",
+        "value": "7 leading zero bits",
+        "evidence_quote": "the private key shall be extended to 528 bits by padding 7 leading zero bits",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "IV length",
+        "field": "initialization vector (IV)",
+        "value": "96 bits",
+        "evidence_quote": "the Initialization Vector (IV) for this encryption shall have a length of 96 bits",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AAD calculation",
+        "field": "additional authenticated data (AAD)",
+        "value": "calculated according to [V2G20-2492]",
+        "evidence_quote": "the AAD for this encryption shall be calculated according to [V2G20-2492]",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000952",
+  "parsed": {
+    "proxy_description": "V2GTP entity processes payload after successful header processing",
+    "concepts": [
+      {
+        "name": "V2GTP entity",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "payload",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-096",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2GTP entity",
+        "target": "payload",
+        "relation": "processed_by",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "V2GTP entity",
+      "header processing",
+      "payload",
+      "V2G20-096"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General header processing applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "process payload after successful header check",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "process payload",
+        "state": "header processing successful",
+        "source_state": "header processing",
+        "target_state": "payload processing",
+        "sender": "V2GTP entity",
+        "receiver": "V2GTP entity",
+        "evidence_quote": "[V2G20-096] If the header processing was successful the V2GTP entity shall process the payload.",
+        "requirement_ids": [
+          "V2G20-096"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

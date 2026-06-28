@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:88:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining ResponseCode in ACDP_SystemStatusRes message",
+    "concepts": [
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [
+          "ResponseCode"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "responseCodeType",
+        "type": "type",
+        "aliases": [
+          "simpleType:responseCodeType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ResponseCode",
+        "target": "ACDP_SystemStatusRes",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "responseCodeType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "SECC",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ResponseCode",
+      "responseCodeType",
+      "SECC",
+      "acknowledgment status",
+      "V2G messages"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Table is part of ACDP system status response"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "ACDP",
+        "name": "ResponseCode",
+        "message": "ACDP_SystemStatusRes",
+        "evidence_quote": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

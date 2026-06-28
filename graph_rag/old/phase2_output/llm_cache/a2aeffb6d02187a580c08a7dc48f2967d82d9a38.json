@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003997",
+  "parsed": {
+    "proxy_description": "Certificate structure in ISO 15118-20 framework with root CAs and issuance hierarchy.",
+    "concepts": [
+      {
+        "name": "V2G Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G Root CA",
+        "target": "sub-CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "eMSP Root CA",
+        "target": "sub-CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "OEM Root CA",
+        "target": "sub-CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "sub-CA",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "sub-CA",
+        "target": "CPS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "sub-CA",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      }
+    ],
+    "keywords": [
+      "certificate structure",
+      "ISO 15118-20",
+      "root CA",
+      "sub-CA",
+      "SECC",
+      "CPS",
+      "EVCC"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "V2G",
+        "confidence": 0.0,
+        "reason": "Discusses certificate structure within ISO 15118-20 framework relevant to vehicle-to-grid communications."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "Certificate issuance hierarchy",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

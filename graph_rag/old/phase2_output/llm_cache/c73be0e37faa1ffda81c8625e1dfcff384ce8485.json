@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002874__text-unit:002876",
+  "parsed": {
+    "proxy_description": "AC service requirements for EVCC and SECC implementation of ServiceParameterList as per Table 205.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceParameterList",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC charging",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 205",
+        "type": "requirement_topic",
+        "aliases": [
+          "Table 205 — Configuration parameters for AC_Charging"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ServiceParameterList",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "SECC",
+        "target": "ServiceParameterList",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "ServiceParameterList",
+        "target": "Table 205",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_defined_in"
+      },
+      {
+        "source": "ServiceParameterList",
+        "target": "AC charging",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "ServiceParameterList",
+      "AC charging",
+      "Table 205"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Evidence specifically discusses AC charging parameters."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "ServiceParameterList",
+        "message": "ServiceParameterList",
+        "evidence_quote": "The EVCC and the SECC shall implement the ServiceParameterList for AC charging as defined in Table 205.",
+        "requirement_ids": [
+          "V2G20-1356"
+        ],
+        "confidence": 0.9
+      }
+    ]
+  }
+}

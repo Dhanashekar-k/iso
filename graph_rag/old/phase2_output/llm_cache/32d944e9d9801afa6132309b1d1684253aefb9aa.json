@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000612",
+  "parsed": {
+    "proxy_description": "TLS ServerHello message containing PE certificate chain based on specific requirements.",
+    "concepts": [
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE certificate chain",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2386",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2674",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServerHello",
+        "target": "PE certificate chain",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "configurable mechanism",
+        "target": "V2G20-2320",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServerHello",
+      "PE certificate chain",
+      "V2G20-2320",
+      "V2G20-2386",
+      "V2G20-2674"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Applies to both AC and DC scenarios as part of TLS usage."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServerHello",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PE certificate chain",
+        "confidence": 0.8
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2320",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "multi",
+        "name": "ServerHello",
+        "message": "ServerHello",
+        "sender": "private SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "send the ServerHello message containing its own certificate chain",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "PE certificate chain",
+        "field": "PE certificate chain",
+        "value": "based on profiles as defined in B.10.1",
+        "requirement_ids": [
+          "V2G20-2386"
+        ],
+        "evidence_quote": "the PE certificate chain provided by the private SECC in the ServerHello message shall be based on profiles as defined in B.10.1",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

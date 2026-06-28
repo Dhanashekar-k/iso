@@ -1,0 +1,171 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:52",
+  "parsed": {
+    "proxy_description": "Schema diagram for CertificateInstallationReqType in ISO 15118-20 protocol",
+    "concepts": [
+      {
+        "name": "CertificateInstallationReqType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GRequestType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEMProvisioningCertificateChain",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ListOfRootCertificateIDs",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MaximumContractCertificateChains",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PrioritizedEMAIDs",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateInstallationReqType",
+        "target": "V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "extends"
+      },
+      {
+        "source": "CertificateInstallationReqType",
+        "target": "OEMProvisioningCertificateChain",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "CertificateInstallationReqType",
+        "target": "ListOfRootCertificateIDs",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "CertificateInstallationReqType",
+        "target": "MaximumContractCertificateChains",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "CertificateInstallationReqType",
+        "target": "PrioritizedEMAIDs",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "EVCC",
+        "target": "CertificateInstallationReqType",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "CertificateInstallationReqType",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      },
+      {
+        "source": "CertificateInstallationReqType",
+        "target": "G20-1265",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationReqType",
+      "V2GRequestType",
+      "OEMProvisioningCertificateChain",
+      "ListOfRootCertificateIDs",
+      "MaximumContractCertificateChains",
+      "PrioritizedEMAIDs",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20",
+      "v2gci_ct"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Part of the base ISO 15118-20 protocol"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationReqType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "common",
+        "name": "CertificateInstallationReqType",
+        "message": "CertificateInstallationReqType",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "CertificateInstallationReqType, an extension of v2gci_ct:V2GRequestType, used in the ISO 15118-20 protocol for EV charging.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000332",
+  "parsed": {
+    "proxy_description": "Untrusted network EVCCs are part of an untrusted network without EVSE operator control.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "untrusted network",
+        "type": "network",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE operator",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "untrusted network",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVSE operator",
+        "target": "untrusted network",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "controls_access"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "untrusted network",
+      "EVSE operator",
+      "access control"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Involves multiple components"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Access control for untrusted network",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Access control for untrusted network",
+        "evidence_quote": "Access to this network is not controlled by the EVSE operator.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

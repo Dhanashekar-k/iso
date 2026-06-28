@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002292",
+  "parsed": {
+    "proxy_description": "Definition of AvailableEnergy element inclusion in PowerScheduleType",
+    "concepts": [
+      {
+        "name": "AvailableEnergy",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerScheduleType",
+        "target": "AvailableEnergy",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AvailableEnergy",
+        "target": "V2G20-2189",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AvailableEnergy",
+      "PowerScheduleType",
+      "ChargingSchedule",
+      "element",
+      "include"
+    ],
+    "classification": "definition",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "AvailableEnergy",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AvailableEnergy",
+        "evidence_quote": "[V2G20-2189] The AvailableEnergy element shall only be included in instances of PowerScheduleType which are describing charging limits within a ChargingSchedule element.",
+        "requirement_ids": [
+          "V2G20-2189"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:163:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining MinimumSOC element with its type and semantics in Dynamic AC CLRes Control Mode Type.",
+    "concepts": [
+      {
+        "name": "MinimumSOC",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "percentValueType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MobilityNeedsMode",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MinimumSOC",
+        "target": "Table 163",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MinimumSOC",
+        "target": "MobilityNeedsMode",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MinimumSOC",
+      "percentValueType",
+      "MobilityNeedsMode",
+      "Annex A",
+      "service parameter"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General EVSE control mode"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "identifier",
+        "value": "MinimumSOC",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "MinimumSOC",
+        "message": "Dynamic_AC_CLResControlModeType",
+        "request": "UpdateMinimumSOC",
+        "response": "MinimumSOCUpdated",
+        "sender": "EVSE",
+        "receiver": "EV",
+        "guard": "MobilityNeedsMode == 2",
+        "action": "Update MinimumSOC value",
+        "timer": "No timer specified",
+        "response_code": "Success",
+        "field": "MinimumSOC",
+        "value": "percentValueType",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Optional: New MinimumSOC value updated by the user from EVSE's side Only used when service parameter MobilityNeedsMode was set to 2.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

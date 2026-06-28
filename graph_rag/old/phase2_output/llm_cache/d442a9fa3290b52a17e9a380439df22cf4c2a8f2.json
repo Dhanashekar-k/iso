@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002198",
+  "parsed": {
+    "proxy_description": "Definition of TimeAnchor and its relation to EVPowerProfileEntry in EVPowerProfileType.",
+    "concepts": [
+      {
+        "name": "TimeAnchor",
+        "type": "element",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVPowerProfileEntry",
+        "type": "element",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVPowerProfileType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "TimeAnchor",
+        "target": "EVPowerProfileEntry",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "TimeAnchor",
+      "EVPowerProfileEntry",
+      "EVPowerProfileType"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General time-related definition applicable across scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "TimeAnchor",
+        "confidence": 0.5
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "EVPowerProfileEntry",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "TimeAnchor",
+        "guard": "TimeAnchor defines the start time for EVPowerProfileEntry",
+        "evidence_quote": "[V2G20-1861] The TimeAnchor element shall defined the point in time when the first EVPowerProfileEntry element starts to be active.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000729",
+  "parsed": {
+    "proxy_description": "Vehicle certificate revocation check via OCSP using SECC and OCSP responder with references to IETF RFCs.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP responder",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 6960",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8954",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "OCSP responder",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "Vehicle certificate revocation check via OCSP",
+        "target": "IETF RFC 6960",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Vehicle certificate revocation check via OCSP",
+        "target": "IETF RFC 8954",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "OCSP",
+      "revocation",
+      "certificate",
+      "IETF RFC 6960",
+      "IETF RFC 8954"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General vehicle communication security"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Vehicle certificate revocation check via OCSP",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Vehicle certificate revocation check via OCSP",
+        "evidence_quote": "NOTE 3 It is not in the scope of this document to define the methodology used by the SECC to indicate to the OCSP responder the roots that are trusted by the SECC. Refer to IETF RFC 6960 (as updated by IETF RFC 8954) for further details.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

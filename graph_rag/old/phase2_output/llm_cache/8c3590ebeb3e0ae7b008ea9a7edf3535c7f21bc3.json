@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002463",
+  "parsed": {
+    "proxy_description": "PriceAlgorithm applies PriceRule to compute EnergyFee sum",
+    "concepts": [
+      {
+        "name": "PriceAlgorithm",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceRule",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EnergyFee",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceAlgorithm",
+        "target": "PriceRule",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceRule",
+        "target": "EnergyFee",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceAlgorithm",
+      "PriceRule",
+      "EnergyFee",
+      "identifier"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Pricing mechanism applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "definition",
+        "value": "PriceAlgorithm applies PriceRule to compute EnergyFee sum",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "PriceAlgorithm",
+        "message": "PriceAlgorithm applies PriceRule",
+        "request": "PriceRule",
+        "response": "EnergyFee sum",
+        "evidence_quote": "In this example (Figure 149), one will end up with 10 distinct areas. While those areas are always the same each, PriceAlgorithm will apply a different rule which determines the price (EnergyFee) that each of the 10 energy content areas need to be multiplied with in order to compute and predict a resulting energy fee sum.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:205:row_2",
+  "parsed": {
+    "proxy_description": "EVSENominalVoltage parameter description and constraints",
+    "concepts": [
+      {
+        "name": "EVSENominalVoltage",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 205",
+        "target": "EVSENominalVoltage",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSENominalVoltage",
+        "target": "0 to 500",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSENominalVoltage",
+      "intValue",
+      "0 to 500",
+      "line voltage",
+      "phase energy transfer",
+      "maximum charging current"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Table 205 pertains to AC Charging parameters"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSENominalVoltage",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSENominalVoltage",
+        "evidence_quote": "Line voltage supported by the EVSE. This is the voltage measured between one phase and neutral. If the EVSE supports multiple phase energy transfer the EV might easily calculate the voltage between phases. This parameter is also used as reference for calculating the corresponding maximum charging current out of the Power values in the Schedule entities.",
+        "requirement_ids": [],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

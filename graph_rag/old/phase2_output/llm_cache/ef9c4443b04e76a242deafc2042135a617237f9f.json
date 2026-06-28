@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001512",
+  "parsed": {
+    "proxy_description": "V2G session resumption failure handling with SessionSetup messages and ResponseCode.",
+    "concepts": [
+      {
+        "name": "V2G20-2545",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2626",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "SessionSetupRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "ResponseCode",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "OK_NewSessionEstablished",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "SessionID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionID",
+        "target": "V2G20-2621",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session resumption",
+      "SessionSetupReq",
+      "SessionSetupRes",
+      "SessionID",
+      "ResponseCode",
+      "OK_NewSessionEstablished"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Session resumption is a common V2G protocol scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionSetupRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "OK_NewSessionEstablished",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SessionSetupReq and SessionSetupRes",
+        "request": "SessionSetupReq",
+        "response": "SessionSetupRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "[V2G20-2626] If the check as described by [V2G20-2545] fails...",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "OK_NewSessionEstablished",
+        "response_code": "OK_NewSessionEstablished",
+        "evidence_quote": "ResponseCode ... set to 'OK_NewSessionEstablished'",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SessionID",
+        "field": "SessionID",
+        "evidence_quote": "SessionID value ... unequal to zero",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

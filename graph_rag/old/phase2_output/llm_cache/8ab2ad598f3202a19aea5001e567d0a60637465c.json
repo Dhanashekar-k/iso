@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:217:row_0",
+  "parsed": {
+    "proxy_description": "DC EVCC message timeout for CableCheckReq",
+    "concepts": [
+      {
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_CableCheckReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Value",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "DC_CableCheckReq",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheckReq",
+        "target": "Value",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_EVCC_Msg_Timeout",
+      "DC_CableCheckReq",
+      "2",
+      "timeout",
+      "message",
+      "parameter"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Table specific to DC message sequence"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Msg_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer_rule",
+        "mode": "DC",
+        "name": "V2G_EVCC_Msg_Timeout",
+        "message": "DC_CableCheckReq",
+        "value": "2",
+        "requirement_ids": [
+          "V2G20-217"
+        ],
+        "evidence_quote": "V2G_EVCC_Msg_Timeout(MessageType) | DC_CableCheckReq | 2",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000863",
+  "parsed": {
+    "proxy_description": "TLS session resumption security rule for NewSessionTicket with early_data extension",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NewSessionTicket",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "early_data",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8446",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2036",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "NewSessionTicket",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVCC rejects NewSessionTicket messages with early_data extension"
+      },
+      {
+        "source": "NewSessionTicket",
+        "target": "early_data",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2036",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "session resumption",
+      "NewSessionTicket",
+      "early_data",
+      "IETF RFC 8446",
+      "security",
+      "reject"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General TLS session resumption security applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Reject NewSessionTicket with early_data",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Reject NewSessionTicket with early_data",
+        "message": "NewSessionTicket",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "early_data extension present",
+        "action": "Reject message",
+        "requirement_ids": [
+          "V2G20-2036"
+        ],
+        "evidence_quote": "The EVCC shall reject any 'NewSessionTicket' message with 'early_data' extension",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

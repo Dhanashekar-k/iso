@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:82:row_5",
+  "parsed": {
+    "proxy_description": "Table row defining EVRelativeYDeviation field in ACDP_VehiclePositioningRes response.",
+    "concepts": [
+      {
+        "name": "EVRelativeYDeviation",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "row_5",
+        "target": "EVRelativeYDeviation",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVRelativeYDeviation",
+        "target": "V2G20-xxxx",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVRelativeYDeviation",
+      "simpleType",
+      "xs:short",
+      "ACDP",
+      "Y (lateral) deviation",
+      "mm"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Table context is ACDP_VehiclePositioningRes"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVRelativeYDeviation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVRelativeYDeviation",
+        "type": "xs:short",
+        "evidence_quote": "Option in case of positioning supported: EV relative ACDP Y (lateral) deviation in mm.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

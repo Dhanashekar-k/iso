@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001419",
+  "parsed": {
+    "proxy_description": "SECC time usage and security considerations for certificate validation",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC time",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate expiration validation",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "certificate expiration validation",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "certificate expiration validation",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "SECC time",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "SECC time",
+        "relation": "prohibits",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "SECC time",
+      "certificate expiration validation",
+      "security criteria"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Discusses security aspects of time sources and certificate validation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC time cannot be used for certificate expiration validation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC time usage restriction",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1533"
+        ],
+        "evidence_quote": "SECC time shall never be used as the reference time for the purpose of certificate expiration validation.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

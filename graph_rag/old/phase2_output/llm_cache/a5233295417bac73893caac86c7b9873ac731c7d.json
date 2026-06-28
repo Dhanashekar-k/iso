@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001047",
+  "parsed": {
+    "proxy_description": "ResponseCode usage by SECC for certificate validation errors",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [
+          "WARNING_CertificateValidationError"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ResponseCode",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Common requirements for contract certificate installation in EVCC",
+        "target": "ResponseCode",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "SA",
+      "ResponseCode",
+      "WARNING_CertificateValidationError",
+      "certificate validation",
+      "communication",
+      "scope"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The section discusses common requirements for contract certificate installation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateValidationError",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateValidationError",
+        "sender": "SECC",
+        "evidence_quote": "WARNING_CertificateValidationError",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

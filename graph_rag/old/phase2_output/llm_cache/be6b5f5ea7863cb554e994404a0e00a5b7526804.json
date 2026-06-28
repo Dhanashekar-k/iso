@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001090",
+  "parsed": {
+    "proxy_description": "Encryption structure of SECP521_EncryptedPrivateKey field governed by specific requirements.",
+    "concepts": [
+      {
+        "name": "SECP521_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2494",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2497",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2499",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECP521_EncryptedPrivateKey",
+        "target": "V2G20-2494",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECP521_EncryptedPrivateKey",
+        "target": "V2G20-2497",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECP521_EncryptedPrivateKey",
+        "target": "V2G20-2499",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECP521_EncryptedPrivateKey",
+      "IV",
+      "ciphertext",
+      "tag",
+      "V2G20-2494",
+      "V2G20-2497",
+      "V2G20-2499"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General encryption process for contract certificate private key"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SECP521_EncryptedPrivateKey structure",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SECP521_EncryptedPrivateKey",
+        "field": "SECP521_EncryptedPrivateKey",
+        "value": "IV (12 bytes) + ciphertext (66 bytes) + tag (16 bytes)",
+        "evidence_quote": "[V2G20-2499] The IV ... least significant bytes of the SECP521_EncryptedPrivateKey field.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

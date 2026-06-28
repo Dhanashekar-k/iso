@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_6",
+  "parsed": {
+    "proxy_description": "ServiceDiscovery message in ACDP with handling and next messages",
+    "concepts": [
+      {
+        "name": "ServiceDiscovery",
+        "type": "message",
+        "aliases": [
+          "SDI"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDiscovery",
+        "target": "SDE",
+        "relation": "follows",
+        "confidence": 0.8
+      },
+      {
+        "source": "ServiceDiscovery",
+        "target": "SSP",
+        "relation": "follows",
+        "confidence": 0.8
+      },
+      {
+        "source": "ServiceDiscovery",
+        "target": "SDP-Restart",
+        "relation": "follows",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ServiceDiscovery",
+      "SDI",
+      "SDE",
+      "SSP",
+      "SDP-Restart"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Table 80 focuses on ACDP messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDiscovery",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "ACDP",
+        "name": "ServiceDiscovery",
+        "message": "ServiceDiscovery",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": "row_6",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "ServiceDiscovery message with next messages SDE, SSP, SDP-Restart on failure and timeout",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

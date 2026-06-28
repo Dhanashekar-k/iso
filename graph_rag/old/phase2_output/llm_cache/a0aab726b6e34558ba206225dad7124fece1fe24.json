@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003081",
+  "parsed": {
+    "proxy_description": "SECC closes Contactor 3s after CP State C/D if no error.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Contactor",
+        "type": "device",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP State C",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP State D",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "Contactor",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Contactor",
+        "target": "CP State C",
+        "relation": "triggered_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Contactor",
+        "target": "CP State D",
+        "relation": "triggered_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "Contactor",
+      "CP State C",
+      "CP State D",
+      "close",
+      "3s",
+      "no error"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 1.0,
+        "reason": "AC specific requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard",
+        "value": "no error detected",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "AC",
+        "name": "Contactor close after CP State C/D",
+        "guard": "no error detected",
+        "action": "close Contactor",
+        "evidence_quote": "If no error is detected, the SECC shall close the Contactor no later than 3s after measuring CP State C or D.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

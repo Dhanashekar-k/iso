@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002994",
+  "parsed": {
+    "proxy_description": "SECC stops waiting for SessionSetupReq and processes SessionSetupRes when received before timer exceeds performance time.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_CommunicationSetup_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "SessionSetupReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "stops waiting for SessionSetupReq"
+      },
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_CommunicationSetup_Timer",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "stops monitoring timer"
+      },
+      {
+        "source": "SECC",
+        "target": "SessionSetupRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "receives"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "SessionSetupReq",
+      "SessionSetupRes",
+      "V2G_SECC_CommunicationSetup_Timer",
+      "timer",
+      "communication setup"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General communication session setup timing rule"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "guard_candidate",
+        "value": "V2G_SECC_CommunicationSetup_Timer < V2G_SECC_CommunicationSetup_Performance_Time and SessionSetupRes received",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "SessionSetupRes received before timer expires",
+        "guard": "V2G_SECC_CommunicationSetup_Timer is smaller than V2G_SECC_CommunicationSetup_Performance_Time and SessionSetupRes message was received",
+        "evidence_quote": "SECC shall stop waiting for SessionSetupReq and stop monitoring the V2G_SECC_CommunicationSetup_Timer when V2G_SECC_CommunicationSetup_Timer is smaller than V2G_SECC_CommunicationSetup_Performance_Time and a SessionSetupRes message was received",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

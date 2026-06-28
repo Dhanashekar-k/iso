@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:H.7",
+  "parsed": {
+    "proxy_description": "Figure H.7 describes a certificate structure example without cross-signing, showing hierarchical relationships among Certificate Authorities (CAs) and their roles in issuing certificates for EV charging entities.",
+    "concepts": [
+      {
+        "name": "V2G Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE private Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP signer certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Charge Station",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Vehicle",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G Root CA",
+        "target": "Charge Station",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "eMSP Root CA",
+        "target": "Vehicle",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "OEM Root CA",
+        "target": "Vehicle",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "OCSP signer certificates",
+        "target": "OCSP responses",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      }
+    ],
+    "keywords": [
+      "Certificate Authorities",
+      "EV charging communications",
+      "hierarchical relationships",
+      "issuing certificates",
+      "OCSP signer certificates",
+      "trust relationships"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General certificate structure example"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "Certificate structure without cross-signing",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": []
+  }
+}

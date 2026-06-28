@@ -1,0 +1,146 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002635",
+  "parsed": {
+    "proxy_description": "Message type Scheduled_AC_CLResControlModeType with fields defined in Table 164",
+    "concepts": [
+      {
+        "name": "Scheduled_AC_CLResControlModeType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetActivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetActivePower_L2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetActivePower_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetReactivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Scheduled_AC_CLResControlModeType",
+        "target": "EVSETargetActivePower",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLResControlModeType",
+        "target": "EVSETargetActivePower_L2",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLResControlModeType",
+        "target": "EVSETargetActivePower_L3",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLResControlModeType",
+        "target": "EVSETargetReactivePower",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Scheduled_AC_CLResControlModeType",
+      "EVSETargetActivePower",
+      "EVSETargetActivePower_L2",
+      "EVSETargetActivePower_L3",
+      "EVSETargetReactivePower",
+      "Table 164"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "The section is about AC charging control mode"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetActivePower",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetActivePower_L2",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetActivePower_L3",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetReactivePower",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSETargetActivePower",
+        "field": "EVSETargetActivePower",
+        "type": "RationalNumberType",
+        "evidence_quote": "Target active power requested by the EVSE",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSETargetActivePower_L2",
+        "field": "EVSETargetActivePower_L2",
+        "type": "RationalNumberType",
+        "evidence_quote": "Target active power requested by the EVSE on phase L2",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSETargetActivePower_L3",
+        "field": "EVSETargetActivePower_L3",
+        "type": "RationalNumberType",
+        "evidence_quote": "Target active power requested by the EVSE on phase L3",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSETargetReactivePower",
+        "field": "EVSETargetReactivePower",
+        "type": "RationalNumberType",
+        "evidence_quote": "Target reactive power requested by the EVSE",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

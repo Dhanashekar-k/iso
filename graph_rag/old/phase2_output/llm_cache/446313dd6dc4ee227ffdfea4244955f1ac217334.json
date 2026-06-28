@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003473",
+  "parsed": {
+    "proxy_description": "SECC waits 5 seconds before closing TCP connection after SessionStopRes.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP connection",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStopRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "TCP connection",
+        "target": "SECC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "SessionStopRes",
+      "TCP connection",
+      "5s",
+      "V2G20-1633"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Common message flow described"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "5s",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SessionStopRes",
+        "message": "SessionStopRes",
+        "request": null,
+        "response": "SessionStopRes",
+        "sender": "SECC",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "OK",
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1633"
+        ],
+        "evidence_quote": "After sending a SessionStopRes, the SECC shall wait at least 5s before closing the TCP connection.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "session_rule",
+        "mode": "common",
+        "name": "TCP connection closure",
+        "message": null,
+        "request": null,
+        "response": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": "close TCP connection",
+        "timer": "5s",
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1633"
+        ],
+        "evidence_quote": "After sending a SessionStopRes, the SECC shall wait at least 5s before closing the TCP connection.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003472",
+  "parsed": {
+    "proxy_description": "SECC responds to SessionStopReq with SessionStopRes within specified time.",
+    "concepts": [
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "SessionStopReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "SessionStopRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "V2G20-1632",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionStopReq",
+      "SessionStopRes",
+      "SECC",
+      "V2G20-1632"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Part of common message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq and SessionStopRes message pair",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SessionStopReq",
+        "request": "SessionStopReq",
+        "response": "SessionStopRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "After receiving the SessionStopReq, the SECC shall respond with a SessionStopRes within V2G_SECC_Msg_Performance_Time according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

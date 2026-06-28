@@ -1,0 +1,199 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000486",
+  "parsed": {
+    "proxy_description": "Secure WLAN setup using EAP and TLS with certificate management.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CSO's authentication server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV WLAN STA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CSO's wireless AP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 8",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA3-Enterprise",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA2-Enterprise",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IEEE 802.1X",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signature algorithm",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "signature algorithm",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      },
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicates_over"
+      },
+      {
+        "source": "EV WLAN STA",
+        "target": "CSO's wireless AP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "protected_by"
+      },
+      {
+        "source": "signature algorithm",
+        "target": "Table 8",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "specified_by"
+      },
+      {
+        "source": "backup signature algorithm",
+        "target": "preferred signature algorithm",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "serves_as_backup"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "EAP",
+      "TLS",
+      "Table 8",
+      "WPA3-Enterprise",
+      "WPA2-Enterprise",
+      "IEEE 802.1X",
+      "signature algorithm",
+      "certificate"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security setup"
+      },
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Involves authentication and encryption"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Use of signature algorithms and certificates",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Signature Algorithm Usage",
+        "evidence_quote": "NOTE 9 Table 8 lists multiple signature algorithms in the order of preference.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Management",
+        "evidence_quote": "the SECC certificate provided by the CSO's authentication server during IEEE 802.1X will likely not be the same as the SECC certificate provided by the SECC to setup the TLS session between the EVCC and the SECC.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Fallback Mechanism",
+        "evidence_quote": "In case a security flaw was found in the preferred signature algorithm, the WLAN STA can be configured to switch to the backup signature algorithm as listed in Table 8.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

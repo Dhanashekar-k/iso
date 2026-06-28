@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000080",
+  "parsed": {
+    "proxy_description": "PE certificate issued to private SECC by PE CA for TLS authentication",
+    "concepts": [
+      {
+        "name": "PE certificate",
+        "type": "certificate",
+        "aliases": [
+          "leaf certificate"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PE",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PE private root CA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PE sub CA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "TLS",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "PE certificate",
+        "target": "PE private root CA",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "PE certificate",
+        "target": "PE sub CA",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "PE certificate",
+        "target": "TLS",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "used_in"
+      },
+      {
+        "source": "EVCC",
+        "target": "private SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "verifies"
+      }
+    ],
+    "keywords": [
+      "PE certificate",
+      "leaf certificate",
+      "private SECC",
+      "PE CA",
+      "TLS",
+      "EVCC"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security feature"
+      },
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Authentication mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "PE certificate authentication",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "PE certificate",
+        "evidence_quote": "leaf certificate issued in PE to a private SECC by a PE private root CA or optionally by a PE sub CA, used in TLS for EVCC to verify private SECC authenticity",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

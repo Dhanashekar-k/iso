@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000040",
+  "parsed": {
+    "proxy_description": "Definition of charging session as a subset of service session with unique identifier.",
+    "concepts": [
+      {
+        "name": "charging session",
+        "type": "state",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "service session (3.50)",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Note 1 to entry",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "charging session",
+        "target": "service session (3.50)",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "service session (3.50)",
+        "target": "charging session",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "charging session",
+      "service session",
+      "unique identifier",
+      "subset"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The concept applies to general charging scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "charging session",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "charging session",
+        "evidence_quote": "collection of charging transactions at a charge point related only to the charging of an electric vehicle assigned to a specific customer in a specific timeframe with a unique identifier",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

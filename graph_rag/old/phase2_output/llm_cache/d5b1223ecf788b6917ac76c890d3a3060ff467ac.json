@@ -1,0 +1,180 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001171",
+  "parsed": {
+    "proxy_description": "Contract certificate encryption and trust mechanism in ISO 15118-20 for EVCC",
+    "concepts": [
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [
+          "private key"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [
+          "OEM provisioning certificate"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "public key",
+        "type": "security",
+        "aliases": [
+          "public key"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ephemeral DH public key",
+        "type": "security",
+        "aliases": [
+          "ephemeral DH public key"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate data packet",
+        "type": "protocol_object",
+        "aliases": [
+          "data packet"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate Provisioning Service (CPS)",
+        "type": "actor",
+        "aliases": [
+          "CPS"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "EVCC"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP Root CA certificate",
+        "type": "certificate",
+        "aliases": [
+          "eMSP Root CA certificate"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Sub-CA certificates",
+        "type": "certificate",
+        "aliases": [
+          "Sub-CA certificates"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "trust chain",
+        "type": "security",
+        "aliases": [
+          "trust chain"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "contract certificate private key",
+        "target": "OEM provisioning certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "public key",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "encrypted key",
+        "target": "contract certificate data packet",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "ephemeral DH public key",
+        "target": "contract certificate data packet",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "Certificate Provisioning Service (CPS)",
+        "target": "contract certificate data packet",
+        "relation": "signs",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "contract certificate data packet",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "verifies"
+      },
+      {
+        "source": "eMSP Root CA certificate",
+        "target": "trust chain",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "Sub-CA certificates",
+        "target": "trust chain",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "contract certificate",
+      "private key",
+      "encryption",
+      "OEM provisioning certificate",
+      "public key",
+      "ephemeral DH public key",
+      "data packet",
+      "CPS",
+      "EVCC",
+      "trust chain",
+      "eMSP Root CA",
+      "Sub-CA certificates"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.5,
+        "reason": "Related to EV charging communication security"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "contract certificate encryption",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

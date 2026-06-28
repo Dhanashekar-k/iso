@@ -1,0 +1,157 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001198__text-unit:001199",
+  "parsed": {
+    "proxy_description": "Encryption/decryption key generation using Alternate Subject Public Key from OEM provisioning certificate for session key calculation as per V2G20-2530, V2G20-2320, V2G20-2319, and V2G20-2535.",
+    "concepts": [
+      {
+        "name": "V2G20-2319",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2530",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2535",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Alternate Subject Public Key",
+        "type": "identifier",
+        "aliases": [
+          "subjectAltKey"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session key",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Alternate Subject Public Key",
+        "target": "session key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_for"
+      },
+      {
+        "source": "OEM provisioning certificate",
+        "target": "Alternate Subject Public Key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "session key",
+        "target": "V2G20-2320",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "generated_by"
+      },
+      {
+        "source": "V2G20-2530",
+        "target": "V2G20-2319",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2530",
+        "target": "V2G20-2320",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2530",
+        "target": "V2G20-2535",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "encryption",
+      "decryption",
+      "session key",
+      "OEM provisioning certificate",
+      "Alternate Subject Public Key",
+      "elliptic curve",
+      "EC"
+    ],
+    "classification": "encryption_key_generation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General encryption/decryption key generation process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "key generation state",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "key generation process",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "session key generation",
+        "message": "session key",
+        "request": "V2G20-2320 mechanism",
+        "response": "session key",
+        "sender": "OEM provisioning certificate",
+        "receiver": "session key calculator",
+        "guard": "mechanism indicates usage of EC",
+        "action": "calculate session key using Alternate Subject Public Key",
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2530",
+          "V2G20-2320",
+          "V2G20-2319",
+          "V2G20-2535"
+        ],
+        "evidence_quote": "When the mechanism defined by [V2G20-2320] indicates usage of the (elliptic curve) EC as specified by [V2G20-2319], the 'Alternate Subject Public Key' of the OEM provisioning certificate shall be used as static public key for calculation of the session key as defined by [V2G20-2535].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

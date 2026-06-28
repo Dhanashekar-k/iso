@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000093__text-unit:000094",
+  "parsed": {
+    "proxy_description": "Scheduled control mode definition and related entities",
+    "concepts": [
+      {
+        "name": "scheduled control mode",
+        "type": "state",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.9
+      },
+      {
+        "name": "EVCC (3.21)",
+        "type": "actor",
+        "aliases": [
+          "EVCC"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC (3.47)",
+        "type": "actor",
+        "aliases": [
+          "SECC"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "power profile",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.7
+      }
+    ],
+    "relations": [
+      {
+        "source": "scheduled control mode",
+        "target": "scheduled control mode",
+        "relation": "defines_entity",
+        "confidence": 0.9
+      },
+      {
+        "source": "scheduled control mode",
+        "target": "EVCC (3.21)",
+        "relation": "mentions_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "scheduled control mode",
+        "target": "SECC (3.47)",
+        "relation": "mentions_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "scheduled control mode",
+        "target": "power profile",
+        "relation": "mentions_entity",
+        "confidence": 0.7
+      }
+    ],
+    "keywords": [
+      "scheduled control mode",
+      "EVCC",
+      "SECC",
+      "power profile",
+      "negotiate",
+      "ISO 15118-1"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Related to V2G communication and control modes"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "scheduled control mode",
+        "confidence": 0.9
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "negotiation of power profile",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "scheduled control mode",
+        "evidence_quote": "control mode for the communication",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:281:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "Table describing elements of SignedInstallationDataType with their types and semantics.",
+    "concepts": [
+      {
+        "name": "SECP521_EncryptedPrivate Key",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "X448_EncryptedPrivateKey",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM_EncryptedPrivateKey",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "table:page:281:block:1:uncaptioned",
+        "target": "SECP521_EncryptedPrivate Key",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "table:page:281:block:1:uncaptioned",
+        "target": "X448_EncryptedPrivateKey",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "table:page:281:block:1:uncaptioned",
+        "target": "TPM_EncryptedPrivateKey",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECP521_EncryptedPrivate Key",
+        "target": "encryption",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The element is encrypted as per the semantics description."
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "encryption",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The element is encrypted as per the semantics description."
+      },
+      {
+        "source": "TPM_EncryptedPrivateKey",
+        "target": "encryption",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The element is encrypted as per the semantics description."
+      }
+    ],
+    "keywords": [
+      "SECP521_EncryptedPrivate Key",
+      "X448_EncryptedPrivateKey",
+      "TPM_EncryptedPrivateKey",
+      "encryption",
+      "private key",
+      "EVCC",
+      "TPM"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The elements are general and not specific to a particular scenario."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "SECP521_EncryptedPrivate Key",
+        "confidence": 0.0
+      },
+      {
+        "tag": "property_candidate",
+        "value": "X448_EncryptedPrivateKey",
+        "confidence": 0.0
+      },
+      {
+        "tag": "property_candidate",
+        "value": "TPM_EncryptedPrivateKey",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "property",
+        "mode": "common",
+        "name": "SECP521_EncryptedPrivate Key",
+        "type": "secp521_EncryptedPrivateKeyType",
+        "evidence_quote": "The 521-bit private key that belongs to the new contract certificate encrypted for EVCCs without the TPM.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1879"
+        ]
+      },
+      {
+        "fact_type": "property",
+        "mode": "common",
+        "name": "X448_EncryptedPrivateKey",
+        "type": "x448_EncryptedPrivateKeyType",
+        "evidence_quote": "The 448-bit private key that belongs to the new contract certificate encrypted for EVCCs without the TPM.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1879"
+        ]
+      },
+      {
+        "fact_type": "property",
+        "mode": "common",
+        "name": "TPM_EncryptedPrivateKey",
+        "type": "tpm_EncryptedPrivateKeyType",
+        "evidence_quote": "The private key that belongs to the new contract certificate encrypted for EVCCs with the TPM.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1879"
+        ]
+      }
+    ]
+  }
+}

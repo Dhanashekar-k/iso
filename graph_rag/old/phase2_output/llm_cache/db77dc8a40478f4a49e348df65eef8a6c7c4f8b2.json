@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000175",
+  "parsed": {
+    "proxy_description": "V2G entity support for Ed448 signature algorithm",
+    "concepts": [
+      {
+        "name": "Ed448",
+        "type": "security",
+        "aliases": [
+          "EdDSA using elliptic curve Curve448 (or Curve448-Goldilocks) in Edwards form"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G entity",
+        "target": "Ed448",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The evidence states that V2G entities shall support Ed448, indicating a usage relationship."
+      }
+    ],
+    "keywords": [
+      "ECC",
+      "Ed448",
+      "EdDSA",
+      "Curve448",
+      "IETF RFC 7748",
+      "IETF RFC 8032"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The requirement applies generally to V2G entities without specific scenario mention."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Ed448",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Ed448 support",
+        "evidence_quote": "[V2G20-2319] Each V2G entity shall additionally support signature operations with ECC algorithm Ed448 (for ISO 15118-1, use case element ID: F1), i.e. signature algorithm EdDSA using elliptic curve Curve448 (or Curve448-Goldilocks) in Edwards form, see IETF RFC 7748 and IETF RFC 8032.",
+        "requirement_ids": [
+          "V2G20-2319"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

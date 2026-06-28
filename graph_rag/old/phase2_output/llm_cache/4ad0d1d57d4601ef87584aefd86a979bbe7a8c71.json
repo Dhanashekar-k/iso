@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003446",
+  "parsed": {
+    "proxy_description": "SECC responds to AuthorizationReq with AuthorizationRes based on challenge validity, with specific response codes and timeouts.",
+    "concepts": [
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AuthorizationRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "ResponseCode",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "V2G20-2216",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "Table 215",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationReq",
+      "AuthorizationRes",
+      "SECC",
+      "EVCC",
+      "ResponseCode",
+      "V2G20-2216",
+      "V2G20-2228",
+      "V2G_SECC_Sequence_Timeout",
+      "Table 215"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common message flow between SECC and EVCC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "AuthorizationReq and AuthorizationRes",
+        "message": "AuthorizationReq",
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "After receiving the AuthorizationReq... respond with an AuthorizationRes",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "ResponseCode",
+        "response_code": "ResponseCode",
+        "requirement_ids": [
+          "V2G20-2216"
+        ],
+        "evidence_quote": "ResponseCode per [V2G20-2216]",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_SECC_Sequence_Timeout",
+        "timer": "V2G_SECC_Sequence_Timeout",
+        "evidence_quote": "The V2G_SECC_Sequence_Timeout shall be according to Table 215",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

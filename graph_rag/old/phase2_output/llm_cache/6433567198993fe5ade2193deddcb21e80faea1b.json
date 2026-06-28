@@ -1,0 +1,172 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001119",
+  "parsed": {
+    "proxy_description": "Encryption process for 448-bit contract certificate private key in EVCC without TPM 2.0.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IV",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PCID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SKI",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AAD",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "decrypt",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "AES-GCM-256",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "AAD",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "IV",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "ciphertext",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "PCID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "SKI",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "contract certificate private key",
+      "IV",
+      "ciphertext",
+      "PCID",
+      "SKI",
+      "AES-GCM-256",
+      "AAD",
+      "decryption"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to contract certificate and EVCC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "decryption process",
+        "confidence": 0.0
+      },
+      {
+        "tag": "property_candidate",
+        "value": "448-bit",
+        "confidence": 0.0
+      },
+      {
+        "tag": "property_candidate",
+        "value": "AES-GCM-256",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "decryption of contract certificate private key",
+        "evidence_quote": "decrypting a 448-bit contract certificate private key",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "property_candidate",
+        "mode": "ACDP",
+        "name": "key size",
+        "value": "448-bit",
+        "evidence_quote": "448-bit contract certificate private key",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "property_candidate",
+        "mode": "ACDP",
+        "name": "encryption algorithm",
+        "value": "AES-GCM-256",
+        "evidence_quote": "using AES-GCM-256",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

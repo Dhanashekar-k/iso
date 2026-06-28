@@ -1,0 +1,233 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:156",
+  "parsed": {
+    "proxy_description": "Table 156 defines the semantics and type definitions for PriceLevelScheduleType, detailing its elements and their purposes in EV charging communications.",
+    "concepts": [
+      {
+        "name": "PriceLevelScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Id",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TimeAnchor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceScheduleID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceScheduleDescription",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NumberOfPriceLevels",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceLevelScheduleEntries",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "Id",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "TimeAnchor",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "PriceScheduleID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "PriceScheduleDescription",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "NumberOfPriceLevels",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "PriceLevelScheduleEntries",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "V2G20-1922",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceLevelScheduleType",
+      "Id",
+      "TimeAnchor",
+      "PriceScheduleID",
+      "PriceScheduleDescription",
+      "NumberOfPriceLevels",
+      "PriceLevelScheduleEntries",
+      "SECC",
+      "EV charging"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The table is fundamental to defining price schedule elements for EV charging communications."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Id",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TimeAnchor",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PriceScheduleID",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PriceScheduleDescription",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "NumberOfPriceLevels",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PriceLevelScheduleEntries",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Id",
+        "type": "simpleType: xs:ID",
+        "semantics": "This element is used for referencing this type in the message header when a signature needs to be applied.",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-1922"
+        ],
+        "evidence_quote": "This element is used for referencing this type in the message header when a signature needs to be applied.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "TimeAnchor",
+        "type": "simpleType: xs:unsignedLong",
+        "semantics": "The time that defines the starting point for the PriceLevelSchedule. The value is encoded at microseconds resolution in SECC time, a concept that is defined in 8.3.3.3. In context of price level the TimeAnchor will define a time that either is the present or some point in the near past.",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-1922"
+        ],
+        "evidence_quote": "The time that defines the starting point for the PriceLevelSchedule.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PriceScheduleID",
+        "type": "simpleType: numericIDType",
+        "semantics": "Unique ID for the price schedule",
+        "row_id": "row_2",
+        "requirement_ids": [
+          "V2G20-1922"
+        ],
+        "evidence_quote": "Unique ID for the price schedule",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PriceScheduleDescription",
+        "type": "simpleType: descriptionType",
+        "semantics": "Optional: Optional description of the PriceSchedule.",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-1922"
+        ],
+        "evidence_quote": "Optional description of the PriceSchedule.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "NumberOfPriceLevels",
+        "type": "simpleType: xs:unsignedByte",
+        "semantics": "Defines the overall number of distinct PriceLevel elements used across all PriceLevelSchedules.",
+        "row_id": "row_4",
+        "requirement_ids": [
+          "V2G20-1922"
+        ],
+        "evidence_quote": "Defines the overall number of distinct PriceLevel elements used across all PriceLevelSchedules.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PriceLevelScheduleEntries",
+        "type": "complexType: PriceLevelScheduleEntryListType",
+        "semantics": "List of entries of the PriceLevelSchedule",
+        "row_id": "row_5",
+        "requirement_ids": [
+          "V2G20-1922"
+        ],
+        "evidence_quote": "List of entries of the PriceLevelSchedule",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

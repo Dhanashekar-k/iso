@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000603",
+  "parsed": {
+    "proxy_description": "SECC sends ServerHello with its certificate chain when EVCC doesn't provide root authorities.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ServerHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "certificate chain",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "ClientHello",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "ClientHello",
+      "ServerHello",
+      "certificate chain",
+      "root"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Security-related message exchange"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServerHello with certificate chain",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServerHello",
+        "message": "ServerHello",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "EVCC did not provide any indication of the available roots",
+        "action": "send certificate chain",
+        "evidence_quote": "a public SECC shall send in the ServerHello message its own certificate chain",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

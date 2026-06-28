@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000454",
+  "parsed": {
+    "proxy_description": "Secure WLAN connection setup note about AP support for WPA3-Enterprise and WPA2-Enterprise",
+    "concepts": [
+      {
+        "name": "WPA3-Enterprise",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA2-Enterprise",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NOTE 1",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "NOTE 1",
+        "target": "AP",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPA3-Enterprise",
+      "WPA2-Enterprise",
+      "AP"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Applies to both AC and DC charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "The AP is not required to support both WPA3-Enterprise and WPA2-Enterprise.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "multi",
+        "name": "AP Support for WPA3-Enterprise and WPA2-Enterprise",
+        "evidence_quote": "The AP is not required to support both WPA3-Enterprise and WPA2-Enterprise.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

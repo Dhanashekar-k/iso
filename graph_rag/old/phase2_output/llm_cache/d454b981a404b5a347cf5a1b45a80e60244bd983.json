@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:51:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining the Header element in SessionStopRes message",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [
+          "SessionStopRes"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "complexType:MessageHeaderType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Header",
+        "target": "SessionStopRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "complexType:MessageHeaderType",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Header",
+      "MessageHeaderType",
+      "SessionStopRes"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "message": "SessionStopRes",
+        "type": "complexType:MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

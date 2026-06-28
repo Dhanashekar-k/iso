@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000931",
+  "parsed": {
+    "proxy_description": "EVCC uses V2G_DST_TCP_DATA port for SECC connection as per requirement V2G20-081.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_DST_TCP_DATA",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-081",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "V2G_DST_TCP_DATA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-081",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "V2G_DST_TCP_DATA",
+      "port",
+      "requirement"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The evidence discusses a common port usage scenario relevant across multiple V2G profiles."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery response message",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECC discovery response message",
+        "message": "SECC discovery response message",
+        "request": "EVCC",
+        "response": "SECC",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "requirement_ids": [
+          "V2G20-081"
+        ],
+        "evidence_quote": "[V2G20-081] The EVCC shall use the port V2G_DST_TCP_DATA returned in the last SECC discovery response message (refer to 7.10.1.6) for connecting the SECC.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

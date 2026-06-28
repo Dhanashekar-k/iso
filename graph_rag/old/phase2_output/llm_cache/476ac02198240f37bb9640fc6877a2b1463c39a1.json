@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002621",
+  "parsed": {
+    "proxy_description": "Details the Scheduled_AC_CLReqControlModeType and its elements as part of the AC_ChargeLoopRes message.",
+    "concepts": [
+      {
+        "name": "Scheduled_AC_CLReqControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPresentReactivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPresentReactivePower_L2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPresentReactivePower_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "Scheduled_AC_CLReqControlModeType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "EVPresentReactivePower",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "EVPresentReactivePower_L2",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "EVPresentReactivePower_L3",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "AC_ChargeLoopRes",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "V2G20-1757",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Scheduled_AC_CLReqControlModeType",
+      "AC_ChargeLoopRes",
+      "SECC",
+      "EVCC",
+      "EVPresentReactivePower",
+      "EVPresentReactivePower_L2",
+      "EVPresentReactivePower_L3"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "The evidence discusses AC charging control modes."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPresentReactivePower",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPresentReactivePower_L2",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPresentReactivePower_L3",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVPresentReactivePower",
+        "field": "EVPresentReactivePower",
+        "value": "complexType:RationalNumberType",
+        "evidence_quote": "Optional: Present reactive power achieved by the EV",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVPresentReactivePower_L2",
+        "field": "EVPresentReactivePower_L2",
+        "value": "complexType:RationalNumberType",
+        "evidence_quote": "Optional: Present reactive power achieved by the EV on phase L2",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVPresentReactivePower_L3",
+        "field": "EVPresentReactivePower_L3",
+        "value": "complexType:RationalNumberType",
+        "evidence_quote": "Optional: Present reactive power achieved by the EV on phase L3",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "AC_ChargeLoopRes",
+        "message": "AC_ChargeLoopRes",
+        "evidence_quote": "This type contains all elements of the AC_ChargeLoopRes message",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:17:row_1",
+  "parsed": {
+    "proxy_description": "Table row describing the CertificateInstallationReq message security with EVCC as sender and secondary actor as receiver.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "message body",
+        "type": "field",
+        "aliases": [
+          "all fields"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provision certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "secondary actor",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateInstallationReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "secondary actor",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "OEM provision certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "message body",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "OEM provision certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "secondary actor",
+        "target": "CertificateInstallationReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationReq",
+      "EVCC",
+      "message body",
+      "OEM provision certificate",
+      "secondary actor"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The scenario is common to multiple charging scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "CertificateInstallationReq",
+        "message": "CertificateInstallationReq",
+        "request": "CertificateInstallationReq",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": "secondary actor",
+        "guard": null,
+        "action": "signed with private key associated with OEM provision certificate",
+        "timer": null,
+        "response_code": null,
+        "field": "message body",
+        "value": "all fields",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "XML message: CertificateInstallationReq | Protected fields: message body/all fields | Signing entity (sender): EVCC; signed with private key associated with OEM provision certificate (transmitted in message body element) | Verifying entity (receiver): secondary actor",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001973",
+  "parsed": {
+    "proxy_description": "WPT_ChargeParameterDiscoveryRes message with ResponseCode=FAILED when EVCC values prevent power transfer.",
+    "concepts": [
+      {
+        "name": "WPT_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5022",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WPT_ChargeParameterDiscoveryRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeParameterDiscoveryRes",
+        "target": "ResponseCode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "WPT_ChargeParameterDiscoveryRes",
+        "target": "V2G20-5022",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_ChargeParameterDiscoveryRes",
+      "ResponseCode",
+      "FAILED",
+      "SECC",
+      "EVCC"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General message handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_ChargeParameterDiscoveryRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "WPT_ChargeParameterDiscoveryRes",
+        "message": "WPT_ChargeParameterDiscoveryRes",
+        "request": null,
+        "response": "WPT_ChargeParameterDiscoveryRes",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "FAILED",
+        "field": "ResponseCode",
+        "value": "FAILED",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-5022"
+        ],
+        "evidence_quote": "The SECC shall respond with a WPT_ChargeParameterDiscoveryRes with the ResponseCode = FAILED when the element values received from the EVCC do not allow a system setup for any power transfer at the supply device.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:140",
+  "parsed": {
+    "proxy_description": "Schema diagram showing EVPowerScheduleEntryListType containing EVPowerScheduleEntryType with Duration and Power elements.",
+    "concepts": [
+      {
+        "name": "EVPowerScheduleEntryListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "EVPowerScheduleEntryType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "Duration",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Power",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.7
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.7
+      },
+      {
+        "name": "V2G20-1883",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerScheduleEntryListType",
+        "target": "EVPowerScheduleEntryType",
+        "relation": "contains_field",
+        "confidence": 0.9
+      },
+      {
+        "source": "EVPowerScheduleEntryType",
+        "target": "Duration",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "EVPowerScheduleEntryType",
+        "target": "Power",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-1883",
+        "target": "EVPowerScheduleEntryListType",
+        "relation": "governed_by_requirement",
+        "confidence": 0.9
+      },
+      {
+        "source": "EVCC",
+        "target": "EVPowerScheduleEntryListType",
+        "relation": "candidate_relation",
+        "confidence": 0.7,
+        "original_relation": "implements"
+      },
+      {
+        "source": "SECC",
+        "target": "EVPowerScheduleEntryListType",
+        "relation": "candidate_relation",
+        "confidence": 0.7,
+        "original_relation": "implements"
+      }
+    ],
+    "keywords": [
+      "EVPowerScheduleEntryListType",
+      "EVPowerScheduleEntryType",
+      "Duration",
+      "Power",
+      "EVCC",
+      "SECC",
+      "V2G20-1883"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "other",
+        "confidence": 0.5,
+        "reason": "Power schedule definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVPowerScheduleEntryType",
+        "confidence": 0.6
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "unknown",
+        "name": "EVPowerScheduleEntryListType",
+        "message": "EVPowerScheduleEntryListType",
+        "confidence": 0.7,
+        "evidence_quote": "The schema diagram illustrates the structure of the EVPowerScheduleEntryListType."
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001151",
+  "parsed": {
+    "proxy_description": "OEM provisioning certificate parameters setting for EVCC with TPM 2.0",
+    "concepts": [
+      {
+        "name": "OEM provisioning certificate",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "TPM 2.0",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "OEM provisioning key pair",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "objectAttributes",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "fixedTPM",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "fixedParent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "objectAttributes",
+        "target": "fixedTPM",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "objectAttributes",
+        "target": "fixedParent",
+        "relation": "contains_field",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "OEM provisioning certificate",
+      "EVCC",
+      "TPM 2.0",
+      "OEM provisioning key pair",
+      "objectAttributes",
+      "fixedTPM",
+      "fixedParent"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "OEM provisioning for EVCC with TPM 2.0 is a common scenario"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "fixedTPM",
+        "value": "0",
+        "evidence_quote": "If the OEM provisioning key pair is generated outside the TPM, the parameters \"fixedTPM\" and \"fixedParent\" in the \"objectAttributes\" field of the public area shall be set to 0.",
+        "confidence": 0.9
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "fixedParent",
+        "value": "0",
+        "evidence_quote": "If the OEM provisioning key pair is generated outside the TPM, the parameters \"fixedTPM\" and \"fixedParent\" in the \"objectAttributes\" field of the public area shall be set to 0.",
+        "confidence": 0.9
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "fixedTPM",
+        "value": "1",
+        "evidence_quote": "If the OEM provisioning key pair is generated within the TPM, the parameters \"fixedTPM\" and \"fixedParent\" in the \"objectAttributes\" field shall be set to 1.",
+        "confidence": 0.9
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "fixedParent",
+        "value": "1",
+        "evidence_quote": "If the OEM provisioning key pair is generated within the TPM, the parameters \"fixedTPM\" and \"fixedParent\" in the \"objectAttributes\" field shall be set to 1.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

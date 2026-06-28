@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003480",
+  "parsed": {
+    "proxy_description": "AC message flow with ChargeProgress Standby",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_BPT",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "PowerDeliveryReq",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "AC_ChargeLoopReq",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "Table 216",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC message flow",
+      "ChargeProgress",
+      "Standby",
+      "ServiceName",
+      "AC_ChargeLoopReq",
+      "V2G_SECC_Sequence_Timeout"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "The evidence specifically discusses AC message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard_candidate",
+        "value": "ChargeProgress = Standby and ServiceName = AC or AC_BPT",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "AC",
+        "name": "ChargeProgress Standby",
+        "guard": "ChargeProgress = \"Standby\" and ServiceName = AC or AC_BPT",
+        "evidence_quote": "If the PowerDeliveryReq received has ChargeProgress = \"Standby\" and ServiceName = AC or AC_BPT in Table 204 was selected",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

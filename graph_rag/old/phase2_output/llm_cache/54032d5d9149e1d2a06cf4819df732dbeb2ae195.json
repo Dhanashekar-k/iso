@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:11:row_7",
+  "parsed": {
+    "proxy_description": "Table row describing V2GTP message structure with specific header and payload identifiers.",
+    "concepts": [
+      {
+        "name": "0x8005",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Part20ACDPMainstreamPayloadID",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EXI encoded V2G messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "0x8005",
+        "target": "Part20ACDPMainstreamPayloadID",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Part20ACDPMainstreamPayloadID",
+        "target": "EXI encoded V2G messages",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "Header",
+      "Payload",
+      "EXI",
+      "ACDP",
+      "V2G messages"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Payload specifically mentions ACDP"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EXI encoded V2G messages",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "ACDP",
+        "name": "EXI encoded V2G messages",
+        "message": "EXI encoded V2G messages",
+        "header": "0x8005",
+        "payload": "Part20ACDPMainstreamPayloadID",
+        "evidence_quote": "EXI encoded V2G messages of this document which are exchanged as part of the main stream of the communication flow and are specific to ACDP",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

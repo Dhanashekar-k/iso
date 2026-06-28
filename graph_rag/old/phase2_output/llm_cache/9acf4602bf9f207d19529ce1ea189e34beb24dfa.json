@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003322",
+  "parsed": {
+    "proxy_description": "EVCC sends AC_ChargeParameterDiscoveryReq after receiving SessionSetupRes with OK ResponseCode while timer is active.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SessionSetupRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "ResponseCode",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "AC_ChargeParameterDiscoveryReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "sends"
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_Sequence_Timer",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_Sequence_Performance_Time",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SessionSetupRes",
+      "ResponseCode",
+      "AC_ChargeParameterDiscoveryReq",
+      "V2G_EVCC_Sequence_Timer",
+      "V2G_EVCC_Sequence_Performance_Time"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Mentioned in section title and context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeParameterDiscoveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "AC",
+        "name": "EVCC sends AC_ChargeParameterDiscoveryReq",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "V2G_EVCC_Sequence_Timer < V2G_EVCC_Sequence_Performance_Time",
+        "evidence_quote": "EVCC shall send the proper AC_ChargeParameterDiscoveryReq while V2G_EVCC_Sequence_Timer is smaller than V2G_EVCC_Sequence_Performance_Time",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

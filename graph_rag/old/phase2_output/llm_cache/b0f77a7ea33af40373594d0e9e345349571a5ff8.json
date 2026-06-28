@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000485",
+  "parsed": {
+    "proxy_description": "EVCC uses signature algorithm from Table 8 for EAP as per V2G20-2271",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signature algorithm",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 8",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2271",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "EAP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EAP",
+        "target": "signature algorithm",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "signature algorithm",
+        "target": "Table 8",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-2271",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "EAP",
+      "signature algorithm",
+      "Table 8",
+      "V2G20-2271"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Secure WLAN connection setup"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC uses signature algorithm from Table 8 for EAP",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC uses signature algorithm from Table 8 for EAP",
+        "evidence_quote": "[V2G20-2271] The EVCC shall utilize the signature algorithm as specified by Table 8 for EAP.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:205",
+  "parsed": {
+    "proxy_description": "Schema diagram showing WPT_LF_RxDataType structure in ISO 15118-20 standard.",
+    "concepts": [
+      {
+        "name": "WPT_LF_RxDataListType",
+        "type": "data_structure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_LF_RxDataList",
+        "type": "data_structure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_LF_RxDataType",
+        "type": "data_structure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RxIdentifier",
+        "type": "data_structure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RSSIData",
+        "type": "data_structure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_LF_RxRSSIListType",
+        "type": "data_structure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RSSIDataList",
+        "type": "data_structure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_LF_RxDataListType",
+        "target": "WPT_LF_RxDataList",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "WPT_LF_RxDataType",
+        "target": "RxIdentifier",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "WPT_LF_RxDataType",
+        "target": "RSSIData",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "LF",
+      "RxDataType",
+      "ISO 15118-20",
+      "data structure",
+      "EVCC",
+      "SECC"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Focus on wireless power transfer data structures"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "WPT_LF_RxDataType",
+        "confidence": 0.8
+      },
+      {
+        "tag": "property_candidate",
+        "value": "RxIdentifier",
+        "confidence": 0.8
+      },
+      {
+        "tag": "property_candidate",
+        "value": "RSSIData",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "data_structure",
+        "mode": "common",
+        "name": "WPT_LF_RxDataListType",
+        "evidence_quote": "contains or references a list of WPT_LF_RxDataList elements",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-5117"
+        ]
+      },
+      {
+        "fact_type": "data_structure",
+        "mode": "common",
+        "name": "WPT_LF_RxDataType",
+        "evidence_quote": "contains two main components: RxIdentifier and RSSIData",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-5117"
+        ]
+      }
+    ]
+  }
+}

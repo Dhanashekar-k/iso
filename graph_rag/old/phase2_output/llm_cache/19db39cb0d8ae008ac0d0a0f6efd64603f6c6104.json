@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000704",
+  "parsed": {
+    "proxy_description": "SECC checking certificate revocation via CRLDistributionPoints",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CRLDistributionPoints",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "CRLDistributionPoints",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "CRLDistributionPoints",
+        "target": "IETF RFC 5280",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CRLDistributionPoints",
+        "target": "IETF RFC 6818",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CRLDistributionPoints",
+        "target": "IETF RFC 8398",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CRLDistributionPoints",
+        "target": "IETF RFC 8399",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "CRLDistributionPoints",
+      "IETF RFC 5280",
+      "IETF RFC 6818",
+      "IETF RFC 8398",
+      "IETF RFC 8399"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "CRLDistributionPoints are a common security feature"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "CRLDistributionPoints usage",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CRLDistributionPoints check",
+        "field": "CRLDistributionPoints",
+        "evidence_quote": "NOTE 50 If the vehicle certificate chain contains CRLDistributionPoints, the SECC can check the revocation status of the certificates in the EVCC's certificate chain via a CRL according to IETF RFC 5280, as updated by IETF RFC 6818, IETF RFC 8398 and IETF RFC 8399.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

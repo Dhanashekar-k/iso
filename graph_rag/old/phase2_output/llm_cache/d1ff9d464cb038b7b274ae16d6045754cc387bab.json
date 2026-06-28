@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001185",
+  "parsed": {
+    "proxy_description": "Ephemeral keys used by SA generate unique session keys for each secret key distribution.",
+    "concepts": [
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ephemeral keys",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session keys",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "secret keys",
+        "type": "security",
+        "aliases": [
+          "private key"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA",
+        "target": "ephemeral keys",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "ephemeral keys",
+        "target": "session keys",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "generates"
+      }
+    ],
+    "keywords": [
+      "SA",
+      "ephemeral keys",
+      "session keys",
+      "secret keys",
+      "distribution"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "unknown",
+        "confidence": 0.0,
+        "reason": "No specific scenario mentioned"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "session_key_candidate",
+        "value": "ephemeral keys generate unique session keys",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Ephemeral key usage",
+        "evidence_quote": "Since the SA uses ephemeral keys, the derived session keys will be different for each instance (distribution) of the secret keys (private key).",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

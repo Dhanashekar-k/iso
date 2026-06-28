@@ -1,0 +1,128 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001481__text-unit:001482",
+  "parsed": {
+    "proxy_description": "V2G session resumption security check description",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "SessionID",
+        "type": "identifier",
+        "aliases": []
+      },
+      {
+        "name": "V2G communication session",
+        "type": "session",
+        "aliases": []
+      },
+      {
+        "name": "authorization",
+        "type": "authorization",
+        "aliases": []
+      },
+      {
+        "name": "V2G20-2622",
+        "type": "requirement",
+        "aliases": []
+      },
+      {
+        "name": "V2G20-2545",
+        "type": "requirement",
+        "aliases": []
+      },
+      {
+        "name": "PnC",
+        "type": "acronym",
+        "aliases": [
+          "Plug and Charge"
+        ]
+      },
+      {
+        "name": "EIM",
+        "type": "acronym",
+        "aliases": [
+          "External Identification Means"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G communication session",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "resumes"
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionID",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2G20-2622",
+        "target": "V2G20-2545",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "authorization",
+        "relation": "protects",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session resumption",
+      "SECC",
+      "EVCC",
+      "SessionID",
+      "authorization",
+      "security",
+      "V2G20-2622",
+      "V2G20-2545",
+      "PnC",
+      "EIM"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G session management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Session resumption security check",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Session Resumption Security Check",
+        "evidence_quote": "NOTE 5 For example, when two EVCCs are connected to the same SECC and both pause their respective V2G communication session, one EV can try to restart the V2G communication session using the SessionID of the other EV. If the SECC does not ensure that the EV trying to reuse someone else's V2G communication session is not denied that privilege, the EV trying to reuse the other EV's V2G communication session will not only be able to reuse other EV's V2G communication session, it will also be able to utilize other EV's charging/service authorization regardless if that authorization was based on PnC or EIM.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

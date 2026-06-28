@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001301",
+  "parsed": {
+    "proxy_description": "SECC discovery request message details and requirements for wireless communication.",
+    "concepts": [
+      {
+        "name": "V2G20-2281",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2284",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECCDiscoveryRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDPRequestWirelessPayloadID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 20",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2284",
+        "target": "SECCDiscoveryRequest",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECCDiscoveryRequest",
+        "target": "SDPRequestWirelessPayloadID",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDPRequestWirelessPayloadID",
+        "target": "Figure 20",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_in"
+      },
+      {
+        "source": "SECCDiscoveryRequest",
+        "target": "wireless communication",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of_scenario"
+      }
+    ],
+    "keywords": [
+      "SECC discovery request",
+      "SDP client",
+      "wireless communication",
+      "payload type",
+      "Figure 20"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "References wireless communication and SDP client."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECCDiscoveryRequest",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "SECCDiscoveryRequest",
+        "message": "SECCDiscoveryRequest",
+        "request": "SECCDiscoveryRequest",
+        "sender": "SDP client",
+        "receiver": "SECC",
+        "evidence_quote": "For wireless communication the SDP client shall send the SECC discovery request message with the payload type SDPRequestWirelessPayloadID as defined in Figure 20.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

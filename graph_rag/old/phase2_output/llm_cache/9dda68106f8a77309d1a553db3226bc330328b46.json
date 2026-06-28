@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000207",
+  "parsed": {
+    "proxy_description": "Certificate validation process details including checks and references to Annex B profiles.",
+    "concepts": [
+      {
+        "name": "certificate validation",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate profile",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "KeyUsage attribute",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Annex B",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "certificate validation",
+        "target": "certificate profile",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate profile",
+        "target": "Annex B",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "KeyUsage attribute",
+        "target": "certificate profile",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "certificate validation",
+      "certificate profile",
+      "KeyUsage",
+      "Annex B"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate management applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "certificate validation",
+        "evidence_quote": "certificate validation includes checking the following. a) The content of a leaf certificate has not been altered after issue.",
+        "requirement_ids": [
+          "V2G20-1001"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_17",
+  "parsed": {
+    "proxy_description": "ACDP_Disconnect message with DISA abbreviation, looped, next messages DISA and SSP, exception handling ESDW on both app failure and timeout.",
+    "concepts": [
+      {
+        "name": "ACDP_Disconnect",
+        "type": "message",
+        "aliases": [
+          "DISA"
+        ],
+        "is_definition": false,
+        "confidence": 0.5
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_Disconnect",
+        "target": "unknown",
+        "relation": "sent_by",
+        "confidence": 0.5
+      },
+      {
+        "source": "ACDP_Disconnect",
+        "target": "DISA",
+        "relation": "transitions_to",
+        "confidence": 0.5
+      },
+      {
+        "source": "ACDP_Disconnect",
+        "target": "SSP",
+        "relation": "transitions_to",
+        "confidence": 0.5
+      },
+      {
+        "source": "ACDP_Disconnect",
+        "target": "ESDW",
+        "relation": "candidate_relation",
+        "confidence": 0.5
+      },
+      {
+        "source": "ACDP_Disconnect",
+        "target": "ESDW",
+        "relation": "candidate_relation",
+        "confidence": 0.5
+      }
+    ],
+    "keywords": [
+      "ACDP_Disconnect",
+      "DISA",
+      "ESDW",
+      "SSP",
+      "Msg Looped"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Message is part of ACDP communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "ACDP_Disconnect",
+        "confidence": 0.5
+      },
+      {
+        "tag": "error_rule_candidate",
+        "value": "ESDW",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_Disconnect",
+        "message": "DISA",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": "row_17",
+        "requirement_ids": [],
+        "evidence_quote": "Message/Action: ACDP_Disconnect | Abbr: DISA | ACDP: x | Msg Looped: Y | Next message(s) on success: DISA, SSP | Exception handling on app level failure: ESDW | Exception handling on msg timeout: ESDW",
+        "confidence": 0.5
+      }
+    ]
+  }
+}

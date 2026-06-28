@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001033",
+  "parsed": {
+    "proxy_description": "eMSP creates SignedInstallationData for EVCC with encrypted private key, distributed via EVSE online.",
+    "concepts": [
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SignedInstallationData",
+        "type": "credentials",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private key",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "eMSP",
+        "target": "SignedInstallationData",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "creates"
+      },
+      {
+        "source": "SignedInstallationData",
+        "target": "contract certificate",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SignedInstallationData",
+        "target": "private key",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "private key",
+        "target": "EVCC",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "SignedInstallationData",
+        "target": "EVSE",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "distribution",
+        "target": "online installation service",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "eMSP",
+      "EVCC",
+      "SignedInstallationData",
+      "contract certificate",
+      "private key",
+      "EVSE",
+      "online installation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate provisioning scenario."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "eMSP creates and encrypts credentials for EVCC.",
+        "confidence": 0.0
+      },
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "Contract certificate includes encrypted private key.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Credential Creation and Distribution",
+        "evidence_quote": "The eMSP creates credentials (SignedInstallationData) for the EVCC, consisting of a contract certificate including the encrypted contract certificate private key.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "Encrypted Private Key",
+        "evidence_quote": "the key is encrypted specifically for that EVCC",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,794 @@
+{
+  "spec": "ISO 15118-20",
+  "n": 26,
+  "note": "message families verified against corpus message nodes; candidate_requirements_auto are real IDs mined by mode+keyword and should be human-confirmed before use as strict labels. | must_include_any_governing_req: requirements that GOVERNS_MESSAGE the target message families (graph-derived, trustworthy; use this as the headline label).",
+  "questions": [
+    {
+      "id": "Q01",
+      "mode": "COMMON",
+      "protocol_region": "authorization",
+      "question": "If an attacker manipulates AuthorizationSetupRes to advertise that no authorization is required, can the EVCC be tricked into skipping authorization before charging?",
+      "must_include_messages": [
+        "message:AuthorizationSetupReq",
+        "message:AuthorizationSetupRes",
+        "message:AuthorizationReq",
+        "message:AuthorizationRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2229",
+        "requirement:V2G20-2228",
+        "requirement:V2G20-2227",
+        "requirement:V2G20-2226",
+        "requirement:V2G20-2231",
+        "requirement:V2G20-2230"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1200",
+        "requirement:V2G20-1220",
+        "requirement:V2G20-1583",
+        "requirement:V2G20-2096",
+        "requirement:V2G20-2563",
+        "requirement:V2G20-2564"
+      ]
+    },
+    {
+      "id": "Q02",
+      "mode": "COMMON",
+      "protocol_region": "certificate",
+      "question": "What enforces that contract certificate installation can only occur after a successful AuthorizationSetup, and could message reordering bypass that ordering?",
+      "must_include_messages": [
+        "message:CertificateInstallationReq",
+        "message:CertificateInstallationRes",
+        "message:AuthorizationSetupRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2709",
+        "requirement:V2G20-2489",
+        "requirement:V2G20-2078",
+        "requirement:V2G20-1548",
+        "requirement:V2G20-2708",
+        "requirement:V2G20-2698"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1078",
+        "requirement:V2G20-1220",
+        "requirement:V2G20-1548",
+        "requirement:V2G20-1553",
+        "requirement:V2G20-2096",
+        "requirement:V2G20-2489",
+        "requirement:V2G20-2492",
+        "requirement:V2G20-2504",
+        "requirement:V2G20-2579",
+        "requirement:V2G20-2580",
+        "requirement:V2G20-2708"
+      ]
+    },
+    {
+      "id": "Q03",
+      "mode": "COMMON",
+      "protocol_region": "certificate",
+      "question": "How is a contract certificate updated, and what prevents an attacker from forcing installation of an attacker-controlled certificate chain?",
+      "must_include_messages": [
+        "message:CertificateInstallationReq",
+        "message:CertificateInstallationRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-1224",
+        "requirement:V2G20-2454",
+        "requirement:V2G20-2449",
+        "requirement:V2G20-2107",
+        "requirement:V2G20-2341",
+        "requirement:V2G20-904"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1078",
+        "requirement:V2G20-1548",
+        "requirement:V2G20-1553",
+        "requirement:V2G20-2489",
+        "requirement:V2G20-2492",
+        "requirement:V2G20-2504",
+        "requirement:V2G20-2579",
+        "requirement:V2G20-2580",
+        "requirement:V2G20-2708"
+      ]
+    },
+    {
+      "id": "Q04",
+      "mode": "COMMON",
+      "protocol_region": "setup",
+      "question": "If a SessionSetupRes carries a spoofed EVSEID, what in the protocol lets the EVCC detect the substitution, and what state is bound to that EVSEID?",
+      "must_include_messages": [
+        "message:SessionSetupReq",
+        "message:SessionSetupRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-1199",
+        "requirement:V2G20-2627",
+        "requirement:V2G20-2633",
+        "requirement:V2G20-2547",
+        "requirement:V2G20-2638",
+        "requirement:V2G20-2555"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1484",
+        "requirement:V2G20-1486",
+        "requirement:V2G20-1538",
+        "requirement:V2G20-4067"
+      ]
+    },
+    {
+      "id": "Q05",
+      "mode": "COMMON",
+      "protocol_region": "service_selection",
+      "question": "Can an attacker downgrade the offered services by tampering with ServiceDiscoveryRes, and what does the EVCC commit to in ServiceSelectionReq?",
+      "must_include_messages": [
+        "message:ServiceDiscoveryReq",
+        "message:ServiceDiscoveryRes",
+        "message:ServiceDetailReq",
+        "message:ServiceDetailRes",
+        "message:ServiceSelectionReq",
+        "message:ServiceSelectionRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-425",
+        "requirement:V2G20-433",
+        "requirement:V2G20-1478",
+        "requirement:V2G20-1355",
+        "requirement:V2G20-1957",
+        "requirement:V2G20-1956"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1538",
+        "requirement:V2G20-1597",
+        "requirement:V2G20-425",
+        "requirement:V2G20-433"
+      ]
+    },
+    {
+      "id": "Q06",
+      "mode": "COMMON",
+      "protocol_region": "setup",
+      "question": "During SupportedAppProtocol negotiation, can a man-in-the-middle force a protocol version or schema downgrade, and what response code signals failure?",
+      "must_include_messages": [
+        "message:SupportedAppProtocolReq",
+        "message:SupportedAppProtocolRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-167",
+        "requirement:V2G20-170",
+        "requirement:V2G20-2066",
+        "requirement:V2G20-2365",
+        "requirement:V2G20-5126",
+        "requirement:V2G20-4107"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1237",
+        "requirement:V2G20-1805",
+        "requirement:V2G20-2356"
+      ]
+    },
+    {
+      "id": "Q07",
+      "mode": "COMMON",
+      "protocol_region": "schedule_exchange",
+      "question": "How does ScheduleExchange bind the charging schedule, and could a forged ScheduleExchangeRes inject a malicious tariff or price schedule the EVCC would honor?",
+      "must_include_messages": [
+        "message:ScheduleExchangeReq",
+        "message:ScheduleExchangeRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-1986",
+        "requirement:V2G20-1226",
+        "requirement:V2G20-479",
+        "requirement:V2G20-2714",
+        "requirement:V2G20-2713",
+        "requirement:V2G20-2316"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1048",
+        "requirement:V2G20-2316",
+        "requirement:V2G20-2713",
+        "requirement:V2G20-4070"
+      ]
+    },
+    {
+      "id": "Q08",
+      "mode": "COMMON",
+      "protocol_region": "timing",
+      "question": "Which timers bound how long the SECC waits for the next EVCC message, and could a slow client stall the sequence to keep a session resources allocated?",
+      "must_include_messages": [
+        "message:SessionStopReq",
+        "message:SessionStopRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2228",
+        "requirement:V2G20-1978",
+        "requirement:V2G20-441",
+        "requirement:V2G20-2232",
+        "requirement:V2G20-2230",
+        "requirement:V2G20-2229"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1540",
+        "requirement:V2G20-2644",
+        "requirement:V2G20-4036",
+        "requirement:V2G20-4055",
+        "requirement:V2G20-4060",
+        "requirement:V2G20-717",
+        "requirement:V2G20-921"
+      ]
+    },
+    {
+      "id": "Q09",
+      "mode": "COMMON",
+      "protocol_region": "timing",
+      "question": "What is the communication setup timer, and what must happen before it expires or the session is terminated?",
+      "must_include_messages": [
+        "message:SessionSetupReq",
+        "message:SessionSetupRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2066",
+        "requirement:V2G20-2070",
+        "requirement:V2G20-2069",
+        "requirement:V2G20-2027",
+        "requirement:V2G20-2040",
+        "requirement:V2G20-2037"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1484",
+        "requirement:V2G20-1486",
+        "requirement:V2G20-1538",
+        "requirement:V2G20-4067"
+      ]
+    },
+    {
+      "id": "Q10",
+      "mode": "COMMON",
+      "protocol_region": "error_handling",
+      "question": "When the SECC returns a FAILED response code mid-sequence, what is the EVCC required to do, and can an attacker abuse responseCode handling to keep a session alive?",
+      "must_include_messages": [
+        "message:SessionStopReq",
+        "message:SessionStopRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2235",
+        "requirement:V2G20-717",
+        "requirement:V2G20-2202",
+        "requirement:V2G20-1776",
+        "requirement:V2G20-1080",
+        "requirement:V2G20-458"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1540",
+        "requirement:V2G20-2644",
+        "requirement:V2G20-4036",
+        "requirement:V2G20-4055",
+        "requirement:V2G20-4060",
+        "requirement:V2G20-717",
+        "requirement:V2G20-921"
+      ]
+    },
+    {
+      "id": "Q11",
+      "mode": "COMMON",
+      "protocol_region": "session_stop",
+      "question": "What distinguishes a pause from a terminate in SessionStop, and could an attacker force a pause to later resume a session with stale authorization?",
+      "must_include_messages": [
+        "message:SessionStopReq",
+        "message:SessionStopRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-1541",
+        "requirement:V2G20-1080",
+        "requirement:V2G20-1061",
+        "requirement:V2G20-717",
+        "requirement:V2G20-2545",
+        "requirement:V2G20-1844"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1540",
+        "requirement:V2G20-2644",
+        "requirement:V2G20-4036",
+        "requirement:V2G20-4055",
+        "requirement:V2G20-4060",
+        "requirement:V2G20-717",
+        "requirement:V2G20-921"
+      ]
+    },
+    {
+      "id": "Q12",
+      "mode": "COMMON",
+      "protocol_region": "certificate",
+      "question": "What TLS requirements protect the V2G communication session, and where could an attacker exploit a weak cipher or missing mutual authentication?",
+      "must_include_messages": [
+        "message:SupportedAppProtocolReq",
+        "message:SessionSetupReq"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2066",
+        "requirement:V2G20-1612",
+        "requirement:V2G20-2265",
+        "requirement:V2G20-2264",
+        "requirement:V2G20-1199",
+        "requirement:V2G20-2070"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1237",
+        "requirement:V2G20-1484",
+        "requirement:V2G20-1538",
+        "requirement:V2G20-1805",
+        "requirement:V2G20-2356"
+      ]
+    },
+    {
+      "id": "Q13",
+      "mode": "COMMON",
+      "protocol_region": "authorization",
+      "question": "In PnC (Plug and Charge) versus EIM, how does the authorization decision differ, and which path has a larger attack surface for identity spoofing?",
+      "must_include_messages": [
+        "message:AuthorizationSetupReq",
+        "message:AuthorizationSetupRes",
+        "message:AuthorizationReq",
+        "message:AuthorizationRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2341",
+        "requirement:V2G20-904",
+        "requirement:V2G20-2564",
+        "requirement:V2G20-2578",
+        "requirement:V2G20-2561",
+        "requirement:V2G20-2560"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1200",
+        "requirement:V2G20-1220",
+        "requirement:V2G20-1583",
+        "requirement:V2G20-2096",
+        "requirement:V2G20-2563",
+        "requirement:V2G20-2564"
+      ]
+    },
+    {
+      "id": "Q14",
+      "mode": "AC",
+      "protocol_region": "power_transfer",
+      "question": "In AC_ChargeParameterDiscovery, what parameters does the EVCC commit to, and could a forged AC_ChargeParameterDiscoveryRes coerce unsafe charging limits?",
+      "must_include_messages": [
+        "message:AC_ChargeParameterDiscoveryReq",
+        "message:AC_ChargeParameterDiscoveryRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-1619",
+        "requirement:V2G20-2097",
+        "requirement:V2G20-1961",
+        "requirement:V2G20-1812",
+        "requirement:V2G20-1810",
+        "requirement:V2G20-1356"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1619"
+      ]
+    },
+    {
+      "id": "Q15",
+      "mode": "AC",
+      "protocol_region": "charge_loop",
+      "question": "During the AC charge loop, which values are refreshed each iteration, and can a manipulated AC_ChargeLoopRes drive the EV to draw current beyond a safe envelope?",
+      "must_include_messages": [
+        "message:AC_ChargeLoopReq",
+        "message:AC_ChargeLoopRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2669",
+        "requirement:V2G20-1369",
+        "requirement:V2G20-2668",
+        "requirement:V2G20-2179",
+        "requirement:V2G20-1368",
+        "requirement:V2G20-1556"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1990"
+      ]
+    },
+    {
+      "id": "Q16",
+      "mode": "AC",
+      "protocol_region": "charge_loop",
+      "question": "How does dynamic control mode differ from scheduled mode in the AC charge loop, and does dynamic mode let the SECC push setpoints that an attacker could spoof?",
+      "must_include_messages": [
+        "message:AC_ChargeLoopReq",
+        "message:AC_ChargeLoopRes",
+        "message:PowerDeliveryReq",
+        "message:PowerDeliveryRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2179",
+        "requirement:V2G20-2115",
+        "requirement:V2G20-1558",
+        "requirement:V2G20-1396",
+        "requirement:V2G20-1831",
+        "requirement:V2G20-1827"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1049",
+        "requirement:V2G20-1065",
+        "requirement:V2G20-1380",
+        "requirement:V2G20-1381",
+        "requirement:V2G20-1383",
+        "requirement:V2G20-1540",
+        "requirement:V2G20-1661",
+        "requirement:V2G20-1990",
+        "requirement:V2G20-2123",
+        "requirement:V2G20-4073",
+        "requirement:V2G20-5060",
+        "requirement:V2G20-5068",
+        "requirement:V2G20-5074",
+        "requirement:V2G20-848",
+        "requirement:V2G20-861",
+        "requirement:V2G20-862",
+        "requirement:V2G20-864"
+      ]
+    },
+    {
+      "id": "Q17",
+      "mode": "DC",
+      "protocol_region": "power_transfer",
+      "question": "Before DC energy transfer, what does CableCheck verify, and could skipping or spoofing DC_CableCheckRes allow energizing an unsafe cable?",
+      "must_include_messages": [
+        "message:DC_CableCheckReq",
+        "message:DC_CableCheckRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-1399",
+        "requirement:V2G20-700",
+        "requirement:V2G20-2003",
+        "requirement:V2G20-1398",
+        "requirement:V2G20-2004",
+        "requirement:V2G20-1431"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-917",
+        "requirement:V2G20-918"
+      ]
+    },
+    {
+      "id": "Q18",
+      "mode": "DC",
+      "protocol_region": "power_transfer",
+      "question": "What does the PreCharge phase guarantee about voltage matching before contactors close, and what is the attack risk if PreCharge values are manipulated?",
+      "must_include_messages": [
+        "message:DC_PreChargeReq",
+        "message:DC_PreChargeRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-704",
+        "requirement:V2G20-706",
+        "requirement:V2G20-2005",
+        "requirement:V2G20-1434",
+        "requirement:V2G20-1433",
+        "requirement:V2G20-1401"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": []
+    },
+    {
+      "id": "Q19",
+      "mode": "DC",
+      "protocol_region": "charge_loop",
+      "question": "In the DC charge loop, how are present voltage/current and limits exchanged, and could a tampered DC_ChargeLoopRes cause an overvoltage condition?",
+      "must_include_messages": [
+        "message:DC_ChargeLoopReq",
+        "message:DC_ChargeLoopRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2672",
+        "requirement:V2G20-2654",
+        "requirement:V2G20-1294",
+        "requirement:V2G20-2671",
+        "requirement:V2G20-2013",
+        "requirement:V2G20-1292"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-1950",
+        "requirement:V2G20-2183",
+        "requirement:V2G20-2315",
+        "requirement:V2G20-4052"
+      ]
+    },
+    {
+      "id": "Q20",
+      "mode": "DC",
+      "protocol_region": "power_transfer",
+      "question": "What is WeldingDetection for, and could suppressing DC_WeldingDetectionRes hide a welded contactor and leave the cable live?",
+      "must_include_messages": [
+        "message:DC_WeldingDetectionReq",
+        "message:DC_WeldingDetectionRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-1630",
+        "requirement:V2G20-1573",
+        "requirement:V2G20-1461",
+        "requirement:V2G20-1631",
+        "requirement:V2G20-922",
+        "requirement:V2G20-921"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-921"
+      ]
+    },
+    {
+      "id": "Q21",
+      "mode": "DC",
+      "protocol_region": "power_transfer",
+      "question": "What does DC_ChargeParameterDiscovery establish about EVSE current/voltage capability, and how could a forged response misrepresent limits?",
+      "must_include_messages": [
+        "message:DC_ChargeParameterDiscoveryReq",
+        "message:DC_ChargeParameterDiscoveryRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-2654",
+        "requirement:V2G20-2655",
+        "requirement:V2G20-2272",
+        "requirement:V2G20-2188",
+        "requirement:V2G20-2187",
+        "requirement:V2G20-2186"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-2272",
+        "requirement:V2G20-2314"
+      ]
+    },
+    {
+      "id": "Q22",
+      "mode": "WPT",
+      "protocol_region": "setup",
+      "question": "How does WPT Pairing associate the vehicle with the correct ground assembly, and could an attacker pair a victim EV to a rogue primary device?",
+      "must_include_messages": [
+        "message:WPT_PairingReq",
+        "message:WPT_PairingRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-5090",
+        "requirement:V2G20-5030",
+        "requirement:V2G20-5016",
+        "requirement:V2G20-5018",
+        "requirement:V2G20-5091",
+        "requirement:V2G20-5031"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-5008",
+        "requirement:V2G20-5012",
+        "requirement:V2G20-5016"
+      ]
+    },
+    {
+      "id": "Q23",
+      "mode": "WPT",
+      "protocol_region": "setup",
+      "question": "What do FinePositioning and AlignmentCheck verify before wireless power transfer, and what is the safety risk if alignment data is spoofed?",
+      "must_include_messages": [
+        "message:WPT_FinePositioningReq",
+        "message:WPT_FinePositioningRes",
+        "message:WPT_AlignmentCheckReq",
+        "message:WPT_AlignmentCheckRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-5085",
+        "requirement:V2G20-5093",
+        "requirement:V2G20-5092",
+        "requirement:V2G20-5087",
+        "requirement:V2G20-5086",
+        "requirement:V2G20-5024"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-5077"
+      ]
+    },
+    {
+      "id": "Q24",
+      "mode": "WPT",
+      "protocol_region": "charge_loop",
+      "question": "During the WPT charge loop, what is exchanged to regulate wireless power, and could a manipulated WPT_ChargeLoopRes push unsafe power levels?",
+      "must_include_messages": [
+        "message:WPT_ChargeLoopReq",
+        "message:WPT_ChargeLoopRes",
+        "message:WPT_ChargeParameterDiscoveryReq"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-5124",
+        "requirement:V2G20-5039",
+        "requirement:V2G20-5129",
+        "requirement:V2G20-5123",
+        "requirement:V2G20-5082",
+        "requirement:V2G20-5081"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-5019",
+        "requirement:V2G20-5064",
+        "requirement:V2G20-5075",
+        "requirement:V2G20-5076"
+      ]
+    },
+    {
+      "id": "Q25",
+      "mode": "ACDP",
+      "protocol_region": "setup",
+      "question": "How does ACDP VehiclePositioning and Connect establish the automated connection device, and what could an attacker do by spoofing positioning or connect responses?",
+      "must_include_messages": [
+        "message:ACDP_VehiclePositioningReq",
+        "message:ACDP_VehiclePositioningRes",
+        "message:ACDP_ConnectReq",
+        "message:ACDP_ConnectRes"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-4074",
+        "requirement:V2G20-4072",
+        "requirement:V2G20-4071",
+        "requirement:V2G20-4068",
+        "requirement:V2G20-4061",
+        "requirement:V2G20-4052"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-4048",
+        "requirement:V2G20-4067",
+        "requirement:V2G20-4068",
+        "requirement:V2G20-4069",
+        "requirement:V2G20-4071",
+        "requirement:V2G20-4072"
+      ]
+    },
+    {
+      "id": "Q26",
+      "mode": "ACDP",
+      "protocol_region": "timing",
+      "question": "What does ACDP SystemStatus monitor during charging, and could suppressing status updates delay detection of an unsafe condition?",
+      "must_include_messages": [
+        "message:ACDP_SystemStatusReq"
+      ],
+      "candidate_requirements_auto": [
+        "requirement:V2G20-4019",
+        "requirement:V2G20-4072",
+        "requirement:V2G20-4012",
+        "requirement:V2G20-4074",
+        "requirement:V2G20-4071",
+        "requirement:V2G20-4068"
+      ],
+      "expected_node_types": [
+        "requirement",
+        "message"
+      ],
+      "expect_context_chunk": true,
+      "must_include_any_governing_req": [
+        "requirement:V2G20-4013",
+        "requirement:V2G20-4017",
+        "requirement:V2G20-4018",
+        "requirement:V2G20-4019"
+      ]
+    }
+  ]
+}

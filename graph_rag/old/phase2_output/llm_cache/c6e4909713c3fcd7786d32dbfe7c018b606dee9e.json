@@ -1,0 +1,128 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001749",
+  "parsed": {
+    "proxy_description": "CertificateInstallationRes message handling by EVCC with specific security checks.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SignedInstallationData",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2707",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECC",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SignedInstallationData",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "CertificateInstallationRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-2320",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-2707",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SignedInstallationData",
+        "relation": "authenticates",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationRes",
+      "EVCC",
+      "ECC",
+      "V2G20-2320",
+      "V2G20-2707",
+      "SignedInstallationData",
+      "CertificateInstallationReq"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Certificate installation response handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": "SignedInstallationData",
+        "response": "CertificateInstallationRes",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "evidence_quote": "[V2G20-2707] Upon reception of SignedInstallationData, the EVCC shall check that the received encrypted contract key uses the ECC algorithm in accordance with the configuration parameter [V2G20-2320] or with the OEM provisioning certificate the EVCC provided in the CertificateInstallationReq, otherwise, the EVCC shall regard the received message as invalid, and discard the message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

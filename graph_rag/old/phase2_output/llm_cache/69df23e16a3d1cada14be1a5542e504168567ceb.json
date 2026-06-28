@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:70",
+  "parsed": {
+    "proxy_description": "Schema diagram for DC_WeldingDetectionReqType message structure.",
+    "concepts": [
+      {
+        "name": "DC_WeldingDetectionReqType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GRequestType",
+        "type": "protocol_object",
+        "aliases": [
+          "v2gci_ct:V2GRequestType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_WeldingDetectionReqType",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_WeldingDetectionReqType",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_WeldingDetectionReqType",
+        "target": "V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "DC_WeldingDetectionReqType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_WeldingDetectionReqType",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_WeldingDetectionReqType",
+      "EVCC",
+      "EVSE",
+      "Header",
+      "EVProcessing",
+      "V2GRequestType"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Part of DC welding detection"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_WeldingDetectionReqType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "DC",
+        "name": "DC_WeldingDetectionReqType",
+        "message": "DC_WeldingDetectionReqType",
+        "request": "DC_WeldingDetectionReqType",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": "EVSE",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [],
+        "evidence_quote": "This schema diagram illustrates the structure of the DC_WeldingDetectionReqType message, which is an extension of v2gci_ct:V2GRequestType.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

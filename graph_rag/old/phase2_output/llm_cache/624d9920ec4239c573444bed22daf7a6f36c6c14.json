@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001200",
+  "parsed": {
+    "proxy_description": "Encryption key generation using TPM storage key from OEM provisioning certificate",
+    "concepts": [
+      {
+        "name": "TPM storage key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2518",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2595",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TPM storage key",
+        "target": "SA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "SA",
+        "target": "V2G20-2518",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2595",
+        "target": "TPM storage key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      }
+    ],
+    "keywords": [
+      "TPM storage key",
+      "SA",
+      "OEM provisioning certificate",
+      "V2G20-2518",
+      "V2G20-2595",
+      "encryption",
+      "key generation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Key generation process applicable across multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Use of TPM storage key for session key generation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Use of TPM storage key",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2518",
+          "V2G20-2595"
+        ],
+        "evidence_quote": "NOTE 6 If [V2G20-2595] applies, the TPM storage key from the respective OEM provisioning certificate extension is used by the SA as the public static key according to [V2G20-2518].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

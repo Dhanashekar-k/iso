@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000568",
+  "parsed": {
+    "proxy_description": "EVCC TLS handshake completion before data request",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS handshake",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2363",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2363",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2363",
+        "target": "EVCC",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "TLS handshake",
+      "V2G20-2363",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General security requirement for TLS handshake completion"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC TLS handshake completion before data request",
+        "evidence_quote": "[V2G20-2363] The EVCC shall not request any application data until the TLS handshake is complete.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

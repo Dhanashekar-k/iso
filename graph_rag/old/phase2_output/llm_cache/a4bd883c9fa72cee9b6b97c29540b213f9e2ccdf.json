@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:187",
+  "parsed": {
+    "proxy_description": "Table 187 defines the semantics and type for WPT_LF_SystemSetupDataType, including LF_TransmitterSetupData and LF_ReceiverSetupData.",
+    "concepts": [
+      {
+        "name": "WPT_LF_SystemSetupDataType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "LF_TransmitterSetupData",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "LF_ReceiverSetupData",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_LF_SystemSetupDataType",
+        "target": "LF_TransmitterSetupData",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "WPT_LF_SystemSetupDataType",
+        "target": "LF_ReceiverSetupData",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "Table 187",
+        "target": "V2G20-5106",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_LF_SystemSetupDataType",
+      "LF_TransmitterSetupData",
+      "LF_ReceiverSetupData"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Table is part of WPT system setup data type."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "LF_TransmitterSetupData",
+        "confidence": 0.0
+      },
+      {
+        "tag": "property_candidate",
+        "value": "LF_ReceiverSetupData",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "LF_TransmitterSetupData",
+        "type": "complexType:WPT_LF_TransmitterDataType",
+        "value": "Setup data for the set of LF transmitters installed",
+        "row_id": "row_0",
+        "evidence_quote": "LF_TransmitterSetupData | complexType:WPT_LF_TransmitterDataTyperefer to 8.3.5.6.4.2 | Setup data for the set of LF transmitters installed",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "LF_ReceiverSetupData",
+        "type": "complexType:WPT_LF_ReceiverDataType",
+        "value": "Setup data for the set of receivers installed",
+        "row_id": "row_1",
+        "evidence_quote": "LF_ReceiverSetupData | complexType:WPT_LF_ReceiverDataTyperefer to 8.3.5.6.4.3 | Setup data for the set of receivers installed",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

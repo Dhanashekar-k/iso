@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003349",
+  "parsed": {
+    "proxy_description": "EVCC sends SessionStopReq after receiving DC_WeldingDetectionRes with OK ResponseCode.",
+    "concepts": [
+      {
+        "name": "DC_WeldingDetectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "DC_WeldingDetectionRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionStopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "V2G20-1462",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Sequence_Performance_Timeout",
+        "target": "V2G20-1462",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_WeldingDetectionRes",
+      "SessionStopReq",
+      "EVCC",
+      "ResponseCode",
+      "OK",
+      "V2G_EVCC_Sequence_Performance_Timeout",
+      "Table 215"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 1.0,
+        "reason": "DC message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "DC",
+        "name": "DC_WeldingDetectionRes to SessionStopReq",
+        "request": "SessionStopReq",
+        "response": "DC_WeldingDetectionRes",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "response_code": "OK",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "requirement_ids": [
+          "V2G20-1462"
+        ],
+        "evidence_quote": "After receiving the DC_WeldingDetectionRes message with \"ResponseCode = OK\", the EVCC shall send a SessionStopReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

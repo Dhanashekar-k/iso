@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:345:block:1:uncaptioned:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining TargetSOC element with its type and semantics.",
+    "concepts": [
+      {
+        "name": "TargetSOC",
+        "type": "field",
+        "aliases": [
+          "simpleType:percentValueType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_DC_CPDReqEnergyTransferModeType",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SOC",
+        "type": "acronym",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "BPT_DC_CPDReqEnergyTransferModeType",
+        "target": "TargetSOC",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "TargetSOC",
+        "target": "SOC",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TargetSOC",
+      "percentValueType",
+      "SOC",
+      "EV",
+      "battery"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TargetSOC",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "TargetSOC",
+        "type": "percentValueType",
+        "description": "Optional:SOC at which the EV considers the battery tobe fully charged.",
+        "evidence_quote": "Optional:SOC at which the EV considers the battery tobe fully charged.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

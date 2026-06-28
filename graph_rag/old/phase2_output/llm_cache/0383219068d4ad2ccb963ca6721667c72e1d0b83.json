@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000855",
+  "parsed": {
+    "proxy_description": "TLS session resumption security rule for SECC caching NewSessionTicket data",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NewSessionTicket",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Secure caching of NewSessionTicket data",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "Secure caching of NewSessionTicket data",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Secure caching of NewSessionTicket data",
+        "target": "V2G20-2032",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "session",
+      "resumption",
+      "SECC",
+      "NewSessionTicket",
+      "cache",
+      "store",
+      "secure"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security requirement for TLS session resumption"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Secure caching of NewSessionTicket data",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Secure caching of NewSessionTicket data",
+        "evidence_quote": "[V2G20-2032] The SECC shall securely cache/store the data transmitted in \"NewSessionTicket\" message(s).",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

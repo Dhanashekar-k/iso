@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001636",
+  "parsed": {
+    "proxy_description": "Service selection process between EVCC and SECC with control mode negotiation.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelection",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ControlMode",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduledControlMode",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DynamicControlMode",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Parameters",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceSelection",
+        "target": "ControlMode",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Parameters",
+        "target": "ControlMode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "depends_on"
+      },
+      {
+        "source": "ServiceSelection",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceSelection",
+        "target": "SECC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "ServiceSelection",
+      "ControlMode",
+      "ScheduledControlMode",
+      "DynamicControlMode",
+      "Parameters"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General service selection process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "ControlMode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelection",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "ServiceSelection",
+        "request": "ServiceSelectionReq",
+        "response": "ServiceSelectionRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "NOTE During the service selection process, EVCC and SECC negotiate the control mode for the charging session.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "ControlMode",
+        "evidence_quote": "NOTE During the service selection process, EVCC and SECC negotiate the control mode for the charging session.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

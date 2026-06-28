@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002221",
+  "parsed": {
+    "proxy_description": "Requirement V2G20-2681 states that EVMaximumV2XEnergyRequest and EVMinimumV2XEnergyRequest must be sent together by EVCC.",
+    "concepts": [
+      {
+        "name": "V2G20-2681",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumV2XEnergyRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumV2XEnergyRequest",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2681",
+        "target": "EVMaximumV2XEnergyRequest",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2681",
+        "target": "EVMinimumV2XEnergyRequest",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumV2XEnergyRequest",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMinimumV2XEnergyRequest",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G20-2681",
+      "EVMaximumV2XEnergyRequest",
+      "EVMinimumV2XEnergyRequest",
+      "EVCC",
+      "sent together"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The requirement applies generally to the protocol without specific scenario constraints."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumV2XEnergyRequest and EVMinimumV2XEnergyRequest must be sent together",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMaximumV2XEnergyRequest and EVMinimumV2XEnergyRequest must be sent together",
+        "request": "EVMaximumV2XEnergyRequest",
+        "response": "EVMinimumV2XEnergyRequest",
+        "requirement_ids": [
+          "V2G20-2681"
+        ],
+        "evidence_quote": "If EVMaximumV2XEnergyRequest and EVMinimumV2XEnergyRequest are sent by the EVCC, they always need to be sent together.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

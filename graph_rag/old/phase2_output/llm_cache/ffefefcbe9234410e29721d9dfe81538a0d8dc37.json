@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002616",
+  "parsed": {
+    "proxy_description": "Scheduled_AC_CLReqControlModeType message structure in AC_ChargeLoopReq for Scheduled control mode, including energy requests and power limits across phases L1, L2, L3, and present power values.",
+    "concepts": [
+      {
+        "name": "Scheduled_AC_CLReqControlModeType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPresentReactivePower_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "EVPresentReactivePower_L3",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Scheduled_AC_CLReqControlModeType",
+      "AC_ChargeLoopReq",
+      "Scheduled control mode",
+      "energy requests",
+      "power limits",
+      "EVPresentReactivePower_L3",
+      "RationalNumberType"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 1.0,
+        "reason": "The evidence specifically discusses AC charging with Scheduled control mode."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "Scheduled_AC_CLReqControlModeType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "Scheduled_AC_CLReqControlModeType",
+        "message": "Scheduled_AC_CLReqControlModeType",
+        "request": "AC_ChargeLoopReq",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "EVPresentReactivePower_L3",
+        "value": "RationalNumberType",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "This schema diagram details the Scheduled_AC_CLReqControlModeType, which is a specialized data structure within the AC_ChargeLoopReq message for the Scheduled control mode.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

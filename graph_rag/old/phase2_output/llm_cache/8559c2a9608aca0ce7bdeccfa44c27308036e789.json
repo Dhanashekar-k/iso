@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000381",
+  "parsed": {
+    "proxy_description": "EVCC pauses Data-Link upon receiving SessionStopRes with OK ResponseCode.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargingSession",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "D-LINK_PAUSE.request()",
+        "type": "action",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-3:2015",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "7.6",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SessionStopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "ChargingSession",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionStopRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "ResponseCode",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "D-LINK_PAUSE.request()",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1227",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SessionStopReq",
+      "Pause",
+      "Data-Link",
+      "ResponseCode",
+      "OK",
+      "ISO 15118-3",
+      "sleep",
+      "wake-up"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Pause",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SessionStopReq and SessionStopRes",
+        "message": "SessionStopReq",
+        "request": "SessionStopReq",
+        "response": "SessionStopRes",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "ChargingSession equal to \"Pause\"",
+        "action": "Pause Data-Link",
+        "timer": null,
+        "response_code": "OK",
+        "field": "ChargingSession",
+        "value": "Pause",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1227"
+        ],
+        "evidence_quote": "If the EVCC sent the message SessionStopReq with parameter ChargingSession equal to \"Pause\" it shall pause the Data-Link after receiving the message SessionStopRes with ResponseCode set to \"OK\"",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

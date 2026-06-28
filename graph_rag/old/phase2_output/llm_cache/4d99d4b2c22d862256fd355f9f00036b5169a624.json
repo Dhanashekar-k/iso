@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000862",
+  "parsed": {
+    "proxy_description": "TLS session resumption requires EVCC to track time since Full Handshake.",
+    "concepts": [
+      {
+        "name": "TLS session resumption",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Full Handshake",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2036",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "Full Handshake",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2036",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS session resumption",
+      "EVCC",
+      "Full Handshake",
+      "V2G20-2036"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS session resumption is a common security topic"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "time since Full Handshake",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Track time since Full Handshake",
+        "evidence_quote": "NOTE 16 This requires EVCC to maintain the knowledge of how long it has been since the 'Full Handshake'.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

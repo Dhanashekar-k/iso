@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002466",
+  "parsed": {
+    "proxy_description": "PriceAlgorithm identifiers and their application in energy pricing based on power bands.",
+    "concepts": [
+      {
+        "name": "PriceAlgorithm",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "urn:iso:std:iso:15118:-20:PriceAlgorithm:1-Power",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "urn:iso:std:iso:15118:-20:PriceAlgorithm:2-PeakPower",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "3-StackedEnergy",
+        "type": "PriceAlgorithm",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceAlgorithm",
+        "target": "PriceRule",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "PriceAlgorithm",
+        "target": "EVPowerProfile",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVPowerProfile",
+        "target": "Power",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "transitions_through"
+      },
+      {
+        "source": "PriceAlgorithm",
+        "target": "V2G20-1894",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceAlgorithm",
+      "identifier",
+      "energy",
+      "pricing",
+      "power bands",
+      "EVPowerProfile"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General pricing mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVPowerProfile",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Power level transitions",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PriceAlgorithm",
+        "message": "PriceAlgorithm",
+        "evidence_quote": "The figure demonstrates the application of the 3-StackedEnergy PriceAlgorithm as specified in ISO 15118-20.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "EVPowerProfile",
+        "state": "EVPowerProfile",
+        "evidence_quote": "It shows how energy is priced based on the EnergyFee defined in PriceRules, applied to individual power bands and the amount of energy transferred within each band.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "Power level transitions",
+        "guard": "Power level transitions",
+        "evidence_quote": "The graph plots Power (in kW) against time, illustrating an EVPowerProfile that transitions through various power levels.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

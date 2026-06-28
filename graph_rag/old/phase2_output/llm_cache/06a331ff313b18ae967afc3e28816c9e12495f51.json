@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:19:row_5",
+  "parsed": {
+    "proxy_description": "Table row describing the size parameter for TPM key profiles with values 0 and 64 (0 if no policy).",
+    "concepts": [
+      {
+        "name": "size",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "size",
+        "target": "0",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      },
+      {
+        "source": "size",
+        "target": "64 (0 if no policy)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      }
+    ],
+    "keywords": [
+      "size",
+      "0",
+      "64",
+      "policy"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The parameter size is a common field in key profiles."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "size",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "size",
+        "value": "0",
+        "evidence_quote": "size: 0",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "size",
+        "value": "64 (0 if no policy)",
+        "evidence_quote": "size: 64 (0 if no policy)",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

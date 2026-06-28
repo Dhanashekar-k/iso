@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002062",
+  "parsed": {
+    "proxy_description": "V2G communication continues until end of charging session or safe system status after error.",
+    "concepts": [
+      {
+        "name": "V2G communication",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_SystemStatusReq/Res",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "charging session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "error",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G communication",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G communication",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G communication",
+      "charging session",
+      "error",
+      "ACDP_SystemStatusReq/Res"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Discusses ACDP_SystemStatusReq/Res handling."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "ACDP",
+        "name": "V2G communication",
+        "evidence_quote": "NOTE 2 The V2G communication is kept until the end of the charging session as well in the case of an error until the system is in a safe status after the ACDP has been moved into the home position.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

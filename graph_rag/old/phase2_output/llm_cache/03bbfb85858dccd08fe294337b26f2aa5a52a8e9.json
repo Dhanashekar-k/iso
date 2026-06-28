@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002609",
+  "parsed": {
+    "proxy_description": "SECC usage of EVSETargetActivePower and EVSETargetReactivePower in AC_ChargeLoopRes context is governed by local grid code requirements.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetActivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetReactivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "local grid code",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVSETargetActivePower",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "EVSETargetReactivePower",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVSETargetActivePower",
+        "target": "AC_ChargeLoopRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVSETargetReactivePower",
+        "target": "AC_ChargeLoopRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "local grid code",
+        "target": "EVSETargetActivePower",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "local grid code",
+        "target": "EVSETargetReactivePower",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVSETargetActivePower",
+      "EVSETargetReactivePower",
+      "AC_ChargeLoopRes",
+      "local grid code",
+      "scheduled control mode"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Related to AC charging context"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "AC",
+        "name": "SECC usage of EVSETargetActivePower and EVSETargetReactivePower",
+        "evidence_quote": "In scheduled control mode within the context of the AC_ChargeLoopRes the elements EVSETargetActivePower and EVSETargetReactivePower shall only be used by the SECC in situations where the technical requirements of the local grid code mandate such ad-hoc interference with the EV's power profile.",
+        "requirement_ids": [
+          "V2G20-1826"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001641",
+  "parsed": {
+    "proxy_description": "ServiceSelectionReq message defined by Table 42 and Figure 46.",
+    "concepts": [
+      {
+        "name": "ServiceSelectionReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Table 42",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "Figure 46",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 42",
+        "target": "ServiceSelectionReq",
+        "relation": "defines_entity",
+        "confidence": 0.9
+      },
+      {
+        "source": "Figure 46",
+        "target": "ServiceSelectionReq",
+        "relation": "defines_entity",
+        "confidence": 0.9
+      },
+      {
+        "source": "EVCC",
+        "target": "ServiceSelectionReq",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "ServiceSelectionReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ServiceSelectionReq",
+      "Table 42",
+      "Figure 46",
+      "EVCC",
+      "SECC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.7,
+        "reason": "General service selection request"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelectionReq",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServiceSelectionReq",
+        "message": "ServiceSelectionReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "The elements of this message are used according to Table 42.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

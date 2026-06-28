@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002595",
+  "parsed": {
+    "proxy_description": "EV communicates 2-phase capability in ThreePhase context using ChargeParameterDiscoveryReq.",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ThreePhase",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TwoPhase",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1821",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1822",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "ChargeParameterDiscoveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeParameterDiscoveryReq",
+        "target": "V2G20-1821",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeParameterDiscoveryReq",
+        "target": "V2G20-1822",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "ThreePhase",
+        "target": "TwoPhase",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EV",
+      "ChargeParameterDiscoveryReq",
+      "ThreePhase",
+      "TwoPhase",
+      "V2G20-1821",
+      "V2G20-1822"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "AC charging context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EnergyTransferMode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ChargeParameterDiscoveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "ChargeParameterDiscoveryReq",
+        "message": "ChargeParameterDiscoveryReq",
+        "request": "ChargeParameterDiscoveryReq",
+        "sender": "EV",
+        "receiver": "SECC",
+        "evidence_quote": "communicate its capabilities in accordance to requirement [V2G20-1821] and mark the unused phase by using the value zero.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

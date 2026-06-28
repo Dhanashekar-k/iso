@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003411",
+  "parsed": {
+    "proxy_description": "ACDP exception handling when EV and EVSE lose association, transitioning to 'Associated' state after SDP.",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Associated",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP process",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PPD",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "Associated",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSE",
+        "target": "Associated",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVID",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVCC and SECC/EVSE use EVID for association supervision."
+      },
+      {
+        "source": "SECC/EVSE",
+        "target": "EVID",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SECC/EVSE uses EVID for association supervision."
+      }
+    ],
+    "keywords": [
+      "EV",
+      "EVSE",
+      "Associated",
+      "SDP",
+      "EVID",
+      "PPD",
+      "ACDP"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Section about ACDP exception handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Associated",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "EV and EVSE transition to Associated after SDP",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "ACDP",
+        "name": "Associated",
+        "evidence_quote": "EV and EVSE are in the state 'Associated'.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_candidate",
+        "mode": "ACDP",
+        "source_state": "unspecified",
+        "target_state": "Associated",
+        "evidence_quote": "After the SDP process has been completed successfully the EV and the EVSE are associated correctly and the high-level communication starts.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

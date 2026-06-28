@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000506",
+  "parsed": {
+    "proxy_description": "EVCC uses IPv6 SLAAC and NDP for address management.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IPv6 SLAAC",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "link-local address",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NDP",
+        "type": "protocol_object",
+        "aliases": [
+          "Neighbor Discovery Protocol"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "IPv6 SLAAC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "NDP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "NDP",
+        "target": "Neighbor discovery (ND)",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "IPv6 SLAAC",
+      "link-local address",
+      "NDP",
+      "Neighbor discovery"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General networking protocol explanation"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "explanation",
+        "mode": "common",
+        "name": "EVCC address management",
+        "evidence_quote": "The EVCC uses IPv6 SLAAC for generating addresses for its interface. All interfaces have a link-local address. To ensure unique addresses and to support global addresses, the neighbour discovery protocol (NDP) is used.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

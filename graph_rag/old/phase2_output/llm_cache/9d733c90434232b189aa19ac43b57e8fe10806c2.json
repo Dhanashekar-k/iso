@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002415",
+  "parsed": {
+    "proxy_description": "Definition of EVPowerScheduleEntryType and its relation to Power element when AC mode is selected.",
+    "concepts": [
+      {
+        "name": "EVPowerScheduleEntryType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "Power element",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC",
+        "type": "energy transfer mode",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "local grid code",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerScheduleEntryType",
+        "target": "V2G20-2140",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Power element",
+        "target": "V2G20-2140",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerScheduleEntryType",
+        "target": "AC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerScheduleEntryType",
+        "target": "local grid code",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerScheduleEntryType",
+      "Power element",
+      "AC",
+      "energy transfer mode",
+      "local grid code"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Mentions AC energy transfer mode"
+      },
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Power element constraint",
+        "confidence": 0.0
+      },
+      {
+        "tag": "power_definition",
+        "value": "Maximum apparent power",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Power element",
+        "value": "maximum apparent power",
+        "requirement_ids": [
+          "V2G20-2140"
+        ],
+        "evidence_quote": "The Power element shall define the maximum amount of apparent power to be drawn from the EV",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

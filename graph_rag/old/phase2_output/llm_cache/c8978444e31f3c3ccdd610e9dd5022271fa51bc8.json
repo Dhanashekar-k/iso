@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002222",
+  "parsed": {
+    "proxy_description": "Defines constraints on energy request fields for EVCC.",
+    "concepts": [
+      {
+        "name": "EVMinimumEnergyRequest",
+        "type": "field",
+        "aliases": [
+          "EVMinimumEnergyRequest"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumV2XEnergyRequest",
+        "type": "field",
+        "aliases": [
+          "EVMinimumV2XEnergyRequest"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumV2XEnergyRequest",
+        "type": "field",
+        "aliases": [
+          "EVMaximumV2XEnergyRequest"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumEnergyRequest",
+        "type": "field",
+        "aliases": [
+          "EVMaximumEnergyRequest"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVMinimumEnergyRequest",
+        "target": "EVMinimumV2XEnergyRequest",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMinimumV2XEnergyRequest",
+        "target": "EVMaximumV2XEnergyRequest",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumV2XEnergyRequest",
+        "target": "EVMaximumEnergyRequest",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVMinimumEnergyRequest",
+      "EVMinimumV2XEnergyRequest",
+      "EVMaximumV2XEnergyRequest",
+      "EVMaximumEnergyRequest",
+      "constraints"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General energy request constraints"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumEnergyRequest ≤ EVMinimumV2XEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumV2XEnergyRequest ≤ EVMaximumV2XEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumV2XEnergyRequest ≤ EVMaximumEnergyRequest",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumEnergyRequest",
+        "value": "≤ EVMinimumV2XEnergyRequest",
+        "evidence_quote": "EVMinimumEnergyRequest shall be less than or equal to EVMinimumV2XEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumV2XEnergyRequest",
+        "value": "≤ EVMaximumV2XEnergyRequest",
+        "evidence_quote": "EVMinimumV2XEnergyRequest shall be less than or equal to EVMaximumV2XEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMaximumV2XEnergyRequest",
+        "value": "≤ EVMaximumEnergyRequest",
+        "evidence_quote": "EVMaximumV2XEnergyRequest shall be less than or equal to EVMaximumEnergyRequest",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000537",
+  "parsed": {
+    "proxy_description": "TCP retransmission timeout (RTO) range recommendation for V2G entities",
+    "concepts": [
+      {
+        "name": "V2G20-2135",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RTO",
+        "type": "identifier",
+        "aliases": [
+          "Retransmission TimeOut"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2135",
+        "target": "RTO",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TCP",
+      "RTO",
+      "performance",
+      "checksum",
+      "V2G20-2135",
+      "50 ms",
+      "110 ms"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "TCP performance is a common consideration across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "50 ms to 110 ms",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "RTO",
+        "evidence_quote": "[V2G20-2135] Whenever a TCP retransmission timeout (RTO) is computed in a V2G entity, the RTO should be in the range of 50 ms (lower bound) and 110 ms (upper bound).",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

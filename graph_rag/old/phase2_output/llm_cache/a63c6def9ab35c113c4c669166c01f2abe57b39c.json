@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:81:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining EVMobilityStatus field in ACDP_VehiclePositioningReq",
+    "concepts": [
+      {
+        "name": "EVMobilityStatus",
+        "type": "field",
+        "aliases": [
+          "simpleType:xs:boolean"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMobilityStatusEnum",
+        "type": "enum",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVMobilityStatus",
+        "target": "simpleType:xs:boolean",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMobilityStatus",
+        "target": "EVMobilityStatusEnum",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVMobilityStatus",
+      "simpleType:xs:boolean",
+      "0",
+      "1",
+      "mobilized",
+      "immobilized"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Table is part of ACDP_VehiclePositioningReq section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMobilityStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVMobilityStatus",
+        "type": "simpleType:xs:boolean",
+        "value": "0|1",
+        "evidence_quote": "EV is mobilized = 0— EV is immobilized = 1",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

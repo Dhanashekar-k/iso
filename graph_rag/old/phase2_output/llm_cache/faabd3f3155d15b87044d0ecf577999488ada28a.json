@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_19",
+  "parsed": {
+    "proxy_description": "ACDP message SessionStop with abbreviation SSP, next message SSP on success, exception handling SDP-Restart on app failure and ESDW on timeout.",
+    "concepts": [
+      {
+        "name": "SessionStop",
+        "type": "message",
+        "aliases": [
+          "SSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStop",
+        "target": "SSP",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStop",
+        "target": "SDP-Restart",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStop",
+        "target": "ESDW",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionStop",
+      "SSP",
+      "SDP-Restart",
+      "ESDW"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Table context specifies ACDP message overview"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStop",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "ACDP",
+        "name": "SessionStop",
+        "message": "SessionStop",
+        "request": null,
+        "response": "SSP",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": "row_19",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Message/Action: SessionStop | Abbr: SSP | ... | Next message(s) on success: SSP",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

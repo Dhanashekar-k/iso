@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002024",
+  "parsed": {
+    "proxy_description": "ACDP vehicle positioning request and response messages handling.",
+    "concepts": [
+      {
+        "name": "ACDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV contact interface",
+        "type": "component",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP contact interface",
+        "type": "component",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "pairing and positioning device",
+        "type": "device",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioningReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioningRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP",
+        "target": "ACDP_VehiclePositioningReq",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP",
+        "target": "ACDP_VehiclePositioningRes",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "pairing and positioning device",
+        "target": "EV contact interface position",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "vehicle positioning",
+      "EV contact interface",
+      "ACDP contact interface",
+      "pairing and positioning device"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Section specifically discusses ACDP vehicle positioning messages"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_VehiclePositioningReq",
+        "message": "ACDP_VehiclePositioningReq",
+        "evidence_quote": "ACDP_VehiclePositioningReq/Res handling",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_VehiclePositioningRes",
+        "message": "ACDP_VehiclePositioningRes",
+        "evidence_quote": "ACDP_VehiclePositioningReq/Res handling",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

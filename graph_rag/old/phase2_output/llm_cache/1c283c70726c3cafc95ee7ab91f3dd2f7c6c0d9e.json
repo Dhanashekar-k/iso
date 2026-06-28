@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003202",
+  "parsed": {
+    "proxy_description": "PowerDeliveryRes message contains WARNING_WPT ResponseCode on alignment error.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_WPT",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "supply device",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryRes",
+        "target": "supply device",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "WARNING_WPT",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryRes",
+      "WARNING_WPT",
+      "alignment error",
+      "supply device"
+    ],
+    "classification": "response_code_rule",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "References WPT-specific response code and supply device behavior."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_WPT",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "WPT",
+        "name": "WARNING_WPT",
+        "message": "PowerDeliveryRes",
+        "response": "PowerDeliveryRes",
+        "sender": "supply device",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "WARNING_WPT",
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-5074"
+        ],
+        "evidence_quote": "The message \"PowerDeliveryRes\" shall contain the ResponseCode \"WARNING_WPT\" after the supply device has detected an alignment error or other anomaly.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

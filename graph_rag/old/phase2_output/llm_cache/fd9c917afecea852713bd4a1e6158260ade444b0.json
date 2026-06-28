@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000616",
+  "parsed": {
+    "proxy_description": "Transport layer security usage note regarding OCSP certificate chains and signature algorithms.",
+    "concepts": [
+      {
+        "name": "V2G20-2320",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2389",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2674",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2389",
+        "target": "ServerHello",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2674",
+        "target": "ServerHello",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2320",
+        "target": "ServerHello",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "OCSP certificate chain",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Transport layer security",
+      "OCSP",
+      "ServerHello",
+      "certificate chain",
+      "signature algorithm",
+      "curves"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General transport layer security considerations."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "OCSP certificate chain usage",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServerHello",
+        "message": "ServerHello",
+        "sender": "public SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "the OCSP certificate chain(s) provided by the public SECC in the \"ServerHello\" message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "OCSP certificate chain security rule",
+        "evidence_quote": "the OCSP certificate chain(s) provided by the public SECC in the \"ServerHello\" message shall be based on profiles as defined in B.9.1",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

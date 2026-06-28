@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000311__text-unit:000312",
+  "parsed": {
+    "proxy_description": "Private SECC storage requirements for root certificates",
+    "concepts": [
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC",
+        "target": "OEM root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "provides storage for"
+      },
+      {
+        "source": "private SECC",
+        "target": "V2G root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "provides storage for"
+      }
+    ],
+    "keywords": [
+      "private SECC",
+      "OEM root CA certificate",
+      "V2G root CA certificate",
+      "storage"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Discusses general security certificate storage requirements"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "private SECC storage",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "private SECC certificate storage",
+        "evidence_quote": "[V2G20-2354] Each private SECC shall provide storage space for at least one OEM root CA certificate or V2G root CA certificate.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

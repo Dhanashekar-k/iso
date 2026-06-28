@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001450",
+  "parsed": {
+    "proxy_description": "V2G session pausing in scheduled control mode with EVPowerProfile handling.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "EVPowerProfile",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "ChargeProgress",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      }
+    ],
+    "keywords": [
+      "V2G",
+      "session",
+      "pausing",
+      "scheduled",
+      "control",
+      "mode",
+      "EVPowerProfile",
+      "PowerDeliveryReq",
+      "EVCC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "V2G communication session management"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerDeliveryReq",
+        "message": "PowerDeliveryReq",
+        "request": "PowerDeliveryReq",
+        "sender": "EVCC",
+        "receiver": "EVSE",
+        "guard": "scheduled control mode",
+        "action": "indicate pause as zero power period",
+        "timer": null,
+        "response_code": null,
+        "field": "ChargeProgress",
+        "value": "Start, Standby, Stop, Pause",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1839"
+        ],
+        "evidence_quote": "In scheduled control mode, any pause period initiated by the EVCC shall be indicated as zero power period in the currently applied EVPowerProfile, sent in the latest PowerDeliveryReq with ChargeProgress set to \"Start\", \"Standby\", \"Stop\" or \"Pause\".",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

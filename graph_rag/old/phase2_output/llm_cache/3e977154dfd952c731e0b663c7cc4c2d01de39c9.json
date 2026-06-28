@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:169:row_9",
+  "parsed": {
+    "proxy_description": "Table row defining EVSETargetReactivePower_L2 as an optional field of type RationalNumberType for reactive power on phase L2.",
+    "concepts": [
+      {
+        "name": "EVSETargetReactivePower_L2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSETargetReactivePower_L2",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSETargetReactivePower_L2",
+        "target": "EVSE",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSETargetReactivePower_L2",
+      "RationalNumberType",
+      "EVSE",
+      "reactive power",
+      "phase L2"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Related to AC dynamic control mode"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "optional",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSETargetReactivePower_L2",
+        "field": "EVSETargetReactivePower_L2",
+        "value": "optional",
+        "evidence_quote": "Optional: Target reactive power requested by the EVSE on phase L2",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

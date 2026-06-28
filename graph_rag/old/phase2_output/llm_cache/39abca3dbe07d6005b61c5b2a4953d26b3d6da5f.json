@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000402",
+  "parsed": {
+    "proxy_description": "SECC handling of missing Data-Link indication as per V2G20-726 and V2G20-721",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "D-LINK_READY.indication",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DLINKSTATUS",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-726",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-721",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "D-LINK_READY.indication",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-726",
+        "target": "V2G20-721",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "D-LINK_READY.indication",
+      "DLINKSTATUS",
+      "V2G20-726",
+      "V2G20-721"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "Missing Data-Link handling",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_hint",
+        "mode": "common",
+        "name": "Missing Data-Link handling",
+        "source_state": "Data-Link missing",
+        "target_state": "Follow V2G20-721",
+        "guard": "D-LINK_READY.indication(DLINKSTATUS=No link)",
+        "action": "Continue with V2G20-721",
+        "requirement_ids": [
+          "V2G20-726",
+          "V2G20-721"
+        ],
+        "evidence_quote": "Whenever the SECC receives the indication for a missing Data-Link (D-LINK_READY.indication(DLINKSTATUS=No link)), the SECC shall continue with [V2G20-721].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

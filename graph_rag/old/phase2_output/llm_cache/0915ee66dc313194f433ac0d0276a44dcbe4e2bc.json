@@ -1,0 +1,138 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001069",
+  "parsed": {
+    "proxy_description": "Description of AAD composition in ISO 15118-20 with fields PCID and SKI.",
+    "concepts": [
+      {
+        "name": "Additional Authenticated Data (AAD)",
+        "type": "security",
+        "aliases": [
+          "AAD"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Participant Certificate Identifier (PCID)",
+        "type": "field",
+        "aliases": [
+          "PCID"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Subject Key Identifier (SKI)",
+        "type": "field",
+        "aliases": [
+          "SKI"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "Participant Certificate Identifier (PCID)",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "Subject Key Identifier (SKI)",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "data integrity",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "authenticity",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Additional Authenticated Data",
+      "AAD",
+      "PCID",
+      "SKI",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20",
+      "data integrity",
+      "authenticity"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Relevant to common EV charging scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PCID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SKI",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PCID",
+        "value": "18 bytes",
+        "evidence_quote": "The PCID occupies 18 bytes.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SKI",
+        "value": "16 bytes",
+        "evidence_quote": "The SKI takes up 16 bytes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:101:row_1",
+  "parsed": {
+    "proxy_description": "MeterInfoType defines ChargedEnergyReadingWh as an unsignedLong type for energy readings.",
+    "concepts": [
+      {
+        "name": "MeterInfoType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargedEnergyReadingWh",
+        "type": "field",
+        "aliases": [
+          "The meter reading in Watthours that counts the energy flow from the EVSE to the EV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "simpleType: xs:unsignedLong",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeterInfoType",
+        "target": "ChargedEnergyReadingWh",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeterInfoType",
+      "ChargedEnergyReadingWh",
+      "xs:unsignedLong",
+      "meter reading",
+      "energy flow",
+      "EVSE",
+      "EV"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General metering information"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ChargedEnergyReadingWh",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ChargedEnergyReadingWh",
+        "type": "simpleType: xs:unsignedLong",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-101"
+        ],
+        "evidence_quote": "The meter reading in Watthours that counts the energy flow from the EVSE to the EV, which is related to the normal charging process.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

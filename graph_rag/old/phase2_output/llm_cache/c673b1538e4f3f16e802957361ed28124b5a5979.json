@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000300",
+  "parsed": {
+    "proxy_description": "Storing two V2G root CA certificates is required by V2G20-1806 for validity management.",
+    "concepts": [
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1806",
+        "type": "requirement_topic",
+        "aliases": [
+          "V2G20-1806"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G root CA certificate",
+        "target": "V2G20-1806",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G root CA certificates",
+      "storage",
+      "valid",
+      "expired",
+      "V2G20-1806"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The requirement applies to common certificate management."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "V2G20-1806",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "V2G root CA certificate storage",
+        "requirement_ids": [
+          "V2G20-1806"
+        ],
+        "evidence_quote": "Storing two V2G root CA certificates is required by [V2G20-1806] to be able to store the currently valid V2G root CA certificate of a specific V2G root CA and additionally the new V2G root CA certificate of that V2G root CA that will be valid after the previous V2G root CA certificate has expired.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

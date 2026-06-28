@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002515__text-unit:002516",
+  "parsed": {
+    "proxy_description": "OverstayRuleListType defines unique OverstayListID and relates to PriceRules activity.",
+    "concepts": [
+      {
+        "name": "OverstayRuleListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OverstayListID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceRules",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OverstayRuleListType",
+        "target": "OverstayListID",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "OverstayRuleListType",
+        "target": "PriceRules",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OverstayRuleListType",
+      "OverstayListID",
+      "unique",
+      "PriceRules",
+      "parallel"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General overstay rule definition."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "OverstayListID uniqueness",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "OverstayListID",
+        "value": "unique",
+        "requirement_ids": [
+          "V2G20-1913"
+        ],
+        "evidence_quote": "NOTE 1 Overstay rules are active in parallel to PriceRules.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001877",
+  "parsed": {
+    "proxy_description": "DC charge loop requirements for maximum charge and discharge parameters",
+    "concepts": [
+      {
+        "name": "EVMaximumChargeCurrent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumDischargeCurrent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumDischargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVMaximumChargeCurrent",
+        "target": "EVMaximumChargeCurrent",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumDischargeCurrent",
+        "target": "EVMaximumDischargeCurrent",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumChargePower",
+        "target": "EVMaximumChargePower",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumDischargePower",
+        "target": "EVMaximumDischargePower",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumVoltage",
+        "target": "EVMaximumVoltage",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC energy transfer control loop",
+      "DC_ChargeParameterDiscovery",
+      "EVMaximumChargeCurrent",
+      "EVMaximumDischargeCurrent",
+      "EVMaximumChargePower",
+      "EVMaximumDischargePower",
+      "EVMaximumVoltage"
+    ],
+    "classification": "field_constraint",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 1.0,
+        "reason": "Explicitly mentioned in section title and context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "The absolute value of the following elements, if provided within any DC energy transfer control loop message, shall be less than or equal to the absolute value of the same element provided earlier in the DC_ChargeParameterDiscovery message pair",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumChargeCurrent",
+        "value": "less than or equal to value in DC_ChargeParameterDiscovery",
+        "evidence_quote": "The absolute value of the following elements, if provided within any DC energy transfer control loop message, shall be less than or equal to the absolute value of the same element provided earlier in the DC_ChargeParameterDiscovery message pair: EVMaximumChargeCurrent",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumDischargeCurrent",
+        "value": "less than or equal to value in DC_ChargeParameterDiscovery",
+        "evidence_quote": "The absolute value of the following elements, if provided within any DC energy transfer control loop message, shall be less than or equal to the absolute value of the same element provided earlier in the DC_ChargeParameterDiscovery message pair: EVMaximumDischargeCurrent",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumChargePower",
+        "value": "less than or equal to value in DC_ChargeParameterDiscovery",
+        "evidence_quote": "The absolute value of the following elements, if provided within any DC energy transfer control loop message, shall be less than or equal to the absolute value of the same element provided earlier in the DC_ChargeParameterDiscovery message pair: EVMaximumChargePower",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumDischargePower",
+        "value": "less than or equal to value in DC_ChargeParameterDiscovery",
+        "evidence_quote": "The absolute value of the following elements, if provided within any DC energy transfer control loop message, shall be less than or equal to the absolute value of the same element provided earlier in the DC_ChargeParameterDiscovery message pair: EVMaximumDischargePower",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumVoltage",
+        "value": "less than or equal to value in DC_ChargeParameterDiscovery",
+        "evidence_quote": "The absolute value of the following elements, if provided within any DC energy transfer control loop message, shall be less than or equal to the absolute value of the same element provided earlier in the DC_ChargeParameterDiscovery message pair: EVMaximumVoltage",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

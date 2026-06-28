@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000580",
+  "parsed": {
+    "proxy_description": "EVCC includes certificates in ClientHello message",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [
+          "ClientHello message"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate_authorities",
+        "type": "field",
+        "aliases": [
+          "certificate_authorities extension"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2674",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2319",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ClientHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ClientHello",
+        "target": "certificate_authorities",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate_authorities",
+        "target": "V2G20-2674",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate_authorities",
+        "target": "V2G20-2319",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "ClientHello",
+      "certificate_authorities",
+      "V2G20-2674",
+      "V2G20-2319"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ClientHello",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "certificate_authorities",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ClientHello",
+        "message": "ClientHello",
+        "request": "ClientHello",
+        "evidence_quote": "ClientHello message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "certificate_authorities",
+        "field": "certificate_authorities",
+        "evidence_quote": "certificate_authorities extension",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

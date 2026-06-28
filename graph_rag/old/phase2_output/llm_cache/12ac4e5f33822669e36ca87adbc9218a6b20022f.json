@@ -1,0 +1,256 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000024",
+  "parsed": {
+    "proxy_description": "Message definitions and protocols for EVCC and SECC communication",
+    "concepts": [
+      {
+        "name": "V2GTP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IPv6",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "XML",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EXI",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OSI",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "conductive charging",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "wireless power transfer",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "bidirectional power transfer",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2GTP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "TLS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "TCP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "IPv6",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "XML",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "EXI",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2GTP",
+        "target": "OSI",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "TLS",
+      "TCP",
+      "IPv6",
+      "XML",
+      "EXI",
+      "OSI",
+      "conductive charging",
+      "wireless power transfer",
+      "bidirectional power transfer"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General communication protocols"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Conductive charging scenario"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Conductive charging scenario"
+      },
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Wireless power transfer scenario"
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Bidirectional power transfer scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "V2GTP messages",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "TLS messages",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "TCP messages",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "IPv6 messages",
+        "confidence": 0.0
+      },
+      {
+        "tag": "sequence_candidate",
+        "value": "Conductive charging sequence",
+        "confidence": 0.0
+      },
+      {
+        "tag": "sequence_candidate",
+        "value": "Wireless power transfer sequence",
+        "confidence": 0.0
+      },
+      {
+        "tag": "sequence_candidate",
+        "value": "Bidirectional power transfer sequence",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "AC",
+        "name": "ConductiveChargingSequence",
+        "message": "StartConductiveCharging",
+        "request": "StartConductiveChargingReq",
+        "response": "StartConductiveChargingRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "conductive charging",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "DC",
+        "name": "ConductiveChargingSequence",
+        "message": "StartConductiveCharging",
+        "request": "StartConductiveChargingReq",
+        "response": "StartConductiveChargingRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "conductive charging",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "WirelessPowerTransferSequence",
+        "message": "StartWirelessPowerTransfer",
+        "request": "StartWirelessPowerTransferReq",
+        "response": "StartWirelessPowerTransferRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "wireless power transfer",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "BidirectionalPowerTransferSequence",
+        "message": "StartBidirectionalPowerTransfer",
+        "request": "StartBidirectionalPowerTransferReq",
+        "response": "StartBidirectionalPowerTransferRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "bidirectional power transfer",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002046",
+  "parsed": {
+    "proxy_description": "ACDP_ConnectReq message definition with elements Header and EVElectricalChargingDeviceStatus.",
+    "concepts": [
+      {
+        "name": "ACDP_ConnectReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVElectricalChargingDeviceStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_ConnectReq",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_ConnectReq",
+        "target": "EVElectricalChargingDeviceStatus",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_ConnectReq",
+      "Header",
+      "EVElectricalChargingDeviceStatus",
+      "MessageHeaderType",
+      "electricalChargingDeviceStatusType"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "The evidence is specific to the ACDP protocol."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_ConnectReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVElectricalChargingDeviceStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_ConnectReq",
+        "message": "ACDP_ConnectReq",
+        "request": "ACDP_ConnectReq",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Table 83 — Semantics and type definition for ACDP_ConnectReq",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "Header",
+        "message": "ACDP_ConnectReq",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "Header",
+        "value": "complexType:MessageHeaderType",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Header of type MessageHeaderType",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVElectricalChargingDeviceStatus",
+        "message": "ACDP_ConnectReq",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "EVElectricalChargingDeviceStatus",
+        "value": "simpleType:electricalChargingDeviceStatusType",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "EVElectricalChargingDeviceStatus of type electricalChargingDeviceStatusType",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

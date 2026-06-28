@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:68:row_5",
+  "parsed": {
+    "proxy_description": "WPT_FinePositioningSetupReq's EVDeviceAlignmentCheckMethodList field with its type and possible values.",
+    "concepts": [
+      {
+        "name": "EVDeviceAlignmentCheckMethodList",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_AlignmentCheckMethodListType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "LPE",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Power check (default)",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Proprietary",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVDeviceAlignmentCheckMethodList",
+        "target": "WPT_AlignmentCheckMethodListType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVDeviceAlignmentCheckMethodList",
+        "target": "LPE",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "enum_value"
+      },
+      {
+        "source": "EVDeviceAlignmentCheckMethodList",
+        "target": "Power check (default)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "enum_value"
+      },
+      {
+        "source": "EVDeviceAlignmentCheckMethodList",
+        "target": "Proprietary",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "enum_value"
+      }
+    ],
+    "keywords": [
+      "WPT_FinePositioningSetupReq",
+      "EVDeviceAlignmentCheckMethodList",
+      "WPT_AlignmentCheckMethodListType",
+      "LPE",
+      "Power check",
+      "Proprietary"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Related to Wireless Power Transfer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "enum_domain_candidate",
+        "value": "EVDeviceAlignmentCheckMethodList",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVDeviceAlignmentCheckMethodList",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "EVDeviceAlignmentCheckMethodList",
+        "evidence_quote": "Alignment check method intended to be used by the EV: Multiple options are possible, ordered by priority",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

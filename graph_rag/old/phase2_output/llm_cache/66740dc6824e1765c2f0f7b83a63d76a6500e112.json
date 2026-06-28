@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000819",
+  "parsed": {
+    "proxy_description": "SECC issues TLS session tickets to EVCC for VAS communication.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS session ticket",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VAS",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "TLS session ticket",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS session ticket",
+        "target": "VAS",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1527",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "TLS session ticket",
+      "VAS",
+      "TLS resumption"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General VAS communication enablement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC issues TLS session ticket to EVCC for each VAS",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session ticket issuance",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "If the SECC allows TLS resumption for VAS, the SECC shall issue the EVCC a separate TLS session ticket for each offered VAS.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

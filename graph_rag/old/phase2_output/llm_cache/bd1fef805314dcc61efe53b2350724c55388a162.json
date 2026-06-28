@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:65:row_8",
+  "parsed": {
+    "proxy_description": "Table row defining EVSECurrentLimitAchieved field in DC_ChargeLoopRes message",
+    "concepts": [
+      {
+        "name": "EVSECurrentLimitAchieved",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSECurrentLimitAchieved",
+        "target": "EVSECurrentLimitAchieved",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSECurrentLimitAchieved",
+      "xs:boolean",
+      "current limit"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "Part of DC_ChargeLoopRes section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSECurrentLimitAchieved",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVSECurrentLimitAchieved",
+        "message": "DC_ChargeLoopRes",
+        "field": "EVSECurrentLimitAchieved",
+        "type": "xs:boolean",
+        "value": "TRUE",
+        "row_id": "row_8",
+        "requirement_ids": [],
+        "evidence_quote": "If set to TRUE, the EVSE has reached its current limit.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

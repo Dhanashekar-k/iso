@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001186",
+  "parsed": {
+    "proxy_description": "Security implications of ephemeral-static Diffie-Hellman protocol regarding forward secrecy and key usage.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "private key of the EVCC",
+        "type": "key",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "session key(s)",
+        "type": "key",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ephemeral-static Diffie-Hellman protocol",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "forward secrecy",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "private key of the EVCC",
+        "target": "used for encryption and signing",
+        "relation": "candidate_relation",
+        "confidence": 0.8
+      },
+      {
+        "source": "ephemeral-static Diffie-Hellman protocol",
+        "target": "does not provide perfect forward secrecy",
+        "relation": "candidate_relation",
+        "confidence": 0.8
+      },
+      {
+        "source": "leakage of private key of the EVCC",
+        "target": "allows impersonation of EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ephemeral-static Diffie-Hellman protocol",
+      "forward secrecy",
+      "private key",
+      "EVCC",
+      "eMSP",
+      "OEM provisioning certificate",
+      "session key",
+      "impersonation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security considerations for key distribution."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "ephemeral-static Diffie-Hellman protocol does not provide perfect forward secrecy",
+        "confidence": 0.8
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "private key of the EVCC is used for both encryption and signing",
+        "confidence": 0.8
+      },
+      {
+        "tag": "authorization_rule_candidate",
+        "value": "leakage of private key of the EVCC allows impersonation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "ephemeral-static Diffie-Hellman protocol does not provide perfect forward secrecy",
+        "evidence_quote": "NOTE 1 The ephemeral-static Diffie-Hellman protocol does not provide perfect forward secrecy",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "private key of the EVCC is used for both encryption and signing",
+        "evidence_quote": "the basic key used for signatures is the same as the basic key used for encryption, i.e. the private key of the OEM provisioning certificate",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "authorization_rule",
+        "mode": "common",
+        "name": "leakage of private key of the EVCC allows impersonation",
+        "evidence_quote": "the EVCC leaking the OEM provisioning private key allows an adversary to impersonate this EVCC",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002233",
+  "parsed": {
+    "proxy_description": "SECC updates DepartureTime, TargetSOC, or MinimumSOC when EVCC selects MobilityNeedsMode=2 and receives new values from secondary actor.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TargetSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MinimumSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MobilityNeedsMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "DepartureTime",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SECC updates DepartureTime with new values."
+      },
+      {
+        "source": "SECC",
+        "target": "TargetSOC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SECC updates TargetSOC with new values."
+      },
+      {
+        "source": "SECC",
+        "target": "MinimumSOC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SECC updates MinimumSOC with new values."
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "DepartureTime",
+      "TargetSOC",
+      "MinimumSOC",
+      "MobilityNeedsMode",
+      "Dynamic_SEResControlModeType"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General charging scenario involving SECC and EVCC communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "SECC updates parameters based on MobilityNeedsMode=2 and new values.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "SECC updates DepartureTime, TargetSOC, or MinimumSOC",
+        "state": "SECC updated state",
+        "source_state": "SECC initial state",
+        "target_state": "SECC updated state",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "EVCC selected MobilityNeedsMode=2 and SECC received new values.",
+        "action": "SECC includes updated values in DepartureTime, TargetSOC, or MinimumSOC.",
+        "requirement_ids": [
+          "V2G20-2660"
+        ],
+        "evidence_quote": "SECC shall include those updated values in DepartureTime, TargetSOC or MinimumSOC, respectively.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

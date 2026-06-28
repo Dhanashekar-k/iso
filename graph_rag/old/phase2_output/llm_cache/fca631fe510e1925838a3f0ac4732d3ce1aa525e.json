@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000462",
+  "parsed": {
+    "proxy_description": "Secure WLAN connection setup using WPA3 and WPA2 with TOD-STRICT trust override disable.",
+    "concepts": [
+      {
+        "name": "TOD-STRICT",
+        "type": "security",
+        "aliases": [
+          "trust override disable strict"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA3-Enterprise",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA2-Enterprise",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TOD-STRICT",
+        "target": "WPA3-Enterprise",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "applies_to"
+      },
+      {
+        "source": "TOD-STRICT",
+        "target": "WPA2-Enterprise",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "applies_to"
+      }
+    ],
+    "keywords": [
+      "TOD-STRICT",
+      "WPA3-Enterprise",
+      "WPA2-Enterprise",
+      "trust override disable strict"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to both WPA3 and WPA2 enterprise setups"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TOD-STRICT",
+        "evidence_quote": "NOTE 2 This means TOD-STRICT (trust override disable strict) applies. This requirement applies to both WPA3-Enterprise and WPA2-Enterprise.",
+        "requirement_ids": [
+          "V2G20-2256"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

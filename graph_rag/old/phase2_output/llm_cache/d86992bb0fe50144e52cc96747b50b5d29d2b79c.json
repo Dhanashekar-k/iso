@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001291",
+  "parsed": {
+    "proxy_description": "SDP client waits for SECC discovery response after sending request, governed by V2G20-159.",
+    "concepts": [
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC discovery request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC discovery response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-159",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC discovery request message",
+        "target": "SDP client",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SECC discovery response message",
+        "target": "SDP client",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SDP client",
+        "target": "V2G20-159",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "SDP client",
+      "SECC discovery",
+      "request",
+      "response",
+      "V2G20-159",
+      "250 ms"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Timing rule applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery request message",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery response message",
+        "confidence": 0.8
+      },
+      {
+        "tag": "timeout_rule_candidate",
+        "value": "250 ms",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SECC discovery request and response",
+        "request": "SECC discovery request message",
+        "response": "SECC discovery response message",
+        "sender": "SDP client",
+        "receiver": "SDP client",
+        "evidence_quote": "After sending an SECC discovery request message, the SDP client shall wait for an SECC discovery response message for at least 250 ms.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-159"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:25:row_0",
+  "parsed": {
+    "proxy_description": "SECC discovery request message field EVID description",
+    "concepts": [
+      {
+        "name": "EVID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVID",
+        "target": "SECC discovery request message",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of_message"
+      }
+    ],
+    "keywords": [
+      "EVID",
+      "ASCII",
+      "IETF RFC 5234",
+      "IETF RFC 7405",
+      "EV",
+      "temporary ID"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Wireless communication option"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVID",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "EVID",
+        "message": "SECC discovery request message",
+        "field": "EVID",
+        "value": "ASCII encoded string of max 20 Byte: $ ALPHA = %x41-5A / %x61-7A $; according to IETF RFC 5234 (7-Bit ASCII), case-insensitive (IETF RFC 7405) $ DIGIT = %x30-39 $; according to IETF RFC 5234 (7-Bit ASCII)",
+        "row_id": "row_0",
+        "evidence_quote": "Any (temporary) ID that uniquely identifies the EV.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

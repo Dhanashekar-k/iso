@@ -1,0 +1,178 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:11",
+  "parsed": {
+    "proxy_description": "V2GTP header validation state machine with transitions between states.",
+    "concepts": [
+      {
+        "name": "Start header check",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Check version and inverse version fields",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Check payload type",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Check payload length",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Stop header check",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GTP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Start header check",
+        "target": "Check version and inverse version fields",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "Check version and inverse version fields",
+        "target": "Check payload type",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "Check payload type",
+        "target": "Check payload length",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "Check payload length",
+        "target": "Stop header check",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "header",
+      "validation",
+      "state machine",
+      "EV charging",
+      "message processing"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General header validation process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Start header check",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "Check version and inverse version fields",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "Check payload type",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "Check payload length",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "Stop header check",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Start header check -> Check version and inverse version fields",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Check version and inverse version fields -> Check payload type",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Check payload type -> Check payload length",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Check payload length -> Stop header check",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition",
+        "mode": "common",
+        "name": "Start header check to Check version and inverse version fields",
+        "source_state": "Start header check",
+        "target_state": "Check version and inverse version fields",
+        "evidence_quote": "Start header check followed by checks for version and inverse version fields",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition",
+        "mode": "common",
+        "name": "Check version and inverse version fields to Check payload type",
+        "source_state": "Check version and inverse version fields",
+        "target_state": "Check payload type",
+        "evidence_quote": "followed by checks for version and inverse version fields, payload type",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition",
+        "mode": "common",
+        "name": "Check payload type to Check payload length",
+        "source_state": "Check payload type",
+        "target_state": "Check payload length",
+        "evidence_quote": "checks for payload type, and payload length",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition",
+        "mode": "common",
+        "name": "Check payload length to Stop header check",
+        "source_state": "Check payload length",
+        "target_state": "Stop header check",
+        "evidence_quote": "The process concludes with Stop header check",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

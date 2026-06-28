@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002022",
+  "parsed": {
+    "proxy_description": "ACDP_VehiclePositioningReq/Res messages guide EV to charging area with x and y tolerances per EN 50696.",
+    "concepts": [
+      {
+        "name": "ACDP_VehiclePositioningReq/Res",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EN 50696",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_VehiclePositioningReq/Res",
+        "target": "EV",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "explanation": "The message is used to guide the EV."
+      },
+      {
+        "source": "ACDP_VehiclePositioningReq/Res",
+        "target": "EN 50696",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ACDP_VehiclePositioningReq/Res",
+      "EV",
+      "x and y tolerances",
+      "EN 50696"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Message is specific to ACDP handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_VehiclePositioningReq/Res",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_VehiclePositioningReq/Res",
+        "evidence_quote": "During the EV approaching process the ACDP_VehiclePositioningReq/Res messages may be used to guide the EV to the ACDP infrastructure charging area with defined x and y tolerances of the contact interface according to EN 50696.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

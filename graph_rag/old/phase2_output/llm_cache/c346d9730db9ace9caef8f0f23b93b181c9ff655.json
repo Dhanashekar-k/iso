@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003976",
+  "parsed": {
+    "proxy_description": "Certificate structure in ISO 15118-20 framework with various CAs and their roles.",
+    "concepts": [
+      {
+        "name": "V2G Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP signer certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SalesTariff",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G Root CA",
+        "target": "vehicle sub-CA2",
+        "relation": "signs",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM Root CA",
+        "target": "vehicle sub-CA2",
+        "relation": "signs",
+        "confidence": 0.0
+      },
+      {
+        "source": "eMSP Root CA",
+        "target": "SalesTariff",
+        "relation": "signs",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G Root CA",
+      "eMSP Root CA",
+      "OEM Root CA",
+      "PE Root CA",
+      "vehicle sub-CA2",
+      "OCSP signer certificates",
+      "SalesTariff"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate structure in ISO 15118-20"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Certificate signing structure",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

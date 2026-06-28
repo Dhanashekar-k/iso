@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:161:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining DepartureTime field in Dynamic_AC_CLReqControlModeType with type unsignedInt and its semantics.",
+    "concepts": [
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DepartureTime",
+        "target": "V2G20-2104",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "DepartureTime",
+        "target": "unsignedInt",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      },
+      {
+        "source": "DepartureTime",
+        "target": "Optional",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      }
+    ],
+    "keywords": [
+      "DepartureTime",
+      "unsignedInt",
+      "Optional",
+      "V2G20-2104"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General EV charging scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "unsignedInt",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Optional",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "DepartureTime",
+        "type": "unsignedInt",
+        "requirement_ids": [
+          "V2G20-2104"
+        ],
+        "evidence_quote": "Optional:DepartureTime given to the EVCC by the user, will overwrite the last given DepartureTime.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

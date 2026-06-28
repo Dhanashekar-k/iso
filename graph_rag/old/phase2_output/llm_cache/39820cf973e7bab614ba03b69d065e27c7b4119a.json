@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001321",
+  "parsed": {
+    "proxy_description": "SDP for ACDP wireless communication with PPD position guidance",
+    "concepts": [
+      {
+        "name": "PPD",
+        "type": "device",
+        "aliases": [
+          "Pairing and Positioning Device"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP",
+        "type": "device",
+        "aliases": [
+          "Automatic Connection Device"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Supply Equipment"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PPD",
+        "target": "EVSE",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      },
+      {
+        "source": "EVSE",
+        "target": "ACDP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "activates"
+      }
+    ],
+    "keywords": [
+      "PPD",
+      "ACDP",
+      "EV",
+      "EVSE",
+      "position information",
+      "charging procedure"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Focus on ACDP charging procedure"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVSE activation state",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "ACDP",
+        "name": "EVSE activation",
+        "state": "active",
+        "source_state": "waiting",
+        "target_state": "active",
+        "guard": "EV within mechanical tolerances",
+        "action": "Start charging procedure",
+        "evidence_quote": "Only within these tolerances the EVSE is allowed to initiate the activation of the ACDP and to start the charging procedure.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:160:row_9",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEPowerRampLimitation field with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVSEPowerRampLimitation",
+        "type": "field",
+        "aliases": [
+          "RationalNumberType"
+        ],
+        "is_definition": false,
+        "confidence": 1.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 160",
+        "target": "EVSEPowerRampLimitation",
+        "relation": "defines_entity",
+        "confidence": 1.0
+      },
+      {
+        "source": "EVSEPowerRampLimitation",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 1.0
+      }
+    ],
+    "keywords": [
+      "EVSEPowerRampLimitation",
+      "RationalNumberType",
+      "power variation",
+      "complexType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEPowerRampLimitation",
+        "confidence": 1.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSEPowerRampLimitation",
+        "evidence_quote": "Optional: Limitation of the power variation in %/min",
+        "confidence": 1.0
+      }
+    ]
+  }
+}

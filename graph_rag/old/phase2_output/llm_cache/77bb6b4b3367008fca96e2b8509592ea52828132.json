@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003283",
+  "parsed": {
+    "proxy_description": "EVCC authorization methods including contract certificates and EIM",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM",
+        "type": "authorization",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authorization",
+        "type": "authorization",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "EIM",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVCC can select to use EIM for authorization"
+      },
+      {
+        "source": "SECC",
+        "target": "EIM",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SECC offers EIM for authorization"
+      },
+      {
+        "source": "EVCC",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "EVCC has already installed contract certificates"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "contract certificate",
+      "EIM",
+      "authorization"
+    ],
+    "classification": "authorization_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common message flow"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Multiple authorization methods"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "authorization_rule_candidate",
+        "value": "EVCC can use EIM or contract certificates",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "authorization_rule",
+        "mode": "common",
+        "name": "EVCC Authorization Methods",
+        "evidence_quote": "Even if no contract certificate was installed in the current service session, it is possible the EVCC has already installed contractcertificates or it can select to use EIM for authorization (if it was offered by the SECC).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

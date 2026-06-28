@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001000",
+  "parsed": {
+    "proxy_description": "XML signature mechanism limits Transforms to one per referenced element.",
+    "concepts": [
+      {
+        "name": "XML signature mechanism",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-767",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Transform",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "XML signature mechanism",
+        "target": "V2G20-767",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-767",
+        "target": "Transform",
+        "relation": "constrains",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "XML signature",
+      "Transform",
+      "V2G20-767",
+      "limit"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General XML signature security mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Maximum Transforms per referenced element is one",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-767",
+        "evidence_quote": "The maximum number of Transforms is limited to one (1)",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

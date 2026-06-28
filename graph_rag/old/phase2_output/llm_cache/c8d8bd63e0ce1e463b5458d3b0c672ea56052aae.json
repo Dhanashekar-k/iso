@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001593",
+  "parsed": {
+    "proxy_description": "Authorization request handling when contract certificates don't match supported providers.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedProviders",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificates",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "send each contract certificate",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EIM",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "may_switch_to"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "EIM",
+      "SupportedProviders",
+      "contract certificates",
+      "authorization"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General authorization handling"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "authorization_rule",
+        "mode": "common",
+        "name": "AuthorizationReq",
+        "evidence_quote": "In case none of the contract certificates that the EVCC possesses match any of the supported providers in SupportedProviders, the EVCC, at its discretion (or user's discretion, depending upon the OEM implementation), may either choose to still send each of its contract certificates one by one to see if any of them may be accepted or it may switch to EIM.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000020__text-unit:000021",
+  "parsed": {
+    "proxy_description": "Document scope defining communication between EV, BEV, PHEV, and EVSE with application layer messages for power transfer.",
+    "concepts": [
+      {
+        "name": "Electric Vehicle (EV)",
+        "type": "actor",
+        "aliases": [
+          "EV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Battery Electric Vehicle (BEV)",
+        "type": "actor",
+        "aliases": [
+          "BEV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Plug-in Hybrid Electric Vehicle (PHEV)",
+        "type": "actor",
+        "aliases": [
+          "PHEV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Electric Vehicle Supply Equipment (EVSE)",
+        "type": "actor",
+        "aliases": [
+          "EVSE"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "application layer messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "electricity power transfer",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "bidirectional power transfer",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Electric Vehicle (EV)",
+        "target": "application layer messages",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Electric Vehicle Supply Equipment (EVSE)",
+        "target": "application layer messages",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "application layer messages",
+        "target": "electricity power transfer",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "supports"
+      },
+      {
+        "source": "application layer messages",
+        "target": "bidirectional power transfer",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "supports"
+      }
+    ],
+    "keywords": [
+      "Electric Vehicle",
+      "EV",
+      "BEV",
+      "PHEV",
+      "EVSE",
+      "application layer messages",
+      "power transfer"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General communication setup"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Involves multiple vehicle types"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "application layer messages",
+        "confidence": 0.0
+      },
+      {
+        "tag": "sequence_candidate",
+        "value": "communication sequence requirements",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "application layer messages",
+        "message": "application layer messages",
+        "evidence_quote": "The application layer messages defined in this document are designed to support the electricity power transfer between an EV and an EVSE.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "communication messages and sequence requirements",
+        "evidence_quote": "This document defines the communication messages and sequence requirements for bidirectional power transfer.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

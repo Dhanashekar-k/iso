@@ -1,0 +1,151 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000614",
+  "parsed": {
+    "proxy_description": "EVCC requests OCSP response for public SECC certificate chain in ServerHello message",
+    "concepts": [
+      {
+        "name": "V2G20-2388",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "status_request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP response",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "public SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 6960",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8446",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2388",
+        "target": "V2G20-2388",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "status_request",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "public SECC",
+        "target": "ServerHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "OCSP response",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2388",
+        "target": "IETF RFC 6960",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2388",
+        "target": "IETF RFC 8446",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "status_request",
+      "ServerHello",
+      "OCSP",
+      "EVCC",
+      "SECC",
+      "IETF RFC 6960",
+      "IETF RFC 8446"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security requirement for certificate validation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC must include OCSP response for each certificate in ServerHello",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2388",
+        "message": "ServerHello",
+        "request": "status_request",
+        "response": "ServerHello",
+        "sender": "EVCC",
+        "receiver": "public SECC",
+        "guard": "EVCC requests OCSP response",
+        "action": "Include OCSP response for each certificate in chain",
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2388"
+        ],
+        "evidence_quote": "Since the EVCC used the \"status_request\" extension to request OCSP response for the certificate chain sent by the public SECC, it shall include an OCSP response for each certificate in the certificate chain sent by the public SECC in the \"ServerHello\" message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

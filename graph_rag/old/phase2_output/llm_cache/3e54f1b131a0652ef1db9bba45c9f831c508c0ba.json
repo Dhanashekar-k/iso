@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_7",
+  "parsed": {
+    "proxy_description": "ACDP message ServiceDetail with handling details",
+    "concepts": [
+      {
+        "name": "ServiceDetail",
+        "type": "message",
+        "aliases": [
+          "SDE"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDetail",
+        "target": "SSEL",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetail",
+        "target": "SSP",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetail",
+        "target": "SDP-Restart",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceDetail",
+      "SDE",
+      "SSEL",
+      "SSP",
+      "SDP-Restart"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Table 80 focuses on ACDP messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetail",
+        "confidence": 0.8
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "SSEL",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ServiceDetail",
+        "message": "ServiceDetail",
+        "request": "ServiceDetail",
+        "response": "SSEL",
+        "sender": "ServiceDetail",
+        "receiver": "SSEL",
+        "guard": "Msg Looped: N",
+        "action": "Next message(s) on success: SSEL",
+        "timer": "Exception handling on msg timeout: SDP-Restart",
+        "response_code": "Exception handling on app level failure: SSP",
+        "field": "Com: x",
+        "value": "N",
+        "row_id": "row_7",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Message/Action: ServiceDetail | Abbr: SDE | Com: x | Msg Looped: N | Next message(s) on success: SSEL | Exception handling on app level failure: SSP | Exception handling on msg timeout: SDP-Restart",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

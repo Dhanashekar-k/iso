@@ -1,0 +1,141 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001093",
+  "parsed": {
+    "proxy_description": "Encryption of 448-bit contract certificate private key for EVCC without TPM 2.0 using AES-GCM-256.",
+    "concepts": [
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "initialization vector (IV)",
+        "type": "field",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "additional authenticated data (AAD)",
+        "type": "field",
+        "aliases": [
+          "AAD"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 18",
+        "type": "figure",
+        "aliases": [
+          "encrypted521bitPrivateKeyType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AES-GCM-256",
+        "target": "contract certificate private key",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "ciphertext",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "additional authenticated data (AAD)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "belongs_to"
+      },
+      {
+        "source": "Figure 18",
+        "target": "encrypted521bitPrivateKeyType",
+        "relation": "references_figure",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "encryption",
+      "AES-GCM-256",
+      "private key",
+      "EVCC",
+      "IV",
+      "ciphertext",
+      "AAD",
+      "integrity"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General encryption process"
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Contract certificate private key encryption"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "AES-GCM-256 encryption of private key",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Encryption of 448-bit contract certificate private key",
+        "evidence_quote": "The diagram illustrates the AES-GCM-256 encryption process applied to a 448-bit contract certificate private key for an EVCC without TPM 2.0.",
+        "requirement_ids": [
+          "V2G20-2497"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

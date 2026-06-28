@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:219:row_6",
+  "parsed": {
+    "proxy_description": "ACDP message performance time for DisconnectReq",
+    "concepts": [
+      {
+        "name": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_DisconnectReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "1,5",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_DisconnectReq",
+        "target": "1,5",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "DisconnectReq",
+      "performance",
+      "time",
+      "1,5"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP specific message sequence and session timing"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Msg_Performance_Time",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "1,5",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_performance_time",
+        "mode": "ACDP",
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "message": "ACDP_DisconnectReq",
+        "value": "1,5",
+        "row_id": "row_6",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "V2G_SECC_Msg_Performance_Time(MessageType) | ACDP_DisconnectReq | 1,5",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:H.10",
+  "parsed": {
+    "proxy_description": "Figure H.10 describes an alternative simplified certificate structure in ISO 15118-20 with three root CAs issuing certificates to sub-CAs and leaf entities.",
+    "concepts": [
+      {
+        "name": "V2G Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G Root CA",
+        "target": "sub-CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "eMSP Root CA",
+        "target": "sub-CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "OEM Root CA",
+        "target": "sub-CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "sub-CA",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "sub-CA",
+        "target": "CPS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "sub-CA",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      }
+    ],
+    "keywords": [
+      "certificate structure",
+      "root CA",
+      "sub-CA",
+      "leaf certificates",
+      "OCSP responses"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Describes certificate issuance and structure."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule",
+        "value": "Root CAs issue certificates to sub-CAs which issue leaf certificates.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:256:block:1:uncaptioned:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining Dynamic_EVPPTControlMode element",
+    "concepts": [
+      {
+        "name": "table:page:256:block:1:uncaptioned",
+        "type": "table",
+        "aliases": [
+          "EVPowerProfileType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Dynamic_EVPPTControlMode",
+        "type": "identifier",
+        "aliases": [
+          "complexType:Dynamic_EVPPTControlModeType"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "table:page:256:block:1:uncaptioned",
+        "target": "Dynamic_EVPPTControlMode",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_EVPPTControlMode",
+        "target": "V2G20-8339",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Dynamic",
+      "EVPPTControlMode",
+      "complexType",
+      "EVPowerProfileType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common element across EV power profile types"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Dynamic_EVPPTControlMode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Dynamic_EVPPTControlMode",
+        "requirement_ids": [
+          "V2G20-8339"
+        ],
+        "evidence_quote": "Contains all elements that are only required in case the control mode 'Dynamic' is chosen.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

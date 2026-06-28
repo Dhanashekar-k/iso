@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003988",
+  "parsed": {
+    "proxy_description": "EVCC provides vehicle sub-CA2 certificate signed by either OEM or V2G root CA certificate for TLS validation.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle sub-CA2 certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "vehicle sub-CA2 certificate",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "vehicle sub-CA2 certificate",
+        "relation": "validates",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "vehicle sub-CA2 certificate",
+      "OEM root CA certificate",
+      "V2G root CA certificate",
+      "TLS",
+      "validation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Involves certificate authentication and validation."
+      },
+      {
+        "tag": "authorization",
+        "confidence": 0.6,
+        "reason": "Relates to validating certificates for secure communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC provides vehicle sub-CA2 certificate signed by appropriate root CA.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Vehicle certificate validation",
+        "message": "vehicle sub-CA2 certificate",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "EVCC providing the vehicle sub-CA2 certificate signed by OEM root CA certificate while in others it would provide the vehicle sub-CA2 certificate signed by V2G root CA certificate chain.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

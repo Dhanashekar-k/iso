@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001112",
+  "parsed": {
+    "proxy_description": "Decryption process for SECP521_EncryptedPrivateKey using AES-GCM-256 by EVCC.",
+    "concepts": [
+      {
+        "name": "SECP521_EncryptedPrivateKey",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SECP521_EncryptedPrivateKey",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SECP521_EncryptedPrivateKey",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "decrypts"
+      }
+    ],
+    "keywords": [
+      "SECP521_EncryptedPrivateKey",
+      "EVCC",
+      "AES-GCM-256",
+      "decryption"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "decryption state",
+        "confidence": 0.0
+      },
+      {
+        "tag": "action_candidate",
+        "value": "decrypt",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECP521_EncryptedPrivateKey",
+        "message": "SECP521_EncryptedPrivateKey",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2505"
+        ],
+        "evidence_quote": "Upon reception of SECP521_EncryptedPrivateKey, the receiver (EVCC) shall decrypt...",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

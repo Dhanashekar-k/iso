@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001127",
+  "parsed": {
+    "proxy_description": "Decryption process of contract certificate private key for EVCC using TPM 2.0, involving eMSP and CPS.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [
+          "eMobility Service Provider"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS",
+        "type": "actor",
+        "aliases": [
+          "Certificate Provisioning Service"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ephemeral DH public key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "verifies"
+      },
+      {
+        "source": "CPS",
+        "target": "contract certificate data packet",
+        "relation": "signs",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA/eMSP",
+        "target": "contract private key",
+        "relation": "encrypts",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "eMSP",
+      "CPS",
+      "contract certificate",
+      "private key",
+      "decryption",
+      "TPM 2.0",
+      "encryption",
+      "verification"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to electric vehicle charging and certificate provisioning."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Encryption and verification of contract certificates",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "contract_certificate_encryption",
+        "evidence_quote": "The contract private key, encrypted by the SA/eMSP, is part of a contract certificate data packet that also includes an ephemeral DH public key. This packet is signed by the CPS (Certificate Provisioning Service), verifiable by the EVCC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

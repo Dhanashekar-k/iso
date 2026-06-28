@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000578",
+  "parsed": {
+    "proxy_description": "CPM4PE timeout period on EVCC and its impact on user experience.",
+    "concepts": [
+      {
+        "name": "CPM4PE",
+        "type": "mode_membership",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CPM4PE",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "CPM4PE mode expires on EVCC after timeout period."
+      },
+      {
+        "source": "CPM4PE timeout period",
+        "target": "pairing time between EV and SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "Increasing CPM4PE timeout period increases pairing wait time."
+      }
+    ],
+    "keywords": [
+      "CPM4PE",
+      "EVCC",
+      "timeout period",
+      "user experience",
+      "pairing time",
+      "EV",
+      "SECC"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "CPM4PE is part of ACDP (ISO 15118-20)."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "CPM4PE timeout period",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timeout_rule",
+        "mode": "ACDP",
+        "name": "CPM4PE timeout period",
+        "evidence_quote": "NOTE 5 Longer times are allowed but can result in user experience issues.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

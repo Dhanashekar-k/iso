@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:217:row_6",
+  "parsed": {
+    "proxy_description": "DC EVCC and SECC timeouts and performance times for V2G_SECC_Msg_Performance_Time with DC_ChargeLoopReq message type.",
+    "concepts": [
+      {
+        "name": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "0,25",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "target": "DC_ChargeLoopReq",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_SECC_Msg_Performance_Time",
+      "DC_ChargeLoopReq",
+      "0,25"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC specific message sequence and session timing"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "0,25",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "DC",
+        "name": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "message": "DC_ChargeLoopReq",
+        "value": "0,25",
+        "row_id": "row_6",
+        "requirement_ids": [],
+        "evidence_quote": "V2G_SECC_Msg_Performance_Time(MessageType) | DC_ChargeLoopReq | 0,25",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

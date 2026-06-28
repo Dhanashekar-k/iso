@@ -1,0 +1,286 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:57",
+  "parsed": {
+    "proxy_description": "Table 57 defines the semantics and type definitions for the AC_ChargeLoopRes message, detailing its elements and their purposes.",
+    "concepts": [
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfo",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Receipt",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetFrequency",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Dynamic_AC_CLResControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_Dynamic_AC_CLResControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Scheduled_AC_CLResControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_Scheduled_AC_CLResControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "EVSEStatus",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "MeterInfo",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "Receipt",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "EVSETargetFrequency",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "Dynamic_AC_CLResControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "BPT_Dynamic_AC_CLResControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "Scheduled_AC_CLResControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "BPT_Scheduled_AC_CLResControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "responseCodeType",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeLoopRes",
+      "Header",
+      "ResponseCode",
+      "EVSEStatus",
+      "MeterInfo",
+      "Receipt",
+      "EVSETargetFrequency",
+      "Dynamic_AC_CLResControlMode",
+      "BPT_Dynamic_AC_CLResControlMode",
+      "Scheduled_AC_CLResControlMode",
+      "BPT_Scheduled_AC_CLResControlMode"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "The message is specific to AC charging."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeLoopRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Header",
+        "type": "complexType:MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "ResponseCode",
+        "type": "simpleType:responseCodeType",
+        "evidence_quote": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSEStatus",
+        "type": "complexType:EVSEStatusType",
+        "evidence_quote": "Optional: This element is used by the SECC for indicating the EVSE status and for signaling an event the SECC expects the EVCC to react to.",
+        "confidence": 0.0,
+        "row_id": "row_2"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "MeterInfo",
+        "type": "complexType:MeterInfoType",
+        "evidence_quote": "Optional: Includes the energy charged during this service session and other meter relevant data.",
+        "confidence": 0.0,
+        "row_id": "row_3"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Receipt",
+        "type": "complexType:ReceiptType",
+        "evidence_quote": "Optional: Receipt related information.",
+        "confidence": 0.0,
+        "row_id": "row_4"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSETargetFrequency",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Optional: Target frequency requested by the EVSE",
+        "confidence": 0.0,
+        "row_id": "row_5"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Dynamic_AC_CLResControlMode",
+        "type": "complexType:Dynamic_AC_CLResControlModeType",
+        "evidence_quote": "This element is used by the SECC for offering and setting parameters for dynamic control mode energy transfer.",
+        "confidence": 0.0,
+        "row_id": "row_6"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "BPT_Dynamic_AC_CLResControlMode",
+        "type": "complexType:BPT_Dynamic_AC_CLResControlModeType",
+        "evidence_quote": "This element is used by the SECC for offering and setting parameters for dynamic control mode charging and discharging.",
+        "confidence": 0.0,
+        "row_id": "row_7"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Scheduled_AC_CLResControlMode",
+        "type": "complexType:Scheduled_AC_CLResControlModeType",
+        "evidence_quote": "This element is used by the SECC for offering and setting parameters for scheduled control mode energy transfer.",
+        "confidence": 0.0,
+        "row_id": "row_8"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "BPT_Scheduled_AC_CLResControlMode",
+        "type": "complexType:BPT_Scheduled_AC_CLResControlModeType",
+        "evidence_quote": "This element is used by the SECC for offering and setting parameters for scheduled control mode charging and discharging.",
+        "confidence": 0.0,
+        "row_id": "row_9"
+      }
+    ]
+  }
+}

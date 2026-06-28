@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003971",
+  "parsed": {
+    "proxy_description": "Certificate structure diagram showing hierarchical CA relationships and trust in ISO 15118-20",
+    "concepts": [
+      {
+        "name": "V2G Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE private Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP signer certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G Root CA",
+        "target": "subordinate CAs",
+        "relation": "trusts",
+        "confidence": 0.0
+      },
+      {
+        "source": "eMSP Root CA",
+        "target": "subordinate CAs",
+        "relation": "trusts",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM Root CA",
+        "target": "subordinate CAs",
+        "relation": "trusts",
+        "confidence": 0.0
+      },
+      {
+        "source": "PE private Root CA",
+        "target": "subordinate CAs",
+        "relation": "trusts",
+        "confidence": 0.0
+      },
+      {
+        "source": "OCSP signer certificates",
+        "target": "OCSP responses",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Certificate Authorities",
+      "trust relationships",
+      "OCSP",
+      "ISO 15118-20"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Relevant to general EV charging communications"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Certificate trust hierarchy",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Trust establishment",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G Root CA trusts subordinate CAs",
+        "evidence_quote": "V2G Root CA at the top level, each branching out to subordinate CAs",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "OCSP signer uses certificates",
+        "evidence_quote": "OCSP signer certificates responsible for signing OCSP responses",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

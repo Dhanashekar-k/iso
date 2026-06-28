@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003171",
+  "parsed": {
+    "proxy_description": "AuthorizationRes message contains WARNING_EIMAuthorizationFailure ResponseCode on EIM Authorization failure",
+    "concepts": [
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_EIMAuthorizationFailure",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM Authorization",
+        "type": "acronym",
+        "aliases": [
+          "EIM"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationRes",
+        "target": "WARNING_EIMAuthorizationFailure",
+        "relation": "contains_field",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "AuthorizationRes",
+      "ResponseCode",
+      "WARNING_EIMAuthorizationFailure",
+      "EIM Authorization"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Part of common requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_EIMAuthorizationFailure",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_EIMAuthorizationFailure",
+        "message": "AuthorizationRes",
+        "response_code": "WARNING_EIMAuthorizationFailure",
+        "evidence_quote": "The message \"AuthorizationRes\" shall contain the ResponseCode \"WARNING_EIMAuthorizationFailure\" if EIM Authorization fails due to any reason.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

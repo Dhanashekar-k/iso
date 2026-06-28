@@ -1,0 +1,139 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001237",
+  "parsed": {
+    "proxy_description": "SDP client and server port definitions",
+    "concepts": [
+      {
+        "name": "V2G_UDP_SDP_CLIENT",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_UDP_SDP_SERVER",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "Supported ports",
+        "type": "section",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 20",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Supported ports",
+        "target": "V2G_UDP_SDP_CLIENT",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Supported ports",
+        "target": "V2G_UDP_SDP_SERVER",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_UDP_SDP_CLIENT",
+        "target": "V2G_UDP_SDP_SERVER",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "Both ports are defined in the same section and related to SDP communication."
+      },
+      {
+        "source": "SDP client",
+        "target": "V2G_UDP_SDP_CLIENT",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SDP server",
+        "target": "V2G_UDP_SDP_SERVER",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "SDP client",
+      "SDP server",
+      "V2G_UDP_SDP_CLIENT",
+      "V2G_UDP_SDP_SERVER",
+      "Table 20",
+      "Supported ports"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General SDP port definitions"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "port definition",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "port usage",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "V2G_UDP_SDP_CLIENT",
+        "message": "V2G_UDP_SDP_CLIENT",
+        "evidence_quote": "An SDP client shall support the port V2G_UDP_SDP_CLIENT as defined in Table 20 for sending and receiving SDP messages.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "V2G_UDP_SDP_SERVER",
+        "message": "V2G_UDP_SDP_SERVER",
+        "evidence_quote": "An SDP server shall support the port V2G_UDP_SDP_SERVER as defined in Table 20 for receiving and sending SDP messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

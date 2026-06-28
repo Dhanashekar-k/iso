@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:39",
+  "parsed": {
+    "proxy_description": "Schema diagram of AuthorizationSetupRes message type in ISO 15118-20 standard, showing its structure and components.",
+    "concepts": [
+      {
+        "name": "AuthorizationSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationSetupResType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GResponseType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationServices",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationService",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM_ASResAuthorizationMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC_ASResAuthorizationMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationSetupResType",
+        "target": "v2gci_ct:V2GResponseType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "extends"
+      },
+      {
+        "source": "AuthorizationSetupResType",
+        "target": "Header",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "incorporates"
+      },
+      {
+        "source": "AuthorizationSetupResType",
+        "target": "ResponseCode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "incorporates"
+      },
+      {
+        "source": "AuthorizationSetupResType",
+        "target": "AuthorizationServices",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "includes"
+      },
+      {
+        "source": "AuthorizationServices",
+        "target": "CertificateInstallationService",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "includes"
+      },
+      {
+        "source": "AuthorizationServices",
+        "target": "EIM_ASResAuthorizationMode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "includes"
+      },
+      {
+        "source": "AuthorizationServices",
+        "target": "PnC_ASResAuthorizationMode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "includes"
+      }
+    ],
+    "keywords": [
+      "AuthorizationSetupRes",
+      "schema",
+      "ISO 15118-20",
+      "V2GResponseType",
+      "Header",
+      "ResponseCode",
+      "AuthorizationServices",
+      "CertificateInstallationService",
+      "EIM_ASResAuthorizationMode",
+      "PnC_ASResAuthorizationMode"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The message structure is common across EVCC-SECC communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationSetupRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "common",
+        "name": "AuthorizationSetupRes",
+        "message": "AuthorizationSetupRes",
+        "request": "AuthorizationSetupRes",
+        "response": "AuthorizationSetupRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "The diagram illustrates the schema structure of the AuthorizationSetupRes message type within the ISO 15118-20 standard.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1067"
+        ]
+      }
+    ]
+  }
+}

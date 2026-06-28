@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000948",
+  "parsed": {
+    "proxy_description": "V2GTP header processing requirement",
+    "concepts": [
+      {
+        "name": "V2GTP entity",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GTP header",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GTP payload",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-089",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2GTP entity",
+        "target": "V2GTP header",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2GTP header",
+        "target": "Table 13",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2GTP payload",
+        "target": "Table 14",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2GTP entity",
+        "target": "V2G20-089",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "header",
+      "processing",
+      "payload",
+      "Table 13",
+      "Table 14",
+      "V2G20-089"
+    ],
+    "classification": "processing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2GTP processing rule"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "Header processing",
+        "message": "V2GTP header",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-089"
+        ],
+        "evidence_quote": "process the V2GTP header as defined in Table 13 before processing the payload as defined in Table 14",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

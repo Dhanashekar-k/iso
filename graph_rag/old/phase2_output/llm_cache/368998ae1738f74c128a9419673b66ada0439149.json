@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001088",
+  "parsed": {
+    "proxy_description": "Encryption of 521-bit contract certificate private key for EVCC without TPM 2.0, noting padding requirements.",
+    "concepts": [
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "521-bit contract certificate private key",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2497",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AES-GCM-256",
+        "target": "V2G20-2497",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "521-bit contract certificate private key",
+        "target": "AES-GCM-256",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      }
+    ],
+    "keywords": [
+      "AES-GCM-256",
+      "521-bit",
+      "contract certificate",
+      "private key",
+      "padding",
+      "encryption"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for private key encryption."
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to contract certificate handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Encryption of private key without TPM 2.0",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Padding not required if length is multiple of block size",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Encryption of 521-bit contract certificate private key",
+        "message": "AES-GCM-256 encryption",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "Plaintext length is multiple of block size",
+        "action": "No padding required",
+        "requirement_ids": [
+          "V2G20-2497"
+        ],
+        "evidence_quote": "NOTE 4 Padding of the plain text (private key) is not required when its length is a multiple of the block size of the encryption algorithm used.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

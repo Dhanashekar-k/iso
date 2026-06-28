@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:31:row_0",
+  "parsed": {
+    "proxy_description": "Table 31 defines SessionID as a unique identifier for V2G communication sessions used by EVCC and SECC.",
+    "concepts": [
+      {
+        "name": "SessionID",
+        "type": "identifier",
+        "aliases": [
+          "EVCC",
+          "SECC"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 31",
+        "target": "SessionID",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionID",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "SessionID",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionID",
+      "EVCC",
+      "SECC",
+      "V2G",
+      "communication session",
+      "identifier"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SessionID",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SessionID",
+        "field": "SessionID",
+        "value": "simpleType: sessionIDType",
+        "requirement_ids": [
+          "V2G20-8.3.4.1"
+        ],
+        "evidence_quote": "This message element is used by EVCC and SECC for uniquely identifying a V2G communication session.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000198",
+  "parsed": {
+    "proxy_description": "Certificate chain composition and exclusions",
+    "concepts": [
+      {
+        "name": "certificate chain",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 1.0
+      },
+      {
+        "name": "leaf certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "root certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "certificate chain",
+        "target": "leaf certificate",
+        "relation": "candidate_relation",
+        "confidence": 1.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "certificate chain",
+        "target": "root certificate",
+        "relation": "prohibits",
+        "confidence": 1.0
+      }
+    ],
+    "keywords": [
+      "certificate chain",
+      "leaf certificate",
+      "root certificate"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 1.0,
+        "reason": "Certificate management is common across all scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "certificate chain composition",
+        "confidence": 1.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "certificate chain",
+        "value": "includes leaf certificate, excludes root certificate",
+        "evidence_quote": "The certificate chain includes the leaf certificate. The certificate chain does not include the root certificate.",
+        "confidence": 1.0
+      }
+    ]
+  }
+}

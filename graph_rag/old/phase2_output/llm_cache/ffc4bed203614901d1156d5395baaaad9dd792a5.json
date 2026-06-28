@@ -1,0 +1,142 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_2",
+  "parsed": {
+    "proxy_description": "ACDP message ACDP_VehiclePositioning with abbreviation APOS, looped, and handling exceptions via SSP and SDP-Restart.",
+    "concepts": [
+      {
+        "name": "ACDP_VehiclePositioning",
+        "type": "message",
+        "aliases": [
+          "APoS"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "APOS",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ASUP",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SSP",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP-Restart",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "APOS",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "ACDP_VehiclePositioning",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "ASUP",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "SSP",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "SDP-Restart",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "ACDP",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_VehiclePositioning",
+      "APOS",
+      "ASUP",
+      "SSP",
+      "SDP-Restart",
+      "looped",
+      "exception handling"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP message overview"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_VehiclePositioning",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "ACDP_VehiclePositioning -> APOS, ASUP",
+        "confidence": 0.0
+      },
+      {
+        "tag": "error_rule_candidate",
+        "value": "Exception handling on app level failure: SSP; Exception handling on msg timeout: SDP-Restart",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_VehiclePositioning",
+        "message": "ACDP_VehiclePositioning",
+        "request": "ACDP_VehiclePositioning",
+        "response": "APOS, ASUP",
+        "sender": "Vehicle",
+        "receiver": "Charging Station",
+        "guard": "Msg Looped: Y",
+        "action": "Loop message",
+        "timer": "Msg timeout: SDP-Restart",
+        "response_code": "Success",
+        "field": "Message/Action",
+        "value": "ACDP_VehiclePositioning",
+        "row_id": "row_2",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Message/Action: ACDP_VehiclePositioning | Abbr: APOS | ACDP: x | Msg Looped: Y | Next message(s) on success: APOS, ASUP | Exception handling on app level failure: SSP | Exception handling on msg timeout: SDP-Restart",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

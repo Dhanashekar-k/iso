@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003000",
+  "parsed": {
+    "proxy_description": "SECC starts V2G_SECC_Ongoing_Timer upon sending EVSEProcessing='Ongoing' in response.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Ongoing_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Response",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Response",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Response",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Response",
+        "target": "V2G_SECC_Ongoing_Timer",
+        "relation": "starts_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVSEProcessing",
+      "V2G_SECC_Ongoing_Timer",
+      "response",
+      "starts",
+      "timer"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General SECC behavior not specific to AC/DC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "Response",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Ongoing_Timer",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "Response",
+        "message": "Response",
+        "request": null,
+        "response": "Response",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "EVSEProcessing",
+        "value": "\"Ongoing\"",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-712"
+        ],
+        "evidence_quote": "sends a V2G response message with parameter EVSEProcessing equal to \"Ongoing\"",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_SECC_Ongoing_Timer",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": "start V2G_SECC_Ongoing_Timer",
+        "timer": "V2G_SECC_Ongoing_Timer",
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-712"
+        ],
+        "evidence_quote": "shall start the timer V2G_SECC_Ongoing_Timer",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

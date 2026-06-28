@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:46:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining EVProcessing element in PowerDeliveryReq message with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVProcessing",
+        "type": "identifier",
+        "aliases": [
+          "processingType enumeration"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVProcessing",
+      "PowerDeliveryReq",
+      "processingType",
+      "Finished",
+      "Ongoing"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General power delivery scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "enum_domain_candidate",
+        "value": "Finished, Ongoing",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "EVProcessing",
+        "value": "Finished, Ongoing",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Parameter indicating that the EV is Finished with the PowerDelivery and will send a different Message next. If set to ongoing, it indicates that the EVCC needs more time to calculate the EVPowerProfile.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

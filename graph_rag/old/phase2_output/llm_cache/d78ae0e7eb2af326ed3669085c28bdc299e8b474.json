@@ -1,0 +1,119 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:42",
+  "parsed": {
+    "proxy_description": "Schema diagram showing ServiceDiscoveryReqType structure in ISO 15118-20 protocol, extending V2GRequestType with Header and SupportedServiceIDs components.",
+    "concepts": [
+      {
+        "name": "ServiceDiscoveryReqType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GRequestType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedServiceIDs",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDiscoveryReqType",
+        "target": "v2gci_ct:V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "ServiceDiscoveryReqType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryReqType",
+        "target": "SupportedServiceIDs",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "ServiceDiscoveryReqType",
+        "relation": "sent_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceDiscoveryReqType",
+      "v2gci_ct:V2GRequestType",
+      "Header",
+      "SupportedServiceIDs",
+      "ISO 15118-20",
+      "V2GRequestType"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "ServiceDiscoveryReqType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDiscoveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "common",
+        "name": "ServiceDiscoveryReqType",
+        "message": "ServiceDiscoveryReq",
+        "evidence_quote": "ServiceDiscoveryReqType extends v2gci_ct:V2GRequestType, indicating inheritance of common request attributes.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "field": "Header",
+        "evidence_quote": "The diagram highlights two main components: Header and SupportedServiceIDs.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SupportedServiceIDs",
+        "field": "SupportedServiceIDs",
+        "evidence_quote": "The diagram highlights two main components: Header and SupportedServiceIDs.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

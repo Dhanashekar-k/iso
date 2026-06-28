@@ -1,0 +1,206 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:68",
+  "parsed": {
+    "proxy_description": "Schema diagram for DC_ChargeLoopReqType message structure in ISO 15118-20 standard.",
+    "concepts": [
+      {
+        "name": "DC_ChargeLoopReqType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:ChargeLoopReqType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPresentVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CLReqControlModes",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Dynamic",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_Dynamic",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Scheduled",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_Scheduled",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DisplayParameters",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfoRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_ChargeLoopReqType",
+        "target": "v2gci_ct:ChargeLoopReqType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "DC_ChargeLoopReqType extends from v2gci_ct:ChargeLoopReqType."
+      },
+      {
+        "source": "DC_ChargeLoopReqType",
+        "target": "EVPresentVoltage",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReqType",
+        "target": "CLReqControlModes",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CLReqControlModes",
+        "target": "Dynamic",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CLReqControlModes",
+        "target": "BPT_Dynamic",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CLReqControlModes",
+        "target": "Scheduled",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CLReqControlModes",
+        "target": "BPT_Scheduled",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReqType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReqType",
+        "target": "DisplayParameters",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReqType",
+        "target": "MeterInfoRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReqType",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoopReqType",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_ChargeLoopReqType",
+      "v2gci_ct:ChargeLoopReqType",
+      "EVPresentVoltage",
+      "CLReqControlModes",
+      "Dynamic",
+      "BPT_Dynamic",
+      "Scheduled",
+      "BPT_Scheduled",
+      "Header",
+      "DisplayParameters",
+      "MeterInfoRequest"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "The figure describes DC charging parameters."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoopReqType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPresentVoltage",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_ChargeLoopReqType",
+        "message": "DC_ChargeLoopReqType",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "The message is extended from v2gci_ct:ChargeLoopReqType and includes elements like EVPresentVoltage and different CLReqControlModes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

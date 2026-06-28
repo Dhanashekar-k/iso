@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002284",
+  "parsed": {
+    "proxy_description": "PowerTolerance violation handling by SECC with specific conditions.",
+    "concepts": [
+      {
+        "name": "PowerTolerance",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "FAILED_EVPowerProfileViolation",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PowerToleranceAcceptance",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "FAILED_EVPowerProfileViolation",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerToleranceAcceptance",
+        "target": "PowerDeliveryReq",
+        "relation": "part_of_sequence",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "PowerTolerance",
+      "SECC",
+      "FAILED_EVPowerProfileViolation",
+      "PowerToleranceAcceptance",
+      "PowerDeliveryReq"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Related to power scheduling and tolerance which is part of ACDP scenario."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "PowerTolerance violation state",
+        "confidence": 0.8
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Violation handling transition",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "FAILED_EVPowerProfileViolation",
+        "message": "FAILED_EVPowerProfileViolation",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "Arithmetic average of applied power over last 30s outside PowerTolerance band",
+        "evidence_quote": "SECC shall issue 'FAILED_EVPowerProfileViolation' when average power over 30s is outside PowerTolerance band.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1865",
+          "V2G20-1870",
+          "V2G20-1950",
+          "V2G20-1951",
+          "V2G20-5079"
+        ]
+      }
+    ]
+  }
+}

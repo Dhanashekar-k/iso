@@ -1,0 +1,147 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:16",
+  "parsed": {
+    "proxy_description": "Figure 16 describes the composition of Additional Authenticated Data (AAD) in ISO 15118-20, consisting of PCID and SKI fields.",
+    "concepts": [
+      {
+        "name": "Additional Authenticated Data (AAD)",
+        "type": "security",
+        "aliases": [
+          "AAD"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PCID",
+        "type": "field",
+        "aliases": [
+          "Participant Certificate Identifier"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SKI",
+        "type": "field",
+        "aliases": [
+          "Subject Key Identifier"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "PCID",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "constructed_from"
+      },
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "SKI",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "constructed_from"
+      },
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "data integrity",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "ensures"
+      },
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "authenticity",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "ensures"
+      },
+      {
+        "source": "EVCC",
+        "target": "Additional Authenticated Data (AAD)",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SECC",
+        "target": "Additional Authenticated Data (AAD)",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "Additional Authenticated Data (AAD)",
+        "target": "ISO 15118-20",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "AAD",
+      "PCID",
+      "SKI",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20",
+      "data integrity",
+      "authenticity"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PCID size: 18 bytes",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SKI size: 16 bytes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PCID",
+        "value": "18 bytes",
+        "evidence_quote": "The PCID occupies 18 bytes",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SKI",
+        "value": "16 bytes",
+        "evidence_quote": "The SKI takes up 16 bytes",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

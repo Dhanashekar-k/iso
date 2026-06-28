@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:10",
+  "parsed": {
+    "proxy_description": "Table describing supported TCP ports for V2GTP with port numbers and descriptions.",
+    "concepts": [
+      {
+        "name": "V2G_SRC_TCP_DATA",
+        "type": "identifier",
+        "aliases": [
+          "TCP(unicast)"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_DST_TCP_DATA",
+        "type": "identifier",
+        "aliases": [
+          "TCP (unicast)"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_SRC_TCP_DATA",
+        "target": "V2G20-073",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_DST_TCP_DATA",
+        "target": "V2G20-073",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SRC_TCP_DATA",
+        "target": "V2GTP",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_DST_TCP_DATA",
+        "target": "V2GTP",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "TCP ports",
+      "V2G_SRC_TCP_DATA",
+      "V2G_DST_TCP_DATA",
+      "Dynamic Ports",
+      "IETF RFC 6335"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Standard TCP port configuration for V2GTP."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "V2G_SRC_TCP_DATA: 49152-65535",
+        "confidence": 0.0
+      },
+      {
+        "tag": "property_candidate",
+        "value": "V2G_DST_TCP_DATA: 49152-65535",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "V2G_SRC_TCP_DATA",
+        "field": "Port number",
+        "value": "49152-65535",
+        "evidence_quote": "Port number in the range of Dynamic Ports (49152-65535)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "V2G_DST_TCP_DATA",
+        "field": "Port number",
+        "value": "49152-65535",
+        "evidence_quote": "Port number at V2GTP entity providing a V2GTP destination port number in the range of Dynamic Ports (49152-65535)",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003972",
+  "parsed": {
+    "proxy_description": "Certificate validation process in EV charging using cross-signed certificates",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "OEM Root CA",
+        "type": "certificate",
+        "aliases": []
+      },
+      {
+        "name": "V2G Root CA",
+        "type": "certificate",
+        "aliases": []
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": []
+      },
+      {
+        "name": "TLS session setup",
+        "type": "protocol_object",
+        "aliases": []
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "vehicle certificate",
+        "relation": "validates",
+        "confidence": 0.8
+      },
+      {
+        "source": "vehicle certificate",
+        "target": "OEM Root CA",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "SECC",
+        "target": "V2G Root CA",
+        "relation": "prohibits",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "OEM Root CA",
+      "V2G Root CA",
+      "vehicle certificate",
+      "TLS session setup",
+      "cross signing",
+      "certificate validation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General certificate validation process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC validates vehicle certificate using OEM Root CA",
+        "confidence": 0.8
+      },
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "Vehicle certificate cross-signed by OEM Root CA",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC validation using OEM Root CA",
+        "evidence_quote": "allows the SECC to validate the vehicle certificate using the OEM root CA certificate during TLS session setup",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "Vehicle certificate cross-signing",
+        "evidence_quote": "vehicle certificate chain cross signed by the OEM root CA certificate chain",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

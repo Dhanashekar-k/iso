@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:53:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining ResponseCode in MeteringConfirmationRes",
+    "concepts": [
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeteringConfirmationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "responseCodeType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "ResponseCode",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "responseCodeType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ResponseCode",
+      "MeteringConfirmationRes",
+      "SECC"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General response code definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "ResponseCode",
+        "evidence_quote": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

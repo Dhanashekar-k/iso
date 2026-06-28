@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001535",
+  "parsed": {
+    "proxy_description": "V2G session binding using SHA512 hash of SessionID and Vehicle Certificate",
+    "concepts": [
+      {
+        "name": "ReceivedSessionIDtoVehicleCertificateBinding",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SHA512",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionID",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Vehicle Certificate",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "NOTE 3 ReceivedSessionIDtoVehicleCertificateBinding = SHA512 (SessionID || SHA512 (Vehicle Certificate))",
+        "target": "ReceivedSessionIDtoVehicleCertificateBinding",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ReceivedSessionIDtoVehicleCertificateBinding",
+        "target": "SHA512",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "Relation indicates computation using SHA512"
+      }
+    ],
+    "keywords": [
+      "ReceivedSessionIDtoVehicleCertificateBinding",
+      "SHA512",
+      "SessionID",
+      "Vehicle Certificate",
+      "V2G",
+      "binding",
+      "hash",
+      "certificate"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "V2G",
+        "confidence": 0.0,
+        "reason": "Involves V2G communication session and certificate binding"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "ReceivedSessionIDtoVehicleCertificateBinding",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "property_candidate",
+        "mode": "common",
+        "name": "ReceivedSessionIDtoVehicleCertificateBinding",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2633",
+          "V2G20-2553"
+        ],
+        "evidence_quote": "NOTE 3 ReceivedSessionIDtoVehicleCertificateBinding = SHA512 (SessionID || SHA512 (Vehicle Certificate))",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

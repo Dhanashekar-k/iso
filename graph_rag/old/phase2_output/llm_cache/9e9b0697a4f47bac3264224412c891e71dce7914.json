@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:90:row_3",
+  "parsed": {
+    "proxy_description": "VehicleFrame is an optional field in VehicleCheckInReq of type xs:short, providing 2D EV dimensions.",
+    "concepts": [
+      {
+        "name": "VehicleFrame",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VehicleCheckInReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "VehicleFrame",
+        "target": "VehicleCheckInReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "Table 90",
+        "target": "VehicleCheckInReq",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "VehicleFrame",
+      "VehicleCheckInReq",
+      "xs:short",
+      "optional",
+      "2D EV dimensions"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General vehicle check-in request"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "VehicleFrame is of type xs:short and optional",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "VehicleFrame",
+        "message": "VehicleCheckInReq",
+        "field": "VehicleFrame",
+        "value": "xs:short",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Optional: This element provides the information about 2 dimensional EV enveloping square, given by (VehicleWidth, VehicleLength).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

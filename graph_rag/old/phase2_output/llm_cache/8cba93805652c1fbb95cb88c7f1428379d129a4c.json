@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003250",
+  "parsed": {
+    "proxy_description": "EV transitions to CP State B during emergency shutdown in ACDP.",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP State B",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "CP State B",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "EV",
+        "target": "emergency shutdown",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EV",
+      "CP State B",
+      "emergency shutdown",
+      "ACDP"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Mentions ACDP error handling and CP states"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "CP State B",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_hint",
+        "mode": "ACDP",
+        "name": "Emergency Shutdown Transition",
+        "state": "CP State B",
+        "source_state": "unknown",
+        "target_state": "CP State B",
+        "sender": "EV",
+        "receiver": "EV",
+        "guard": "emergency situation detected",
+        "action": "change to CP State B",
+        "requirement_ids": [
+          "V2G20-4027"
+        ],
+        "evidence_quote": "If the EV detects a situation that requires an emergency termination of the charging process, the EV will use other means to indicate that an emergency shutdown is required, change to CP State B in accordance with IEC 61851-1.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001333",
+  "parsed": {
+    "proxy_description": "Loss of association PPD exception handling and response code",
+    "concepts": [
+      {
+        "name": "Loss of association PPD exception handling",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioningRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_AssociationError",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_VehiclePositioningRes",
+        "target": "FAILED_AssociationError",
+        "relation": "has_response_code",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "Loss of association",
+      "PPD exception handling",
+      "ACDP_VehiclePositioningRes",
+      "FAILED_AssociationError"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "References ACDP_VehiclePositioningRes message"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_AssociationError",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "ACDP",
+        "name": "FAILED_AssociationError",
+        "message": "ACDP_VehiclePositioningRes",
+        "evidence_quote": "In case of a loss of association event the ACDP_VehiclePositioningRes will have the response code \"FAILED_AssociationError\".",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

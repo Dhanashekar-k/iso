@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001824",
+  "parsed": {
+    "proxy_description": "SECC constraints on session termination based on EVSETargetFrequency",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetFrequency",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVSETargetFrequency",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVSETargetFrequency",
+      "charging session",
+      "terminate"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Related to AC charging loop response"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Prohibit session termination for EVSETargetFrequency",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "AC",
+        "name": "SECC Termination Constraint",
+        "evidence_quote": "The SECC shall not terminate the charging session only for the reason that an EVSETargetFrequency has not been achieved, as the frequency cannot be attributed to the EV's behavior.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

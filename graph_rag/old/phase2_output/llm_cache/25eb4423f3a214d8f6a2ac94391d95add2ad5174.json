@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000817",
+  "parsed": {
+    "proxy_description": "Firewall configuration on SECC for VAS access",
+    "concepts": [
+      {
+        "name": "VAS",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "firewall",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "firewall",
+        "target": "VAS communication",
+        "relation": "authenticates",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "VAS",
+      "SECC",
+      "firewall",
+      "TLS",
+      "communication"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Applies to both AC and DC charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "firewall configuration",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "multi",
+        "name": "VAS access control",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-1524"
+        ],
+        "evidence_quote": "[V2G20-1524] The firewall running on the SECC shall be configured to allow access to this (these) dedicated VAS port(s).",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

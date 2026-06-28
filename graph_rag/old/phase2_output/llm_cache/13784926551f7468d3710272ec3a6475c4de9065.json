@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000828",
+  "parsed": {
+    "proxy_description": "TLS session resumption rules for V2G and VAS communications",
+    "concepts": [
+      {
+        "name": "TLS session resumption",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G session resumption",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "full-handshake TLS",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VAS communication",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS session resumption",
+        "target": "V2G session resumption",
+        "relation": "prohibits",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G session resumption",
+        "target": "full-handshake TLS",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS session resumption",
+      "V2G session resumption",
+      "full-handshake TLS",
+      "VAS communication"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "V2G",
+        "confidence": 0.0,
+        "reason": "Discusses V2G session resumption and TLS usage"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session resumption prohibition for V2G",
+        "evidence_quote": "TLS session resumption cannot be used for V2G session resumption.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G session resumption requires full TLS handshake",
+        "evidence_quote": "Only full-handshake TLS can be used for V2G session resumption.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

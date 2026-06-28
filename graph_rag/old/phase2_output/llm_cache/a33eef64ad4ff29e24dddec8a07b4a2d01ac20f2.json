@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:160:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEMaximumChargePower_L3 field semantics and type for AC_CPDResEnergyTransferModeType",
+    "concepts": [
+      {
+        "name": "EVSEMaximumChargePower_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "L3",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSEMaximumChargePower_L3",
+        "target": "RationalNumberType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEMaximumChargePower_L3",
+        "target": "EVSE",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEMaximumChargePower_L3",
+        "target": "L3",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEMaximumChargePower_L3",
+      "RationalNumberType",
+      "EVSE",
+      "L3",
+      "maximum power",
+      "phase L3"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Table relates to AC_CPDResEnergyTransferModeType"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEMaximumChargePower_L3",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSEMaximumChargePower_L3",
+        "type": "RationalNumberType",
+        "value": "Optional: Maximum power allowed by the EVSE on phase L3",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Optional: Maximum power allowed by the EVSE on phase L3 (as defined in 8.3.5.2.2)",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

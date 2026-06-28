@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003403",
+  "parsed": {
+    "proxy_description": "ACDP error handling where SECC using DC_ACDP makes V2G20-1482 inapplicable",
+    "concepts": [
+      {
+        "name": "V2G20-4057",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1482",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceName",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ACDP",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-4057",
+        "target": "V2G20-1482",
+        "relation": "prohibits",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ServiceName",
+      "DC_ACDP",
+      "V2G20-4057",
+      "V2G20-1482"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "ACDP error handling context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "authorization_rule_candidate",
+        "value": "SECC using DC_ACDP makes V2G20-1482 inapplicable",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "authorization_rule",
+        "mode": "ACDP",
+        "name": "V2G20-4057",
+        "evidence_quote": "[V2G20-4057] If SECC is using ServiceName = DC_ACDP, [V2G20-1482] does not apply.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

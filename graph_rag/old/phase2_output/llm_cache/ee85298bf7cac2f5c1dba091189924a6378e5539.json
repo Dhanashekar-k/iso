@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002108",
+  "parsed": {
+    "proxy_description": "Handling of VehicleCheckOutReq and VehicleCheckOutRes messages for parking status service.",
+    "concepts": [
+      {
+        "name": "VehicleCheckOutReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VehicleCheckOutRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "VehicleCheckOutReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "VehicleCheckOutRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckOutReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckOutRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "VehicleCheckOutReq",
+      "VehicleCheckOutRes",
+      "EVCC",
+      "SECC",
+      "parking status service",
+      "V2G20-1300"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The messages are part of a common parking status service."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "VehicleCheckOutReq",
+        "message": "VehicleCheckOutReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "These messages are part of the parking status service.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "VehicleCheckOutRes",
+        "message": "VehicleCheckOutRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "These messages are part of the parking status service.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

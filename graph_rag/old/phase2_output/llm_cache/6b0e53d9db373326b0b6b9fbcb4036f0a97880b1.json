@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:137",
+  "parsed": {
+    "proxy_description": "Schema diagram showing ChargingScheduleType composition.",
+    "concepts": [
+      {
+        "name": "ChargingScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.8
+      },
+      {
+        "name": "PowerSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "AbsolutePriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PriceLevelSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "ChargingScheduleType",
+        "target": "PowerSchedule",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerSchedule",
+        "target": "AbsolutePriceSchedule",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerSchedule",
+        "target": "PriceLevelSchedule",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "ChargingScheduleType",
+        "target": "V2G20-1879",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ChargingScheduleType",
+      "PowerSchedule",
+      "AbsolutePriceSchedule",
+      "PriceLevelSchedule"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General charging schedule type description"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "ChargingScheduleType",
+        "confidence": 0.8
+      },
+      {
+        "tag": "property_candidate",
+        "value": "PowerSchedule",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": []
+  }
+}

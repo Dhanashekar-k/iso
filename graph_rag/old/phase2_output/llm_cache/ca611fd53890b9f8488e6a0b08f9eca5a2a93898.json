@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002018__text-unit:002019",
+  "parsed": {
+    "proxy_description": "ACDP message overview with specific messages and their transitions.",
+    "concepts": [
+      {
+        "name": "SupportedAppProtocol",
+        "type": "message",
+        "aliases": [
+          "SAP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetup",
+        "type": "message",
+        "aliases": [
+          "SSU"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioning",
+        "type": "message",
+        "aliases": [
+          "APOS"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationSetup",
+        "type": "message",
+        "aliases": [
+          "ASUP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "ACDP_VehiclePositioning",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "AuthorizationSetup",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "messages",
+      "communication",
+      "protocol",
+      "vehicle",
+      "positioning",
+      "authorization"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "The evidence is specific to ACDP messages."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_VehiclePositioning",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationSetup",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "ACDP_VehiclePositioning",
+        "message": "APOS",
+        "request": "APOS",
+        "response": "APOS, ASUP",
+        "sender": "EV",
+        "receiver": "Charging Station",
+        "guard": "Looped",
+        "action": "Transition to next messages",
+        "timer": "N/A",
+        "response_code": "N/A",
+        "field": "N/A",
+        "value": "N/A",
+        "row_id": "N/A",
+        "requirement_ids": [
+          "V2G20-4003"
+        ],
+        "evidence_quote": "ACDP_VehiclePositioning (APOS) is looped and transitions to APOS and ASUP.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

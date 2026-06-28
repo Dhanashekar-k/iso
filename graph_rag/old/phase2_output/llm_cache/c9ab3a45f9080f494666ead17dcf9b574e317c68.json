@@ -1,0 +1,428 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:218",
+  "parsed": {
+    "proxy_description": "ACDP message sequence diagram showing EVCC and SECC interaction with specific messages.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Station Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedAppProtocol",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetup",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioning",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationSetup",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallation",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscovery",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetail",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelection",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchange",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_CableCheck",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_PreCharge",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDelivery",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStop",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SupportedAppProtocol",
+        "target": "SessionSetup",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetup",
+        "target": "ACDP_VehiclePositioning",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "AuthorizationSetup",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationSetup",
+        "target": "CertificateInstallation",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallation",
+        "target": "ServiceDiscovery",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscovery",
+        "target": "ServiceDetail",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetail",
+        "target": "ServiceSelection",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceSelection",
+        "target": "ScheduleExchange",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchange",
+        "target": "DC_CableCheck",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheck",
+        "target": "DC_PreCharge",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreCharge",
+        "target": "PowerDelivery",
+        "relation": "follows",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDelivery",
+        "target": "SessionStop",
+        "relation": "follows",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "SupportedAppProtocol",
+      "SessionSetup",
+      "ACDP_VehiclePositioning",
+      "AuthorizationSetup",
+      "CertificateInstallation",
+      "ServiceDiscovery",
+      "ServiceDetail",
+      "ServiceSelection",
+      "ScheduleExchange",
+      "DC_CableCheck",
+      "DC_PreCharge",
+      "PowerDelivery",
+      "SessionStop"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "The figure specifically describes ACDP message sequence."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SupportedAppProtocol",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionSetup",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_VehiclePositioning",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationSetup",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallation",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDiscovery",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetail",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelection",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ScheduleExchange",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheck",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "DC_PreCharge",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "PowerDelivery",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionStop",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "SupportedAppProtocol",
+        "message": "SupportedAppProtocol",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "begins with the SupportedAppProtocol message",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "SessionSetup",
+        "message": "SessionSetup",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "followed by SessionSetup",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "ACDP_VehiclePositioning",
+        "message": "ACDP_VehiclePositioning",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ACDP_VehiclePositioning",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "AuthorizationSetup",
+        "message": "AuthorizationSetup",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "AuthorizationSetup",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "CertificateInstallation",
+        "message": "CertificateInstallation",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "CertificateInstallation",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "ServiceDiscovery",
+        "message": "ServiceDiscovery",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ServiceDiscovery",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "ServiceDetail",
+        "message": "ServiceDetail",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ServiceDetail",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "ServiceSelection",
+        "message": "ServiceSelection",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ServiceSelection",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "ScheduleExchange",
+        "message": "ScheduleExchange",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ScheduleExchange",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "DC_CableCheck",
+        "message": "DC_CableCheck",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "DC_CableCheck",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "DC_PreCharge",
+        "message": "DC_PreCharge",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "DC_PreCharge",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "PowerDelivery",
+        "message": "PowerDelivery",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "PowerDelivery",
+        "confidence": 0.7
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "SessionStop",
+        "message": "SessionStop",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "ends with SessionStop",
+        "confidence": 0.7
+      }
+    ]
+  }
+}

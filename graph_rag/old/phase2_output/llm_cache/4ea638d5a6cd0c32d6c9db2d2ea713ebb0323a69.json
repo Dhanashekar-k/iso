@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003434",
+  "parsed": {
+    "proxy_description": "SECC responds to invalid AuthorizationReq with specific ResponseCode and parameters.",
+    "concepts": [
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2226",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2209",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AuthorizationReq",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SECC",
+        "target": "AuthorizationRes",
+        "relation": "responds_with",
+        "confidence": 0.8
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "ResponseCode",
+        "relation": "has_response_code",
+        "confidence": 0.8
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "V2G20-2209",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-2226",
+        "target": "AuthorizationReq",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-2226",
+        "target": "AuthorizationRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-2226",
+        "target": "Table 215",
+        "relation": "references_table",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "AuthorizationReq",
+      "AuthorizationRes",
+      "SECC",
+      "ResponseCode",
+      "V2G20-2226",
+      "V2G20-2209",
+      "Table 215"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Describes a common message flow in V2G communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq and AuthorizationRes messages",
+        "confidence": 0.8
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "ResponseCode per V2G20-2209",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "Authorization Request and Response",
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "response_code": "ResponseCode",
+        "requirement_ids": [
+          "V2G20-2226",
+          "V2G20-2209"
+        ],
+        "evidence_quote": "After receiving the AuthorizationReq...respond with AuthorizationRes...",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001600",
+  "parsed": {
+    "proxy_description": "EVCC authenticates PE certificate chain using OCSP responses",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP responses",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "OCSP responses",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "PE certificate chain",
+        "target": "OCSP responses",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "PE certificate chain",
+      "OCSP responses",
+      "authenticates",
+      "certificate chain"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "relevant to AC scenarios"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "relevant to DC scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC authenticates PE certificate chain using OCSP responses",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "multi",
+        "name": "EVCC authenticates PE certificate chain using OCSP responses",
+        "evidence_quote": "NOTE 2 Similarly, the EVCC can determine if the OCSP responses were received for all the certificates in the PE certificate chain.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

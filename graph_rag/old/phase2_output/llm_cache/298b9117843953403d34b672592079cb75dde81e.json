@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:219:row_1",
+  "parsed": {
+    "proxy_description": "ACDP specific message timeout for ConnectReq",
+    "concepts": [
+      {
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_ConnectReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "ACDP_ConnectReq",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "2",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "timeout",
+      "ConnectReq",
+      "2s"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP specific message sequence"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Msg_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "ACDP",
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "message": "ACDP_ConnectReq",
+        "value": "2",
+        "row_id": "row_1",
+        "requirement_ids": [],
+        "evidence_quote": "V2G_EVCC_Msg_Timeout(MessageType) | ACDP_ConnectReq | 2",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

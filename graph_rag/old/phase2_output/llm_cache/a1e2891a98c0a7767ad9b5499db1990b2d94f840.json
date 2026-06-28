@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000720",
+  "parsed": {
+    "proxy_description": "CPM4PE expiration on private SECC after certificate installation.",
+    "concepts": [
+      {
+        "name": "CPM4PE",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private SECC",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM/V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2444",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2445",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CPM4PE",
+        "target": "private SECC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM/V2G root CA certificate",
+        "target": "V2G20-2444",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CPM4PE",
+      "private SECC",
+      "OEM/V2G root CA certificate",
+      "V2G20-2444",
+      "V2G20-2445"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Security-related protocol behavior"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "session_rule_candidate",
+        "value": "CPM4PE expiration",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "session_rule",
+        "mode": "common",
+        "name": "CPM4PE expiration",
+        "message": "CPM4PE",
+        "state": "expired",
+        "sender": "private SECC",
+        "receiver": "CPM4PE",
+        "guard": "OEM/V2G root CA certificate installed",
+        "action": "expire CPM4PE",
+        "timer": "none",
+        "response_code": "none",
+        "field": "none",
+        "value": "none",
+        "row_id": "none",
+        "requirement_ids": [
+          "V2G20-2445"
+        ],
+        "evidence_quote": "The CPM4PE shall expire on the private SECC after the OEM/V2G root CA certificate has been installed per [V2G20-2444].",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

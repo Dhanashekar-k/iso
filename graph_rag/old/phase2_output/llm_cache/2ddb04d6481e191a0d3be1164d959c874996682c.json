@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001484",
+  "parsed": {
+    "proxy_description": "V2G session resumption process with SECC and EVCC actors, governed by specific requirements.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2622",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2545",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G session resumption request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authorization messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G session resumption request",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G session resumption request",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G session resumption request",
+        "target": "V2G20-2622",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-2622",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-2545",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session resumption",
+      "SECC",
+      "EVCC",
+      "V2G20-2622",
+      "V2G20-2545",
+      "authorization messages"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication session management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "V2G session resumption state",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "V2G session resumption request",
+        "message": "V2G session resumption request",
+        "request": "V2G session resumption request",
+        "response": "authorization messages",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "If the check as described by [V2G20-2545] succeeds, i.e. this V2G communication session resumption request came from the same EVCC with which the SECC had setup this particular V2G communication session, the SECC shall continue with V2G session resumption.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

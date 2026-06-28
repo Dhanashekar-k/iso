@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001483",
+  "parsed": {
+    "proxy_description": "V2G session resumption based on successful check from V2G20-2545",
+    "concepts": [
+      {
+        "name": "V2G20-2622",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2545",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2622",
+        "target": "V2G20-2545",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session resumption",
+      "SECC",
+      "V2G20-2545",
+      "V2G20-2622"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "V2G session management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard_candidate",
+        "value": "check from V2G20-2545 succeeds",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "V2G session resumption",
+        "guard": "check as described by V2G20-2545 succeeds",
+        "action": "SECC shall continue with V2G session resumption",
+        "requirement_ids": [
+          "V2G20-2545",
+          "V2G20-2622"
+        ],
+        "evidence_quote": "If the check as described by [V2G20-2545] succeeds, i.e. this V2G communication session resumption request came from the same EVCC with which the SECC had setup this particular V2G communication session, the SECC shall continue with V2G session resumption.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

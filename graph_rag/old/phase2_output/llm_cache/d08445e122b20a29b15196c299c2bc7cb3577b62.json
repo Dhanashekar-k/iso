@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001466",
+  "parsed": {
+    "proxy_description": "V2G session resumption process involving SECC, SessionID, and vehicle certificate comparison.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G communication session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "SessionSetupReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "SessionID",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "vehicle certificate",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupReq",
+        "target": "V2G communication session",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS",
+        "target": "vehicle certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G",
+      "session",
+      "resumption",
+      "SECC",
+      "SessionID",
+      "vehicle certificate",
+      "TLS"
+    ],
+    "classification": "session_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication session resumption process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SessionID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "vehicle certificate",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "V2G communication session resumption failure",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SessionSetupReq",
+        "message": "SessionSetupReq",
+        "sender": "SECC",
+        "receiver": "unknown",
+        "evidence_quote": "SessionSetupReq for V2G communication session resumption is received",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SessionID",
+        "field": "SessionID",
+        "evidence_quote": "SessionID (received in the current SessionSetupReq)",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "vehicle certificate",
+        "field": "vehicle certificate",
+        "evidence_quote": "vehicle certificate (received during the TLS handshake)",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "V2G communication session resumption failure",
+        "guard": "SessionID and vehicle certificate data does not match initial setup",
+        "evidence_quote": "If the data does not match, V2G communication session resumption will fail",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

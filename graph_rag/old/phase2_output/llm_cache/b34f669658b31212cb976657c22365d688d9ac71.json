@@ -1,0 +1,253 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000384",
+  "parsed": {
+    "proxy_description": "V2G communication states and error handling from EVCC viewpoint",
+    "concepts": [
+      {
+        "name": "V2G communication states",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IP address assignment",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC discovery",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP/TLS connection establishment",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC V2G communication session",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP/TLS connection termination",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "D-LINK_ERROR.request()",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-014",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "IP address assignment",
+        "target": "SECC discovery",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC discovery",
+        "target": "TCP/TLS connection establishment",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "TCP/TLS connection establishment",
+        "target": "EVCC V2G communication session",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC V2G communication session",
+        "target": "TCP/TLS connection termination",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "D-LINK_ERROR.request()",
+        "target": "V2G20-014",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G communication",
+      "EVCC",
+      "state machine",
+      "IP address assignment",
+      "SECC discovery",
+      "TCP/TLS",
+      "connection establishment",
+      "session",
+      "termination",
+      "error handling",
+      "D-LINK_ERROR",
+      "V2G20-014"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General V2G communication process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "IP address assignment",
+        "confidence": 0.8
+      },
+      {
+        "tag": "state_candidate",
+        "value": "SECC discovery",
+        "confidence": 0.8
+      },
+      {
+        "tag": "state_candidate",
+        "value": "TCP/TLS connection establishment",
+        "confidence": 0.8
+      },
+      {
+        "tag": "state_candidate",
+        "value": "EVCC V2G communication session",
+        "confidence": 0.8
+      },
+      {
+        "tag": "state_candidate",
+        "value": "TCP/TLS connection termination",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "D-LINK_ERROR.request()",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "IP address assignment to SECC discovery",
+        "message": "D-LINK_ERROR.request()",
+        "request": "D-LINK_ERROR.request()",
+        "response": null,
+        "state": "SECC discovery",
+        "source_state": "IP address assignment",
+        "target_state": "SECC discovery",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-014"
+        ],
+        "evidence_quote": "state machine diagram illustrates the sequential progression of V2G communication states",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "SECC discovery to TCP/TLS connection establishment",
+        "message": "D-LINK_ERROR.request()",
+        "request": "D-LINK_ERROR.request()",
+        "response": null,
+        "state": "TCP/TLS connection establishment",
+        "source_state": "SECC discovery",
+        "target_state": "TCP/TLS connection establishment",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-014"
+        ],
+        "evidence_quote": "state machine diagram illustrates the sequential progression of V2G communication states",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "TCP/TLS connection establishment to EVCC V2G communication session",
+        "message": "D-LINK_ERROR.request()",
+        "request": "D-LINK_ERROR.request()",
+        "response": null,
+        "state": "EVCC V2G communication session",
+        "source_state": "TCP/TLS connection establishment",
+        "target_state": "EVCC V2G communication session",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-014"
+        ],
+        "evidence_quote": "state machine diagram illustrates the sequential progression of V2G communication states",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "EVCC V2G communication session to TCP/TLS connection termination",
+        "message": "D-LINK_ERROR.request()",
+        "request": "D-LINK_ERROR.request()",
+        "response": null,
+        "state": "TCP/TLS connection termination",
+        "source_state": "EVCC V2G communication session",
+        "target_state": "TCP/TLS connection termination",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-014"
+        ],
+        "evidence_quote": "state machine diagram illustrates the sequential progression of V2G communication states",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

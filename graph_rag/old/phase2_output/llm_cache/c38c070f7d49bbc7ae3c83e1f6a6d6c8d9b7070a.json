@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001614",
+  "parsed": {
+    "proxy_description": "ServiceDiscoveryReq/Res handling between EVCC and SECC for service discovery.",
+    "concepts": [
+      {
+        "name": "ServiceDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ServiceDiscoveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceDiscoveryReq",
+      "ServiceDiscoveryRes",
+      "EVCC",
+      "SECC",
+      "service discovery",
+      "services"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General service discovery mechanism"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Part of broader protocol interactions"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDiscoveryReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "action_candidate",
+        "value": "EVCC sends ServiceDiscoveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "ServiceDiscoveryReq/Res",
+        "message": "ServiceDiscoveryReq",
+        "request": "ServiceDiscoveryReq",
+        "response": "ServiceDiscoveryRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "By sending the ServiceDiscoveryReq message the EVCC triggers the SECC to send information about all services offered by the SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003132",
+  "parsed": {
+    "proxy_description": "WARNING response code handling in EVCC communication",
+    "concepts": [
+      {
+        "name": "WARNING",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WARNING",
+        "target": "communication session termination",
+        "relation": "prohibits",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WARNING",
+      "response code",
+      "EVCC",
+      "communication session"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "WARNING response handling in EVCC communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING",
+        "response_code": "WARNING_",
+        "evidence_quote": "Any value starting with WARNING_ indicates a response that requires an adjustment or reaction by the EVCC, otherwise a subsequent negative response is to be expected in the next message pair.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

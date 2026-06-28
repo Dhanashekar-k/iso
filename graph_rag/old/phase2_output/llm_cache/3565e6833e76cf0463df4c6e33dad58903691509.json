@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000512",
+  "parsed": {
+    "proxy_description": "ICMP is used for sending error messages.",
+    "concepts": [
+      {
+        "name": "ICMP",
+        "type": "protocol",
+        "aliases": [
+          "Internet Control Message Protocol"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ICMP",
+        "target": "error messages",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_for"
+      },
+      {
+        "source": "ICMP",
+        "target": "V2G20-047",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ICMP",
+      "error messages",
+      "V2G20-047"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The evidence discusses ICMP usage without specific scenario context."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "protocol_object",
+        "value": "ICMP",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "protocol_object",
+        "mode": "common",
+        "name": "ICMP",
+        "evidence_quote": "The internet control message protocol (ICMP) is used to send error messages (e.g. a requested service is not available, a host could not be reached).",
+        "requirement_ids": [
+          "V2G20-047"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

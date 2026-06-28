@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003517",
+  "parsed": {
+    "proxy_description": "ACDP message flow where SECC responds to vehicle positioning request with finished status and sets next request to authorization setup.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioningReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioningRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMobilityStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ACDP_VehiclePositioningReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ACDP_VehiclePositioningRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioningRes",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioningReq",
+        "target": "EVMobilityStatus",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_VehiclePositioningRes",
+        "target": "AuthorizationSetupReq",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "V2G20-4069",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "SECC",
+      "VehiclePositioningReq",
+      "VehiclePositioningRes",
+      "EVSEProcessing",
+      "EVMobilityStatus",
+      "AuthorizationSetupReq",
+      "V2G_SECC_Sequence_Timeout"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Message flow specific to ACDP scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_VehiclePositioningReq and ACDP_VehiclePositioningRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "ACDP_VehiclePositioningReq",
+        "request": "ACDP_VehiclePositioningReq",
+        "response": "ACDP_VehiclePositioningRes",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "evidence_quote": "After receiving a ACDP_VehiclePositioningReq with EVMobilityStatus set to \"EV is immobilized\", the SECC shall respond with a ACDP_VehiclePositioningRes with EVSEProcessing set to \"Finished\" within V2G_SECC_Msg_Performance_Time according to Table 215.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

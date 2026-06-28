@@ -1,0 +1,165 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000340",
+  "parsed": {
+    "proxy_description": "EVCC protects sensitive keys using HSM",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "HSM",
+        "type": "security",
+        "aliases": [
+          "Hardware Security Module"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private keys",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "symmetric keys",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session keys",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "HSM",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "HSM",
+        "target": "private keys",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "HSM",
+        "target": "symmetric keys",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "HSM",
+        "target": "session keys",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "private keys",
+        "target": "HSM",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_protected_by"
+      },
+      {
+        "source": "symmetric keys",
+        "target": "HSM",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_protected_by"
+      },
+      {
+        "source": "session keys",
+        "target": "HSM",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_protected_by"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "HSM",
+      "contract certificate",
+      "vehicle certificate",
+      "OEM provisioning certificate",
+      "private keys",
+      "symmetric keys",
+      "session keys",
+      "protect",
+      "sensitive data"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for EVCC keys"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "private keys",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "symmetric keys",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "session keys",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC key protection",
+        "sender": "EVCC",
+        "receiver": "HSM",
+        "guard": "keys are sensitive",
+        "action": "protect keys using HSM",
+        "confidence": 0.0,
+        "evidence_quote": "EVCC can protect the private keys and symmetric keys (including session keys) by employing secure environments like HSM"
+      }
+    ]
+  }
+}

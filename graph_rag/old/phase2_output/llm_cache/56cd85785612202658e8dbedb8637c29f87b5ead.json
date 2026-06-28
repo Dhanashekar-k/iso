@@ -1,0 +1,142 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000415",
+  "parsed": {
+    "proxy_description": "IEEE 802.1X provides optional encryption for data integrity and confidentiality in WLAN communications between EVs and access points.",
+    "concepts": [
+      {
+        "name": "IEEE 802.1X",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "encryption",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "integrity protection",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "confidentiality",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WLAN access point(s)",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "client(s)",
+        "type": "actor",
+        "aliases": [
+          "EVs"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WLAN network",
+        "type": "network",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "charging infrastructure",
+        "type": "infrastructure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "IEEE 802.1X",
+        "target": "encryption",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "IEEE 802.1X",
+        "target": "authentication",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "encryption",
+        "target": "integrity protection",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      },
+      {
+        "source": "encryption",
+        "target": "confidentiality",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      },
+      {
+        "source": "WLAN access point(s)",
+        "target": "client(s)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicates_with"
+      }
+    ],
+    "keywords": [
+      "IEEE 802.1X",
+      "authentication",
+      "encryption",
+      "integrity",
+      "confidentiality",
+      "WLAN",
+      "EVs",
+      "charging infrastructure"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security mechanism for WLAN"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "encryption",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "authentication",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:205:row_0",
+  "parsed": {
+    "proxy_description": "Configuration parameter Connector for AC Charging with values SinglePhase and ThreePhase",
+    "concepts": [
+      {
+        "name": "Connector",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Usage of the connector",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "SinglePhase",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ThreePhase",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Connector",
+        "target": "Usage of the connector",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Connector",
+        "target": "SinglePhase",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "enum_value"
+      },
+      {
+        "source": "Connector",
+        "target": "ThreePhase",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "enum_value"
+      }
+    ],
+    "keywords": [
+      "Connector",
+      "SinglePhase",
+      "ThreePhase",
+      "intValue"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Table is under AC service section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Connector",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Connector",
+        "value": "1: SinglePhase2: ThreePhase",
+        "evidence_quote": "Usage of the connector.",
+        "confidence": 0.0,
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

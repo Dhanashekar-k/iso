@@ -1,0 +1,144 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002715",
+  "parsed": {
+    "proxy_description": "SECC updates DepartureTime, TargetSOC, or MinimumSOC based on secondary actor input and includes AckMaxDelay when needed.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TargetSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MinimumSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AckMaxDelay",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MobilityNeedsMode",
+        "type": "service_parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "secondary actor",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "DepartureTime",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "includes"
+      },
+      {
+        "source": "SECC",
+        "target": "TargetSOC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "includes"
+      },
+      {
+        "source": "SECC",
+        "target": "MinimumSOC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "includes"
+      },
+      {
+        "source": "SECC",
+        "target": "AckMaxDelay",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "DepartureTime",
+      "TargetSOC",
+      "MinimumSOC",
+      "AckMaxDelay",
+      "MobilityNeedsMode"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Related to DC charging control"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "SECC updates values based on secondary actor input",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "DC",
+        "name": "DC_ChargeLoopRes",
+        "message": "DC_ChargeLoopRes",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": "SECC includes updated DepartureTime, TargetSOC, or MinimumSOC and AckMaxDelay if needed",
+        "timer": null,
+        "response_code": null,
+        "field": "DepartureTime, TargetSOC, MinimumSOC, AckMaxDelay",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1291"
+        ],
+        "evidence_quote": "If the EVCC selected the service parameter MobilityNeedsMode set to 2 and the SECC received new values for departure time, target SOC or minimum SOC from a secondary actor, the SECC shall include those updated values in DepartureTime, TargetSOC or MinimumSOC, respectively. If TargetSOC or MinimumSOC are included, then the SECC shall also include AckMaxDelay.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

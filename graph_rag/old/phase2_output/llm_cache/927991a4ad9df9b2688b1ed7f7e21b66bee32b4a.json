@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:1:row_0",
+  "parsed": {
+    "proxy_description": "Certificate version field with value 0x2 for 15118-2 v3",
+    "concepts": [
+      {
+        "name": "Version",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v3",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "0x2",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Version",
+        "target": "Version of certificate (for 15118 it shall be $ v3 = 0x2 $)",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Version",
+        "target": "v3",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "v3",
+        "target": "0x2",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Version",
+      "v3",
+      "0x2"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Version",
+        "value": "0x2",
+        "evidence_quote": "Version of certificate (for 15118 it shall be $ v3 = 0x2 $)",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

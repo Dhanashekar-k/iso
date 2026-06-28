@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003482",
+  "parsed": {
+    "proxy_description": "AC message flow with specific request handling based on ChargeProgress value.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceName",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_BPT",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1623",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "SessionStopReq",
+        "relation": "precedes",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1623",
+        "target": "V2G_SECC_Sequence_Timeout",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1623",
+        "target": "PowerDeliveryReq",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1623",
+        "target": "SessionStopReq",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC",
+      "PowerDeliveryReq",
+      "SessionStopReq",
+      "ChargeProgress",
+      "Stop",
+      "V2G_SECC_Sequence_Timeout",
+      "Table 215"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "The evidence specifically discusses AC message flow and parameters."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "PowerDeliveryReq to SessionStopReq",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "AC",
+        "name": "PowerDeliveryReq with ChargeProgress=Stop",
+        "request": "PowerDeliveryReq",
+        "confidence": 0.0,
+        "evidence_quote": "PowerDeliveryReq received has ChargeProgress = \"Stop\""
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "AC",
+        "name": "SessionStopReq",
+        "request": "SessionStopReq",
+        "confidence": 0.0,
+        "evidence_quote": "next allowed request shall be SessionStopReq"
+      },
+      {
+        "fact_type": "timer",
+        "name": "V2G_SECC_Sequence_Timeout",
+        "confidence": 0.0,
+        "evidence_quote": "V2G_SECC_Sequence_Timeout is set according to Table 215"
+      }
+    ]
+  }
+}

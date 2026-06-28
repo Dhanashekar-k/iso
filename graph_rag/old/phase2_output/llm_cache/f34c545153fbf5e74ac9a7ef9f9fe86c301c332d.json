@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:61",
+  "parsed": {
+    "proxy_description": "Table 61 defines the DC_CableCheckRes message structure with Header and ResponseCode fields.",
+    "concepts": [
+      {
+        "name": "DC_CableCheckRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_CableCheckRes",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheckRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheckRes",
+        "target": "V2G20-1279",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_CableCheckRes",
+      "Header",
+      "ResponseCode",
+      "ISO 15118-20",
+      "V2G"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General message type for cable check response."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheckRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "message": "DC_CableCheckRes",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ResponseCode",
+        "message": "DC_CableCheckRes",
+        "evidence_quote": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002631",
+  "parsed": {
+    "proxy_description": "Schema diagram of Scheduled_AC_CLResControlModeType in ISO 15118-20 protocol showing relationships with power parameters.",
+    "concepts": [
+      {
+        "name": "Scheduled_AC_CLResControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetActivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetReactivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEPresentActivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Scheduled_AC_CLResControlModeType",
+        "target": "EVSETargetActivePower",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLResControlModeType",
+        "target": "EVSETargetReactivePower",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLResControlModeType",
+        "target": "EVSEPresentActivePower",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Scheduled_AC_CLResControlModeType",
+      "EVSETargetActivePower",
+      "EVSETargetReactivePower",
+      "EVSEPresentActivePower",
+      "ISO 15118-20",
+      "one-to-many",
+      "power parameters",
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "classification": "schema_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Focus on AC charging control modes"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetActivePower",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSETargetReactivePower",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEPresentActivePower",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSETargetActivePower",
+        "evidence_quote": "EVSETargetActivePower",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSETargetReactivePower",
+        "evidence_quote": "EVSETargetReactivePower",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSEPresentActivePower",
+        "evidence_quote": "EVSEPresentActivePower",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

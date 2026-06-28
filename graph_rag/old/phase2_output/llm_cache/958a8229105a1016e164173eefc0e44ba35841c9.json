@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:92:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining EVCheckOutStatus element in VehicleCheckOutReq with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVCheckOutStatus",
+        "type": "field",
+        "aliases": [
+          "check out",
+          "processing",
+          "completed"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "VehicleCheckOutReq",
+        "target": "EVCheckOutStatus",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "EVCheckOutStatus",
+        "target": "EVCheckOutStatusType",
+        "relation": "has_parameter",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVCheckOutStatus",
+      "simpleType",
+      "enumeration",
+      "check out",
+      "processing",
+      "completed"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "unknown",
+        "confidence": 0.0,
+        "reason": "No scenario information provided"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "enum_domain_candidate",
+        "value": "check out, processing, completed",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "EVCheckOutStatus",
+        "value": "check out, processing, completed",
+        "evidence_quote": "Set \"check out\", \"processing\" or \"completed\"",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

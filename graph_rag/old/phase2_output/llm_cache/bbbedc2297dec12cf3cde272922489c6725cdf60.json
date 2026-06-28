@@ -1,0 +1,199 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001982__text-unit:001984",
+  "parsed": {
+    "proxy_description": "WPT_AlignmentCheckReq message definition and parameters",
+    "concepts": [
+      {
+        "name": "WPT_AlignmentCheckReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_AlignmentCheckRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TargetCoilCurrent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 80",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 76",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "WPT_AlignmentCheckRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "Header",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "EVProcessing",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "TargetCoilCurrent",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "Figure 80",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "Table 76",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "V2G20-5015",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_AlignmentCheckReq",
+      "WPT_AlignmentCheckRes",
+      "EVCC",
+      "SECC",
+      "Header",
+      "EVProcessing",
+      "TargetCoilCurrent",
+      "Figure 80",
+      "Table 76"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "The evidence is about WPT alignment check messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_AlignmentCheckReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "WPT_AlignmentCheckRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "WPT",
+        "name": "WPT_AlignmentCheckReq",
+        "request": "WPT_AlignmentCheckReq",
+        "response": "WPT_AlignmentCheckRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "requirement_ids": [
+          "V2G20-5015"
+        ],
+        "evidence_quote": "The EVCC and the SECC shall implement the message elements as defined in Figure 80 and Table 76.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "name": "Header",
+        "field": "Header",
+        "value": "MessageHeaderType",
+        "evidence_quote": "Header complexType: MessageHeaderType Refer to 8.3.3",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "name": "EVProcessing",
+        "field": "EVProcessing",
+        "value": "processingType enumeration",
+        "evidence_quote": "EVProcessing simpleType: processingType enumeration refer to Annex A for the type definition",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "name": "TargetCoilCurrent",
+        "field": "TargetCoilCurrent",
+        "value": "RationalNumberType",
+        "evidence_quote": "TargetCoilCurrent complexType RationalNumberType refer to 8.3.5.3.8",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

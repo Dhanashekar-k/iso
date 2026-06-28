@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000085",
+  "parsed": {
+    "proxy_description": "Private SECC operating in a private environment using a PE certificate with specific security implications.",
+    "concepts": [
+      {
+        "name": "SECC (3.47)",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private SECC",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE certificate (3.38)",
+        "type": "certificate",
+        "aliases": [
+          "PE"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC",
+        "target": "PE certificate (3.38)",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC (3.47)",
+        "target": "private SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "private environment",
+      "PE certificate",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Private SECC in a specific environment."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Private SECC uses PE certificate.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Private SECC Security",
+        "evidence_quote": "SECC (3.47) operating in a private environment (3.42) that uses a PE certificate (3.38)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "authorization_rule",
+        "mode": "common",
+        "name": "SECC Requirements Application",
+        "evidence_quote": "In most cases SECC requirements will also apply to a private SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

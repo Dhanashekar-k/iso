@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002060",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatus messages are independent of V2G messages with separate payload types.",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatus",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatus",
+        "target": "V2G",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatus",
+      "V2G",
+      "parallel",
+      "independent",
+      "payload type"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Discussed in ACDP system status context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_SystemStatus",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ACDP_SystemStatus",
+        "message": "ACDP_SystemStatus",
+        "evidence_quote": "The ACDP_SystemStatus messages have a separate payload type thus they execute in parallel and independent to the V2G messages.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

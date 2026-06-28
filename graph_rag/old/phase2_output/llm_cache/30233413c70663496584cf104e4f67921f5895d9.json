@@ -1,0 +1,185 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002966",
+  "parsed": {
+    "proxy_description": "AC specific message sequence and session timing with associated timeouts and performance times.",
+    "concepts": [
+      {
+        "name": "AC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Time",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1500",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1501",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "AC_ChargeLoopReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "target": "AC_ChargeLoopReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Sequence_Performance_Time",
+        "target": "AC_ChargeLoopReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "AC_ChargeLoopRes",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1500",
+        "target": "AC_ChargeLoopReq",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1501",
+        "target": "AC_ChargeLoopReq",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeLoopReq",
+      "AC_ChargeLoopRes",
+      "V2G_EVCC_Msg_Timeout",
+      "V2G_SECC_Msg_Performance_Time",
+      "V2G_EVCC_Sequence_Performance_Time",
+      "V2G_SECC_Sequence_Timeout",
+      "V2G20-1500",
+      "V2G20-1501"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "The section specifically addresses AC charging timeouts and performance times."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "V2G_EVCC_Sequence_Performance_Time",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "V2G_SECC_Sequence_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "value": "0,5",
+        "evidence_quote": "V2G_EVCC_Msg_Timeout(MessageType) AC_ChargeLoopReq 0,5",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "value": "0,25",
+        "evidence_quote": "V2G_SECC_Msg_Performance_Time(MessageType) AC_ChargeLoopReq 0,25",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "V2G_EVCC_Sequence_Performance_Time",
+        "value": "0,25",
+        "evidence_quote": "V2G_EVCC_Sequence_Performance_Time AC_ChargeLoopReq 0,25",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "V2G_SECC_Sequence_Timeout",
+        "value": "0,5",
+        "evidence_quote": "V2G_SECC_Sequence_Timeout AC_ChargeLoopRes 0,5",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "AC",
+        "message": "AC_ChargeLoopRes",
+        "response_code": "0,5",
+        "evidence_quote": "V2G_SECC_Sequence_Timeout AC_ChargeLoopRes 0,5",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

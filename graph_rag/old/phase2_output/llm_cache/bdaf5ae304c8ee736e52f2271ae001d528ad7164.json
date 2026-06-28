@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001259",
+  "parsed": {
+    "proxy_description": "SECC discovery request message details with payload type SDPRequestPayloadID as per Table 14.",
+    "concepts": [
+      {
+        "name": "SECC discovery request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDPRequestPayloadID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP client",
+        "target": "SECC discovery request message",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC discovery request message",
+        "target": "SDPRequestPayloadID",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC discovery request message",
+        "target": "V2G20-1254",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC discovery request message",
+      "SDPRequestPayloadID",
+      "Table 14",
+      "V2G20-1254"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "SECC discovery request message is a standard procedure in ISO 15118-3 communication."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECC discovery request message",
+        "message": "SECC discovery request message",
+        "request": "SECC discovery request message",
+        "sender": "SDP client",
+        "evidence_quote": "[V2G20-1254] The SDP client shall send the SECC discovery request message with payload type SDPRequestPayloadID as defined in Table 14.",
+        "requirement_ids": [
+          "V2G20-1254"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

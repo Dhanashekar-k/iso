@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:182:block:1:uncaptioned:row_1",
+  "parsed": {
+    "proxy_description": "MeteringConfirmationReq includes SignedMeteringData which is signed by EVCC.",
+    "concepts": [
+      {
+        "name": "SignedMeteringData",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SignedMeteringData",
+        "target": "MeteringConfirmationReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "SignedMeteringData",
+      "MeteringConfirmationReq",
+      "EVCC"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Metering confirmation is a common scenario in EV charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SignedMeteringData",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "SignedMeteringData",
+        "evidence_quote": "Includes all elements that need to be signed by the EVCC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

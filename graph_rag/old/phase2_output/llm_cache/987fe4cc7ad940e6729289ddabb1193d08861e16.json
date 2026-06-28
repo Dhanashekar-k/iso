@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003180",
+  "parsed": {
+    "proxy_description": "Response code WARNING_EVPowerProfileViolation is continuously sent by SECC upon detecting EVPowerProfile deviation, with timing based on first occurrence per V2G20-1865.",
+    "concepts": [
+      {
+        "name": "WARNING_EVPowerProfileViolation",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1865",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WARNING_EVPowerProfileViolation",
+        "target": "V2G20-1865",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WARNING_EVPowerProfileViolation",
+      "SECC",
+      "EVPowerProfile",
+      "V2G20-1865",
+      "timing",
+      "response code"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "Mentioned under Common requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_EVPowerProfileViolation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_EVPowerProfileViolation",
+        "evidence_quote": "NOTE 8 The response code 'WARNING_EVPowerProfileViolation' is sent continuously by the SECC as long as an immediate unacceptable deviation from the EVPowerProfile is detected. However, the timing requirements as specified in [V2G20-1865] are always considered based on the first SECC sent 'WARNING_EVPowerProfileViolation' response code in a sequence.",
+        "requirement_ids": [
+          "V2G20-1865"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:90:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining ParkingMethod element in VehicleCheckInReq",
+    "concepts": [
+      {
+        "name": "ParkingMethod",
+        "type": "identifier",
+        "aliases": [
+          "parkingMethodType enumeration"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "auto parking",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "manual",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VehicleCheckInReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "VehicleCheckInReq",
+        "target": "ParkingMethod",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ParkingMethod",
+        "target": "parkingMethodType enumeration",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ParkingMethod",
+      "auto parking",
+      "manual",
+      "SECC"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General parking method"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "enum_domain_candidate",
+        "value": "auto parking, manual",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "auto parking",
+        "value": "auto parking",
+        "evidence_quote": "Set \"auto parking\" or \"manual\"",
+        "confidence": 0.0,
+        "row_id": "row_2"
+      },
+      {
+        "fact_type": "enum_value",
+        "mode": "common",
+        "name": "manual",
+        "value": "manual",
+        "evidence_quote": "Set \"auto parking\" or \"manual\"",
+        "confidence": 0.0,
+        "row_id": "row_2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001720",
+  "parsed": {
+    "proxy_description": "CertificateInstallationReq message validation and signature verification using OEM provisioning certificate.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "subjectPublicKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEMProvisioningCertChain",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateInstallationReq",
+        "target": "OEM provisioning certificate",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "OEMProvisioningCertChain",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "subjectPublicKey",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "V2G20-1001",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "V2G20-2324",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "V2G20-2325",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationReq",
+      "OEM provisioning certificate",
+      "subjectPublicKey",
+      "OEMProvisioningCertChain",
+      "V2G20-1001",
+      "V2G20-2324",
+      "V2G20-2325"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The evidence explicitly mentions multiple requirements and validation processes."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Validate OEM provisioning certificate and verify signature.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CertificateInstallationReq validation",
+        "evidence_quote": "NOTE 2 The secondary actor providing the contract certificate will validate the OEM provisioning certificate according to [V2G20-1001], [V2G20-2324] and [V2G20-2325] and verify the signature of the body element of the CertificateInstallationReq using the public key (from \"subjectPublicKey\") of OEM provisioning certificate included in OEMProvisioningCertChain parameter of CertificateInstallationReq message.",
+        "requirement_ids": [
+          "V2G20-1001",
+          "V2G20-2324",
+          "V2G20-2325"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

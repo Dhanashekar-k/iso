@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002286",
+  "parsed": {
+    "proxy_description": "PowerTolerance defines the allowed deviation in power values communicated via EVPowerProfile in PowerDeliveryReq message, governed by V2G20-1010 and V2G20-1870.",
+    "concepts": [
+      {
+        "name": "PowerTolerance",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerTolerance",
+        "target": "EVPowerProfile",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerTolerance",
+        "target": "PowerDeliveryReq",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerTolerance",
+      "EVPowerProfile",
+      "PowerDeliveryReq",
+      "V2G20-1010",
+      "V2G20-1870"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to power scheduling in charging protocol"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PowerTolerance",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "PowerTolerance",
+        "message": "PowerDeliveryReq",
+        "field": "PowerTolerance",
+        "value": "absolute allowed deviation",
+        "requirement_ids": [
+          "V2G20-1010",
+          "V2G20-1870"
+        ],
+        "evidence_quote": "The parameter PowerTolerance defines the absolute allowed deviation in relation to the power values communicated via the EVPowerProfile in PowerDeliveryReq message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

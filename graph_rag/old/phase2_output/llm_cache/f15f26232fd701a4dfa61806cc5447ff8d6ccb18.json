@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:252:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "Table describing SubCertificates and SubCertificatesType in ISO 15118-20 protocol for EV charging certificate management.",
+    "concepts": [
+      {
+        "name": "SubCertificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SubCertificatesType",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SubCertificates",
+        "target": "SubCertificatesType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SubCertificatesType",
+        "target": "V2G20-1859",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SubCertificates",
+      "SubCertificatesType",
+      "certificate",
+      "chain",
+      "root",
+      "ISO 15118-20"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate structure for EV charging"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SubCertificates",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "SubCertificates",
+        "value": "complexType: SubCertificatesType refer to 8.3.5.3.6",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-1859"
+        ],
+        "evidence_quote": "SubCertificates | complexType: | Optional:",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SubCertificatesType",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "SubCertificatesType",
+        "value": "The chain with all subcertificates to the root certificate (not including root certificate).",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-1859"
+        ],
+        "evidence_quote": "SubCertificatesType refer to 8.3.5.3.6 | The chain with all subcertificates to the root certificate (not including root certificate).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

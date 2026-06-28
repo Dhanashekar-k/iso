@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002604",
+  "parsed": {
+    "proxy_description": "NOTE 2 explains that grid code requirements can override Maximum Power Asymmetry using EVSETargetActivePower values.",
+    "concepts": [
+      {
+        "name": "Maximum Power Asymmetry",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "grid code requirements",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "energy management",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSETargetActivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118 series",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "grid code requirements",
+        "target": "Maximum Power Asymmetry",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSETargetActivePower",
+        "target": "energy management",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Maximum Power Asymmetry",
+      "grid code requirements",
+      "EVSETargetActivePower",
+      "ISO 15118"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Discusses AC-specific energy transfer modes and power asymmetry"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Maximum Power Asymmetry",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Maximum Power Asymmetry",
+        "evidence_quote": "grid code requirements...override the default behavior defined in the MaximumPowerAsymmetry",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

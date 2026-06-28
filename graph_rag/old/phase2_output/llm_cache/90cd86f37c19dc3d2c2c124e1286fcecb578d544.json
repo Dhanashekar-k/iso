@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002121",
+  "parsed": {
+    "proxy_description": "NOTE 1 describes the calculation of maximum and minimum transmittable values using RationalNumberType boundaries with a signed 16-bit Integer range and exponent.",
+    "concepts": [
+      {
+        "name": "NOTE 1",
+        "type": "explanation",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "data_type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signed 16-bit Integer",
+        "type": "value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "NOTE 1",
+        "target": "RationalNumberType",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "signed 16-bit Integer",
+        "target": "exponent",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "RationalNumberType",
+      "signed 16-bit Integer",
+      "exponent",
+      "range"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General explanation applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "signed 16-bit Integer range",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "signed 16-bit Integer range",
+        "value": "-32 768 to +32 767",
+        "evidence_quote": "NOTE 1 The maximum and minimum transmittable values are calculated using the boundaries of the RationalNumberType. They are given through the signed 16-bit Integer (Range: -32 768 to +32 767) of the value and the exponent.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

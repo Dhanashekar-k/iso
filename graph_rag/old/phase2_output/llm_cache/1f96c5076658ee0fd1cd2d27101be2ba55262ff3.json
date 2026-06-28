@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001798",
+  "parsed": {
+    "proxy_description": "AC charging parameter discovery message handling between EVCC and SECC after authorization.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeParameterDiscoveryReq/Res",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "AC_ChargeParameterDiscoveryReq/Res",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "AC_ChargeParameterDiscoveryReq/Res",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeParameterDiscoveryReq/Res",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "AC_ChargeParameterDiscoveryReq/Res",
+      "energy transfer parameters",
+      "negotiate"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 1.0,
+        "reason": "Message pair is specific to AC charging parameter discovery."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "AC",
+        "name": "AC_ChargeParameterDiscoveryReq/Res",
+        "message": "AC_ChargeParameterDiscoveryReq/Res",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "response": "AC_ChargeParameterDiscoveryRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "After being authorized for charging at the EVSE (SECC) the EVCC and the SECC negotiate the energy transfer parameters with the AC_ChargeParameterDiscovery message pair.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

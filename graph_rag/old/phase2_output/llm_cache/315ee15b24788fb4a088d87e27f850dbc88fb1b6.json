@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:43",
+  "parsed": {
+    "proxy_description": "Table 43 defines the semantics and type definitions for ServiceSelectionRes, including Header and ResponseCode elements.",
+    "concepts": [
+      {
+        "name": "ServiceSelectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceSelectionRes",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceSelectionRes",
+        "target": "ResponseCode",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "V2G20-1253",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceSelectionRes",
+      "Header",
+      "ResponseCode",
+      "V2G20-1253"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Table describes elements relevant to AC charging communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Header",
+        "message": "ServiceSelectionRes",
+        "evidence_quote": "Header | complexType:MessageHeaderTypeRefer to 8.3.3 | Contains general information, used for all messages.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "ResponseCode",
+        "message": "ServiceSelectionRes",
+        "evidence_quote": "ResponseCode | simpleType:responseCodeTypeenumerationrefer to Annex A for the type definition | ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

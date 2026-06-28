@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:182:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "MeteringConfirmationReq structure including SignedMeteringData field",
+    "concepts": [
+      {
+        "name": "SignedMeteringData",
+        "type": "field",
+        "aliases": [
+          "complexType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeteringConfirmationReq",
+        "type": "message",
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SignedMeteringData",
+        "target": "MeteringConfirmationReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVCC",
+        "target": "SignedMeteringData",
+        "relation": "sent_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SignedMeteringData",
+      "MeteringConfirmationReq",
+      "EVCC",
+      "complexType"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol structure"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SignedMeteringData",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SignedMeteringData",
+        "message": "MeteringConfirmationReq",
+        "description": "Includes all elements that need to be signed by the EVCC.",
+        "requirement_ids": [
+          "V2G20-776"
+        ],
+        "evidence_quote": "Includes all elements that need to be signed by the EVCC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

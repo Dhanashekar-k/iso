@@ -1,0 +1,122 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001802",
+  "parsed": {
+    "proxy_description": "AC_ChargeParameterDiscoveryReq message sent by EVCC to SECC with energy transfer parameters and EV capabilities.",
+    "concepts": [
+      {
+        "name": "AC_ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1258",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 54",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 58",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "AC_ChargeParameterDiscoveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeParameterDiscoveryReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeParameterDiscoveryReq",
+        "target": "V2G20-1258",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeParameterDiscoveryReq",
+        "target": "Table 54",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeParameterDiscoveryReq",
+        "target": "Figure 58",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeParameterDiscoveryReq",
+      "EVCC",
+      "SECC",
+      "energy transfer parameters",
+      "EV capabilities",
+      "ISO 15118-20"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "The message is part of the AC charging parameter discovery request."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeParameterDiscoveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "AC_ChargeParameterDiscoveryReq",
+        "message": "AC_ChargeParameterDiscoveryReq",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "requirement_ids": [
+          "V2G20-1258"
+        ],
+        "evidence_quote": "[V2G20-1258] The EVCC and the SECC shall implement the message elements as defined in Table 54 and Figure 58.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

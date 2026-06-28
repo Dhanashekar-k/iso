@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001856",
+  "parsed": {
+    "proxy_description": "DC_PreChargeReqType message structure and its extension of V2GRequestType with specific fields.",
+    "concepts": [
+      {
+        "name": "DC_PreChargeReqType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GRequestType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPresentVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTargetVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "EVPresentVoltage",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_PreChargeReqType",
+        "target": "EVTargetVoltage",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_PreChargeReqType",
+      "V2GRequestType",
+      "EVProcessing",
+      "EVPresentVoltage",
+      "EVTargetVoltage",
+      "DC",
+      "charging"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "Evidence specifically discusses DC charging sessions."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_PreChargeReqType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_PreChargeReqType",
+        "message": "DC_PreChargeReqType",
+        "evidence_quote": "This schema diagram illustrates the structure of the DC_PreChargeReqType message, which is an extension of v2gci_ct:V2GRequestType.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

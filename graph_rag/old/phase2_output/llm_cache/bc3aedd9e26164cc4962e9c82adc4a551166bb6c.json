@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:86:row_4",
+  "parsed": {
+    "proxy_description": "ACDP_DisconnectRes message field: EVSEElectricalChargingDeviceStatus indicates connection state.",
+    "concepts": [
+      {
+        "name": "EVSEElectricalChargingDeviceStatus",
+        "type": "field",
+        "aliases": [
+          "simpleType:electricalChargingDeviceStatusType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_DisconnectRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSEElectricalChargingDeviceStatus",
+        "target": "ACDP_DisconnectRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVSEElectricalChargingDeviceStatus",
+        "target": "CP State",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEElectricalChargingDeviceStatus",
+      "CP State",
+      "connected",
+      "disconnected"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "connected/disconnected",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSEElectricalChargingDeviceStatus",
+        "message": "ACDP_DisconnectRes",
+        "field": "EVSEElectricalChargingDeviceStatus",
+        "value": "connected or disconnected",
+        "evidence_quote": "This element provides the information if the conductive connection between the EV and EVSE is in state \"connected\" (CP State = B, C or D) or \"disconnected\" (CP State = A).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002961__text-unit:002962",
+  "parsed": {
+    "proxy_description": "SECC timing rules for handling request messages and response processing.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "A-Data.indication",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_Sequence_Timer",
+        "relation": "stops_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "response message",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "processes"
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timer",
+        "target": "V2G_SECC_Sequence_Timeout",
+        "relation": "expires_after",
+        "confidence": 0.0
+      },
+      {
+        "source": "A-Data.indication",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "V2G_SECC_Sequence_Timer",
+      "V2G_SECC_Sequence_Timeout",
+      "A-Data.indication",
+      "response message"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General SECC timing mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "processing response",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Sequence_Timer",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "V2G_SECC_Sequence_Timer expiration",
+        "guard": "V2G_SECC_Sequence_Timer < V2G_SECC_Sequence_Timeout and received request message",
+        "action": "Stop V2G_SECC_Sequence_Timer and process response message",
+        "evidence_quote": "[V2G20-444] The SECC shall stop waiting for a request message and stop monitoring the V2G_SECC_Sequence_Timer when V2G_SECC_Sequence_Timer is smaller than V2G_SECC_Sequence_Timeout and it received a request message. It shall then process the response message as defined in 8.6.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:207:row_7",
+  "parsed": {
+    "proxy_description": "MobilityNeedsMode parameter configuration for DC Charging",
+    "concepts": [
+      {
+        "name": "MobilityNeedsMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "intValue",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "1",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "2",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DynamicControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MobilityNeedsMode",
+        "target": "DynamicControlMode",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MobilityNeedsMode",
+      "intValue",
+      "1",
+      "2",
+      "DynamicControlMode"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Table 207 pertains to DC Charging configuration"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MobilityNeedsMode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "MobilityNeedsMode",
+        "value": "1: Mobility needs provided by EVCC\n2: Mobility needs provided by SECC allowed",
+        "evidence_quote": "Value 2 can be selected only if DynamicControlMode was selected.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

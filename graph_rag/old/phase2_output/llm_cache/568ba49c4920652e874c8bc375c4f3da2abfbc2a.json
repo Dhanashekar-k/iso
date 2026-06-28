@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002840",
+  "parsed": {
+    "proxy_description": "Service selection through message exchanges",
+    "concepts": [
+      {
+        "name": "request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "response",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "service",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "message exchange",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "message exchange",
+        "target": "request",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "message exchange",
+        "target": "response",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "request",
+        "target": "service",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "response",
+        "target": "service",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "request",
+      "response",
+      "service",
+      "message exchange"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G service selection"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "message exchange",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

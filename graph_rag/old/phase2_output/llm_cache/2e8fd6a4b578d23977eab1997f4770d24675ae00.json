@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_4",
+  "parsed": {
+    "proxy_description": "ACDP message Authorization with handling and next messages",
+    "concepts": [
+      {
+        "name": "Authorization",
+        "type": "message",
+        "aliases": [
+          "AUTH"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Authorization",
+        "target": "AUTH",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "Authorization",
+        "target": "SDI",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "Authorization",
+        "target": "SSP",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "Authorization",
+        "target": "SDP-Restart",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Authorization",
+      "AUTH",
+      "SSP",
+      "SDI",
+      "SDP-Restart"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Table 80 focuses on ACDP messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "Authorization",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "Authorization",
+        "message": "AUTH",
+        "request": "Authorization",
+        "response": "AUTH, SDI",
+        "sender": "Authorization",
+        "receiver": "Authorization",
+        "guard": "On success",
+        "action": "Send next messages",
+        "timer": "N/A",
+        "response_code": "N/A",
+        "field": "N/A",
+        "value": "N/A",
+        "row_id": "row_4",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Next message(s) on success: AUTH, SDI",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "Authorization",
+        "message": "AUTH",
+        "request": "Authorization",
+        "response": "SSP",
+        "sender": "Authorization",
+        "receiver": "Authorization",
+        "guard": "On app level failure",
+        "action": "Handle exception",
+        "timer": "N/A",
+        "response_code": "N/A",
+        "field": "N/A",
+        "value": "N/A",
+        "row_id": "row_4",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Exception handling on app level failure: SSP",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "Authorization",
+        "message": "AUTH",
+        "request": "Authorization",
+        "response": "SDP-Restart",
+        "sender": "Authorization",
+        "receiver": "Authorization",
+        "guard": "On msg timeout",
+        "action": "Handle timeout",
+        "timer": "N/A",
+        "response_code": "N/A",
+        "field": "N/A",
+        "value": "N/A",
+        "row_id": "row_4",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Exception handling on msg timeout: SDP-Restart",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

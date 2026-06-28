@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:217:row_7",
+  "parsed": {
+    "proxy_description": "DC Welding Detection Request performance time of 1.5 seconds",
+    "concepts": [
+      {
+        "name": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_WeldingDetectionReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "1,5",
+        "type": "timing",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "target": "DC_WeldingDetectionReq",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_WeldingDetectionReq",
+        "target": "1,5",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC",
+      "WeldingDetection",
+      "performance",
+      "time",
+      "timing"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC specific message sequence"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "1.5 seconds",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timing_rule",
+        "mode": "DC",
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "message": "DC_WeldingDetectionReq",
+        "value": "1,5",
+        "row_id": "row_7",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "1,5",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

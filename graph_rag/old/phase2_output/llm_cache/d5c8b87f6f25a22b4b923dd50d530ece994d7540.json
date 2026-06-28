@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000159__text-unit:000160",
+  "parsed": {
+    "proxy_description": "Secure charging session setup between EVCC, SECC, and SA with TLS.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [
+          "Service Authorization"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Secure Charging Session",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicates_with"
+      },
+      {
+        "source": "SECC",
+        "target": "SA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicates_with"
+      },
+      {
+        "source": "Secure Charging Session",
+        "target": "EVCC",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "Secure Charging Session",
+        "target": "SECC",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "Secure Charging Session",
+        "target": "SA",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS",
+        "target": "Secure Charging Session",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "secures"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC",
+      "SA",
+      "TLS",
+      "Secure Charging Session",
+      "Communication Setup",
+      "TLS Session Establishment",
+      "Application Protocol Negotiation",
+      "Identification",
+      "Authentication",
+      "Authorization"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.9,
+        "reason": "Applies to multiple charging scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Secure Charging Session",
+        "confidence": 0.8
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Communication Setup",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "session_rule",
+        "mode": "multi",
+        "name": "Secure Charging Session",
+        "evidence_quote": "establishing a secure charging session between the Electric Vehicle Communication Controller (EVCC), Supply Equipment Communication Controller (SECC), and Service Authorization (SA) entity.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

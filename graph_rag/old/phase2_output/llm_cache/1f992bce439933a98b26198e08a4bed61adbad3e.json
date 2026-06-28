@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:204:row_3",
+  "parsed": {
+    "proxy_description": "Table row defining ServiceID 2 as DC energy transfer service according to ISO 15118-3 and ISO 15118-8.",
+    "concepts": [
+      {
+        "name": "ServiceID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "2",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-3",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-8",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceID",
+        "target": "2",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceID",
+        "target": "DC",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC",
+        "target": "ISO 15118-3",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC",
+        "target": "ISO 15118-8",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceID",
+      "DC",
+      "ISO 15118-3",
+      "ISO 15118-8"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "ServiceName DC indicates DC energy transfer."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "ServiceID",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "service_definition",
+        "mode": "DC",
+        "name": "ServiceID",
+        "message": "ServiceID: 2",
+        "request": "ServiceName: DC",
+        "response": "Description: DC energy transfer, physical layer according to ISO 15118-3 and ISO 15118-8",
+        "state": "ServiceID 2",
+        "source_state": "ServiceName DC",
+        "target_state": "ISO 15118-3 and ISO 15118-8",
+        "sender": "ServiceID",
+        "receiver": "ServiceName",
+        "guard": "ServiceID 2",
+        "action": "ServiceName DC",
+        "timer": "ISO 15118-3",
+        "response_code": "ISO 15118-8",
+        "field": "ServiceID",
+        "value": "2",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "ServiceID (unsignedShort): 2 | ServiceName: DC | Description: DC energy transfer, physical layer according to ISO 15118-3 and ISO 15118-8",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

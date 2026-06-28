@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000208",
+  "parsed": {
+    "proxy_description": "Certificate validation process details including checks and parameters.",
+    "concepts": [
+      {
+        "name": "certificate validation",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G entity",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP response",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CRL",
+        "type": "security",
+        "aliases": [
+          "Certificate Revocation List"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G entity",
+        "target": "certificate validation",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate validation",
+        "target": "OCSP response",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "certificate validation",
+        "target": "CRL",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "certificate validation",
+      "OCSP",
+      "CRL",
+      "security",
+      "V2G entity"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate validation."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "certificate validation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "certificate_validation",
+        "evidence_quote": "Certificate validation includes checking the following.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

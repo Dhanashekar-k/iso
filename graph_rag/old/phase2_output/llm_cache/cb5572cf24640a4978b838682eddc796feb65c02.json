@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000878",
+  "parsed": {
+    "proxy_description": "TLS session termination due to VAS session termination requires EVCC to erase cryptographic data.",
+    "concepts": [
+      {
+        "name": "TLS session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VAS session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "cryptographic data",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "TLS session",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS session termination",
+        "target": "V2G20-2046",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS session",
+      "VAS session",
+      "EVCC",
+      "cryptographic data",
+      "termination"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security procedure for session termination"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "TLS session termination due to VAS session termination",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session termination due to VAS session termination",
+        "evidence_quote": "[V2G20-2046] When a TLS session is terminated due to a VAS session being terminated, the EVCC shall irretrievably erase/delete/destroy all cryptographic data calculated for that particular TLS session.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

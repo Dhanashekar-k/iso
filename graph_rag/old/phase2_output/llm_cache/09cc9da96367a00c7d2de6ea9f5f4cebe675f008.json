@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:198",
+  "parsed": {
+    "proxy_description": "Table 198 defines WPT_LF_RxRSSIListType and its RSSIDataList element with ordering based on PulseOrder.",
+    "concepts": [
+      {
+        "name": "WPT_LF_RxRSSIListType",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RSSIDataList",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PulseOrder",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_LF_RxRSSIListType",
+        "target": "RSSIDataList",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "RSSIDataList",
+        "target": "PulseOrder",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 198",
+        "target": "V2G20-5119",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_LF_RxRSSIListType",
+      "RSSIDataList",
+      "PulseOrder",
+      "RSSI",
+      "WPT",
+      "ISO 15118-20"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Table pertains to Wireless Power Transfer (WPT) communications."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "enum_domain_candidate",
+        "value": "RSSIDataList",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "RSSIDataList",
+        "evidence_quote": "List of received RSSI signals. The order of the RSSI values listed here should correspond to the PulseOrder which was given during fine positioning setup.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

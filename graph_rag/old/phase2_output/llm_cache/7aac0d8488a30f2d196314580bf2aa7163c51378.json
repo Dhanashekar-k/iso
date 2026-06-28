@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000372",
+  "parsed": {
+    "proxy_description": "EVCC initiates IP address assignment after data link connection.",
+    "concepts": [
+      {
+        "name": "V2G20-014",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "D-LINK_READY.indication",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IP address assignment mechanism",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-014",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "EVCC",
+        "target": "D-LINK_READY.indication",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "D-LINK_READY.indication",
+        "target": "IP address assignment mechanism",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "triggers"
+      }
+    ],
+    "keywords": [
+      "V2G20-014",
+      "EVCC",
+      "D-LINK_READY.indication",
+      "IP address assignment"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication setup"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "D-LINK_READY to IP assignment initiation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_candidate",
+        "mode": "common",
+        "name": "D-LINK_READY to IP assignment",
+        "evidence_quote": "After the data link layer connection is established (D-LINK_READY.indication(DLINKSTATUS=Link established)), the EVCC shall initiate the IP address assignment mechanism as defined in 7.6.3.2 and 7.6.3.3.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

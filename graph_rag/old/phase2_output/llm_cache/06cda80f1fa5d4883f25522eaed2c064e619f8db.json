@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001285__text-unit:001286",
+  "parsed": {
+    "proxy_description": "SECC discovery response message details and encoding",
+    "concepts": [
+      {
+        "name": "SECC discovery response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 21",
+        "type": "requirement_topic",
+        "aliases": [
+          "SDP security and protocol option encoding"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "security option",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "transport protocol",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP server",
+        "target": "Table 21",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC discovery response message",
+        "target": "security option",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC discovery response message",
+        "target": "transport protocol",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC discovery",
+      "response message",
+      "SDP server",
+      "Table 21",
+      "security option",
+      "transport protocol"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General communication protocol"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery response message",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECC discovery response message",
+        "message": "SECC discovery response message",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SDP server",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-624"
+        ],
+        "evidence_quote": "An SDP server shall use the encoding for the requested security option and the requested transport protocol as defined in Table 21",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

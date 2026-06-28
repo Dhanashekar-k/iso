@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001874",
+  "parsed": {
+    "proxy_description": "DC_ChargeLoopReq defines voltage limits and constraints for EV charging.",
+    "concepts": [
+      {
+        "name": "EVMaximumVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPresentVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVMaximumVoltage",
+        "target": "EVPresentVoltage",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMinimumVoltage",
+        "target": "EVPresentVoltage",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVPresentVoltage",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "processes"
+      }
+    ],
+    "keywords": [
+      "EVMaximumVoltage",
+      "EVMinimumVoltage",
+      "EVPresentVoltage",
+      "EVCC",
+      "V2G20-2180"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "Evidence discusses DC charging parameters"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumVoltage",
+        "value": "EVPresentVoltage limits",
+        "requirement_ids": [
+          "V2G20-2180"
+        ],
+        "evidence_quote": "EVMaximumVoltage and EVMinimumVoltage shall express limits for EVPresentVoltage",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMinimumVoltage",
+        "value": "EVPresentVoltage limits",
+        "requirement_ids": [
+          "V2G20-2180"
+        ],
+        "evidence_quote": "EVMaximumVoltage and EVMinimumVoltage shall express limits for EVPresentVoltage",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVPresentVoltage",
+        "value": "Measured voltage at EV inlet",
+        "requirement_ids": [
+          "V2G20-2180"
+        ],
+        "evidence_quote": "shall represent the state at the EV inlet",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

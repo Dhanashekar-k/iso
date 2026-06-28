@@ -1,0 +1,180 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000148__text-unit:000149",
+  "parsed": {
+    "proxy_description": "Syntax and components of service primitives in the OSI layer context.",
+    "concepts": [
+      {
+        "name": "service primitive",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "service primitive syntax",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "indication",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "response",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "confirmation",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "service primitive",
+        "target": "service primitive syntax",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "request",
+        "target": "service primitive",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_a"
+      },
+      {
+        "source": "indication",
+        "target": "service primitive",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_a"
+      },
+      {
+        "source": "response",
+        "target": "service primitive",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_a"
+      },
+      {
+        "source": "confirmation",
+        "target": "service primitive",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_a"
+      },
+      {
+        "source": "service primitive syntax",
+        "target": "parameter list",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "service primitive",
+      "syntax",
+      "request",
+      "indication",
+      "response",
+      "confirmation",
+      "parameter list",
+      "optional parameters"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General service primitive syntax applicable across scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "request",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "indication",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "response",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "confirmation",
+        "confidence": 0.0
+      },
+      {
+        "tag": "syntax_candidate",
+        "value": "service primitive syntax",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "request",
+        "message": "request",
+        "evidence_quote": "request, indication, response, confirmation",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "indication",
+        "message": "indication",
+        "evidence_quote": "request, indication, response, confirmation",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "response",
+        "message": "response",
+        "evidence_quote": "request, indication, response, confirmation",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "confirmation",
+        "message": "confirmation",
+        "evidence_quote": "request, indication, response, confirmation",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "field": "parameter list",
+        "value": "optional parameters marked with [..]",
+        "evidence_quote": "optional parameters are marked with brackets \"[..]\"",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

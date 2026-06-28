@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003184",
+  "parsed": {
+    "proxy_description": "Message SessionStopRes contains FAILED_PauseNotAllowed response code when EVCC requests pause in dynamic control mode not initiated by SECC.",
+    "concepts": [
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_PauseNotAllowed",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStopRes",
+        "target": "V2G20-1195",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "V2G20-1850",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "FAILED_PauseNotAllowed",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionStopRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "SessionStopRes",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionStopRes",
+      "FAILED_PauseNotAllowed",
+      "EVCC",
+      "SECC",
+      "V2G20-1195",
+      "V2G20-1850"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication requirement"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SessionStopRes",
+        "message": "SessionStopRes",
+        "request": null,
+        "response": "FAILED_PauseNotAllowed",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "EVCC requests pause in dynamic control mode not initiated by SECC",
+        "action": null,
+        "timer": null,
+        "response_code": "FAILED_PauseNotAllowed",
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1195",
+          "V2G20-1850"
+        ],
+        "evidence_quote": "The message SessionStopRes shall contain the ResponseCode FAILED_PauseNotAllowed if the EVCC requests a pause in dynamic control mode, which has not been initiated by the SECC according to [V2G20-1850].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:197:block:1:uncaptioned:row_3",
+  "parsed": {
+    "proxy_description": "EVPresentVoltage field definition in DC_ChargeLoopReq",
+    "concepts": [
+      {
+        "name": "EVPresentVoltage",
+        "type": "field",
+        "aliases": [
+          "complexType: RationalNumberType refer to 8.3.5.3.8"
+        ],
+        "is_definition": true,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPresentVoltage",
+        "target": "table:page:197:block:1:uncaptioned",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVPresentVoltage",
+      "RationalNumberType",
+      "8.3.5.3.8"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "Element is part of DC_ChargeLoopReq section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPresentVoltage",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVPresentVoltage",
+        "type": "RationalNumberType",
+        "evidence_quote": "Present voltage of the EV",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

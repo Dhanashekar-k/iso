@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002854",
+  "parsed": {
+    "proxy_description": "Scheduled control mode usage requirement",
+    "concepts": [
+      {
+        "name": "Scheduled",
+        "type": "control_mode",
+        "aliases": [
+          "Scheduled_"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Dynamic",
+        "type": "control_mode",
+        "aliases": [
+          "Dynamic_"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Scheduled",
+        "target": "Dynamic",
+        "relation": "constrains",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "Scheduled",
+      "Dynamic",
+      "control mode",
+      "V2G20-1215"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.5,
+        "reason": "Referenced in context as DC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "control_mode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "requirement",
+        "mode": "DC",
+        "name": "V2G20-1215",
+        "evidence_quote": "[V2G20-1215] In case scheduled control mode was selected, unless otherwise stated, anytime an element is prefixed with Scheduled (e.g. Scheduled_SEReqControlMode), it shall be used. Anytime an element is prefixed with dynamic (e.g. Dynamic_SEReqControlMode), it shall not be used.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

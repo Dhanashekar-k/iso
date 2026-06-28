@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000662",
+  "parsed": {
+    "proxy_description": "NOTE 34 describes the private SECC's role in providing OCSP responses for PE certificate chain revocation checks.",
+    "concepts": [
+      {
+        "name": "private SECC",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP response",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC",
+        "target": "OCSP response",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      },
+      {
+        "source": "private SECC",
+        "target": "revocation status",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "checks"
+      },
+      {
+        "source": "OCSP response",
+        "target": "PE certificate chain",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "for"
+      }
+    ],
+    "keywords": [
+      "private SECC",
+      "OCSP response",
+      "PE certificate chain",
+      "revocation status"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate revocation."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "NOTE 34",
+        "evidence_quote": "NOTE 34 A private SECC can provide OCSP responses or choose not to. If the private SECC did provide OCSP response for any one of the certificates in the PE certificate chain, then the revocation status can be checked for each certificate in the PE certificate chain.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

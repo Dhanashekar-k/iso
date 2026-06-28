@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:57:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining the Header element in AC_ChargeLoopRes message",
+    "concepts": [
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "complexType:MessageHeaderType",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Header",
+        "target": "complexType:MessageHeaderType",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Header",
+      "MessageHeaderType",
+      "general information"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "message": "AC_ChargeLoopRes",
+        "type": "complexType:MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "requirement_ids": [
+          "V2G20-833"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001163",
+  "parsed": {
+    "proxy_description": "Contract certificate private key encryption mechanism for EVCC with TPM using Figure 26 overview.",
+    "concepts": [
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM storage key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 19",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 26",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECC algorithm",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "contract certificate private key",
+        "target": "TPM storage key",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "OEM provisioning certificate",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "Table 19",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "ECC algorithm",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "contract certificate private key",
+      "TPM storage key",
+      "OEM provisioning certificate",
+      "Table 19",
+      "Figure 26",
+      "ECC algorithm"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Contract certificate and TPM are common in automotive charging."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "encryption mechanism",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "contract_certificate_private_key_encryption",
+        "evidence_quote": "NOTE 1 The high-level overview of the contract certificate private key encryption for direct import into the EVCC's TPM is shown in Figure 26.",
+        "requirement_ids": [
+          "V2G20-2518"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

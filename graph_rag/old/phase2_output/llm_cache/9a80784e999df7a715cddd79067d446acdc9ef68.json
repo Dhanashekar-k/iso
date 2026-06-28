@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002176",
+  "parsed": {
+    "proxy_description": "SubCertificatesType structure in ISO 15118-20 with Certificate elements",
+    "concepts": [
+      {
+        "name": "SubCertificatesType",
+        "type": "complexType",
+        "aliases": [
+          "SubCertificatesType (complexType)"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "standard",
+        "aliases": [
+          "ISO 15118-20 standard"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate",
+        "type": "field",
+        "aliases": [
+          "Certificate element"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV charging communications",
+        "type": "scenario",
+        "aliases": [
+          "EV charging communications"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SubCertificatesType",
+        "target": "Certificate",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SubCertificatesType",
+        "target": "ISO 15118-20",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SubCertificatesType",
+      "Certificate",
+      "ISO 15118-20",
+      "EV charging communications",
+      "hierarchical relationship",
+      "certificate chain"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Relevant to common EV charging certificate management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SubCertificates: 1..3 Certificate instances",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SubCertificates",
+        "value": "1..3 Certificate instances",
+        "evidence_quote": "contains one to three Certificate instances",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

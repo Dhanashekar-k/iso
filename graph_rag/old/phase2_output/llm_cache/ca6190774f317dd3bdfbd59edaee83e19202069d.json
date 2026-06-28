@@ -1,0 +1,157 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002933",
+  "parsed": {
+    "proxy_description": "V2G communication session monitoring based on timing concepts",
+    "concepts": [
+      {
+        "name": "message timing",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sequence timing",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ongoing timing",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "communication setup timing",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "message timing",
+        "target": "EVCC",
+        "relation": "uses_timer",
+        "confidence": 0.8
+      },
+      {
+        "source": "sequence timing",
+        "target": "SECC",
+        "relation": "uses_timer",
+        "confidence": 0.8
+      },
+      {
+        "source": "ongoing timing",
+        "target": "EVCC",
+        "relation": "uses_timer",
+        "confidence": 0.8
+      },
+      {
+        "source": "communication setup timing",
+        "target": "EVCC",
+        "relation": "uses_timer",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "message timing",
+      "sequence timing",
+      "ongoing timing",
+      "communication setup timing",
+      "EVCC",
+      "SECC"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The evidence is part of the Common section."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "message timing",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "sequence timing",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "ongoing timing",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "communication setup timing",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "message timing",
+        "evidence_quote": "monitors the timing between the request and the response of a Request-Response-Pair",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      },
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "sequence timing",
+        "evidence_quote": "monitors the timing of subsequent request-response-pairs",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      },
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "ongoing timing",
+        "evidence_quote": "monitors the timing in case of sending a request-response-pair repeatedly based on the parameter EVSEProcessing equal to 'Ongoing'",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      },
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "communication setup timing",
+        "evidence_quote": "monitors the time from the moment of an established data link until the session setup message",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

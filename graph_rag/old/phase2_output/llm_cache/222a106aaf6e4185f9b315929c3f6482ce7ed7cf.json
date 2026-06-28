@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002268__text-unit:002269",
+  "parsed": {
+    "proxy_description": "SECC must not alter PriceSchedule signature from secondary actor.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signature",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "secondary actor",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1567",
+        "target": "SECC",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "PriceSchedule",
+      "signature",
+      "V2G20-1567"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security requirement for SECC."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC must not change signature",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC signature handling",
+        "evidence_quote": "The SECC shall not change the signature attached to the PriceSchedule, when receiving a signed PriceSchedule from a secondary actor.",
+        "requirement_ids": [
+          "V2G20-1567"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

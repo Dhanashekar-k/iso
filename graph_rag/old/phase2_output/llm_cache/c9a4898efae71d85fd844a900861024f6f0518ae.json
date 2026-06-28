@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000843",
+  "parsed": {
+    "proxy_description": "TLS session ticket lifetime constraint",
+    "concepts": [
+      {
+        "name": "Maximum_TLS_SessionTicket_Lifetime",
+        "type": "security",
+        "aliases": [
+          "Maximum_TLS_SessionTicket_Lifetime"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "NewSessionTicket",
+        "type": "message",
+        "aliases": [
+          "NewSessionTicket"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2026",
+        "type": "requirement",
+        "aliases": [
+          "V2G20-2026"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2026",
+        "target": "Maximum_TLS_SessionTicket_Lifetime",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Maximum_TLS_SessionTicket_Lifetime",
+        "target": "NewSessionTicket",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "session",
+      "resumption",
+      "ticket",
+      "lifetime",
+      "security",
+      "V2G20-2026"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Discusses TLS session ticket lifetime constraints"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "86400",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Maximum_TLS_SessionTicket_Lifetime",
+        "value": "86400",
+        "evidence_quote": "[V2G20-2026] Maximum_TLS_SessionTicket_Lifetime shall be 86 400 s (24 h).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

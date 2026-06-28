@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002864",
+  "parsed": {
+    "proxy_description": "SECC and EVCC can choose supported services",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "services",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "[V2G20-1597]",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "services",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "chooses"
+      },
+      {
+        "source": "EVCC",
+        "target": "services",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "chooses"
+      },
+      {
+        "source": "NOTE 3",
+        "target": "[V2G20-1597]",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "services",
+      "support",
+      "V2G20-1597"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General note about service support"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetailReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServiceDetailReq",
+        "message": "ServiceDetailReq",
+        "request": "ServiceDetailReq",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1597"
+        ],
+        "evidence_quote": "The EVCC shall only send one ServiceDetailReq per ServiceID.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

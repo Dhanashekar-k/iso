@@ -1,0 +1,176 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:54",
+  "parsed": {
+    "proxy_description": "Schema diagram showing SessionStopReqType composition in ISO 15118-20 standard.",
+    "concepts": [
+      {
+        "name": "SessionStopReqType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GRequestType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargingSession",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTerminationCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTerminationExplanation",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStopReqType",
+        "target": "v2gci_ct:V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "SessionStopReqType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReqType",
+        "target": "ChargingSession",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargingSession",
+        "target": "EVTerminationCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargingSession",
+        "target": "EVTerminationExplanation",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionStopReqType",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReqType",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionStopReqType",
+      "v2gci_ct:V2GRequestType",
+      "Header",
+      "ChargingSession",
+      "EVTerminationCode",
+      "EVTerminationExplanation"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Standard message structure for stopping a charging session"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReqType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ChargingSession",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVTerminationCode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVTerminationExplanation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SessionStopReqType",
+        "message": "SessionStopReqType",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field",
+        "mode": "common",
+        "name": "Header",
+        "field": "Header",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field",
+        "mode": "common",
+        "name": "ChargingSession",
+        "field": "ChargingSession",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field",
+        "mode": "common",
+        "name": "EVTerminationCode",
+        "field": "EVTerminationCode",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field",
+        "mode": "common",
+        "name": "EVTerminationExplanation",
+        "field": "EVTerminationExplanation",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

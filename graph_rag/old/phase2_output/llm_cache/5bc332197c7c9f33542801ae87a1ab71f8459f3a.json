@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:49:row_3",
+  "parsed": {
+    "proxy_description": "Certificate chain used by EVCC for signature verification in CertificateInstallationRes.",
+    "concepts": [
+      {
+        "name": "CPSCertificateChain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "CPSCertificateChain",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "CPSCertificateChain",
+      "EVCC",
+      "CertificateChainType",
+      "verify"
+    ],
+    "classification": "certificate_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Certificate chain usage is common across scenarios"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "CPSCertificateChain",
+        "evidence_quote": "The transmitted certificate chain is used by the EVCC to verify the signature in the message header.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

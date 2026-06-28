@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001081",
+  "parsed": {
+    "proxy_description": "Encryption of 521-bit contract certificate private key using AES-GCM-256 by SA (eMSP) for EVCC without TPM 2.0.",
+    "concepts": [
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "521-bit contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA (eMSP)",
+        "type": "actor",
+        "aliases": [
+          "SA",
+          "eMSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHE protocol",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA (eMSP)",
+        "target": "521-bit contract certificate private key",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA (eMSP)",
+        "target": "521-bit contract certificate private key",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "521-bit contract certificate private key",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "521-bit contract certificate private key",
+        "relation": "encrypts",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AES-GCM-256",
+      "521-bit",
+      "contract certificate",
+      "private key",
+      "EVCC",
+      "TPM 2.0",
+      "SA",
+      "eMSP",
+      "ECDHE",
+      "ISO 15118-20"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to contract certificates and EVCC."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "AES-GCM-256 encryption of private key",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "Encryption of 521-bit contract certificate private key",
+        "evidence_quote": "The 521-bit private key corresponding to the contract certificate shall be encrypted by the sender (the SA (eMSP)) using the session key derived in the ECDHE protocol.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

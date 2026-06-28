@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:41:row_0",
+  "parsed": {
+    "proxy_description": "ServiceDetailRes message Header field of type MessageHeaderType",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MessageHeaderType",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Header",
+        "target": "MessageHeaderType",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "Header",
+        "target": "ServiceDetailRes",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "part_of_message"
+      }
+    ],
+    "keywords": [
+      "Header",
+      "MessageHeaderType",
+      "ServiceDetailRes"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General message element"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "message": "ServiceDetailRes",
+        "field": "Header",
+        "type": "complexType:MessageHeaderType",
+        "requirement_ids": [],
+        "evidence_quote": "Element Name: Header | Type: complexType:MessageHeaderTypeRefer to 8.3.3 | Semantics: Contains general information, used for all messages.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

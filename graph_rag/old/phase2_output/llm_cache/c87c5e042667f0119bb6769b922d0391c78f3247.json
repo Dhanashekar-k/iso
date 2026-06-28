@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000242",
+  "parsed": {
+    "proxy_description": "NOTE 10 discusses OEM discretion in selecting V2G root CAs for OCSP signer certificates, considering regulations.",
+    "concepts": [
+      {
+        "name": "V2G root CA",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP signer certificate",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G root CA",
+        "target": "OCSP signer certificate",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM",
+        "target": "V2G root CA",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM",
+        "target": "regulations",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G root CA",
+      "OEM",
+      "OCSP signer certificate",
+      "regulations"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Discusses certificate management and regulations."
+      },
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security rule."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "OEM selects V2G root CA considering regulations.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G root CA selection",
+        "evidence_quote": "NOTE 10 This document does not mandate usage of a particular V2G root CA. In case multiple V2G root CAs are available in a region, it is up to the OEM's discretion (while being aware of the applicable local/regional/state/federal/international rules/regulations/laws) to decide which V2G root CA they use (if any) as the trust anchor for the OCSP signer certificate that signs the OCSP response for their vehicle certificates.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

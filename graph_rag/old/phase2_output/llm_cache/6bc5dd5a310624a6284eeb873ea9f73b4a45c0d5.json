@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000592",
+  "parsed": {
+    "proxy_description": "TLS session request and response messages",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8446",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ServerHello",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "IETF RFC 8446",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "ClientHello",
+      "ServerHello",
+      "SECC",
+      "IETF RFC 8446"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS is a common transport layer security protocol"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ClientHello and ServerHello messages",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "TLS session setup",
+        "message": "ClientHello",
+        "request": "ClientHello",
+        "response": "ServerHello",
+        "sender": "SECC",
+        "receiver": "client",
+        "evidence_quote": "SECC will respond to the TLS session requests (\"ClientHello\") by sending the \"ServerHello\" message",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

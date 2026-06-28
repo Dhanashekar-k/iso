@@ -1,0 +1,385 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:214",
+  "parsed": {
+    "proxy_description": "AC energy transfer process with BC and HLC-C modes in ISO 15118-20",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "D-LINK_READY.indication",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_DC_PreCharge_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_DC_PreCharge_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "data link setup",
+        "type": "phase",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G setup",
+        "type": "phase",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "power transfer",
+        "type": "phase",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "plug-out",
+        "type": "phase",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BC",
+        "type": "mode",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "HLC-C",
+        "type": "mode",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "D-LINK_READY.indication",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionSetupReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "PowerDeliveryRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionStopRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "D-LINK_READY.indication",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "SessionSetupReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "PowerDeliveryRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "SessionStopRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_DC_PreCharge_Timer",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_DC_PreCharge_Timeout",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "data link setup",
+        "target": "V2G setup",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G setup",
+        "target": "power transfer",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "power transfer",
+        "target": "plug-out",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "[V2G20-1400]",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "[V2G20-706]",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC energy transfer",
+      "BC",
+      "HLC-C",
+      "ISO 15118-20",
+      "EVCC",
+      "SECC",
+      "sequence diagram",
+      "D-LINK_READY.indication",
+      "SessionSetupReq",
+      "PowerDeliveryRes",
+      "SessionStopRes"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Focus on AC energy transfer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "D-LINK_READY.indication",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_DC_PreCharge_Timer",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_DC_PreCharge_Timeout",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "data link setup to V2G setup",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "V2G setup to power transfer",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "power transfer to plug-out",
+        "confidence": 0.0
+      },
+      {
+        "tag": "action_candidate",
+        "value": "stop waiting for pre charging",
+        "confidence": 0.0
+      },
+      {
+        "tag": "action_candidate",
+        "value": "apply error handling",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "AC",
+        "name": "D-LINK_READY.indication",
+        "message": "D-LINK_READY.indication",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "Key messages exchanged between the EVCC and SECC are highlighted, such as D-LINK_READY.indication",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_candidate",
+        "mode": "AC",
+        "name": "SessionSetupReq",
+        "message": "SessionSetupReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "Key messages exchanged between the EVCC and SECC are highlighted, such as SessionSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_candidate",
+        "mode": "AC",
+        "name": "PowerDeliveryRes",
+        "message": "PowerDeliveryRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "Key messages exchanged between the EVCC and SECC are highlighted, such as PowerDeliveryRes",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_candidate",
+        "mode": "AC",
+        "name": "SessionStopRes",
+        "message": "SessionStopRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "Key messages exchanged between the EVCC and SECC are highlighted, such as SessionStopRes",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer_candidate",
+        "mode": "AC",
+        "name": "V2G_EVCC_DC_PreCharge_Timer",
+        "timer": "V2G_EVCC_DC_PreCharge_Timer",
+        "evidence_quote": "V2G_EVCC_DC_PreCharge_Timer is equal or larger than V2G_EVCC_DC_PreCharge_Timeout",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer_candidate",
+        "mode": "AC",
+        "name": "V2G_EVCC_DC_PreCharge_Timeout",
+        "timer": "V2G_EVCC_DC_PreCharge_Timeout",
+        "evidence_quote": "V2G_EVCC_DC_PreCharge_Timer is equal or larger than V2G_EVCC_DC_PreCharge_Timeout",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_candidate",
+        "mode": "AC",
+        "name": "data link setup to V2G setup",
+        "source_state": "data link setup",
+        "target_state": "V2G setup",
+        "evidence_quote": "chronological progression from plug-in through various phases including data link setup, V2G setup",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_candidate",
+        "mode": "AC",
+        "name": "V2G setup to power transfer",
+        "source_state": "V2G setup",
+        "target_state": "power transfer",
+        "evidence_quote": "chronological progression from plug-in through various phases including V2G setup, power transfer",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_candidate",
+        "mode": "AC",
+        "name": "power transfer to plug-out",
+        "source_state": "power transfer",
+        "target_state": "plug-out",
+        "evidence_quote": "chronological progression from plug-in through various phases including power transfer, and finally plug-out",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "action_candidate",
+        "mode": "AC",
+        "name": "stop waiting for pre charging",
+        "action": "stop waiting for pre charging",
+        "evidence_quote": "The EVCC shall stop waiting for the pre charging to finish",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "action_candidate",
+        "mode": "AC",
+        "name": "apply error handling",
+        "action": "apply error handling",
+        "evidence_quote": "It shall then apply the error handling as defined in 8.6",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

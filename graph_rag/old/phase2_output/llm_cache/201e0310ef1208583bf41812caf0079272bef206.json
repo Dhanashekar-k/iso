@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:166:block:1:uncaptioned:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining Dynamic_SEReqControlMode and Scheduled_SEReqControlMode used by EVCC for control mode settings.",
+    "concepts": [
+      {
+        "name": "Dynamic_SEReqControlMode",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Scheduled_SEReqControlMode",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Dynamic_SEReqControlMode",
+        "target": "Scheduled_SEReqControlMode",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_SEReqControlMode",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_SEReqControlMode",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_SEReqControlMode",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_SEReqControlMode",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Dynamic_SEReqControlMode",
+      "Scheduled_SEReqControlMode",
+      "EVCC",
+      "control mode",
+      "settings"
+    ],
+    "classification": "definition",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "control mode settings",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_transition",
+        "mode": "unknown",
+        "name": "Dynamic_SEReqControlMode",
+        "request": "ScheduleExchangeReq",
+        "response": "ScheduleExchangeRes",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "initiating settings for dynamic control mode",
+        "action": "initiating settings for scheduled control mode",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "This element is used by the EVCC for initiating settings for the dynamic control mode.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

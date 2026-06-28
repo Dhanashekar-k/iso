@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:186",
+  "parsed": {
+    "proxy_description": "Table 186 defines the semantics and type for WPT_SPCPowerControlParameterType, specifically the SPCPrimaryDeviceCoilCurrentInformation element.",
+    "concepts": [
+      {
+        "name": "WPT_SPCPowerControlParameterType",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SPCPrimaryDeviceCoilCurrentInformation",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 186",
+        "target": "WPT_SPCPowerControlParameterType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_SPCPowerControlParameterType",
+        "target": "SPCPrimaryDeviceCoilCurrentInformation",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_SPCPowerControlParameterType",
+      "SPCPrimaryDeviceCoilCurrentInformation",
+      "RationalNumberType",
+      "amperes"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Related to Wireless Power Transfer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SPCPrimaryDeviceCoilCurrentInformation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "SPCPrimaryDeviceCoilCurrentInformation",
+        "field": "SPCPrimaryDeviceCoilCurrentInformation",
+        "type": "complexType:RationalNumberType",
+        "value": "Information about the primary device coil current (AC) in amperes",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-5105"
+        ],
+        "evidence_quote": "SPCPrimaryDeviceCoilCurrentInformation | complexType:RationalNumberTyperefer to 8.3.5.3.8 | Information about the primary device coil current (AC) in amperes",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

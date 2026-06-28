@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001724",
+  "parsed": {
+    "proxy_description": "CertificateInstallationReq message handling and security constraints",
+    "concepts": [
+      {
+        "name": "CertificateInstallationReq",
+        "type": "message",
+        "aliases": [
+          "CertificateInstallationReq message"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [
+          "OEM provisioning certificate"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [
+          "contract certificate"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [
+          "SA",
+          "Security Authority"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "EVCC"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [
+          "V2G20-2320"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1550",
+        "type": "requirement",
+        "aliases": [
+          "V2G20-1550"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateInstallationReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "SA",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "OEM provisioning certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "generates"
+      },
+      {
+        "source": "CertificateInstallationReq",
+        "target": "V2G20-2320",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1550",
+        "target": "CertificateInstallationReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "Referenced in the context as a related requirement"
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationReq",
+      "OEM provisioning certificate",
+      "contract certificate",
+      "SA",
+      "EVCC",
+      "V2G20-2320",
+      "V2G20-1550",
+      "configuration parameter",
+      "curve",
+      "ECC algorithm",
+      "security",
+      "certificate installation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate installation and security configuration scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "CertificateInstallationReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "SA generates and encrypts contract certificate credentials",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "CertificateInstallationReq",
+        "message": "CertificateInstallationReq",
+        "sender": "EVCC",
+        "receiver": "SA",
+        "evidence_quote": "In the CertificateInstallationReq message, the EVCC shall use the OEM provisioning certificate",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "Configuration Parameter Match",
+        "guard": "SA's configuration parameter from [V2G20-2320] matches EVCC's configuration",
+        "evidence_quote": "In case SA considers the curve or ECC algorithm used in the provided OEM provisioning certificate insecure, i.e. the SA's configuration parameter from [V2G20-2320] does not match the one of the EVCC, the SA will not be able to provide a contract certificate",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

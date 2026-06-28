@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000483",
+  "parsed": {
+    "proxy_description": "CSO uses signature algorithm from Table 8 for EAP as per V2G20-2270",
+    "concepts": [
+      {
+        "name": "CSO",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 8",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signature algorithm",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CSO",
+        "target": "signature algorithm",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "signature algorithm",
+        "target": "V2G20-2270",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CSO",
+      "EAP",
+      "signature algorithm",
+      "Table 8",
+      "V2G20-2270"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security setup for WLAN connection"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2270",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2270",
+        "evidence_quote": "[V2G20-2270] The CSO shall utilize the signature algorithm as specified by Table 8 for EAP.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001682",
+  "parsed": {
+    "proxy_description": "PowerDeliveryReq message in scheduled control mode indicating standby periods as zero power in EVPowerProfile.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeProgress",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1068",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "EVPowerProfile",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "ChargeProgress",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "V2G20-1068",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryReq",
+      "EVPowerProfile",
+      "ChargeProgress",
+      "V2G20-1068",
+      "scheduled control mode",
+      "standby period",
+      "zero power period"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "References scheduled control mode and EVPowerProfile, which are part of ACDP."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "PowerDeliveryReq",
+        "message": "PowerDeliveryReq",
+        "request": "PowerDeliveryReq",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": "EVSE",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "ChargeProgress",
+        "value": "\"Start\", \"Standby\", \"Stop\", or \"Pause\"",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1068"
+        ],
+        "evidence_quote": "sent in the latest PowerDeliveryReq with ChargeProgress set to \"Start\", \"Standby\", \"Stop\" or \"Pause\".",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

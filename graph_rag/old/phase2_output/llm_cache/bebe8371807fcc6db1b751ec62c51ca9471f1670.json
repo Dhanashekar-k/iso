@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:163:block:1:uncaptioned:row_0",
+  "parsed": {
+    "proxy_description": "ServiceParameterList includes parameters for a specific serviceID received from the SECC in the ServiceDiscoveryRes message, requested by the EVCC.",
+    "concepts": [
+      {
+        "name": "ServiceParameterList",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceParameterList",
+        "target": "ServiceDiscoveryRes",
+        "relation": "processed_by",
+        "confidence": 0.5
+      }
+    ],
+    "keywords": [
+      "ServiceParameterList",
+      "ServiceDiscoveryRes",
+      "SECC",
+      "EVCC",
+      "serviceID"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "Service discovery and parameter list handling is a common scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDiscoveryRes",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ServiceParameterList",
+        "message": "ServiceDiscoveryRes",
+        "evidence_quote": "Includes the list of parameters for a specific serviceID received from the SECC in the ServiceDiscoveryRes message and for which additional information has been requested by the EVCC.",
+        "confidence": 0.5
+      }
+    ]
+  }
+}

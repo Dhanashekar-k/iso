@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003381",
+  "parsed": {
+    "proxy_description": "ACDP message flow requirement for EVCC to send ACDP_VehiclePositioningReq after SessionSetupRes with OK response code.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioningReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ACDP_VehiclePositioningReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupRes",
+        "target": "ACDP_VehiclePositioningReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Sequence_Performance_Timeout",
+        "target": "V2G20-4046",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "EVCC",
+      "WLAN",
+      "SessionSetupRes",
+      "ResponseCode",
+      "OK",
+      "ACDP_VehiclePositioningReq",
+      "V2G_EVCC_Sequence_Performance_Timeout",
+      "Table 215"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Section title mentions ACDP message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_VehiclePositioningReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Sequence_Performance_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "EVCC sends ACDP_VehiclePositioningReq",
+        "request": "ACDP_VehiclePositioningReq",
+        "sender": "EVCC",
+        "receiver": "unknown",
+        "evidence_quote": "[V2G20-4046] If the EVCC is using WLAN, after receiving the SessionSetupRes with \"ResponseCode = OK\", the EVCC shall send a ACDP_VehiclePositioningReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000399",
+  "parsed": {
+    "proxy_description": "SECC terminates TLS connection after stopping V2G session",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS connection",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G communication session",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-034",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "TLS connection",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "terminates"
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-034",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "SECC",
+      "terminate",
+      "V2G",
+      "communication session"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "V2G communication session handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "termination_rule_candidate",
+        "value": "TLS connection termination",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS connection termination",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "SECC",
+        "receiver": "",
+        "guard": "",
+        "action": "terminate TLS connection after stopping V2G communication session",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-034"
+        ],
+        "evidence_quote": "[V2G20-034] The SECC shall terminate the TLS connection after stopping the V2G communication session.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

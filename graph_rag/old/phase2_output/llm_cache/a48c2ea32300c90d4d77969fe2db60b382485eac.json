@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003224",
+  "parsed": {
+    "proxy_description": "Requirement V2G20-1622 constrains EVSENotification usage to after first ChargeLoop Messages.",
+    "concepts": [
+      {
+        "name": "EVSENotification",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEStatus",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeteringConfirmation",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeLoop Messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1622",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1622",
+        "target": "EVSENotification",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1622",
+        "target": "EVSENotification",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSENotification",
+      "EVSEStatus",
+      "MeteringConfirmation",
+      "ChargeLoop",
+      "Messages"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General requirement applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVSENotification usage after ChargeLoop",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "First ChargeLoop Messages exchange",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "MeteringConfirmation",
+        "message": "MeteringConfirmation",
+        "evidence_quote": "The parameter EVSENotification in EVSEStatus shall only use MeteringConfirmation after the exchange of the first ChargeLoop Messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001671",
+  "parsed": {
+    "proxy_description": "ScheduleExchangeRes message with fields Header, ResponseCode, and EVSEProcessing as defined in Table 45.",
+    "concepts": [
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MessageHeaderType",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "responseCodeType",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "processingType",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "responseCodeType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEProcessing",
+        "target": "processingType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ScheduleExchangeRes",
+      "Header",
+      "ResponseCode",
+      "EVSEProcessing",
+      "MessageHeaderType",
+      "responseCodeType",
+      "processingType"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.5,
+        "reason": "Relevant to AC charging scenario"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.5,
+        "reason": "Relevant to DC charging scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ScheduleExchangeRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEProcessing",
+        "confidence": 0.0
+      },
+      {
+        "tag": "enum_domain_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "enum_domain_candidate",
+        "value": "EVSEProcessing",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ScheduleExchangeRes",
+        "message": "ScheduleExchangeRes",
+        "request": null,
+        "response": "ScheduleExchangeRes",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2121"
+        ],
+        "evidence_quote": "Table 45 — Semantics and type definition for ScheduleExchangeRes",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "Header",
+        "value": "MessageHeaderType",
+        "row_id": null,
+        "requirement_ids": [],
+        "evidence_quote": "Header complexType: MessageHeaderType Refer to 8.3.3",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ResponseCode",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "ResponseCode",
+        "value": "responseCodeType",
+        "row_id": null,
+        "requirement_ids": [],
+        "evidence_quote": "ResponseCode simpleType: responseCodeType enumeration refer to Annex A for the type definition",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSEProcessing",
+        "message": null,
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "EVSEProcessing",
+        "value": "processingType",
+        "row_id": null,
+        "requirement_ids": [],
+        "evidence_quote": "EVSEProcessing simpleType: processingType enumeration refer to Annex A for the type definition",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

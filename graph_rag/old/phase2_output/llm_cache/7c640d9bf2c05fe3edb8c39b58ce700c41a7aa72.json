@@ -1,0 +1,130 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000954__text-unit:000955",
+  "parsed": {
+    "proxy_description": "V2GTP header validation and processing rules",
+    "concepts": [
+      {
+        "name": "V2GTP header",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GTP entity",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 11",
+        "type": "artifact",
+        "aliases": [
+          "V2GTP generic header handler"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2GTP entity",
+        "target": "V2GTP header",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2GTP header",
+        "target": "payload type",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2GTP header",
+        "target": "payload length",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2GTP header",
+        "target": "V2GTP version",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2GTP entity",
+        "target": "security_rule",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP header",
+      "V2GTP entity",
+      "payload type",
+      "payload length",
+      "V2GTP version",
+      "ignore message",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general header validation across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "ignore message on invalid header",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "payload type",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "payload length",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "V2GTP version",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "ignore invalid header",
+        "evidence_quote": "If the V2GTP header contains wrong data... the V2GTP entity shall ignore this message.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "name": "payload type",
+        "evidence_quote": "not supported payload type",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "name": "payload length",
+        "evidence_quote": "wrong payload length",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "name": "V2GTP version",
+        "evidence_quote": "not supported V2GTP version",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

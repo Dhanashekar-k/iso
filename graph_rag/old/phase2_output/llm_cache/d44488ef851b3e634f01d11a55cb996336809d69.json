@@ -1,0 +1,159 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001953",
+  "parsed": {
+    "proxy_description": "SECC response to WPT_PairingReq with EVResultCode=EVResultFailed",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_WPT",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5065",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WPT_PairingRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingRes",
+        "target": "ResponseCode",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "FAILED",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "WARNING_WPT",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-5065",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "WPT_PairingReq",
+      "WPT_PairingRes",
+      "EVResultCode",
+      "EVResultFailed",
+      "ResponseCode",
+      "FAILED",
+      "WARNING_WPT",
+      "V2G20-5065"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "The evidence discusses WPT pairing procedures."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_PairingReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "WPT_PairingRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_WPT",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "WPT",
+        "request": "WPT_PairingReq",
+        "response": "WPT_PairingRes",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "evidence_quote": "If the SECC has received the WPT_PairingReq message... respond with a WPT_PairingRes message",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-5065"
+        ]
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "WPT",
+        "response_code": "FAILED",
+        "evidence_quote": "respond with... ResponseCode equal to FAILED",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-5065"
+        ]
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "WPT",
+        "response_code": "WARNING_WPT",
+        "evidence_quote": "respond with... ResponseCode equal to WARNING_WPT",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-5065"
+        ]
+      }
+    ]
+  }
+}

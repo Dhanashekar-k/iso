@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000153__text-unit:000154",
+  "parsed": {
+    "proxy_description": "TLS is mandatory and governed by ISO 15118-2 standard, with reference to Figure 4 for security data flows.",
+    "concepts": [
+      {
+        "name": "TLS",
+        "type": "security",
+        "aliases": [
+          "Transport Layer Security"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-2",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 4",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS",
+        "target": "ISO 15118-2",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Figure 4",
+        "target": "TLS",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "ISO 15118-2",
+      "Figure 4",
+      "security",
+      "mandatory"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security requirement for TLS."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "TLS is mandatory",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS is mandatory",
+        "evidence_quote": "TLS is always mandatory.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

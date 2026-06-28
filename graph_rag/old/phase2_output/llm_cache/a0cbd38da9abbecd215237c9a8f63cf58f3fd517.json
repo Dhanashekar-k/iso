@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:12",
+  "parsed": {
+    "proxy_description": "Figure 12 describes the application of EXI in V2G communication, showing how EVCC and SECC use EXI grammars for efficient data exchange.",
+    "concepts": [
+      {
+        "name": "EXI",
+        "type": "protocol_object",
+        "aliases": [
+          "Efficient XML Interchange"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118 XML schema",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Part20MainstreamPayloadID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Part20ACMainstreamPayloadID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicates_with"
+      },
+      {
+        "source": "EVCC",
+        "target": "EXI",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "EXI",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EXI",
+        "target": "ISO 15118 XML schema",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Part20MainstreamPayloadID",
+        "target": "V2G20-1020",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Part20ACMainstreamPayloadID",
+        "target": "V2G20-2308",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EXI",
+      "EVCC",
+      "SECC",
+      "ISO 15118",
+      "XML schema",
+      "V2G communication",
+      "Part20MainstreamPayloadID",
+      "Part20ACMainstreamPayloadID"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EXI settings for application layer messages",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "EXI-based V2G communication",
+        "evidence_quote": "Efficient XML Interchange applied to V2G communication",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

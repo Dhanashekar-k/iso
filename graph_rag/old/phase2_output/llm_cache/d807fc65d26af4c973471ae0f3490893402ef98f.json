@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003968",
+  "parsed": {
+    "proxy_description": "Certificate structure example showing SECC and OEM using V2G root CA certificate chains without cross-signing.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS session setup",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G root CA certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "OEM",
+        "target": "V2G root CA certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G root CA certificate",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS session setup",
+        "target": "vehicle certificate",
+        "relation": "authenticates",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "eMSP",
+      "OEM",
+      "V2G root CA certificate",
+      "vehicle certificate chain",
+      "contract certificate",
+      "OEM provisioning certificate",
+      "TLS session setup"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Discusses certificate authentication and trust chains"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC requires V2G root CA certificate for TLS validation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC TLS Validation",
+        "evidence_quote": "SECC needs the V2G root CA certificate to validate the vehicle certificate during TLS session setup.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

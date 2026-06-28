@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:page:197:block:1:uncaptioned:row_2",
+  "parsed": {
+    "proxy_description": "MeterInfoRequested is a boolean parameter indicating if the EV wants to receive MeterInfo from the EVSE.",
+    "concepts": [
+      {
+        "name": "MeterInfoRequested",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeterInfoRequested",
+        "target": "",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The message containing MeterInfoRequested is not specified in the evidence."
+      }
+    ],
+    "keywords": [
+      "MeterInfoRequested",
+      "EV",
+      "EVSE",
+      "MeterInfo",
+      "boolean"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "MeterInfoRequested",
+        "value": "simpleType: xs:boolean; values: TRUE, FALSE",
+        "evidence_quote": "This Parameter indicates, if set to \"TRUE\" that the EV wants to receive the MeterInfo by the EVSE.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

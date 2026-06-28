@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003066",
+  "parsed": {
+    "proxy_description": "SECC sends PowerDeliveryRes with WARNING_StandbyNotAllowed after declining standby request from EVCC, governed by V2G20-1396.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "WARNING_StandbyNotAllowed",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-1396",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-1396",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-1396",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "PowerDeliveryRes",
+      "WARNING_StandbyNotAllowed",
+      "V2G20-1396"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The section title is 'Common requirements for AC and DC'."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryRes",
+        "confidence": 0.8
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_StandbyNotAllowed",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerDeliveryRes",
+        "message": "PowerDeliveryRes",
+        "response_code": "WARNING_StandbyNotAllowed",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "requirement_ids": [
+          "V2G20-1396"
+        ],
+        "evidence_quote": "After declining a standby request from the EVCC, the SECC expects the EVCC to proceed according to [V2G20-1396].",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

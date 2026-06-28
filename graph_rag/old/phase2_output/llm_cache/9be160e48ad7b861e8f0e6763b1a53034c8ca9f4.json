@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:66:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining Header element in DC_WeldingDetectionReq",
+    "concepts": [
+      {
+        "name": "Header",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MessageType:MessageHeaderType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Header",
+        "target": "MessageType:MessageHeaderType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Header",
+        "target": "Contains general information, used for all messages.",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Header",
+      "MessageType:MessageHeaderType",
+      "general information",
+      "all messages"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Section title indicates DC welding detection requirements"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "Header",
+        "type": "MessageType:MessageHeaderType",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-DC-WeldingDetectionReq"
+        ]
+      }
+    ]
+  }
+}

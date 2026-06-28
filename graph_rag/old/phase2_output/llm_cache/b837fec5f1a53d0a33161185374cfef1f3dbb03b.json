@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002686",
+  "parsed": {
+    "proxy_description": "SECC must respect EVMaximumChargePower, EVMaximumChargeCurrent, and EVMaximumVoltage during DC charging.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargeCurrent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVMaximumChargePower",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVMaximumChargeCurrent",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVMaximumVoltage",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumChargePower",
+        "target": "V2G20-2181",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumChargeCurrent",
+        "target": "V2G20-2181",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVMaximumVoltage",
+        "target": "V2G20-2181",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVMaximumChargePower",
+      "EVMaximumChargeCurrent",
+      "EVMaximumVoltage",
+      "V2G20-2181"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 1.0,
+        "reason": "Evidence pertains to DC charging parameters"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumChargePower",
+        "requirement_ids": [
+          "V2G20-2181"
+        ],
+        "evidence_quote": "[V2G20-2181] During charging the SECC shall always respect the limits defined by EVMaximumChargePower...",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumChargeCurrent",
+        "requirement_ids": [
+          "V2G20-2181"
+        ],
+        "evidence_quote": "[V2G20-2181] During charging the SECC shall always respect the limits defined by EVMaximumChargeCurrent...",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVMaximumVoltage",
+        "requirement_ids": [
+          "V2G20-2181"
+        ],
+        "evidence_quote": "[V2G20-2181] During charging the SECC shall always respect the limits defined by EVMaximumVoltage...",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

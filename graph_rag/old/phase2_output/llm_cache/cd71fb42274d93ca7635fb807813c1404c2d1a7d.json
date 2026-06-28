@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000672",
+  "parsed": {
+    "proxy_description": "EVCC validation of SECC/PE certificate chain based on certificate status.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC/PE certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate status",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "certificate status request",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate status request",
+        "target": "SECC/PE certificate chain",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC/PE certificate chain",
+        "target": "validation failed",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SECC/PE certificate chain",
+      "certificate status",
+      "validation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Certificate validation is a common security measure across scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "certificate status validation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "certificate_status_validation",
+        "evidence_quote": "If the certificate status of any certificate in the received SECC/PE certificate chain is not 'good', the EVCC shall consider the entire SECC/PE certificate chain to have failed validation.",
+        "requirement_ids": [
+          "V2G20-2415"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

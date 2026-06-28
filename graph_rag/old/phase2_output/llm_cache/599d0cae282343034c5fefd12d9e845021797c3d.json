@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003168",
+  "parsed": {
+    "proxy_description": "AuthorizationRes message contains WARNING_GeneralPnCAuthorizationError when contract issues prevent other response codes.",
+    "concepts": [
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_GeneralPnCAuthorizationError",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationRes",
+        "target": "WARNING_GeneralPnCAuthorizationError",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WARNING_GeneralPnCAuthorizationError",
+        "target": "V2G20-2217",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationRes",
+      "WARNING_GeneralPnCAuthorizationError",
+      "contract",
+      "ContractCertificate",
+      "AuthorizationReq"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Part of common requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_GeneralPnCAuthorizationError",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "AuthorizationReq and AuthorizationRes",
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "evidence_quote": "The message AuthorizationRes shall contain the ResponseCode WARNING_GeneralPnCAuthorizationError when the SECC received information that there is an issue with the contract associated with the ContractCertificate message or with the ContractCertificate it received in AuthorizationReq message.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

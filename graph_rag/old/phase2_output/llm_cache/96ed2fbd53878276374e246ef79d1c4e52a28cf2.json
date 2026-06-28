@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001183",
+  "parsed": {
+    "proxy_description": "ISO 15118-20 uses ephemeral-static Diffie-Hellman key exchange for session key derivation between eMSP (SA) and EVCC, enabling encrypted private key transmission.",
+    "concepts": [
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Diffie-Hellman key exchange",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Session key",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP (SA)",
+        "type": "actor",
+        "aliases": [
+          "eMSP",
+          "SA"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ISO 15118-20",
+        "target": "Diffie-Hellman key exchange",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "ISO 15118-20 uses the Diffie-Hellman key exchange protocol."
+      },
+      {
+        "source": "eMSP (SA)",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "eMSP (SA) sends the ephemeral public key to EVCC."
+      },
+      {
+        "source": "Session key",
+        "target": "private key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "Session key is used to encrypt the private key."
+      }
+    ],
+    "keywords": [
+      "ephemeral-static",
+      "Diffie-Hellman",
+      "session key",
+      "eMSP",
+      "EVCC",
+      "private key",
+      "encryption"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol description"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "key_exchange_candidate",
+        "value": "ephemeral-static Diffie-Hellman",
+        "confidence": 0.0
+      },
+      {
+        "tag": "session_key_candidate",
+        "value": "session key",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "Ephemeral public key transmission",
+        "message": "Ephemeral public key",
+        "sender": "eMSP (SA)",
+        "receiver": "EVCC",
+        "evidence_quote": "The SA (eMSP) uses this session key to transmit the private key in encrypted form to the EVCC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

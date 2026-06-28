@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:11:row_6",
+  "parsed": {
+    "proxy_description": "V2GTP message structure with Header and Payload fields for DC mainstream communication.",
+    "concepts": [
+      {
+        "name": "0x8004",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Part20DCMainstreamPayloadID",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EXI encoded V2G messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "urn:iso:std:iso:15118:-20:DC",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "0x8004",
+        "target": "Part20DCMainstreamPayloadID",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EXI encoded V2G messages",
+        "target": "urn:iso:std:iso:15118:-20:DC",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "Header",
+      "Payload",
+      "EXI",
+      "DC",
+      "XSD",
+      "namespace"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Specific to DC mainstream communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "V2GTP messages",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "Header",
+        "value": "0x8004",
+        "evidence_quote": "Header: 0x8004",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "Payload",
+        "value": "Part20DCMainstreamPayloadID",
+        "evidence_quote": "Payload: Part20DCMainstreamPayloadID",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

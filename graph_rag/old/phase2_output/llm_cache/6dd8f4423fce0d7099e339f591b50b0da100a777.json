@@ -1,0 +1,129 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000706",
+  "parsed": {
+    "proxy_description": "NOTE 52 discusses SECC's indication of named group and signature algorithm to CRL distribution point/OCSP server/another SA, referencing requirement V2G20-2320.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CRL distribution point",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "named group",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signature algorithm",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "named group",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "signature algorithm",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "TLS session",
+        "target": "named group",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "TLS session",
+        "target": "signature algorithm",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2G20-2320",
+        "target": "TLS session",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "CRL distribution point",
+      "OCSP server",
+      "SA",
+      "named group",
+      "signature algorithm",
+      "TLS session",
+      "V2G20-2320"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS is a common transport layer security protocol."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC TLS Configuration",
+        "evidence_quote": "NOTE 52 It is not in the scope of this document to specify the methodology for the SECC to indicate to CRL distribution point/OCSP server/another SA of the named group and signature algorithm that the SECC would like to use. The named group and signature algorithm used for this purpose can be same as those selected for the TLS session (as per the configurable mechanism as defined by [V2G20-2320]).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

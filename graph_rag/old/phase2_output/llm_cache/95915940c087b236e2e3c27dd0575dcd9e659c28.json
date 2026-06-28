@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003509",
+  "parsed": {
+    "proxy_description": "WPT message flow with PowerDeliveryReq leading to WPT_ChargeLoopReq or WPT_FinePositioningSetupReq",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5123",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 218",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "WPT_ChargeLoopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "V2G20-5123",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopReq",
+        "target": "V2G20-5123",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupReq",
+        "target": "V2G20-5123",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "Table 218",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryReq",
+      "WPT_ChargeLoopReq",
+      "WPT_FinePositioningSetupReq",
+      "V2G20-5123",
+      "V2G_SECC_Sequence_Timeout",
+      "Table 218"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "WPT message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "PowerDeliveryReq -> WPT_ChargeLoopReq or WPT_FinePositioningSetupReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "PowerDeliveryReq to WPT_ChargeLoopReq or WPT_FinePositioningSetupReq",
+        "message": "PowerDeliveryReq",
+        "request": "PowerDeliveryReq",
+        "response": "WPT_ChargeLoopReq or WPT_FinePositioningSetupReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "ChargeProgress = \"Start\" and ServiceName = WPT",
+        "action": "Set V2G_SECC_Sequence_Timeout according to Table 218",
+        "timer": "V2G_SECC_Sequence_Timeout",
+        "response_code": "",
+        "field": "ChargeProgress, ServiceName",
+        "value": "Start, WPT",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-5123"
+        ],
+        "evidence_quote": "If the PowerDeliveryReq received has ChargeProgress = \"Start\" and ServiceName = WPT in Table 204 was selected, the next allowed request shall be WPT_ChargeLoopReq or WPT_FinePositioningSetupReq and the V2G_SECC_Sequence_Timeout is set according to Table 218.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

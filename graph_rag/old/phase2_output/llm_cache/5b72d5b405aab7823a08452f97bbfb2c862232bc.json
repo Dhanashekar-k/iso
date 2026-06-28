@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001748",
+  "parsed": {
+    "proxy_description": "Security note about protecting EVCC against downgrade attacks during certificate installation.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHCurve",
+        "type": "parameter",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SignedInstallationData",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "downgrade attacks",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SignedInstallationData",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "downgrade attacks",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "V2G20-2674",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationRes",
+      "EVCC",
+      "ECDHCurve",
+      "SignedInstallationData",
+      "downgrade attacks",
+      "protection"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure against downgrade attacks"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "NOTE 3 This allows to protect EVCC against downgrade attacks, in case weaknesses in the default curve are discovered.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Protection against downgrade attacks",
+        "evidence_quote": "NOTE 3 This allows to protect EVCC against downgrade attacks, in case weaknesses in the default curve are discovered.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

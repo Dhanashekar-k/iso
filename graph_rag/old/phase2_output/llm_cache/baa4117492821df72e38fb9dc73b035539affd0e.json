@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001244",
+  "parsed": {
+    "proxy_description": "SDP client structures request message header in UDP packet payload.",
+    "concepts": [
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "request message header",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "UDP packet payload",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 12",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 13",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "request message header",
+        "target": "SDP client",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 12",
+        "target": "request message header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 13",
+        "target": "request message header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "UDP packet payload",
+        "target": "request message header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SDP client",
+      "request message header",
+      "UDP packet payload",
+      "Table 12",
+      "Table 13"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General SDP client behavior"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "request message header",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "request message",
+        "request": "request message",
+        "sender": "SDP client",
+        "evidence_quote": "An SDP client shall locate the first byte of the request message header as defined in Table 12 and Table 13 in the first byte of the UDP packet payload.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

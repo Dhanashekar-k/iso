@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003271",
+  "parsed": {
+    "proxy_description": "SECC not sending specific response code in supportedAppProtocolRes due to ISO 15118-20 non-support.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "supportedAppProtocolRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OK_SuccessfulNegotiationWithMinorDeviation",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "supportedAppProtocolRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolRes",
+        "target": "ResponseCode",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "OK_SuccessfulNegotiationWithMinorDeviation",
+        "target": "V2G20-1089",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "prohibited_by"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "supportedAppProtocolRes",
+      "ResponseCode",
+      "OK_SuccessfulNegotiationWithMinorDeviation",
+      "ISO 15118-20"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Part of common message flow"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "OK_SuccessfulNegotiationWithMinorDeviation",
+        "message": "supportedAppProtocolRes",
+        "response": "OK_SuccessfulNegotiationWithMinorDeviation",
+        "requirement_ids": [
+          "V2G20-1089"
+        ],
+        "evidence_quote": "The SECC shall not send ResponseCode set to OK_SuccessfulNegotiationWithMinorDeviation in supportedAppProtocolRes",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

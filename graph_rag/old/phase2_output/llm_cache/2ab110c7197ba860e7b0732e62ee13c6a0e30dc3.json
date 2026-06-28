@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002090",
+  "parsed": {
+    "proxy_description": "System_Status service stops after receiving SessionStopRes with OK response code.",
+    "concepts": [
+      {
+        "name": "System_Status",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OK",
+        "type": "enum_value",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStopRes",
+        "target": "System_Status",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "ResponseCode",
+        "relation": "has_parameter",
+        "confidence": 0.8
+      },
+      {
+        "source": "ResponseCode",
+        "target": "OK",
+        "relation": "has_parameter",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "System_Status",
+      "SessionStopRes",
+      "ResponseCode",
+      "OK"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "ACDP_SystemStatus context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "SessionStopRes",
+        "message": "SessionStopRes",
+        "request": null,
+        "response": "SessionStopRes",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": "EVSE",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "OK",
+        "field": "ResponseCode",
+        "value": "OK",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "NOTE The System_Status service is stopped after a SessionStopRes with parameter ResponseCode = OK was received.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

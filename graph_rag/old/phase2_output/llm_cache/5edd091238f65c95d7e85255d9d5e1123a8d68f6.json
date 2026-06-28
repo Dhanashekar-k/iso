@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:204:row_7",
+  "parsed": {
+    "proxy_description": "Table row defining ServiceID 6 as DC_BPT with description referencing ISO standards.",
+    "concepts": [
+      {
+        "name": "ServiceID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "6",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceName",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_BPT",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC Charging with BPT",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceID",
+        "target": "6",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceID",
+        "target": "DC_BPT",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_BPT",
+        "target": "DC Charging with BPT",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC Charging with BPT",
+        "target": "DC_BPT",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceID",
+      "DC_BPT",
+      "ISO 15118-3",
+      "ISO 15118-8"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC charging service"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ServiceID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ServiceName",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Description",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ServiceID",
+        "value": "6",
+        "evidence_quote": "ServiceID (unsignedShort): 6",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ServiceName",
+        "value": "DC_BPT",
+        "evidence_quote": "ServiceName: DC_BPT",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Description",
+        "value": "DC Charging with BPT, physical layer according to ISO 15118-3 and ISO 15118-8",
+        "evidence_quote": "Description: DC Charging with BPT, physical layer according to ISO 15118-3 and ISO 15118-8",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

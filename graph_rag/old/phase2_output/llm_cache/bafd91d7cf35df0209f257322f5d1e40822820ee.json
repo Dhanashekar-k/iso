@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003286",
+  "parsed": {
+    "proxy_description": "EVCC sends AuthorizationReq with ContractCertificateChain and GenChallenge within V2G_EVCC_Sequence_Performance_Timeout.",
+    "concepts": [
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ContractCertificateChain",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "GenChallenge",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "AuthorizationReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "V2G20-1583",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationReq",
+      "EVCC",
+      "ContractCertificateChain",
+      "GenChallenge",
+      "V2G_EVCC_Sequence_Performance_Timeout",
+      "ResponseCode",
+      "WARNING"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Describes a common message flow in the V2G protocol."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "AuthorizationReq",
+        "message": "AuthorizationReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "After receiving AuthorizationRes with EVSEProcessing set to \"Finished\" and ResponseCode starting with \"WARNING\"",
+        "action": "Send AuthorizationReq with different ContractCertificateChain and GenChallenge",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "response_code": "WARNING",
+        "field": "ContractCertificateChain, GenChallenge",
+        "value": "different ContractCertificateChain and corresponding GenChallenge",
+        "row_id": "Table 215",
+        "requirement_ids": [
+          "V2G20-1583"
+        ],
+        "evidence_quote": "Send an AuthorizationReq with a different ContractCertificateChain (and corresponding GenChallenge) within V2G_EVCC_Sequence_Performance_Timeout according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

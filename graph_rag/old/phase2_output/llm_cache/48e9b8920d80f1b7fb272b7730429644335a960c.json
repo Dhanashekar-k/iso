@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003323",
+  "parsed": {
+    "proxy_description": "Authorization not required for resumed sessions in AC message flow.",
+    "concepts": [
+      {
+        "name": "authorization",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1844",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "authorization",
+        "target": "V2G20-1844",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "authorization",
+      "resumed session",
+      "V2G20-1844"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Discusses AC message flow authorization."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Authorization not required for resumed sessions.",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "AC",
+        "name": "Authorization not required for resumed sessions",
+        "evidence_quote": "NOTE 1 In case of a resumed session, the authorization is not required, as authorization details of the previous communication session are valid for the whole service session, see [V2G20-1844].",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

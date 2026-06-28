@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:83:row_1",
+  "parsed": {
+    "proxy_description": "ACDP_ConnectReq table row defining EVElectricalChargingDeviceStatus field semantics",
+    "concepts": [
+      {
+        "name": "EVElectricalChargingDeviceStatus",
+        "type": "field",
+        "aliases": [
+          "simpleType:electricalChargingDeviceStatusType"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "This element provides the information if the conductive connection between the EV and EVSE is in state \"connected\" (CP State = B, C or D) or \"disconnected\" (CP State = A)",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVElectricalChargingDeviceStatus",
+        "target": "This element provides the information if the conductive connection between the EV and EVSE is in state \"connected\" (CP State = B, C or D) or \"disconnected\" (CP State = A)",
+        "relation": "describes_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVElectricalChargingDeviceStatus",
+      "connected",
+      "disconnected",
+      "CP State"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "other",
+        "confidence": 0.5,
+        "reason": "No specific scenario indicated"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "other",
+        "value": "",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVElectricalChargingDeviceStatus",
+        "evidence_quote": "This element provides the information if the conductive connection between the EV and EVSE is in state \"connected\" (CP State = B, C or D) or \"disconnected\" (CP State = A)",
+        "confidence": 0.7,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

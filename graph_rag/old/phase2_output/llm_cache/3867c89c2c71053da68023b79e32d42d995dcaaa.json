@@ -1,0 +1,206 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002168__text-unit:002169",
+  "parsed": {
+    "proxy_description": "CertificateChainType structure for EV charging communications",
+    "concepts": [
+      {
+        "name": "CertificateChainType",
+        "type": "protocol_object",
+        "aliases": [
+          "CertificateChainType"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SignedCertificateChainType",
+        "type": "protocol_object",
+        "aliases": [
+          "SignedCertificateChainType"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "Certificate",
+        "type": "field",
+        "aliases": [
+          "Certificate"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SubCertificates",
+        "type": "field",
+        "aliases": [
+          "SubCertificates"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "EVCC"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "SECC"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "x.509v3",
+        "type": "definition",
+        "aliases": [
+          "x.509v3"
+        ],
+        "is_definition": true,
+        "confidence": 0.8
+      },
+      {
+        "name": "DER encoding",
+        "type": "definition",
+        "aliases": [
+          "DER encoding"
+        ],
+        "is_definition": true,
+        "confidence": 0.8
+      },
+      {
+        "name": "Table 97",
+        "type": "requirement_topic",
+        "aliases": [
+          "Table 97"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateChainType",
+        "target": "Table 97",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "SignedCertificateChainType",
+        "target": "Certificate",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "SignedCertificateChainType",
+        "target": "SubCertificates",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "Certificate",
+        "target": "x.509v3",
+        "relation": "describes_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "SubCertificates",
+        "target": "x.509v3",
+        "relation": "describes_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "EVCC",
+        "target": "Certificate",
+        "relation": "sent_by",
+        "confidence": 0.6
+      },
+      {
+        "source": "SECC",
+        "target": "Certificate",
+        "relation": "received_by",
+        "confidence": 0.6
+      }
+    ],
+    "keywords": [
+      "CertificateChainType",
+      "SignedCertificateChainType",
+      "Certificate",
+      "SubCertificates",
+      "EVCC",
+      "SECC",
+      "x.509v3",
+      "DER encoding",
+      "Table 97"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General EV charging scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "Certificate",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "Certificate",
+        "message": "Certificate",
+        "request": "Certificate",
+        "response": "Certificate",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "Certificate",
+        "value": "x.509v3 leaf certificate",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-1312"
+        ],
+        "evidence_quote": "A x.509v3 leaf certificate (the \"client\" certificate).",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SubCertificates",
+        "message": "SubCertificates",
+        "request": "SubCertificates",
+        "response": "SubCertificates",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "SubCertificates",
+        "value": "Optional: The certificate chain containing all sub-certificates leading up to the CA certificate, but not including the root CA certificate",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-1312"
+        ],
+        "evidence_quote": "Optional: The certificate chain containing all sub-certificates leading up to the CA certificate, but not including the root CA certificate",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

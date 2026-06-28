@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000818",
+  "parsed": {
+    "proxy_description": "TLS session resumption for VAS communication using TLS context from V2G session",
+    "concepts": [
+      {
+        "name": "VAS communication",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS session resumption",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS context",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G session",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS session resumption",
+        "target": "TLS context",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS context",
+        "target": "V2G session",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "VAS communication",
+      "TLS session resumption",
+      "TLS context",
+      "V2G session"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "VAS can apply to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "VAS can apply to DC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "TLS session resumption mechanism",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session resumption for VAS",
+        "request": "TLS session resumption request",
+        "response": "TLS session resumption response",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "VAS communication channel",
+        "action": "Resume TLS session",
+        "timer": "TLS session timer",
+        "response_code": "TLS resumption success",
+        "field": "TLS session ticket",
+        "value": "Valid TLS ticket",
+        "row_id": "7.7.3.7",
+        "requirement_ids": [
+          "V2G20-1525"
+        ],
+        "evidence_quote": "TLS session resumption shall be performed using the mechanism described in 7.7.3.7",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

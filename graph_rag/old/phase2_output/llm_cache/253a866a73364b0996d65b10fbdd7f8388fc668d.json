@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000809",
+  "parsed": {
+    "proxy_description": "TLS session setup definitions and initial handshake description",
+    "concepts": [
+      {
+        "name": "TLS session setup",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Initial Handshake",
+        "type": "state",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Initial Handshake",
+        "target": "TLS session setup",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "TLS session setup",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "TLS session setup",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS session setup",
+      "EVCC",
+      "SECC",
+      "V2G session",
+      "Initial Handshake",
+      "TLS handshake"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS session setup is a common security protocol aspect"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "Initial Handshake",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "Initial Handshake",
+        "state": "Initial Handshake",
+        "evidence_quote": "For the purposes of this document, 'Initial Handshake' is defined as the first successful TLS handshake between the EVCC and SECC during the given V2G session.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

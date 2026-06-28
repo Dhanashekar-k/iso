@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000874",
+  "parsed": {
+    "proxy_description": "TLS session resumption failure due to invalid binder",
+    "concepts": [
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "pre_shared_key",
+        "type": "field",
+        "aliases": [
+          "pre_shared_key extension"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "binder",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ClientHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "TLS session",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "causes"
+      }
+    ],
+    "keywords": [
+      "TLS session resumption",
+      "pre_shared_key",
+      "ClientHello",
+      "SECC",
+      "EVCC",
+      "binder",
+      "authentication",
+      "TLS session setup failure"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS session resumption is a common security feature"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "TLS session setup failure due to invalid binder",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session setup failure due to invalid binder",
+        "evidence_quote": "During the authentication of the EVCC using the credentials provided in 'pre_shared_key' extension of the 'ClientHello' message, the SECC shall simply fail to set up a TLS session if it is unable to successfully validate the binder provided by the EVCC in the 'pre_shared_key' extension of the 'ClientHello' message.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

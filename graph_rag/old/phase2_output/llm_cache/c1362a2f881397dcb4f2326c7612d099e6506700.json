@@ -1,0 +1,164 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:140",
+  "parsed": {
+    "proxy_description": "Schema diagram for EVPowerScheduleEntryListType containing EVPowerScheduleEntry instances with Duration and Power elements.",
+    "concepts": [
+      {
+        "name": "EVPowerScheduleEntryListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerScheduleEntryType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Duration",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Power",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "[V2G20-1883]",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerScheduleEntryListType",
+        "target": "EVPowerScheduleEntryType",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerScheduleEntryType",
+        "target": "Duration",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerScheduleEntryType",
+        "target": "Power",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "[V2G20-1883]",
+        "target": "EVPowerScheduleEntryListType",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerScheduleEntryListType",
+      "EVPowerScheduleEntryType",
+      "Duration",
+      "Power",
+      "EVCC",
+      "SECC",
+      "V2G20-1883"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Relevant to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Relevant to DC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVPowerScheduleEntryListType",
+        "confidence": 0.7
+      },
+      {
+        "tag": "message_candidate",
+        "value": "EVPowerScheduleEntryType",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_structure",
+        "mode": "common",
+        "name": "EVPowerScheduleEntryListType",
+        "message": "EVPowerScheduleEntryListType",
+        "request": "EVPowerScheduleEntryType",
+        "response": null,
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "Duration",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1883"
+        ],
+        "evidence_quote": "contains between 1 and 1024 instances of EVPowerScheduleEntry",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_structure",
+        "mode": "common",
+        "name": "EVPowerScheduleEntryType",
+        "message": "EVPowerScheduleEntryType",
+        "request": null,
+        "response": null,
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "Power",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1883"
+        ],
+        "evidence_quote": "contains two main elements: Duration and Power",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

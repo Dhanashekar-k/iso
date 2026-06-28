@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:72",
+  "parsed": {
+    "proxy_description": "Schema diagram for WPT_FinePositioningSetupReq message structure",
+    "concepts": [
+      {
+        "name": "WPT_FinePositioningSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT-Messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_FinePositioningSetupReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "WPT_FinePositioningSetupReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "WPT_FinePositioningSetupReq",
+        "target": "WPT-Messages",
+        "relation": "part_of_sequence",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "EVCC",
+      "SECC",
+      "message",
+      "schema",
+      "setup",
+      "parameters"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Message specific to wireless power transfer setup"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "WPT",
+        "name": "WPT_FinePositioningSetupReq",
+        "message": "WPT_FinePositioningSetupReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "WPT_FinePositioningSetupReq message, which is sent by the EVCC to the SECC during wireless power transfer (WPT) setup",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

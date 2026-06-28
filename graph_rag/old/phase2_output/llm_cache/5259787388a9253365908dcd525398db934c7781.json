@@ -1,0 +1,163 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:19",
+  "parsed": {
+    "proxy_description": "AES-GCM-256 encryption of 448-bit contract certificate private key for EVCC without TPM 2.0, ensuring secure transmission between SA (eMSP) and EVCC.",
+    "concepts": [
+      {
+        "name": "448-bit contract certificate private key",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA (eMSP)",
+        "type": "actor",
+        "aliases": [
+          "SA"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "96-bit initialization vector (IV)",
+        "type": "field",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "448-bit ciphertext",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "272-bit additional authenticated data (AAD)",
+        "type": "field",
+        "aliases": [
+          "AAD"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2497",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2492",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA (eMSP)",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "sends"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "448-bit contract certificate private key",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "V2G20-2497",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "272-bit additional authenticated data (AAD)",
+        "target": "V2G20-2492",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "encryption",
+      "AES-GCM-256",
+      "private key",
+      "IV",
+      "AAD",
+      "SA",
+      "eMSP",
+      "EVCC",
+      "secure transmission",
+      "V2G20-2497",
+      "V2G20-2492"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The scenario is general and not specific to any particular charging mode."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "action_candidate",
+        "value": "Encrypt 448-bit contract certificate private key using AES-GCM-256",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "Ensure confidentiality and integrity during transmission",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "AES-GCM-256 encryption",
+        "message": "Encrypted 448-bit contract certificate private key",
+        "request": "Encrypt private key",
+        "response": "Encrypted private key with IV and AAD",
+        "sender": "SA (eMSP)",
+        "receiver": "EVCC",
+        "guard": "Private key encryption required for secure transmission",
+        "action": "Apply AES-GCM-256 encryption with 96-bit IV and 272-bit AAD",
+        "timer": null,
+        "response_code": null,
+        "field": "96-bit IV, 448-bit ciphertext, 272-bit AAD",
+        "value": "96-bit IV, 448-bit ciphertext, 272-bit AAD",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2497",
+          "V2G20-2492"
+        ],
+        "evidence_quote": "The encryption process ensures confidentiality and integrity of the private key during transmission.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

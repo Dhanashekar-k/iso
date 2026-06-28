@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001420",
+  "parsed": {
+    "proxy_description": "TimeStamp in MessageHeaderType must be in SECC time with microseconds resolution.",
+    "concepts": [
+      {
+        "name": "TimeStamp",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MessageHeaderType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TimeStamp",
+        "target": "MessageHeaderType",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1534",
+        "target": "TimeStamp",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TimeStamp",
+      "MessageHeaderType",
+      "SECC",
+      "microseconds",
+      "resolution"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General timing requirement for message headers."
+      },
+      {
+        "tag": "timing_rule",
+        "confidence": 0.0,
+        "reason": "Specifies time-related constraints for messages."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "The value of the TimeStamp element shall always be in SECC time and encoded at microseconds resolution.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "TimeStamp",
+        "message": "MessageHeaderType",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "TimeStamp",
+        "value": "microseconds resolution in SECC time",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1534"
+        ],
+        "evidence_quote": "[V2G20-1534] The value of the TimeStamp element of the common MessageHeaderType shall always be in SECC time and encoded at microseconds resolution.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

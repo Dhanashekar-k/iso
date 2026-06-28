@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003465",
+  "parsed": {
+    "proxy_description": "After receiving ServiceSelectionReq, existing services are stopped.",
+    "concepts": [
+      {
+        "name": "ServiceSelectionReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Internet_Service",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ParkingStatus_Service",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_SystemStatus_Service",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 204",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ServiceSelectionReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ServiceSelectionRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "Internet_Service",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "stops"
+      },
+      {
+        "source": "SECC",
+        "target": "ParkingStatus_Service",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "stops"
+      },
+      {
+        "source": "SECC",
+        "target": "ACDP_SystemStatus_Service",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "stops"
+      },
+      {
+        "source": "Internet_Service",
+        "target": "Table 204",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_in"
+      },
+      {
+        "source": "ParkingStatus_Service",
+        "target": "Table 204",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_in"
+      },
+      {
+        "source": "ACDP_SystemStatus_Service",
+        "target": "Table 204",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_in"
+      }
+    ],
+    "keywords": [
+      "ServiceSelectionReq",
+      "ServiceSelectionRes",
+      "Internet_Service",
+      "ParkingStatus_Service",
+      "ACDP_SystemStatus_Service",
+      "Table 204",
+      "SECC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Involves ACDP_SystemStatus_Service"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelectionReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelectionRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "ACDP",
+        "name": "ServiceSelectionReq handling",
+        "request": "ServiceSelectionReq",
+        "response": "ServiceSelectionRes",
+        "sender": "SECC",
+        "receiver": "SECC",
+        "action": "Stop existing services",
+        "requirement_ids": [
+          "V2G20-1985"
+        ],
+        "evidence_quote": "After receiving the ServiceSelectionReq, if there are already existing services, i.e. Internet_Service, ParkingStatus_Service, and/or ACDP_SystemStatus_Service as listed in Table 204 which have not been stopped earlier, these services shall be stopped.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:162:row_10",
+  "parsed": {
+    "proxy_description": "Table row defining EVPresentActivePower_L2 field semantics and type for Scheduled_AC_CLReqControlModeType.",
+    "concepts": [
+      {
+        "name": "EVPresentActivePower_L2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPresentActivePower_L2",
+        "target": "Scheduled_AC_CLReqControlModeType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPresentActivePower_L2",
+        "target": "V2G20-xxxx",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPresentActivePower_L2",
+      "RationalNumberType",
+      "optional",
+      "active power",
+      "EV",
+      "phase L2"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "References AC charging context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPresentActivePower_L2",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVPresentActivePower_L2",
+        "field": "EVPresentActivePower_L2",
+        "value": "RationalNumberType",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Optional: Present active power achieved by the EV on phase L2",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

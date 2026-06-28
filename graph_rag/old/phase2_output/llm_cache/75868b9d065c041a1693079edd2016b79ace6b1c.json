@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:10:row_0",
+  "parsed": {
+    "proxy_description": "V2GTP source port details for Primary Actor",
+    "concepts": [
+      {
+        "name": "V2G_SRC_TCP_DATA",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP(unicast)",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Port number",
+        "type": "field",
+        "aliases": [
+          "Dynamic Ports"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GTP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Primary Actor",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_SRC_TCP_DATA",
+        "target": "Primary Actor",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "V2G_SRC_TCP_DATA",
+        "target": "TCP(unicast)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses_protocol"
+      },
+      {
+        "source": "V2G_SRC_TCP_DATA",
+        "target": "Port number",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Port number",
+        "target": "IETF RFC 6335",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Primary Actor",
+        "target": "V2GTP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements_protocol"
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "TCP",
+      "port",
+      "Primary Actor",
+      "EVCC",
+      "Dynamic Ports"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Standard port configuration"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "Port number",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

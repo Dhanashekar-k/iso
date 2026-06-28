@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001077",
+  "parsed": {
+    "proxy_description": "Requirement for erasing cryptographic keys after sending to CPS",
+    "concepts": [
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHE private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "sender",
+        "target": "contract certificate private key",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "sender",
+        "target": "ECDHE private key",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "sender",
+        "target": "session key",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "sender",
+        "target": "ciphertext",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "contract certificate private key",
+      "ECDHE private key",
+      "session key",
+      "ciphertext",
+      "erase",
+      "CPS"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "Applies to general security practices for key management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "erasure of cryptographic keys after use",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Key Erasure Rule",
+        "evidence_quote": "the sender shall irretrievably erase/delete/destroy the contract certificate private key, ECDHE private key and the session key as generated in 7.9.2.5.4, and the ciphertext",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

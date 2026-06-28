@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000998",
+  "parsed": {
+    "proxy_description": "XML signature mechanism requirement",
+    "concepts": [
+      {
+        "name": "XML signature mechanism",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "http://www.w3.org/TR/canonical-exi/",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-765",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "XML signature mechanism",
+        "target": "http://www.w3.org/TR/canonical-exi/",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "V2G20-765",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "XML signature mechanism",
+      "algorithm attribute",
+      "canonicalization method element",
+      "http://www.w3.org/TR/canonical-exi/"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General XML signature requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "XML signature algorithm",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "XML signature algorithm",
+        "evidence_quote": "Each message that needs the XML signature framework shall use the value \"http://www.w3.org/TR/canonical-exi/\" as algorithm attribute within the canonicalization method element.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000796__text-unit:000797",
+  "parsed": {
+    "proxy_description": "SECC selects pre-shared key exchange mode from ClientHello message's psk_key_exchange_modes extension field, giving preference to the most supported mode.",
+    "concepts": [
+      {
+        "name": "psk_key_exchange_modes",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ClientHello",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "psk_key_exchange_modes",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1674",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "psk_key_exchange_modes",
+      "ClientHello",
+      "SECC",
+      "pre-shared key exchange mode",
+      "preference"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.7,
+        "reason": "TLS cipher suite selection is a common security feature."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC selects preferred pre-shared key exchange mode from ClientHello.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "psk_key_exchange_mode_selection",
+        "message": "ClientHello",
+        "sender": "Client",
+        "receiver": "SECC",
+        "guard": "SECC supports the mode.",
+        "action": "Select most preferred supported mode.",
+        "requirement_ids": [
+          "V2G20-1674"
+        ],
+        "evidence_quote": "SECC shall give preference to the most preferred pre-shared key exchange mode that the SECC supports.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

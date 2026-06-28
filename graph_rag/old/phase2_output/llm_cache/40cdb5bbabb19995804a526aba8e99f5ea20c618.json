@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001525",
+  "parsed": {
+    "proxy_description": "SECC calculates SHA512 hash of vehicle certificate after TLS handshake.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "vehicle certificate",
+        "target": "SECC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-2630",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "vehicle certificate",
+      "TLS session",
+      "SHA512 hash"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G session setup"
+      },
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Certificate hashing for authentication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SHA512 hash of vehicle certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC calculates SHA512 hash of vehicle certificate",
+        "evidence_quote": "SECC should calculate the SHA512 hash of the vehicle certificate (only the leaf certificate not the entire certificate chain).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

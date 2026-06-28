@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003556",
+  "parsed": {
+    "proxy_description": "Parking status message used by EV to inform EVSE about arrival and guidance.",
+    "concepts": [
+      {
+        "name": "Parking status",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "Parking status",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSE",
+        "target": "Parking status",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Parking status",
+        "target": "guidance",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Parking status",
+      "EV",
+      "EVSE",
+      "arrival",
+      "guidance",
+      "information exchange"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General parking status applicable to multiple scenarios"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "Parking status",
+        "message": "Parking status",
+        "sender": "EV",
+        "receiver": "EVSE",
+        "evidence_quote": "Parking status is applied to the EV arriving to the parking area or leaving from there. It will be used by an EV to inform the EVSE either about its arrival and exchange necessary information for guidance to a",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003174",
+  "parsed": {
+    "proxy_description": "PowerDeliveryRes message must include FAILED_TariffSelectionInvalid ResponseCode when SelectedScheduleTupleID is invalid.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_TariffSelectionInvalid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleList",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SelectedScheduleTupleID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryRes",
+        "target": "FAILED_TariffSelectionInvalid",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "FAILED_TariffSelectionInvalid",
+        "target": "V2G20-479",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryRes",
+      "ResponseCode",
+      "FAILED_TariffSelectionInvalid",
+      "EVPowerProfile",
+      "PowerDeliveryReq",
+      "SelectedScheduleTupleID",
+      "ScheduleList",
+      "ScheduleExchangeRes"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common requirement for response code handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_TariffSelectionInvalid",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "FAILED_TariffSelectionInvalid",
+        "message": "PowerDeliveryRes",
+        "response": "PowerDeliveryRes",
+        "response_code": "FAILED_TariffSelectionInvalid",
+        "requirement_ids": [
+          "V2G20-479"
+        ],
+        "evidence_quote": "if the content of element \"EVPowerProfile\" in the PowerDeliveryReq message contains a SelectedScheduleTupleID which was not contained in the \"ScheduleList\" element provided in ScheduleExchangeRes",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

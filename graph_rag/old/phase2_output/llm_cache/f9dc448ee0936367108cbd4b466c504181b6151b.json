@@ -1,0 +1,274 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:25",
+  "parsed": {
+    "proxy_description": "Figure 25 describes the decryption process of a 448-bit contract certificate private key for EVCC using TPM 2.0, involving AES-GCM-256 and various data segments.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM 2.0",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private key",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Initialization Vector (IV)",
+        "type": "field",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Ciphertext",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Additional Authenticated Data (AAD)",
+        "type": "field",
+        "aliases": [
+          "AAD"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Authentication Tag",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA/eMSP",
+        "type": "actor",
+        "aliases": [
+          "eMobility service provider"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate data packet",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ephemeral DH public key",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS (Certificate Provisioning Service)",
+        "type": "actor",
+        "aliases": [
+          "CPS"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "B2B communication",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "TPM 2.0",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "TPM 2.0",
+        "target": "private key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "decrypts"
+      },
+      {
+        "source": "private key",
+        "target": "contract certificate data packet",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "contract certificate data packet",
+        "target": "ephemeral DH public key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "contract certificate data packet",
+        "target": "CPS (Certificate Provisioning Service)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "CPS (Certificate Provisioning Service)",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "verifiable_by"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Initialization Vector (IV)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Ciphertext",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Additional Authenticated Data (AAD)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Authentication Tag",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SA/eMSP",
+        "target": "contract certificate data packet",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "eMSP Root CA",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "B2B communication",
+        "target": "eMSP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "involves"
+      },
+      {
+        "source": "B2B communication",
+        "target": "CPS (Certificate Provisioning Service)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "involves"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "TPM 2.0",
+      "AES-GCM-256",
+      "private key",
+      "contract certificate",
+      "CPS",
+      "B2B communication",
+      "eMSP",
+      "Ciphertext",
+      "IV",
+      "AAD",
+      "Authentication Tag"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The process is common to EVCC and TPM 2.0 interactions."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Decryption process using AES-GCM-256 ensures integrity and confidentiality.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": "CertificateInstallationReq",
+        "response": "CertificateInstallationRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "Process for CertificateInstallationRes for EVCC equipped with TPM 2.0",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "AES-GCM-256 decryption",
+        "action": "Decrypt data using AES-GCM-256 following NIST SP 800-38D",
+        "evidence_quote": "Decryption process ensures the integrity and confidentiality of the private key.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

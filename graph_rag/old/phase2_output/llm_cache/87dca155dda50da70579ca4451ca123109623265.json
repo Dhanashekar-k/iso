@@ -1,0 +1,259 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002946__text-unit:002947",
+  "parsed": {
+    "proxy_description": "Message flow and timers between EVCC and SECC in ISO 15118-20.",
+    "concepts": [
+      {
+        "name": "V2G_EVCC_Msg_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "A-Data.request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "A-Data.indication",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "A-Data.response",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "A-Data.confirmation",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "A-Data.request",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "A-Data.request",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "A-Data.indication",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "A-Data.indication",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "A-Data.response",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "A-Data.response",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "A-Data.confirmation",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "A-Data.confirmation",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G_EVCC_Msg_Timer",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_Msg_Timer",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_EVCC_Msg_Timer",
+      "V2G_SECC_Msg_Timer",
+      "V2G_EVCC_Sequence_Performance_Time",
+      "V2G_SECC_Sequence_Performance_Time",
+      "A-Data.request",
+      "A-Data.indication",
+      "A-Data.response",
+      "A-Data.confirmation"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Describes common message flow and timers."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Msg_Timer",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Msg_Timer",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Sequence_Performance_Time",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Sequence_Performance_Time",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "A-Data.request",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "A-Data.indication",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "A-Data.response",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "A-Data.confirmation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "A-Data.request",
+        "evidence_quote": "A-Data.request message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "A-Data.indication",
+        "evidence_quote": "A-Data.indication message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "A-Data.response",
+        "evidence_quote": "A-Data.response message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "A-Data.confirmation",
+        "evidence_quote": "A-Data.confirmation message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_EVCC_Msg_Timer",
+        "evidence_quote": "V2G_EVCC_Msg_Timer",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_SECC_Msg_Timer",
+        "evidence_quote": "V2G_SECC_Msg_Timer",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_EVCC_Sequence_Performance_Time",
+        "evidence_quote": "V2G_EVCC_Sequence_Performance_Time",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_SECC_Sequence_Performance_Time",
+        "evidence_quote": "V2G_SECC_Sequence_Performance_Time",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

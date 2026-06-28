@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_8",
+  "parsed": {
+    "proxy_description": "ServiceSelection message in ACDP with next messages and exception handling",
+    "concepts": [
+      {
+        "name": "ServiceSelection",
+        "type": "message",
+        "aliases": [
+          "SSEL"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceSelection",
+        "target": "CPDA",
+        "relation": "precedes",
+        "confidence": 0.8
+      },
+      {
+        "source": "ServiceSelection",
+        "target": "SSP",
+        "relation": "follows",
+        "confidence": 0.8
+      },
+      {
+        "source": "ServiceSelection",
+        "target": "SDP-Restart",
+        "relation": "follows",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ServiceSelection",
+      "SSEL",
+      "CPDA",
+      "SSP",
+      "SDP-Restart"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP message overview"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelection",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "ServiceSelection",
+        "message": "ServiceSelection",
+        "sender": "Charging Station",
+        "receiver": "EV",
+        "next_message": "CPDA",
+        "exception_handling_failure": "SSP",
+        "exception_handling_timeout": "SDP-Restart",
+        "evidence_quote": "ServiceSelection | SSEL | x | N | CPDA | SSP | SDP-Restart",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

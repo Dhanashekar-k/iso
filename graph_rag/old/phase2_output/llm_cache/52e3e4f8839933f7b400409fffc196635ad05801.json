@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:003114__text-unit:003115",
+  "parsed": {
+    "proxy_description": "ACDP specific requirements regarding EV state transitions governed by multiple requirements.",
+    "concepts": [
+      {
+        "name": "V2G20-4023",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-4022",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-913",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP State",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-4023",
+        "target": "EV",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EV",
+        "target": "CP State",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_state"
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "EV",
+      "CP State",
+      "V2G20-4023",
+      "V2G20-4022",
+      "V2G20-913"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Section title indicates ACDP specific requirements"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard_candidate",
+        "value": "If V2G20-4022 applies and no error has been identified",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "ACDP",
+        "name": "CP State Transition Guard",
+        "guard": "If [V2G20-4022] applies and no error has been identified",
+        "evidence_quote": "[V2G20-4023] If [V2G20-4022] applies and no error has been identified, the EV shall not change the CP State until [V2G20-913] applies.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

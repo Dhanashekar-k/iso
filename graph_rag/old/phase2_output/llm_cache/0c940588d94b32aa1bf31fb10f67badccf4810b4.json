@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003511",
+  "parsed": {
+    "proxy_description": "WPT message flow with specific request handling based on ChargeProgress and ServiceName.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeProgress",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceName",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SECC",
+        "target": "SessionStopReq",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "ChargeProgress",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "ServiceName",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "Table 204",
+        "target": "WPT",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "Table 215",
+        "relation": "governed_by_requirement",
+        "confidence": 0.5
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "PowerDeliveryReq",
+      "SessionStopReq",
+      "ChargeProgress",
+      "ServiceName",
+      "V2G_SECC_Sequence_Timeout"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Evidence specifically discusses WPT message flow."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "PowerDeliveryReq -> SessionStopReq",
+        "confidence": 0.8
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Sequence_Timeout",
+        "confidence": 0.5
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "PowerDeliveryReq to SessionStopReq",
+        "request": "PowerDeliveryReq",
+        "response": "SessionStopReq",
+        "guard": "ChargeProgress = \"Stop\" and ServiceName = \"WPT\"",
+        "evidence_quote": "If the PowerDeliveryReq received has ChargeProgress = \"Stop\", and ServiceName = WPT in Table 204, the next allowed request shall be SessionStopReq",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "timer",
+        "name": "V2G_SECC_Sequence_Timeout",
+        "evidence_quote": "the V2G_SECC_Sequence_Timeout is set according to Table 215",
+        "confidence": 0.5
+      }
+    ]
+  }
+}

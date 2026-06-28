@@ -1,0 +1,157 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002903",
+  "parsed": {
+    "proxy_description": "WPT service support and message details",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetailReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetailRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceIDs",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 204",
+        "type": "reference",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "WPT",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "supports"
+      },
+      {
+        "source": "EVSE",
+        "target": "WPT",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "supports"
+      },
+      {
+        "source": "WPT",
+        "target": "ServiceIDs",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "lists"
+      },
+      {
+        "source": "ServiceDetailReq",
+        "target": "EV",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailRes",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailReq/Res",
+        "target": "compatibility information",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "exchanges"
+      },
+      {
+        "source": "ServiceDetailReq/Res",
+        "target": "compatibility",
+        "relation": "validates",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "EV",
+      "EVSE",
+      "ServiceDetailReq/Res",
+      "ServiceIDs",
+      "Table 204",
+      "compatibility"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "WPT service context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetailReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetailRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "ServiceDetailReq",
+        "message": "ServiceDetailReq",
+        "sender": "EV",
+        "receiver": "EVSE",
+        "evidence_quote": "ServiceDetailReq/Res messaging",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "ServiceDetailRes",
+        "message": "ServiceDetailRes",
+        "sender": "EVSE",
+        "receiver": "EV",
+        "evidence_quote": "ServiceDetailReq/Res messaging",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

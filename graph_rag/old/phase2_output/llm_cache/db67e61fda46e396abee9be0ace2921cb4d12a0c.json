@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003125",
+  "parsed": {
+    "proxy_description": "Error handling using application-level timers and response codes",
+    "concepts": [
+      {
+        "name": "timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "response code",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Overview",
+        "target": "timer",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Overview",
+        "target": "response code",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "error handling",
+      "timer",
+      "response code",
+      "application level"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General error handling mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "application-level timer",
+        "confidence": 0.8
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "positive result",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "common",
+        "name": "timeout mechanism",
+        "message": "application-level timer",
+        "evidence_quote": "Besides the timeout concept defined in this document, it does not limit additional error detection mechanisms as long as such mechanisms do not lead to incompatibility.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

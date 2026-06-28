@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:214:row_34",
+  "parsed": {
+    "proxy_description": "Timer for V2G SECC message performance time with ServiceDetailRes type applicable for modes 4 and 5",
+    "concepts": [
+      {
+        "name": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetailRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "target": "ServiceDetailRes",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailRes",
+        "target": "sent_by",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_SECC_Msg_Performance_Time",
+      "ServiceDetailRes",
+      "timer",
+      "performance time"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applicable for modes 4 and 5"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "message": "ServiceDetailRes",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "",
+        "action": "",
+        "timer": "V2G_SECC_Msg_Performance_Time(MessageType)",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "row_34",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Name: V2G_SECC_Msg_Performance_Time(MessageType) | Type: ServiceDetailRes | Applicable for: 4,5",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

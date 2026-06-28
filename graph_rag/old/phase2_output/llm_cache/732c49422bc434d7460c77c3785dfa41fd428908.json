@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002881",
+  "parsed": {
+    "proxy_description": "EV maintaining islanding situation until EVSE shuts down",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "islanding situation",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "islanding situation",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "maintains"
+      },
+      {
+        "source": "EVSE",
+        "target": "islanding situation",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "shuts_down"
+      }
+    ],
+    "keywords": [
+      "EV",
+      "EVSE",
+      "islanding situation"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Section context is AC BPT"
+      },
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General power system concept"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "islanding situation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_transition",
+        "mode": "AC",
+        "name": "islanding_to_shutdown",
+        "source_state": "islanding situation",
+        "target_state": "shutdown",
+        "sender": "EVSE",
+        "action": "shut down",
+        "evidence_quote": "NOTE 2 The EV can maintain islanding situation, until the EVSE shuts it down.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

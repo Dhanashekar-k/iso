@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003453",
+  "parsed": {
+    "proxy_description": "SECC responds with AuthorizationRes after receiving AuthorizationReq with PnC, handling certificate expiration and next ServiceDiscoveryReq.",
+    "concepts": [
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-2218",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "ServiceDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AuthorizationRes",
+        "relation": "responds_with",
+        "confidence": 0.8
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "SECC",
+        "target": "AuthorizationReq",
+        "relation": "received_by",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "AuthorizationReq",
+      "AuthorizationRes",
+      "SECC",
+      "EVSEProcessing",
+      "ResponseCode",
+      "V2G20-2218",
+      "V2G_SECC_Msg_Performance_Time",
+      "ServiceDiscoveryReq"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Common authorization and message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq and AuthorizationRes handling",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "AuthorizationReq",
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "authorization has completed successfully but the received contract certificate will expire in 14 days or fewer",
+        "evidence_quote": "After receiving the AuthorizationReq with SelectedAuthorizationService set to 'PnC', the SECC shall respond with an AuthorizationRes with EVSEProcessing set to 'Finished' and ResponseCode per [V2G20-2218] within V2G_SECC_Msg_Performance_Time according to Table 215, when authorization has completed successfully but the received contract certificate will expire in 14 days or fewer.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "ServiceDiscoveryReq",
+        "message": "ServiceDiscoveryReq",
+        "evidence_quote": "The next allowed request shall be ServiceDiscoveryReq, if the AuthorizationSetupRes was sent with CertificateInstallationService set to 'False'.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

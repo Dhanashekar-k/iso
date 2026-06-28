@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001104",
+  "parsed": {
+    "proxy_description": "Structure of X448_EncryptedPrivateKey field for EVCC without TPM 2.0",
+    "concepts": [
+      {
+        "name": "X448_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IV",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "tag",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "IV",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "ciphertext",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "tag",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "X448_EncryptedPrivateKey",
+      "IV",
+      "ciphertext",
+      "tag",
+      "encryption",
+      "EVCC",
+      "TPM 2.0"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Encryption mechanism for EVCC without TPM 2.0"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "X448_EncryptedPrivateKey",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "X448_EncryptedPrivateKey",
+        "message": "X448_EncryptedPrivateKey",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "IV, ciphertext, tag",
+        "value": "12 bytes, 56 bytes, 16 bytes",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2502"
+        ],
+        "evidence_quote": "The IV shall be transmitted in the 12 most significant bytes of the X448_EncryptedPrivateKey field. The ciphertext shall be written after the IV. The tag shall make up the 16 least significant bytes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

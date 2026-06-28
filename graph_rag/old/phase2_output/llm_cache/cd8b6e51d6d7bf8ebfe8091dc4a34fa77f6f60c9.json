@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000258",
+  "parsed": {
+    "proxy_description": "SECC certificate chain requirements in case of cross-signing",
+    "concepts": [
+      {
+        "name": "SECC certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "sub-CA certificates",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The SECC can contain multiple sub-CA certificates and cross certificates."
+      },
+      {
+        "source": "SECC",
+        "target": "cross certificates",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The SECC can contain multiple sub-CA certificates and cross certificates."
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "certificate",
+      "chain",
+      "cross-signing",
+      "sub-CA",
+      "cross certificates"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "NOTE 1 In case of cross-signing the SECC certificate chain, the SECC can actually contain multiple sub-CA certificates and cross certificates.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC certificate chain requirements",
+        "evidence_quote": "NOTE 1 In case of cross-signing the SECC certificate chain, the SECC can actually contain multiple sub-CA certificates and cross certificates.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

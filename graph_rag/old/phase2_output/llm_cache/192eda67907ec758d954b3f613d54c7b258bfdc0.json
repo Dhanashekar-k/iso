@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001166",
+  "parsed": {
+    "proxy_description": "Seed used to derive HMAC and encryption keys as per Figure 26.",
+    "concepts": [
+      {
+        "name": "seed",
+        "type": "security",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "HMAC",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "encryption keys",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 26",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "seed",
+        "target": "HMAC",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "seed",
+        "target": "encryption keys",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "seed",
+      "HMAC",
+      "encryption keys",
+      "Figure 26"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General encryption mechanism"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Seed derivation for HMAC and encryption keys",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Seed derivation",
+        "evidence_quote": "NOTE 3 The seed is used to derive HMAC and encryption keys (see Figure 26).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

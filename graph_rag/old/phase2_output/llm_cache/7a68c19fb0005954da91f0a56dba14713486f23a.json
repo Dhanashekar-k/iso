@@ -1,0 +1,144 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003230",
+  "parsed": {
+    "proxy_description": "SECC handling of SessionStopReq before PowerDeliveryReq with specific ChargeProgress.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1632",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1633",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2645",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStopReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "PowerDeliveryReq",
+        "relation": "precedes",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2645",
+        "target": "V2G20-1632",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2645",
+        "target": "V2G20-1633",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1632",
+        "target": "V2G20-2645",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1633",
+        "target": "V2G20-2645",
+        "relation": "requires",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "SessionStopReq",
+      "SessionSetupRes",
+      "PowerDeliveryReq",
+      "ChargeProgress",
+      "V2G20-1632",
+      "V2G20-1633",
+      "V2G20-2645"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.3,
+        "reason": "General requirement not specific to AC/DC/WPT etc."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SessionStopReq",
+        "evidence_quote": "SessionStopReq message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "SessionStopReq",
+        "request": "SessionStopReq",
+        "response": "SessionSetupRes",
+        "evidence_quote": "SECC receives SessionStopReq after SessionSetupRes",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

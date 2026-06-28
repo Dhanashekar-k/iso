@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001025",
+  "parsed": {
+    "proxy_description": "Security mechanism application to XML messages with certificate requirements.",
+    "concepts": [
+      {
+        "name": "V2G20-2700",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 17",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G entity",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2700",
+        "target": "certificate",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G entity",
+        "target": "certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "AuthorizationReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "security",
+      "XML",
+      "certificate",
+      "V2G20-2700",
+      "Table 17",
+      "AuthorizationReq"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Mentions AuthorizationReq message which is part of ACDP scenario."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate usage for XML signatures",
+        "evidence_quote": "if the V2G entity does not possess appropriate certificate (as specified in Table 17) that uses the algorithm as indicated by the configuration in [V2G20-2320], it shall fail to generate the necessary XML signatures and take steps as defined for the particular message sequence.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

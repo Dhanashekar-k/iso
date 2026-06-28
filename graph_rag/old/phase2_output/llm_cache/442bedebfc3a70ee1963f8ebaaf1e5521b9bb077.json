@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003270",
+  "parsed": {
+    "proxy_description": "EVCC sends SessionSetupReq after receiving successful negotiation response.",
+    "concepts": [
+      {
+        "name": "supportedAppProtocolRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "supportedAppProtocolRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SessionSetupReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupReq",
+        "target": "V2G_EVCC_Sequence_Performance_Timeout",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "supportedAppProtocolRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "supportedAppProtocolRes",
+      "SessionSetupReq",
+      "ResponseCode",
+      "V2G_EVCC_Sequence_Performance_Timeout"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Describes a common message flow in the protocol."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "supportedAppProtocolRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "SessionSetupReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Sequence_Performance_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "EVCC sends SessionSetupReq after receiving supportedAppProtocolRes",
+        "message": "SessionSetupReq",
+        "request": "SessionSetupReq",
+        "response": "supportedAppProtocolRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "ResponseCode = OK_SuccessfulNegotiation",
+        "action": "Send SessionSetupReq",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "response_code": "OK_SuccessfulNegotiation",
+        "field": "ResponseCode",
+        "value": "OK_SuccessfulNegotiation",
+        "requirement_ids": [
+          "V2G20-1747"
+        ],
+        "evidence_quote": "After receiving the supportedAppProtocolRes with 'ResponseCode = OK_SuccessfulNegotiation', the EVCC shall send a SessionSetupReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000993",
+  "parsed": {
+    "proxy_description": "XML signature mechanism using ds:ReferenceType for message integrity and authenticity in ISO 15118-20.",
+    "concepts": [
+      {
+        "name": "ds:ReferenceType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "attributes",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "optional transforms",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "digest method",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "digest value",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ds:ReferenceType",
+        "target": "attributes",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ds:ReferenceType",
+        "target": "optional transforms",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ds:ReferenceType",
+        "target": "digest method",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ds:ReferenceType",
+        "target": "digest value",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "XML signature",
+      "ds:ReferenceType",
+      "ISO 15118-20",
+      "EVCC",
+      "SECC",
+      "message integrity",
+      "authenticity"
+    ],
+    "classification": [
+      "message_semantics",
+      "security_note"
+    ],
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General XML signature mechanism"
+      },
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Relates to message authenticity and integrity"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ds:ReferenceType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "digest method",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "digest value",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ds:ReferenceType",
+        "message": "ds:ReferenceType",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "This diagram depicts the structure of the ds:ReferenceType element, which is a component of the XML signature mechanism utilized in ISO 15118-20 for secure communication between EVCC and SECC.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:160:row_6",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEMinimumChargePower_L3 field with its type and semantics.",
+    "concepts": [
+      {
+        "name": "EVSEMinimumChargePower_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSEMinimumChargePower_L3",
+        "target": "RationalNumberType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEMinimumChargePower_L3",
+        "target": "field_constraint",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "field_constraint"
+      }
+    ],
+    "keywords": [
+      "EVSEMinimumChargePower_L3",
+      "RationalNumberType",
+      "optional"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEMinimumChargePower_L3 is optional and may result in power drop to zero watts.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSEMinimumChargePower_L3",
+        "type": "RationalNumberType",
+        "evidence_quote": "Optional: Any target power on phase L3 between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:H.9",
+  "parsed": {
+    "proxy_description": "Figure H.9 describes certificate infrastructure for ISO 15118-20, showing Root CAs issuing certificates to Sub CAs, which issue leaf certificates to entities like SECC, EVCC, and provisioning services. It highlights an unusual case where SalesTariff is signed by eMSP using eMSP sub-CA2's private key instead of a leaf certificate.",
+    "concepts": [
+      {
+        "name": "Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Sub CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "provisioning services",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP signer certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SalesTariff",
+        "type": "data",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "eMSP",
+        "target": "SalesTariff",
+        "relation": "signs",
+        "confidence": 0.0
+      },
+      {
+        "source": "eMSP sub-CA2",
+        "target": "SalesTariff",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses_private_key"
+      },
+      {
+        "source": "Root CA",
+        "target": "Sub CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues_certificate"
+      },
+      {
+        "source": "Sub CA",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues_certificate"
+      },
+      {
+        "source": "Sub CA",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues_certificate"
+      },
+      {
+        "source": "Sub CA",
+        "target": "provisioning services",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues_certificate"
+      }
+    ],
+    "keywords": [
+      "certificate infrastructure",
+      "ISO 15118-20",
+      "Root CA",
+      "Sub CA",
+      "SECC",
+      "EVCC",
+      "provisioning services",
+      "OCSP signer certificates",
+      "SalesTariff",
+      "eMSP",
+      "eMSP sub-CA2"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate infrastructure for ISO 15118-20"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SalesTariff signing by eMSP using sub-CA2 private key",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SalesTariff signing",
+        "evidence_quote": "SalesTariff is signed by the eMSP using the private key of the eMSP sub-CA2",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

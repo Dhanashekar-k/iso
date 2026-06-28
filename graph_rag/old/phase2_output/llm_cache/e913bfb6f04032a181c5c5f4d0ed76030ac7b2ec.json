@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:9",
+  "parsed": {
+    "proxy_description": "Table 9 describes supported pre-shared key exchange modes and their corresponding standards.",
+    "concepts": [
+      {
+        "name": "psk_dhe_ke",
+        "type": "pre-shared key exchange mode",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8446",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "psk_dhe_ke",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECC",
+        "target": "psk_dhe_ke",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2G20-1679",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1680",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "psk_dhe_ke",
+      "IETF RFC 8446",
+      "TLS",
+      "PSK handshake",
+      "early_data"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Related to TLS security credentials and cipher suites."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "psk_key_exchange_modes",
+        "message": "ClientHello",
+        "request": "ClientHello",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "psk_key_exchange_modes",
+        "value": "psk_dhe_ke",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-1679",
+          "V2G20-1680"
+        ],
+        "evidence_quote": "psk_dhe_ke | IETF RFC 8446",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

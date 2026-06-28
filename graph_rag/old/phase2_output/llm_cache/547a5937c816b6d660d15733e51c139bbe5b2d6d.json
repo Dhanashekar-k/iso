@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:285:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "Table defining elements of EVPriceRuleStackListType with their types and semantics.",
+    "concepts": [
+      {
+        "name": "PriceAlgorithm",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPriceRuleStacks",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPriceRuleStackListType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceAlgorithm",
+        "target": "EVPriceRuleStackListType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVPriceRuleStacks",
+        "target": "EVPriceRuleStackListType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVPriceRuleStacks",
+        "target": "EVPriceRuleStackListType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceAlgorithm",
+        "target": "V2G20-2143",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPriceRuleStacks",
+        "target": "V2G20-2143",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceAlgorithm",
+      "EVPriceRuleStacks",
+      "EVPriceRuleStackListType",
+      "identifier",
+      "complexType"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The elements are part of a common pricing structure."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PriceAlgorithm",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVPriceRuleStacks",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PriceAlgorithm",
+        "evidence_quote": "A string in URN notation which shall uniquely identify an algorithm that defines how to compute an energy fee sum for a specific power profile based on the EnergyFee information from the EVPriceRule elements",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPriceRuleStacks",
+        "evidence_quote": "A set of pricing rules for energy costs",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

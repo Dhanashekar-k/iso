@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:11",
+  "parsed": {
+    "proxy_description": "V2GTP header validation state machine with transitions and requirements",
+    "concepts": [
+      {
+        "name": "Start header check",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Check version and inverse version",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Check payload type",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Check payload length",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Stop header check",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GTP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Start header check",
+        "target": "Check version and inverse version",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "Check version and inverse version",
+        "target": "Check payload type",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "Check payload type",
+        "target": "Check payload length",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "Check payload length",
+        "target": "Stop header check",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2GTP",
+      "header",
+      "validation",
+      "state machine",
+      "EV charging"
+    ],
+    "classification": "state_flow",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.3,
+        "reason": "General header validation process"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "transition_candidate",
+        "mode": "common",
+        "name": "Start header check to Check version and inverse version",
+        "source_state": "Start header check",
+        "target_state": "Check version and inverse version",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_candidate",
+        "mode": "common",
+        "name": "Check version and inverse version to Check payload type",
+        "source_state": "Check version and inverse version",
+        "target_state": "Check payload type",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_candidate",
+        "mode": "common",
+        "name": "Check payload type to Check payload length",
+        "source_state": "Check payload type",
+        "target_state": "Check payload length",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_candidate",
+        "mode": "common",
+        "name": "Check payload length to Stop header check",
+        "source_state": "Check payload length",
+        "target_state": "Stop header check",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

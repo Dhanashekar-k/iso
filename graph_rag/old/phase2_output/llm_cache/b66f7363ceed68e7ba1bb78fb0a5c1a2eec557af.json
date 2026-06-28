@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001109",
+  "parsed": {
+    "proxy_description": "Encryption of 448-bit contract certificate private key for EVCC without TPM 2.0 using AES-GCM-256",
+    "concepts": [
+      {
+        "name": "encrypted521bitPrivateKeyType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AES-GCM-256",
+        "target": "encrypted521bitPrivateKeyType",
+        "relation": "encrypts",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AES-GCM-256",
+      "EVCC",
+      "contract certificate",
+      "private key",
+      "encryption"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "EVCC operations are common in V2G communications"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "AES-GCM-256 encryption for private keys",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "AES-GCM-256 encryption for 448-bit contract certificate private key",
+        "evidence_quote": "This diagram provides a detailed overview of the decryption process for a 521-bit contract certificate private key within the ISO 15118-20 standard.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

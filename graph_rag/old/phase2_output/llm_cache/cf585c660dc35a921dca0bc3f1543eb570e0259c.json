@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:126:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining ContractCertificateChain element for authorization.",
+    "concepts": [
+      {
+        "name": "ContractCertificateChain",
+        "type": "identifier",
+        "aliases": [
+          "complexType:ContractCertificateChainType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 126",
+        "target": "ContractCertificateChain",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ContractCertificateChain",
+        "target": "authorization",
+        "relation": "authenticates",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "certificate",
+      "authorization",
+      "EVSE"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General authorization feature"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "ContractCertificateChain",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ContractCertificateChain",
+        "type": "complexType:ContractCertificateChainType",
+        "evidence_quote": "The certificate chain to be used for authorization of the service(s) being utilized at the EVSE.",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

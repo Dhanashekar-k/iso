@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001812",
+  "parsed": {
+    "proxy_description": "AC_ChargeLoop message pair for continuous data exchange between SECC and EVCC with sanity checks on meter readings.",
+    "concepts": [
+      {
+        "name": "AC_ChargeLoop",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "meter readings",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sanity checks",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_ChargeLoop",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoop",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoop",
+        "target": "sanity checks",
+        "relation": "allows",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeLoop",
+      "SECC",
+      "EVCC",
+      "meter readings",
+      "sanity checks"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "AC charging scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeLoop",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "AC",
+        "name": "AC_ChargeLoop",
+        "request": "AC_ChargeLoopReq",
+        "response": "AC_ChargeLoopRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "field": "meter readings",
+        "evidence_quote": "The AC_ChargeLoop message pair provides continuous data exchange between SECC and EVCC. Additionally, it allows sanity checks on the meter readings provided by the SECC.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

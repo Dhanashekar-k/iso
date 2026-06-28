@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000283",
+  "parsed": {
+    "proxy_description": "Private SECC must contain PE certificate for TLS session establishment.",
+    "concepts": [
+      {
+        "name": "PE certificate",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "7.3.2.1",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC",
+        "target": "PE certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PE certificate",
+        "target": "V2G20-2348",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "PE certificate",
+        "target": "7.3.2.1",
+        "relation": "references_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "PE certificate",
+      "TLS session",
+      "private SECC",
+      "V2G20-2348"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security requirement for PE"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "PE certificate required for TLS",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "PE certificate",
+        "requirement_ids": [
+          "V2G20-2348"
+        ],
+        "evidence_quote": "The private SECC shall contain a PE certificate. This certificate is necessary to establish a TLS session.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

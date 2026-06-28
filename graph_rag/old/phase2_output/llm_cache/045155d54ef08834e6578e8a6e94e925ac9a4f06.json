@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001506",
+  "parsed": {
+    "proxy_description": "EVCC triggers instant schedule renegotiation if elapsed time exceeds ScheduleTuple coverage upon resuming V2G session.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleTuple",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1841",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2540",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "instant schedule renegotiation",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "triggers_with"
+      },
+      {
+        "source": "instant schedule renegotiation",
+        "target": "V2G20-1841",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "instant schedule renegotiation",
+        "target": "V2G20-2540",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "V2G session",
+      "ScheduleTuple",
+      "instant schedule renegotiation",
+      "V2G20-1841",
+      "V2G20-2540"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "V2G communication session management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "action_candidate",
+        "value": "instant schedule renegotiation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "instant schedule renegotiation",
+        "message": "instant schedule renegotiation",
+        "sender": "EVCC",
+        "receiver": null,
+        "guard": "time elapsed > ScheduleTuple coverage",
+        "action": "trigger instant schedule renegotiation",
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1841",
+          "V2G20-2540"
+        ],
+        "evidence_quote": "If an EVCC successfully resumes a previously paused V2G communication session [...] the EVCC shall trigger an instant schedule renegotiation.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

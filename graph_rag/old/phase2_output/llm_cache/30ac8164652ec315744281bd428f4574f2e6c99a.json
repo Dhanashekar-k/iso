@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:98",
+  "parsed": {
+    "proxy_description": "Table 98 defines SignedCertificateChainType with Id and Certificate elements for EV charging certificate validation.",
+    "concepts": [
+      {
+        "name": "SignedCertificateChainType",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Id",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SignedCertificateChainType",
+        "target": "Id",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SignedCertificateChainType",
+        "target": "Certificate",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Certificate",
+        "target": "certificateType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "Certificate",
+        "target": "ITU-T X690",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "SignedCertificateChainType",
+        "target": "V2G20-1312",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "certificate",
+      "Id",
+      "DER",
+      "x.509v3",
+      "ITU-T X690"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "pertains to certificate validation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Id",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Id",
+        "evidence_quote": "Allows inclusion of this element into a signature.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Certificate",
+        "evidence_quote": "A x.509v3 leaf certificate (the \"client\" certificate). The certificate is DER encoded.",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      }
+    ]
+  }
+}

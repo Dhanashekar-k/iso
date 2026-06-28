@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:67:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining EVSEPresentVoltage field in DC_WeldingDetectionRes message",
+    "concepts": [
+      {
+        "name": "EVSEPresentVoltage",
+        "type": "field",
+        "aliases": [
+          "complexTypeRationalNumberTyperefer to 8.3.5.3.8"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_WeldingDetectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_WeldingDetectionRes",
+        "target": "EVSEPresentVoltage",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSE",
+      "voltage",
+      "measurement"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.9,
+        "reason": "Table is part of DC_WeldingDetectionRes section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEPresentVoltage",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVSEPresentVoltage",
+        "evidence_quote": "Present voltage as measured by the EVSE",
+        "confidence": 0.0,
+        "requirement_ids": []
+      }
+    ]
+  }
+}

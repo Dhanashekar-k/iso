@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002094",
+  "parsed": {
+    "proxy_description": "Usage of ACDP_SystemStatusReq/Res on EVSE error",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatusReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_SystemStatusRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "ACDP_SystemStatusReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusReq",
+        "target": "ACDP",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatusReq",
+      "ACDP_SystemStatusRes",
+      "EV",
+      "SECC",
+      "EVSE error",
+      "diagnostic information"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "The evidence explicitly discusses ACDP_SystemStatusReq/Res messages"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "ACDP_SystemStatusReq and ACDP_SystemStatusRes",
+        "message": "ACDP_SystemStatusReq",
+        "request": "ACDP_SystemStatusReq",
+        "response": "ACDP_SystemStatusRes",
+        "sender": "EV",
+        "receiver": "SECC",
+        "evidence_quote": "EV will send ACDP_SystemStatusReq in order to receive diagnostic information of the EVSE error cause.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

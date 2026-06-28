@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:2:row_6",
+  "parsed": {
+    "proxy_description": "Certificate extension Basic constraint = CA is defined as true for root or sub-CA certificates.",
+    "concepts": [
+      {
+        "name": "Basic constraint = CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "Basic constraint = CA",
+        "target": "root certificate",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      },
+      {
+        "source": "Basic constraint = CA",
+        "target": "sub-CA certificate",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "Basic constraint = CA",
+      "root certificate",
+      "sub-CA certificate"
+    ],
+    "classification": "definition",
+    "scenario_tags": [],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "Basic constraint = CA",
+        "evidence_quote": "True if the certificate is a root certificate or a sub-CA certificate.",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

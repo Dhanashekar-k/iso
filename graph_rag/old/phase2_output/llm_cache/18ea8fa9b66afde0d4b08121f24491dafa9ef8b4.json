@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:137",
+  "parsed": {
+    "proxy_description": "Table 137 defines EVPowerScheduleEntryListType containing EVPowerScheduleEntry elements, constrained by MaximumSupportingPoints (V2G20-1056).",
+    "concepts": [
+      {
+        "name": "EVPowerScheduleEntryListType",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerScheduleEntry",
+        "type": "complexType",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerScheduleEntryListType",
+        "target": "EVPowerScheduleEntry",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerScheduleEntryListType",
+      "EVPowerScheduleEntry",
+      "MaximumSupportingPoints",
+      "V2G20-1056"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General power scheduling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "MaximumSupportingPoints",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVPowerScheduleEntryListType",
+        "field": "EVPowerScheduleEntry",
+        "value": "1..1024",
+        "requirement_ids": [
+          "V2G20-1056"
+        ],
+        "evidence_quote": "The number of EVPowerScheduleEntry elements is limited by the parameterMaximumSupportingPoints (according to [V2G20-1056]).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

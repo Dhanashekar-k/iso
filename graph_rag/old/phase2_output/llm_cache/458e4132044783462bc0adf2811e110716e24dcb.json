@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:17:row_7",
+  "parsed": {
+    "proxy_description": "Table row describing the protection of XML message CertificateInstallationRes with field X448_EncryptedPrivateKey, signed by secondary actor and verified by EVCC.",
+    "concepts": [
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "X448_EncryptedPrivateKey",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "secondary actor",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateInstallationRes",
+        "target": "secondary actor",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "X448_EncryptedPrivateKey",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "X448_EncryptedPrivateKey",
+        "target": "CertificateInstallationRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CertificateInstallationRes",
+      "X448_EncryptedPrivateKey",
+      "secondary actor",
+      "EVCC",
+      "XML message",
+      "Protected fields",
+      "Signing entity",
+      "Verifying entity"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security mechanism application"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_semantics",
+        "mode": "common",
+        "name": "CertificateInstallationRes",
+        "message": "CertificateInstallationRes",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "secondary actor",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "X448_EncryptedPrivateKey",
+        "value": null,
+        "row_id": "row_7",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "XML message: CertificateInstallationRes | Protected fields: X448_EncryptedPrivateKey | Signing entity (sender): secondary actor | Verifying entity (receiver): EVCC",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

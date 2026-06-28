@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001580",
+  "parsed": {
+    "proxy_description": "AuthorizationSetupRes message handling when PnC is not offered",
+    "concepts": [
+      {
+        "name": "AuthorizationSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationServices",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM_ASResAuthorizationMode",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "EIM_ASResAuthorizationMode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "V2G20-1220",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationSetupRes",
+      "SECC",
+      "AuthorizationServices",
+      "PnC",
+      "EIM_ASResAuthorizationMode"
+    ],
+    "classification": "authorization_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General authorization setup scenario"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "AuthorizationSetupRes",
+        "message": "AuthorizationSetupRes",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "AuthorizationServices",
+        "value": "PnC",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1220"
+        ],
+        "evidence_quote": "If in message AuthorizationSetupRes, the SECC does not offer the service \"PnC\" in the parameter AuthorizationServices, the SECC shall use the element EIM_ASResAuthorizationMode.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

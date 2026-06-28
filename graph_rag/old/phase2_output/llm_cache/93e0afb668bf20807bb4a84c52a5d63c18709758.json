@@ -1,0 +1,122 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002905__text-unit:002906",
+  "parsed": {
+    "proxy_description": "SECC implements ServiceParameterList for WPT service with specific parameters as per Table 209.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceParameterList",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT service",
+        "type": "service",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 209",
+        "type": "definition",
+        "aliases": [
+          "Configuration parameters for WPT service"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "ControlMode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Pricing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ServiceParameterList",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceParameterList",
+        "target": "ControlMode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceParameterList",
+        "target": "Pricing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ControlMode",
+        "target": "1: Scheduled2: Dynamic",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "Pricing",
+        "target": "0: No pricing1: Absolute Pricing2: Price Levels",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "ServiceParameterList",
+      "WPT service",
+      "Table 209",
+      "ControlMode",
+      "Pricing"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Evidence specifically discusses WPT service parameters."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "ControlMode",
+        "field": "ControlMode",
+        "value": "1: Scheduled2: Dynamic",
+        "evidence_quote": "1: Scheduled2: Dynamic",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "Pricing",
+        "field": "Pricing",
+        "value": "0: No pricing1: Absolute Pricing2: Price Levels",
+        "evidence_quote": "0: No pricing1: Absolute Pricing2: Price Levels",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

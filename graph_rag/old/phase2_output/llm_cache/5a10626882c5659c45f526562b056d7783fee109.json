@@ -1,0 +1,147 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001577",
+  "parsed": {
+    "proxy_description": "AuthorizationSetupRes message structure and semantics from Table 35.",
+    "concepts": [
+      {
+        "name": "AuthorizationSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationServices",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationService",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "ResponseCode",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "AuthorizationServices",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "CertificateInstallationService",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "V2G20-xxxx",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationSetupRes",
+      "Header",
+      "ResponseCode",
+      "AuthorizationServices",
+      "CertificateInstallationService",
+      "Table 35"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Part of ISO 15118-20 authorization setup response."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "AuthorizationServices",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "CertificateInstallationService",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "AuthorizationSetupRes",
+        "sender": "SECC",
+        "receiver": "EVSE",
+        "evidence_quote": "Table 35 — Semantics and type definition for AuthorizationSetupRes",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "ResponseCode",
+        "field": "ResponseCode",
+        "value": "responseCodeType",
+        "evidence_quote": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "AuthorizationServices",
+        "field": "AuthorizationServices",
+        "value": "authorizationType",
+        "evidence_quote": "A parameter that indicates which Authorization Service the EVSE can provide.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "CertificateInstallationService",
+        "field": "CertificateInstallationService",
+        "value": "xs:boolean",
+        "evidence_quote": "If set to true, the EVSE provides the CertificateInstallation service.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

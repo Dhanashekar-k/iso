@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002061",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatusReq/Res messages are independent of V2G messages and handled separately.",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatusReq/Res",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatusReq/Res",
+        "target": "V2G messages",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatusReq/Res",
+      "V2G messages",
+      "parallel",
+      "independent"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "The section is about ACDP_SystemStatusReq/Res handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_SystemStatusReq/Res",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "ACDP",
+        "name": "ACDP_SystemStatusReq/Res",
+        "message": "ACDP_SystemStatusReq/Res",
+        "request": "ACDP_SystemStatusReq",
+        "response": "ACDP_SystemStatusRes",
+        "evidence_quote": "The ACDP_SystemStatus messages have a separate payload type thus they execute in parallel and independent to the V2G messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

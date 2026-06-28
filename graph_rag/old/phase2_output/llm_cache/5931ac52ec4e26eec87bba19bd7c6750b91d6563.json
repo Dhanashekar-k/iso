@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:189",
+  "parsed": {
+    "proxy_description": "Table 189 defines the semantics and type for WPT_LF_ReceiverDataType, which includes NumberOfReceivers and RxSpecData elements.",
+    "concepts": [
+      {
+        "name": "WPT_LF_ReceiverDataType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NumberOfReceivers",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RxSpecData",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_LF_ReceiverDataType",
+        "target": "NumberOfReceivers",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_LF_ReceiverDataType",
+        "target": "RxSpecData",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_LF_ReceiverDataType",
+      "NumberOfReceivers",
+      "RxSpecData",
+      "WPT",
+      "ISO 15118-20"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Table is specific to WPT protocol."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "WPT_LF_ReceiverDataType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "NumberOfReceivers",
+        "type": "simpleType:xs:unsignedByte",
+        "value": "Number of receivers of the auxiliary antenna system installed",
+        "row_id": "row_0",
+        "requirement_ids": [
+          "V2G20-5109"
+        ],
+        "evidence_quote": "NumberOfReceivers | simpleType:xs:unsignedByte | Number of receivers of the auxiliary antenna system installed",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "RxSpecData",
+        "type": "complexType:WPT_TxRxSpecDataTyperefer to 8.3.5.6.4.4",
+        "value": "For each receiver this element is given with information about position and orientation of the receiver.",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-5109"
+        ],
+        "evidence_quote": "RxSpecData | complexType:WPT_TxRxSpecDataTyperefer to 8.3.5.6.4.4 | For each receiver this element is given with information about position and orientation of the receiver.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

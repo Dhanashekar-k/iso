@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001289",
+  "parsed": {
+    "proxy_description": "SDP client resets counter after valid SECC discovery response.",
+    "concepts": [
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC discovery request messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC discovery response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP client",
+        "target": "SECC discovery request messages",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP client",
+        "target": "SECC discovery response message",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SDP client",
+      "SECC discovery",
+      "counter",
+      "reset"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General SDP client behavior not specific to a particular scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery response message",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECC discovery response message",
+        "message": "SECC discovery response message",
+        "request": "SECC discovery request messages",
+        "response": "SECC discovery response message",
+        "sender": "SDP client",
+        "receiver": "SDP client",
+        "evidence_quote": "reset the counter for sent SECC discovery request messages after a valid SECC discovery response message has been received",
+        "requirement_ids": [
+          "V2G20-158"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

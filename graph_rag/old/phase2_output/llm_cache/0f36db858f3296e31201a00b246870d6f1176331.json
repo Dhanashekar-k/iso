@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000039",
+  "parsed": {
+    "proxy_description": "Physical constraints negotiated during a service session",
+    "concepts": [
+      {
+        "name": "physical constraints",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "service session (3.50)",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "voltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "current",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "energy",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "power",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "service session (3.50)",
+        "target": "physical constraints",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "physical constraints",
+        "target": "voltage",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "physical constraints",
+        "target": "current",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "physical constraints",
+        "target": "energy",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "physical constraints",
+        "target": "power",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "physical constraints",
+      "service session",
+      "voltage",
+      "current",
+      "energy",
+      "power"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.5,
+        "reason": "Charging constraints relevant to AC systems"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.5,
+        "reason": "Charging constraints also apply to DC systems"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "physical constraints",
+        "value": "voltage, current, energy, power",
+        "evidence_quote": "EXAMPLE Voltage, current, energy, power, etc.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

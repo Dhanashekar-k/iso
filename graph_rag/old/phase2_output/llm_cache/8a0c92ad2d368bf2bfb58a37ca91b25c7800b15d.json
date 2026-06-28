@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003103",
+  "parsed": {
+    "proxy_description": "SECC responds with DC_CableCheckRes with ResponseCode=FAILED if no CP State C or D is measured.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_CableCheckRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP State C",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP State D",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "DC_CableCheckRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheckRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "FAILED",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G_SECC_Msg_Performance_Time",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-918",
+        "target": "DC_CableCheckRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_CableCheckRes",
+        "target": "Table 215",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "DC_CableCheckRes",
+      "ResponseCode",
+      "FAILED",
+      "V2G_SECC_Msg_Performance_Time",
+      "Table 215",
+      "CP State C",
+      "CP State D"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Mentioned in DC specific requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheckRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "name": "DC_CableCheckRes",
+        "message": "DC_CableCheckRes",
+        "request": null,
+        "response": "DC_CableCheckRes",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "FAILED",
+        "field": "ResponseCode",
+        "value": "FAILED",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-918"
+        ],
+        "evidence_quote": "respond with DC_CableCheckRes containing \"ResponseCode = \"FAILED\"",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

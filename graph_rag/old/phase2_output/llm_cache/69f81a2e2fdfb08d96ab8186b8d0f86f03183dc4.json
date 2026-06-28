@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003498",
+  "parsed": {
+    "proxy_description": "WPT message flow response and timeout handling",
+    "concepts": [
+      {
+        "name": "WPT_FinePositioningSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 218",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "WPT_FinePositioningSetupRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupRes",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupRes",
+        "target": "V2G20-5085",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "Table 218",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupReq",
+        "target": "WPT_FinePositioningReq",
+        "relation": "allows",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningSetupReq",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "allows",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "message flow",
+      "SECC",
+      "timeout",
+      "performance time"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 1.0,
+        "reason": "Directly related to WPT message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_FinePositioningSetupReq and WPT_FinePositioningSetupRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "WPT",
+        "name": "WPT_FinePositioningSetupReq",
+        "message": "WPT_FinePositioningSetupReq",
+        "request": "WPT_FinePositioningSetupReq",
+        "response": "WPT_FinePositioningSetupRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "After receiving a WPT_FinePositioningSetupReq, the SECC shall respond with a WPT_FinePositioningSetupRes within V2G_SECC_Msg_Performance_Time according to Table 218.",
+        "requirement_ids": [
+          "V2G20-5085"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

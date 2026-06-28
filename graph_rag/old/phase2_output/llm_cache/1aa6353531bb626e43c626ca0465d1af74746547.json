@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000392",
+  "parsed": {
+    "proxy_description": "SECC stopping SDP server based on timer condition",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP server",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC_CommunicationSetup_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_CommunicationSetup_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "SDP server",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "SECC may stop SDP server based on timer condition"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "SDP server",
+      "timer",
+      "V2G20-723"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "V2G communication states and data link handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "SECC_CommunicationSetup_Timer",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer_candidate",
+        "mode": "common",
+        "name": "SECC_CommunicationSetup_Timer",
+        "evidence_quote": "[V2G20-723] The SECC may stop the SDP server when SECC_CommunicationSetup_Timer is equal or larger than V2G_SECC_CommunicationSetup_Performance_Time.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

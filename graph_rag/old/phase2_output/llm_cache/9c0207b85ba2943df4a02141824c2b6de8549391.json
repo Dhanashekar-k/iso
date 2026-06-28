@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000771",
+  "parsed": {
+    "proxy_description": "SECC includes selected named group in ServerHello message's key_share extension.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "server_share",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "key_share",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1665",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ServerHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "server_share",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "server_share",
+        "target": "key_share",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1665",
+        "target": "ServerHello",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "ServerHello",
+      "server_share",
+      "key_share",
+      "V2G20-1665"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.9,
+        "reason": "Discusses security credentials and message fields"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServerHello",
+        "message": "ServerHello",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "The SECC shall include the selected named group in the 'server_share' field of the 'KeyShareServerHello' value of the 'key_share' extension in the 'ServerHello' message.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

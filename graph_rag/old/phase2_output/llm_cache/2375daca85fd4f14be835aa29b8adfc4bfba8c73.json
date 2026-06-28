@@ -1,0 +1,147 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001630",
+  "parsed": {
+    "proxy_description": "ServiceDetailRes message structure and its components.",
+    "concepts": [
+      {
+        "name": "ServiceDetailResType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GResponseType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetailReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceParameterList",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDetailResType",
+        "target": "V2GResponseType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "ServiceDetailReq",
+        "target": "ServiceDetailRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailRes",
+        "target": "ServiceDetailReq",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailReq",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceDetailResType",
+      "V2GResponseType",
+      "ServiceDetailReq",
+      "Header",
+      "ResponseCode",
+      "ServiceID",
+      "ServiceParameterList"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General service detail negotiation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetailReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "ServiceDetailRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "ServiceDetailReq and ServiceDetailRes",
+        "request": "ServiceDetailReq",
+        "response": "ServiceDetailRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "After receiving the ServiceDetailReq message of an EVCC the SECC sends the ServiceDetailRes message",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ServiceID",
+        "field": "ServiceID",
+        "evidence_quote": "This element identifies a service which has been offered by the SECC in the ServiceDiscoveryRes message for which additional information are needed.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

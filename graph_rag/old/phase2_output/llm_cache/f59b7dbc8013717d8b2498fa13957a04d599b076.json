@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001280",
+  "parsed": {
+    "proxy_description": "SECC discovery response message details with payload as per Figure 31.",
+    "concepts": [
+      {
+        "name": "SECC discovery response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "SDP server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP server",
+        "target": "SECC discovery response message",
+        "relation": "sent_by",
+        "confidence": 0.9
+      },
+      {
+        "source": "requirement:V2G20-154",
+        "target": "SECC discovery response message",
+        "relation": "defines_entity",
+        "confidence": 0.9
+      },
+      {
+        "source": "figure:31",
+        "target": "SECC discovery response message",
+        "relation": "describes_entity",
+        "confidence": 0.9
+      }
+    ],
+    "keywords": [
+      "SECC discovery response message",
+      "SDP server",
+      "ISO 15118-3",
+      "Figure 31"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "SECC discovery response message is a common communication element in ISO 15118-3."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery response message",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECC discovery response message",
+        "message": "SECC discovery response message",
+        "sender": "SDP server",
+        "evidence_quote": "An SDP server shall send the SECC discovery response message with the payload as defined in Figure 31.",
+        "requirement_ids": [
+          "V2G20-154"
+        ],
+        "confidence": 0.9
+      }
+    ]
+  }
+}

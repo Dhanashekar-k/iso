@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001078",
+  "parsed": {
+    "proxy_description": "Security requirements for protecting contract certificate private keys and related cryptographic material.",
+    "concepts": [
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHE private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS",
+        "type": "actor",
+        "aliases": [
+          "certificate provisioning service"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "contract certificate private key",
+        "target": "CPS",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ECDHE private key",
+        "target": "CPS",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "session key",
+        "target": "CPS",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ciphertext",
+        "target": "CPS",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "SA",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "ECDHE private key",
+        "target": "SA",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "session key",
+        "target": "SA",
+        "relation": "protects",
+        "confidence": 0.0
+      },
+      {
+        "source": "ciphertext",
+        "target": "SA",
+        "relation": "protects",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "contract certificate private key",
+      "ECDHE private key",
+      "session key",
+      "ciphertext",
+      "CPS",
+      "SA",
+      "encryption",
+      "protection"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Focus on contract certificate encryption without TPM 2.0"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "contract certificate private key protection",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "contract certificate private key protection",
+        "evidence_quote": "NOTE 3 This ensures that the contract certificate private key cannot be compromised through a compromised SA. It also ensures that the ECDHE private key or session key are not reused. It further ensures that the same ciphertext is not sent out again to the receiver.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

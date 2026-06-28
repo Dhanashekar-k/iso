@@ -1,0 +1,144 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000583",
+  "parsed": {
+    "proxy_description": "TLS ClientHello message includes certificate_authorities with specific DN fields",
+    "concepts": [
+      {
+        "name": "DistinguishedName (DN)",
+        "type": "definition",
+        "aliases": [
+          "DN"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate_authorities",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Transport Layer Security (TLS)",
+        "type": "protocol_object",
+        "aliases": [
+          "TLS"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Organization Unit",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Common Name",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateSerialNumber",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ClientHello",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ClientHello",
+        "target": "certificate_authorities",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Transport layer security usage",
+        "target": "DistinguishedName (DN)",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "DistinguishedName (DN)",
+        "target": "Organization Unit",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DistinguishedName (DN)",
+        "target": "Common Name",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "DistinguishedName (DN)",
+        "target": "CertificateSerialNumber",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DistinguishedName",
+      "ClientHello",
+      "certificate_authorities",
+      "TLS",
+      "Organization Unit",
+      "Common Name",
+      "CertificateSerialNumber"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Relevant to all scenarios using TLS"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Organization Unit",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Common Name",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "CertificateSerialNumber",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ClientHello",
+        "sender": "EVCC",
+        "evidence_quote": "ClientHello message shall include the following relative distinguished name (RDN) fields",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

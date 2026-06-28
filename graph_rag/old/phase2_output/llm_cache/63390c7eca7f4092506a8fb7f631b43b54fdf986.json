@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:80:row_15",
+  "parsed": {
+    "proxy_description": "DC_ChargeLoop message semantics and transitions",
+    "concepts": [
+      {
+        "name": "DC_ChargeLoop",
+        "type": "message",
+        "aliases": [
+          "DCCL"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_ChargeLoop",
+        "target": "DC_ChargeLoop",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoop",
+        "target": "DCCL",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoop",
+        "target": "MCON",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoop",
+        "target": "PD(Stop)",
+        "relation": "transitions_to",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoop",
+        "target": "PD(Stop)",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeLoop",
+        "target": "ESDW",
+        "relation": "responds_with",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_ChargeLoop",
+      "DCCL",
+      "MCON",
+      "PD(Stop)",
+      "ESDW",
+      "Msg Looped"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Message is part of DC communication"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeLoop",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "Msg Looped",
+        "value": "Y",
+        "evidence_quote": "Msg Looped: Y",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "Next message(s) on success",
+        "value": "DCCL, MCON, PD(Stop)",
+        "evidence_quote": "Next message(s) on success: DCCL, MCON, PD(Stop)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "Exception handling on app level failure",
+        "value": "PD(Stop)",
+        "evidence_quote": "Exception handling on app level failure: PD(Stop)",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "Exception handling on msg timeout",
+        "value": "ESDW",
+        "evidence_quote": "Exception handling on msg timeout: ESDW",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

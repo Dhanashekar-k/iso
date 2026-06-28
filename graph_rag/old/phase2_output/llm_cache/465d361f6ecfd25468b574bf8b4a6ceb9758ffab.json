@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001264__text-unit:001265",
+  "parsed": {
+    "proxy_description": "SECC discovery request message and its encoding for security and transport protocols as per ISO 15118-3.",
+    "concepts": [
+      {
+        "name": "SECC discovery request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "security option",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "transport protocol",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 21",
+        "type": "definition",
+        "aliases": [
+          "SDP security and protocol option encoding"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 30",
+        "type": "definition",
+        "aliases": [
+          "SECC discovery request message payload"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-623",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP client",
+        "target": "security option",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SDP client",
+        "target": "transport protocol",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "security option",
+        "target": "Table 21",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_by"
+      },
+      {
+        "source": "transport protocol",
+        "target": "Table 21",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_by"
+      },
+      {
+        "source": "SECC discovery request message",
+        "target": "Figure 30",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "describes"
+      },
+      {
+        "source": "V2G20-623",
+        "target": "SECC discovery request message",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-623",
+        "target": "SDP client",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "discovery",
+      "request",
+      "message",
+      "SDP",
+      "client",
+      "security",
+      "transport",
+      "protocol",
+      "options",
+      "Table 21",
+      "Figure 30",
+      "V2G20-623"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The evidence pertains to a common V2G scenario involving SECC discovery."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery request message",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECC discovery request message",
+        "message": "SECC discovery request message",
+        "sender": "SDP client",
+        "receiver": "SECC",
+        "evidence_quote": "[V2G20-623] An SDP client shall use the encoding for the requested security option and the requested transport protocol as defined in Table 21.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

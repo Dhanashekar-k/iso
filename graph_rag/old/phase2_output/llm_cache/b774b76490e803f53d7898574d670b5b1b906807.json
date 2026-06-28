@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000473",
+  "parsed": {
+    "proxy_description": "Secure WLAN connection setup using cipher suites from Table 6 for EAP-TLS.",
+    "concepts": [
+      {
+        "name": "cipher suites",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP-TLS",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CSO",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 6",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CSO",
+        "target": "cipher suites",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AP",
+        "target": "cipher suites",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "configured_with"
+      },
+      {
+        "source": "cipher suites",
+        "target": "Table 6",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "defined_in"
+      }
+    ],
+    "keywords": [
+      "cipher suites",
+      "EAP-TLS",
+      "CSO",
+      "AP",
+      "Table 6",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security setup for WLAN"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "CSO uses cipher suites from Table 6 for EAP-TLS with backup option",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CSO cipher suite usage",
+        "evidence_quote": "NOTE 4 Table 6 lists multiple cipher suites in the order of preference. Based on the configuration of the CSO's AP, only one of these cipher suites will be used for EAP-TLS.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

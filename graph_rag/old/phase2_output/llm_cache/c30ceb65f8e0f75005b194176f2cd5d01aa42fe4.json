@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003416",
+  "parsed": {
+    "proxy_description": "ACDP exception handling when association is lost, stopping supervision after successful vehicle positioning.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ACDP_VehiclePositioning",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PPD/P2PS",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 23",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-4066",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "association status supervision",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "stops"
+      },
+      {
+        "source": "ACDP_VehiclePositioning",
+        "target": "SECC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP request",
+        "target": "PPD/P2PS",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-4066",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "exception handling",
+      "association loss",
+      "SECC",
+      "ResponseCode",
+      "EVSEProcessing",
+      "SDP request",
+      "PPD/P2PS",
+      "Table 23"
+    ],
+    "classification": "exception_handling",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "The section specifically discusses ACDP exception handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "association status supervision stopped",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "ACDP",
+        "name": "association status supervision stopped",
+        "evidence_quote": "stop the supervision of the association status after the ACDP_VehiclePositioning has been finished with ResponseCode = OK and EVSEProcessing=Finished",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

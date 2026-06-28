@@ -1,0 +1,184 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002469",
+  "parsed": {
+    "proxy_description": "PriceAlgorithm identifier and power level observation methods for AC and DC charging.",
+    "concepts": [
+      {
+        "name": "PriceAlgorithm",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "urn:iso:std:iso:15118:-20:PriceAlgorithm:3StackedEnergy",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EnergyFee",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceRules",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEPresentActivePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEPresentVoltage",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEPresentCurrent",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceAlgorithm",
+        "target": "urn:iso:std:iso:15118:-20:PriceAlgorithm:3StackedEnergy",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceAlgorithm",
+        "target": "EnergyFee",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceAlgorithm",
+        "target": "PriceRules",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVSEPresentActivePower",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVSEPresentVoltage",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVSEPresentCurrent",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceAlgorithm",
+      "identifier",
+      "EnergyFee",
+      "PriceRules",
+      "EVCC",
+      "SECC",
+      "EVSEPresentActivePower",
+      "EVSEPresentVoltage",
+      "EVSEPresentCurrent",
+      "AC",
+      "DC"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Involves both AC and DC charging scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEPresentActivePower for AC, EVSEPresentVoltage and EVSEPresentCurrent for DC",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "EVSEPresentActivePower",
+        "value": "Used for AC charging power level observation",
+        "evidence_quote": "For AC charging it is provided by the SECC via the EVSEPresentActivePower element.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "EVSEPresentVoltage",
+        "value": "Used for DC charging power level computation",
+        "evidence_quote": "For DC charging it needs be computed based on the EVSEPresentVoltage and EVSEPresentCurrent elements.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "multi",
+        "name": "EVSEPresentCurrent",
+        "value": "Used for DC charging power level computation",
+        "evidence_quote": "For DC charging it needs be computed based on the EVSEPresentVoltage and EVSEPresentCurrent elements.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000316",
+  "parsed": {
+    "proxy_description": "The evidence discusses the management of OEM root CA certificates and PE private root CA certificates by CSO/PE operators, emphasizing the need for system design considerations.",
+    "concepts": [
+      {
+        "name": "OEM root CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE private root CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CSO",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE operator",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CSO/PE operator",
+        "target": "OEM root CA certificates",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "The CSO/PE operator is advised to manage the addition of new OEM root CA certificates."
+      }
+    ],
+    "keywords": [
+      "OEM root CA certificates",
+      "PE private root CA certificates",
+      "CSO",
+      "PE operator",
+      "management",
+      "system design"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Discusses certificate management and system security considerations."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "management of OEM root CA certificates",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Management of root CA certificates",
+        "evidence_quote": "Additionally, as new EV OEMs startup, there would be a need to add OEM root CA certificates for those new OEMs to the SECCs.",
+        "confidence": 0.7
+      }
+    ]
+  }
+}

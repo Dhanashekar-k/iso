@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:112:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining AvailableEnergy field in PowerScheduleType with type RationalNumberType and its semantics.",
+    "concepts": [
+      {
+        "name": "PowerScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AvailableEnergy",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "complexType:RationalNumberType",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-8.3.5.3.8",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerScheduleType",
+        "target": "AvailableEnergy",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AvailableEnergy",
+        "target": "complexType:RationalNumberType",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AvailableEnergy",
+        "target": "V2G20-8.3.5.3.8",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AvailableEnergy",
+      "RationalNumberType",
+      "Optional"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General power scheduling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "AvailableEnergy",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AvailableEnergy",
+        "type": "RationalNumberType",
+        "value": "Optional",
+        "evidence_quote": "Gives the Available Energy the EVSE can offer with this Schedule.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

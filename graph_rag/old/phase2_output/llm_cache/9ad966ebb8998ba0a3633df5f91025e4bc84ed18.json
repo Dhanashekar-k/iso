@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:99",
+  "parsed": {
+    "proxy_description": "ServiceListType contains 1 to 8 Service elements as per ISO 15118-20 specification.",
+    "concepts": [
+      {
+        "name": "ServiceListType",
+        "type": "container",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Service",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceListType",
+        "target": "Service",
+        "relation": "contains_field",
+        "confidence": 0.9
+      }
+    ],
+    "keywords": [
+      "ServiceListType",
+      "Service",
+      "container",
+      "ISO 15118-20"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "1..8",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Service",
+        "value": "1..8",
+        "evidence_quote": "ServiceListType can hold between one and eight Service instances.",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1309"
+        ]
+      }
+    ]
+  }
+}

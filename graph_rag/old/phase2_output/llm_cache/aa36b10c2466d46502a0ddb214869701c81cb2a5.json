@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:116",
+  "parsed": {
+    "proxy_description": "Schema diagram showing PowerScheduleEntryListType containing up to 1024 PowerScheduleEntry instances, used in ISO 15118-20 protocol for EVCC and SECC communication.",
+    "concepts": [
+      {
+        "name": "PowerScheduleEntryListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerScheduleEntry",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1559",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerScheduleEntryListType",
+        "target": "PowerScheduleEntry",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "contains"
+      },
+      {
+        "source": "PowerScheduleEntryListType",
+        "target": "ISO 15118-20",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "V2G20-1559",
+        "target": "PowerTolerance",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "PowerScheduleEntryListType",
+      "PowerScheduleEntry",
+      "ISO 15118-20",
+      "V2G20-1559"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "max_entries=1024",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "property",
+        "mode": "common",
+        "name": "PowerScheduleEntryListType",
+        "value": "max_entries=1024",
+        "evidence_quote": "contains multiple instances of PowerScheduleEntry (up to 1024)",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:152",
+  "parsed": {
+    "proxy_description": "Figure 152 describes the application of the 3-StackedEnergy PriceAlgorithm, showing energy pricing based on EnergyFee across power bands.",
+    "concepts": [
+      {
+        "name": "PriceAlgorithm",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "3-StackedEnergy",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EnergyFee",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceRules",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TaxRuleListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TaxRule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1896",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Figure 152",
+        "target": "PriceAlgorithm",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceAlgorithm",
+        "target": "V2G20-1896",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "TaxRuleListType",
+        "target": "TaxRule",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "EVPowerProfile",
+        "target": "PriceAlgorithm",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceAlgorithm",
+      "3-StackedEnergy",
+      "EnergyFee",
+      "PriceRules",
+      "EVPowerProfile",
+      "TaxRuleListType",
+      "TaxRule"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "EVPowerProfile transitions through power levels",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "unknown",
+        "name": "V2G20-1896",
+        "evidence_quote": "The PriceAlgorithm identifier shall identify an algorithm that follows the principles illustrated in Figure 152.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

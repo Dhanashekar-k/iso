@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:57",
+  "parsed": {
+    "proxy_description": "Schema diagram of MeteringConfirmationResType message structure.",
+    "concepts": [
+      {
+        "name": "MeteringConfirmationResType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GResponseType",
+        "type": "message",
+        "aliases": [
+          "v2gci_ct:V2GResponseType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "V2GResponseType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "SECC",
+        "target": "MeteringConfirmationResType",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "MeteringConfirmationResType",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmationResType",
+      "V2GResponseType",
+      "Header",
+      "ResponseCode",
+      "SECC",
+      "EVCC",
+      "ISO 15118-20",
+      "MeteringConfirmationReq"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Standard protocol flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "MeteringConfirmationResType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header, ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "MeteringConfirmationResType",
+        "message": "MeteringConfirmationResType",
+        "request": "MeteringConfirmationReq",
+        "response": "MeteringConfirmationResType",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "MeteringConfirmationResType extends v2gci_ct:V2GResponseType",
+        "requirement_ids": [
+          "V2G20-776",
+          "V2G20-2236"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

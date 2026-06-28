@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000455",
+  "parsed": {
+    "proxy_description": "Secure WLAN connection setup requirement for EVCC using WPA3-Enterprise with PMF.",
+    "concepts": [
+      {
+        "name": "V2G20-2249",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "STA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA3-Enterprise",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Protected Management Frames (PMF)",
+        "type": "security",
+        "aliases": [
+          "PMF"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA3 specifications",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2249",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "EVCC",
+        "target": "WPA3-Enterprise",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "STA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "STA",
+        "target": "Protected Management Frames (PMF)",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "Protected Management Frames (PMF)",
+        "target": "WPA3-Enterprise",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "V2G20-2249",
+        "target": "WPA3 specifications",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "references"
+      }
+    ],
+    "keywords": [
+      "WPA3-Enterprise",
+      "PMF",
+      "STA",
+      "EVCC",
+      "WPA3",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security setup for WLAN connection."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "PMF required for WPA3-Enterprise",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2249",
+        "request": "EVCC uses WPA3-Enterprise",
+        "response": "STA sets PMF to required",
+        "sender": "EVCC",
+        "receiver": "STA",
+        "guard": "EVCC uses WPA3-Enterprise",
+        "action": "Set PMF to required",
+        "requirement_ids": [
+          "V2G20-2249"
+        ],
+        "evidence_quote": "If the EVCC uses WPA3-Enterprise, its STA device shall set protected management frames (PMF) to required.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

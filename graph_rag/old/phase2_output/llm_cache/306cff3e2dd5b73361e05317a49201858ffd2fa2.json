@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001130",
+  "parsed": {
+    "proxy_description": "EVCC verifies 448-bit private key upon receiving contract certificate",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "x448 curve",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "receives"
+      },
+      {
+        "source": "EVCC",
+        "target": "private key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "verifies"
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "contract certificate",
+      "private key",
+      "x448 curve",
+      "verification"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "related to contract certificate installation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "private key validation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "Private key validation upon receipt",
+        "evidence_quote": "verify that the 448 bit private key received with the certificate is a valid 448 bit private key for that certificate",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

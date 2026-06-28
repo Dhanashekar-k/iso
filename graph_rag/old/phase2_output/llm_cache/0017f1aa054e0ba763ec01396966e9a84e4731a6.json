@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001667",
+  "parsed": {
+    "proxy_description": "ScheduleExchangeRes message sent by SECC to EV with energy transfer parameters and cost information.",
+    "concepts": [
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "cost",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "EV",
+        "relation": "received_by",
+        "confidence": 0.8
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "cost",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "EV",
+        "target": "ScheduleExchangeRes",
+        "relation": "responds_with",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "ScheduleExchangeRes",
+      "SECC",
+      "EV",
+      "cost",
+      "energy transfer parameters",
+      "optimization"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.8,
+        "reason": "Relevant to both AC and DC scenarios as it involves energy transfer parameters."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ScheduleExchangeRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "multi",
+        "name": "ScheduleExchangeRes",
+        "sender": "SECC",
+        "receiver": "EV",
+        "guard": "The EV may optimize its energy transfer schedule based on the provided cost information.",
+        "field": "cost",
+        "evidence_quote": "The term cost refers to any kind of cost specified in this document and is not limited to monetary costs.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

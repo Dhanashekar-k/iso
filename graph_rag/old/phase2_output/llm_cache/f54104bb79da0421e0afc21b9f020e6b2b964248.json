@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002586",
+  "parsed": {
+    "proxy_description": "PriceLevelScheduleEntryType start time definition based on previous element's inactivity",
+    "concepts": [
+      {
+        "name": "PriceLevelScheduleEntryType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Duration",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2173",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2174",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceLevelScheduleEntryType",
+        "target": "part_of_sequence",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleEntryType",
+        "target": "V2G20-2174",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Duration",
+        "target": "V2G20-2174",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceLevelScheduleEntryType",
+      "start time",
+      "previous element",
+      "inactive",
+      "V2G20-2173",
+      "V2G20-2174"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Pricing schedule mechanics are common across multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard_candidate",
+        "value": "previous element's duration expired",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "Previous element duration expiration",
+        "guard": "previous element's duration has expired",
+        "evidence_quote": "NOTE 5 The start time of an element is defined by the expiration of the duration of the previous element in the list of consecutive PriceLevelScheduleEntryType elements.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

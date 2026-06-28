@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000705",
+  "parsed": {
+    "proxy_description": "SECC can receive revocation status from SA or contact CRL/OCSP responder directly; methodology not specified in document.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CRL distribution point",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP responder",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "revocation status",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "receives"
+      },
+      {
+        "source": "SECC",
+        "target": "CRL distribution point/OCSP responder",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contacts"
+      },
+      {
+        "source": "SECC",
+        "target": "SA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "receives_from"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "SA",
+      "CRL distribution point",
+      "OCSP responder",
+      "revocation status",
+      "vehicle certificate chain"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The note applies generally to security aspects without specific scenario mention."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SECC revocation status checking",
+        "message": "revocation status",
+        "sender": "SECC",
+        "receiver": "SA",
+        "evidence_quote": "NOTE 51 The SECC can receive the revocation status of the vehicle certificate chain from SA or can contact the referenced CRL distribution point/OCSP responder for this status.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001355",
+  "parsed": {
+    "proxy_description": "VersionNumberMinor and VersionNumberMajor fields in protocol negotiation",
+    "concepts": [
+      {
+        "name": "VersionNumberMinor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VersionNumberMajor",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "protocol negotiation",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "VersionNumberMinor",
+        "target": "VersionNumberMajor",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "Compared for compatibility"
+      }
+    ],
+    "keywords": [
+      "VersionNumberMinor",
+      "VersionNumberMajor",
+      "protocol",
+      "compatibility",
+      "negotiation"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General protocol negotiation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "VersionNumberMinor",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "VersionNumberMajor",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "VersionNumberMinor",
+        "value": "",
+        "evidence_quote": "A higher value in the VersionNumberMinor indicates that additional data elements are transmitted",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "VersionNumberMajor",
+        "value": "",
+        "evidence_quote": "VersionNumberMajor matches",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

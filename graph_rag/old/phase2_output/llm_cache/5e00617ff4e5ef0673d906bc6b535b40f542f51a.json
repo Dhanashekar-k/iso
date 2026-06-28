@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:89:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining System_Status_EndTimer with timeout value System_Status_End_Timeout for ACDP SystemStatus service duration.",
+    "concepts": [
+      {
+        "name": "System_Status_EndTimer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "System_Status_End_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "System_Status_EndTimer",
+        "target": "System_Status_End_Timeout",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "System_Status_EndTimer",
+      "System_Status_End_Timeout",
+      "timer",
+      "timeout",
+      "ACDP"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.9,
+        "reason": "Table 89 specifically addresses ACDP SystemStatus EVSE requirements."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "System_Status_EndTimer",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer/timeout_rule",
+        "mode": "ACDP",
+        "name": "System_Status_EndTimer",
+        "value": "System_Status_End_Timeout",
+        "evidence_quote": "Duration of system status service",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

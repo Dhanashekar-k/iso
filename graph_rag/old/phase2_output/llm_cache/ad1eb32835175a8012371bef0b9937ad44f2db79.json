@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:003185__text-unit:003186",
+  "parsed": {
+    "proxy_description": "Requirement V2G20-1196 specifies that SessionStopRes contains FAILED_PauseNotAllowed for invalid pause requests in scheduled control mode.",
+    "concepts": [
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_PauseNotAllowed",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStopRes",
+        "target": "FAILED_PauseNotAllowed",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopRes",
+        "target": "V2G20-1196",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionStopRes",
+      "FAILED_PauseNotAllowed",
+      "V2G20-1196",
+      "ResponseCode",
+      "pause",
+      "scheduled control mode"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The requirement applies to common response codes in V2G communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_PauseNotAllowed",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "FAILED_PauseNotAllowed",
+        "message": "SessionStopRes",
+        "response_code": "FAILED_PauseNotAllowed",
+        "evidence_quote": "[V2G20-1196] The message \"SessionStopRes\" shall contain the ResponseCode \"FAILED_PauseNotAllowed\" if the EVCC requests a pause in scheduled control mode that is not indicated by a 0kW period in the currently applied EVPowerProfileEntry.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001678",
+  "parsed": {
+    "proxy_description": "PowerDeliveryReq must use ScheduleTupleID from ScheduleExchangeRes",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleTupleID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1260",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "V2G20-1260",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "ScheduleTupleID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeRes",
+        "target": "ScheduleTupleID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryReq",
+      "ScheduleTupleID",
+      "ScheduleExchangeRes",
+      "V2G20-1260"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.5,
+        "reason": "References both AC and DC power transfer contexts"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ScheduleTupleID must match values from ScheduleExchangeRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ScheduleTupleID",
+        "field": "ScheduleTupleID",
+        "value": "Must be one of the values provided in ScheduleExchangeRes",
+        "evidence_quote": "The value of the ScheduleTupleID element shall be equal to one of the values of the ScheduleTupleID elements [...] provided in the ScheduleExchangeRes message",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1260"
+        ]
+      }
+    ]
+  }
+}

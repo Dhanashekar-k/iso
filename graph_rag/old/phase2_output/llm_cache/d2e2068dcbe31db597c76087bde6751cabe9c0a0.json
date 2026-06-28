@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001144",
+  "parsed": {
+    "proxy_description": "Storage key restrictions and OEM provisioning key incompatibility",
+    "concepts": [
+      {
+        "name": "storage key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "storage key",
+        "target": "OEM provisioning key",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "storage key",
+      "restricted decryption",
+      "OEM provisioning key",
+      "TPM"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G security requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Storage key usage restrictions",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Storage key restrictions",
+        "evidence_quote": "The storage key cannot be used for general-purpose decryption. This is one of the reasons why OEM provisioning key cannot be used as a storage key.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

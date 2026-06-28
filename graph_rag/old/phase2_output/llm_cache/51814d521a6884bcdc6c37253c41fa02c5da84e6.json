@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000190",
+  "parsed": {
+    "proxy_description": "Certificate extensions constraints and allowed profiles in Annex B",
+    "concepts": [
+      {
+        "name": "certificate extensions",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate profiles",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Annex B",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificatePolicies",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "subjectDirectoryAttributes",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "certificate",
+        "target": "certificate profiles",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate profiles",
+        "target": "Annex B",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "CertificatePolicies",
+        "target": "certificate extensions",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "allowed_extension"
+      },
+      {
+        "source": "subjectDirectoryAttributes",
+        "target": "certificate extensions",
+        "relation": "prohibits",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "certificate",
+      "extensions",
+      "Annex B",
+      "CertificatePolicies",
+      "subjectDirectoryAttributes"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "extensions",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "extensions",
+        "field": "extensions",
+        "value": "Only extensions allowed in Annex B profiles",
+        "evidence_quote": "If an extension is mentioned as allowed for a certificate profile in Annex B, regardless whether it is marked as mandatory or optional, a certificate generated to meet that certificate profile is permitted to utilize that extension.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

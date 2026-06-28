@@ -1,0 +1,169 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:H.9",
+  "parsed": {
+    "proxy_description": "Figure H.9 describes a certificate structure with cross signing in ISO 15118-20, showing Root CAs issuing certificates to Sub CAs, which issue leaf certificates to entities like SECC, EVCC, and provisioning services. It highlights the unusual case of SalesTariff being signed by eMSP using the private key of eMSP sub-CA2, rather than a leaf certificate.",
+    "concepts": [
+      {
+        "name": "Root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Sub CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "provisioning services",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SalesTariff",
+        "type": "data",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "entity",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP signer certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Root CA",
+        "target": "Sub CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "Sub CA",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "Sub CA",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "Sub CA",
+        "target": "provisioning services",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "eMSP",
+        "target": "SalesTariff",
+        "relation": "authenticates",
+        "confidence": 0.0
+      },
+      {
+        "source": "eMSP sub-CA2",
+        "target": "SalesTariff",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "certificate structure",
+      "cross signing",
+      "ISO 15118-20",
+      "Root CA",
+      "Sub CA",
+      "SECC",
+      "EVCC",
+      "provisioning services",
+      "SalesTariff",
+      "eMSP",
+      "eMSP sub-CA2",
+      "OCSP signer certificates"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "The figure describes certificate infrastructure and signing processes."
+      },
+      {
+        "tag": "certificate",
+        "confidence": 0.0,
+        "reason": "The figure focuses on certificate structures and cross signing."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SalesTariff is signed by eMSP using the private key of eMSP sub-CA2.",
+        "confidence": 0.0
+      },
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "Root CAs issue certificates to Sub CAs, which issue leaf certificates to entities.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SalesTariff signing",
+        "evidence_quote": "SalesTariff is data that is signed by the eMSP using the private key of the eMSP sub-CA2.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "certificate_hierarchy",
+        "mode": "common",
+        "name": "CA hierarchy",
+        "evidence_quote": "Root CAs issue certificates to Sub CAs, which in turn issue leaf certificates to entities like the SECC, EVCC, and provisioning services.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

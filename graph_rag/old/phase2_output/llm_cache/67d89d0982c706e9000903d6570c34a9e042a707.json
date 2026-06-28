@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002278__text-unit:002280",
+  "parsed": {
+    "proxy_description": "PowerScheduleType definition with elements TimeAnchor and AvailableEnergy as per Table 112 and Figure 115",
+    "concepts": [
+      {
+        "name": "PowerScheduleType",
+        "type": "protocol_object",
+        "aliases": []
+      },
+      {
+        "name": "TimeAnchor",
+        "type": "field",
+        "aliases": []
+      },
+      {
+        "name": "AvailableEnergy",
+        "type": "field",
+        "aliases": []
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": []
+      },
+      {
+        "name": "Table 112",
+        "type": "artifact",
+        "aliases": []
+      },
+      {
+        "name": "Figure 115",
+        "type": "artifact",
+        "aliases": []
+      },
+      {
+        "name": "V2G20-310",
+        "type": "requirement",
+        "aliases": []
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerScheduleType",
+        "target": "V2G20-310",
+        "relation": "governed_by_requirement"
+      },
+      {
+        "source": "PowerScheduleType",
+        "target": "Table 112",
+        "relation": "describes_entity"
+      },
+      {
+        "source": "PowerScheduleType",
+        "target": "Figure 115",
+        "relation": "describes_entity"
+      },
+      {
+        "source": "SECC",
+        "target": "PowerScheduleType",
+        "relation": "candidate_relation",
+        "original_relation": "implements"
+      },
+      {
+        "source": "EVCC",
+        "target": "PowerScheduleType",
+        "relation": "candidate_relation",
+        "original_relation": "implements"
+      }
+    ],
+    "keywords": [
+      "PowerScheduleType",
+      "TimeAnchor",
+      "AvailableEnergy",
+      "SECC",
+      "EVCC",
+      "Table 112",
+      "Figure 115",
+      "V2G20-310"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General protocol definition"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerScheduleType",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerScheduleType",
+        "evidence_quote": "The SECC and the EVCC shall implement this type as defined in Table 112 and Figure 115.",
+        "requirement_ids": [
+          "V2G20-310"
+        ]
+      }
+    ]
+  }
+}

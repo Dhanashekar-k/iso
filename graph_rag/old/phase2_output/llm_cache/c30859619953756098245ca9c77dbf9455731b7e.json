@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001733",
+  "parsed": {
+    "proxy_description": "CertificateInstallationRes field calculation based on MaximumContractCertificateChains and PrioritizedEMAIDs",
+    "concepts": [
+      {
+        "name": "RemainingContractCertificateChains",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MaximumContractCertificateChains",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PrioritizedEMAIDs",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "RemainingContractCertificateChains",
+        "target": "MaximumContractCertificateChains",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      },
+      {
+        "source": "RemainingContractCertificateChains",
+        "target": "PrioritizedEMAIDs",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "RemainingContractCertificateChains",
+      "MaximumContractCertificateChains",
+      "PrioritizedEMAIDs",
+      "CertificateInstallationReq",
+      "installation",
+      "filter"
+    ],
+    "classification": "field_constraint",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate installation response handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "RemainingContractCertificateChains = min(available - 1, MaximumContractCertificateChains - 1)",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "RemainingContractCertificateChains",
+        "field": "RemainingContractCertificateChains",
+        "value": "min(available - 1, MaximumContractCertificateChains - 1)",
+        "evidence_quote": "RemainingContractCertificateChains to the minimum of the number of contract certificates available at the SECC minus one and the value given by MaximumContractCertificateChains in CertificateInstallationReq minus one.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003226",
+  "parsed": {
+    "proxy_description": "SECC triggers EVCC to exit standby period via EVSEStatus notification.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEStatus",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSENotification",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ExitStandby",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1854",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1393",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1383",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1395",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVSEStatus",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "EVSEStatus",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEStatus",
+        "target": "EVSENotification",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSENotification",
+        "target": "ExitStandby",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1854",
+        "target": "EVSEStatus",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1393",
+        "target": "EVSEStatus",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1383",
+        "target": "EVSEStatus",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1395",
+        "target": "EVSEStatus",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "EVSEStatus",
+      "EVSENotification",
+      "ExitStandby",
+      "V2G20-1854",
+      "V2G20-1393",
+      "V2G20-1383",
+      "V2G20-1395"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General requirement for SECC and EVCC interaction."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "EVSEStatusNotificationReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "EVSEStatusNotificationRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "NotificationType=ExitStandby",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "NotificationMaxDelay=60s",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "standby",
+        "confidence": 0.0
+      },
+      {
+        "tag": "state_candidate",
+        "value": "active",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "EVSEStatusNotification",
+        "message": "EVSEStatusNotificationReq",
+        "request": "EVSEStatusNotificationReq",
+        "response": "EVSEStatusNotificationRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "SECC shall trigger the EVCC via EVSEStatus Parameter EVSENotification set to \"ExitStandby\".",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "transition_hint",
+        "mode": "common",
+        "name": "ExitStandbyTransition",
+        "source_state": "standby",
+        "target_state": "active",
+        "triggered_by": "EVSENotification",
+        "evidence_quote": "The EVCC shall then exit a standby period according to [V2G20-1393], [V2G20-1383] and [V2G20-1395].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

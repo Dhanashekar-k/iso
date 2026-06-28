@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000881",
+  "parsed": {
+    "proxy_description": "TLS session termination triggers cryptographic data erasure by SECC.",
+    "concepts": [
+      {
+        "name": "TLS session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VAS session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "TLS session",
+        "target": "SECC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "TLS session termination",
+        "target": "VAS session termination",
+        "relation": "triggered_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS session",
+      "VAS session",
+      "SECC",
+      "cryptographic data",
+      "termination"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Applies to general TLS session management across scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Cryptographic data erasure upon session termination.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "TLS session termination",
+        "action": "irretrievably erase/delete/destroy all cryptographic data calculated for that particular TLS session",
+        "sender": "SECC",
+        "receiver": "TLS session",
+        "evidence_quote": "When a TLS session is terminated due to a VAS session being terminated, the SECC shall irretrievably erase/delete/destroy all cryptographic data calculated for that particular TLS session.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

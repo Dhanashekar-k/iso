@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003152",
+  "parsed": {
+    "proxy_description": "Response code for certificate validation error in CertificateInstallationRes message",
+    "concepts": [
+      {
+        "name": "WARNING_CertificateValidationError",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WARNING_CertificateValidationError",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_CertificateValidationError",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WARNING_CertificateValidationError",
+        "target": "V2G20-2320",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WARNING_CertificateValidationError",
+      "CertificateInstallationRes",
+      "V2G20-2320",
+      "SECC",
+      "SA",
+      "response code",
+      "certificate validation",
+      "configuration parameter"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common security requirement for certificate validation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateValidationError",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateValidationError",
+        "message": "CertificateInstallationRes",
+        "requirement_ids": [
+          "V2G20-2320"
+        ],
+        "evidence_quote": "certificate because the SECC/SA cannot process the curves in the OEM provisioning certificate (due to changes to configuration parameter as defined by [V2G20-2320]), the SECC will send the ResponseCode \"WARNING_CertificateValidationError\".",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

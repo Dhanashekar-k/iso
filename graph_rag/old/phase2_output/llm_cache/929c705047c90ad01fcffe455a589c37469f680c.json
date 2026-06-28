@@ -1,0 +1,179 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001092",
+  "parsed": {
+    "proxy_description": "AES-GCM-256 encryption of a 521-bit contract certificate private key for EVCC without TPM 2.0.",
+    "concepts": [
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM 2.0",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA",
+        "type": "actor",
+        "aliases": [
+          "eMSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Initialization Vector (IV)",
+        "type": "security",
+        "aliases": [
+          "IV"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ciphertext",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication tag",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AES-GCM-256",
+        "target": "contract certificate private key",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "Initialization Vector (IV)",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "session key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "ciphertext",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      },
+      {
+        "source": "AES-GCM-256",
+        "target": "authentication tag",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      },
+      {
+        "source": "SA",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicates_with"
+      },
+      {
+        "source": "ISO 15118-20",
+        "target": "AES-GCM-256",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AES-GCM-256",
+      "contract certificate private key",
+      "EVCC",
+      "TPM 2.0",
+      "SA",
+      "eMSP",
+      "IV",
+      "session key",
+      "ciphertext",
+      "authentication tag",
+      "ISO 15118-20"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Relevant to AC charging scenario."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "AES-GCM-256 encryption of private key",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "AC",
+        "name": "AES-GCM-256 encryption",
+        "sender": "SA",
+        "receiver": "EVCC",
+        "action": "Encrypt 521-bit contract certificate private key using AES-GCM-256 with 96-bit IV and session key, producing 528-bit ciphertext and 128-bit authentication tag.",
+        "evidence_quote": "AES-GCM-256 encryption process applied to a 521-bit contract certificate private key.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

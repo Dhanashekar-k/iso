@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:97:row_0",
+  "parsed": {
+    "proxy_description": "CertificateChainType defines Certificate as a x.509v3 leaf certificate with DER encoding.",
+    "concepts": [
+      {
+        "name": "Certificate",
+        "type": "identifier",
+        "aliases": [
+          "X.509v3 leaf certificate",
+          "client certificate"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateChainType",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CertificateChainType",
+        "target": "Certificate",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Certificate",
+        "target": "V2G20-xxxx",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Certificate",
+      "X.509v3",
+      "DER encoded",
+      "ITU-T X.690"
+    ],
+    "classification": "definition",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "Certificate type and encoding",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "unknown",
+        "name": "Certificate",
+        "evidence_quote": "A x.509v3 leaf certificate (the \"client\" certificate). The certificate is DER encoded. Refer to ITU-T X.690 for details of DER encoding.",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

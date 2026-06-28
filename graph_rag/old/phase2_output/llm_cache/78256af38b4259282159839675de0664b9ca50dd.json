@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003181",
+  "parsed": {
+    "proxy_description": "Response code triggers schedule renegotiation by EVCC",
+    "concepts": [
+      {
+        "name": "WARNING_PowerToleranceNotConfirmed",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "schedule renegotiation",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "initiates"
+      }
+    ],
+    "keywords": [
+      "WARNING_PowerToleranceNotConfirmed",
+      "PowerDeliveryRes",
+      "EVCC",
+      "EVSE",
+      "ScheduleRenegotiation"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Power delivery and schedule renegotiation are common functionalities"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard_candidate",
+        "value": "WARNING_PowerToleranceNotConfirmed and ScheduleRenegotiation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "WARNING_PowerToleranceNotConfirmed",
+        "guard": "WARNING_PowerToleranceNotConfirmed response code sent and EVSENotification set to ScheduleRenegotiation",
+        "action": "EVCC initiates schedule renegotiation",
+        "evidence_quote": "If the response code WARNING_PowerToleranceNotConfirmed has been sent, and EVSENotification in EVSEStatus has been set to ScheduleRenegotiation in the latest PowerDeliveryRes message the EVCC shall initiate a schedule renegotiation.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

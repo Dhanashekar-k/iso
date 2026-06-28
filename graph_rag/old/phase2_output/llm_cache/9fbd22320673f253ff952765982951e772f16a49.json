@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002493",
+  "parsed": {
+    "proxy_description": "PriceRuleStack expiration condition based on time and duration.",
+    "concepts": [
+      {
+        "name": "PriceRuleStack",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "starting time",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Duration",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AbsolutePriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceRuleStack",
+        "target": "starting time",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "PriceRuleStack",
+        "target": "Duration",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "has_field"
+      },
+      {
+        "source": "PriceRuleStack",
+        "target": "AbsolutePriceSchedule",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "PriceRuleStack",
+      "expires",
+      "current time",
+      "starting time",
+      "Duration",
+      "AbsolutePriceSchedule"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.3,
+        "reason": "No specific scenario mentioned"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "guard_candidate",
+        "value": "current time > starting time + Duration",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "common",
+        "name": "PriceRuleStack expiration",
+        "guard": "current time > starting time + Duration",
+        "action": "PriceRuleStack expires",
+        "requirement_ids": [
+          "V2G20-1903"
+        ],
+        "evidence_quote": "A PriceRuleStack expires when the current time is greater than the starting time of the PriceRuleStack plus the Duration.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

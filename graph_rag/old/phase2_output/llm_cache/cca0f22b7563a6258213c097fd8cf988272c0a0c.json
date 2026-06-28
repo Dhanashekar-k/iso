@@ -1,0 +1,178 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:003062__text-unit:003064",
+  "parsed": {
+    "proxy_description": "Common AC and DC requirements for message sequences and response handling.",
+    "concepts": [
+      {
+        "name": "ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Timer",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Timeout",
+        "type": "timeout_rule",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_StandbyNotAllowed",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1387",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "PowerDeliveryRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "PowerDeliveryReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "WARNING_StandbyNotAllowed",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "PowerDeliveryRes",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Sequence_Timer",
+        "target": "V2G_EVCC_Sequence_Timeout",
+        "relation": "expires_after",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1387",
+        "target": "PowerDeliveryRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ChargeLoopReq",
+      "PowerDeliveryReq",
+      "PowerDeliveryRes",
+      "SECC",
+      "EVCC",
+      "V2G_EVCC_Sequence_Timer",
+      "V2G_EVCC_Sequence_Timeout",
+      "WARNING_StandbyNotAllowed",
+      "Table 215",
+      "V2G20-1387"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to both AC and DC scenarios."
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Relevant to multiple scenarios including AC and DC."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryRes",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_StandbyNotAllowed",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "PowerDeliveryReq and PowerDeliveryRes",
+        "request": "PowerDeliveryReq",
+        "response": "PowerDeliveryRes",
+        "evidence_quote": "After receiving the PowerDeliveryReq with ChargeProgress set to \"Standby\", the SECC shall send a PowerDeliveryRes with ResponseCode set to \"WARNING_StandbyNotAllowed\" while V2G_EVCC_Sequence_Timer is smaller than V2G_EVCC_Sequence_Timeout, if the SECC does not allow a standby period.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_StandbyNotAllowed",
+        "response_code": "WARNING_StandbyNotAllowed",
+        "evidence_quote": "the SECC shall send a PowerDeliveryRes with ResponseCode set to \"WARNING_StandbyNotAllowed\"",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

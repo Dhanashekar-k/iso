@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001772",
+  "parsed": {
+    "proxy_description": "MeteringConfirmationRes message handling requirements",
+    "concepts": [
+      {
+        "name": "MeteringConfirmationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeteringConfirmationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1833",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationRes",
+        "target": "V2G20-1833",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmationReq/Res",
+      "SECC",
+      "EVCC",
+      "MeterInfo",
+      "V2G20-1833"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General metering confirmation handling"
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Part of ISO 15118-20 standard"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "MeteringConfirmationRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "MeteringConfirmationRes",
+        "message": "MeteringConfirmationRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "requirement_ids": [
+          "V2G20-1833"
+        ],
+        "evidence_quote": "If the EVSE is equipped with metering technology and the capability to provide MeterInfo data is supported, then the SECC shall provide initial MeterInfo in the very first charge loop response message.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

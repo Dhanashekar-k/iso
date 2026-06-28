@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000484",
+  "parsed": {
+    "proxy_description": "Secure WLAN connection setup using signature algorithms from Table 8 for EAP.",
+    "concepts": [
+      {
+        "name": "signature algorithm",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CSO",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 8",
+        "type": "definition",
+        "aliases": [
+          "Supported signature algorithms"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "CSO",
+        "target": "signature algorithm",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "AP",
+        "target": "signature algorithm",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "signature algorithm",
+        "target": "Table 8",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EAP",
+        "target": "signature algorithm",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "signature algorithm",
+      "EAP",
+      "CSO",
+      "AP",
+      "Table 8",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Discusses general security setup for WLAN"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "signature algorithm selection",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "signature algorithm usage",
+        "evidence_quote": "Based on the configuration of the CSO's AP, only one of these signature algorithms will be used for EAP.",
+        "requirement_ids": [
+          "V2G20-2270",
+          "V2G20-2271"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

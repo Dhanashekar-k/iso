@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000270",
+  "parsed": {
+    "proxy_description": "The EVCC can contain more than one contract certificate, which is necessary for PnC authorization.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC authorization",
+        "type": "authorization",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PnC authorization",
+        "target": "contract certificate",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      }
+    ],
+    "keywords": [
+      "contract certificate",
+      "PnC authorization",
+      "EVCC"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Related to general PnC functionality"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "contract certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "contract certificate requirement",
+        "evidence_quote": "NOTE 1 EVCC can contain more than one contract certificate.",
+        "requirement_ids": [
+          "V2G20-2341"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

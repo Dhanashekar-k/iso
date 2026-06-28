@@ -1,0 +1,150 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000249__text-unit:000250",
+  "parsed": {
+    "proxy_description": "Certificate infrastructure for EV charging communications under ISO 15118-20, detailing hierarchical relationships between Certificate Authorities (CAs) and their roles in issuing certificates and OCSP responses.",
+    "concepts": [
+      {
+        "name": "V2G root CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA1",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Vehicle Sub CAs",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM Sub CAs",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP responses",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "sub-CA2",
+        "target": "V2G root CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "sub-CA2",
+        "target": "sub-CA1",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "Vehicle Sub CAs",
+        "target": "sub-CA1",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "OEM Sub CAs",
+        "target": "sub-CA1",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "EVCC",
+        "target": "Vehicle Sub CAs",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "SECC",
+        "target": "OEM Sub CAs",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      }
+    ],
+    "keywords": [
+      "V2G root CA",
+      "sub-CA1",
+      "sub-CA2",
+      "Vehicle Sub CAs",
+      "OEM Sub CAs",
+      "EVCC",
+      "SECC",
+      "OCSP responses",
+      "certificate infrastructure",
+      "ISO 15118-20"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General certificate infrastructure description"
+      },
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Focus on certificate issuance and validation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "sub-CA1 presence",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "sub-CA1 presence",
+        "evidence_quote": "If the sub-CA1 is not present, the sub-CA2 is signed by the V2G root CA.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

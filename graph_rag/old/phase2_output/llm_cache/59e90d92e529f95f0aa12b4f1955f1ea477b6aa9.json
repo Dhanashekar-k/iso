@@ -1,0 +1,184 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:57",
+  "parsed": {
+    "proxy_description": "Schema diagram showing MeteringConfirmationResType extending V2GResponseType with Header and ResponseCode, sent by SECC in response to EVCC's MeteringConfirmationReq.",
+    "concepts": [
+      {
+        "name": "MeteringConfirmationResType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GResponseType",
+        "type": "message",
+        "aliases": [
+          "v2gci_ct:V2GResponseType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeteringConfirmationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-776",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2236",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "V2GResponseType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "Header",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "includes"
+      },
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "ResponseCode",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "includes"
+      },
+      {
+        "source": "SECC",
+        "target": "MeteringConfirmationResType",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "MeteringConfirmationReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "V2G20-776",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeteringConfirmationResType",
+        "target": "V2G20-2236",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmationResType",
+      "V2GResponseType",
+      "Header",
+      "ResponseCode",
+      "SECC",
+      "EVCC",
+      "MeteringConfirmationReq",
+      "V2G20-776",
+      "V2G20-2236"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Part of the standard ISO 15118-20 protocol flow."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "MeteringConfirmationResType",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "ResponseCode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "MeteringConfirmationResType",
+        "message": "MeteringConfirmationResType",
+        "request": "MeteringConfirmationReq",
+        "response": "MeteringConfirmationResType",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "SECC responds to the EVCC's MeteringConfirmationReq",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SelectedScheduleTupleID",
+        "field": "SelectedScheduleTupleID",
+        "value": "same value as sent in PowerDeliveryReq",
+        "evidence_quote": "EVCC shall send the same value of SelectedScheduleTupleID, as it sent it in the PowerDeliveryReq",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Receipt",
+        "field": "Receipt",
+        "value": "included if provided in last ChargeLoopRes",
+        "evidence_quote": "If the SECC provided a Receipt in the last ChargeLoopRes, the EVCC shall include this Receipt in the MeteringConfirmationReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

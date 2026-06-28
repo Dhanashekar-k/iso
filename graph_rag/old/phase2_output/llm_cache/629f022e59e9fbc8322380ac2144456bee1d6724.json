@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001857",
+  "parsed": {
+    "proxy_description": "EVSEProcessing parameter usage in DC CableCheckRes for session continuity and requirement compliance.",
+    "concepts": [
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC CableCheckRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "8.5.4",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSE",
+        "target": "EVSEProcessing",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC CableCheckRes",
+        "target": "EVSEProcessing",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEProcessing",
+        "target": "8.5.4",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEProcessing",
+      "EVCC",
+      "DC CableCheckRes",
+      "8.5.4",
+      "performance",
+      "timeout"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Related to DC charging communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEProcessing",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "DC",
+        "name": "EVSEProcessing",
+        "evidence_quote": "EVSEProcessing parameter indicates processing status to EVCC for timeout and performance requirements.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

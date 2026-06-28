@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002860",
+  "parsed": {
+    "proxy_description": "ServiceID exchange and negotiation between EVCC and SECC using service discovery and detail messages.",
+    "concepts": [
+      {
+        "name": "ServiceID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "service discovery",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "service detail request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "service detail response",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "service discovery",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "service detail request",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "service discovery",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "service detail response",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "service detail response",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceID",
+      "EVCC",
+      "SECC",
+      "service discovery",
+      "service detail request",
+      "service detail response"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "Mentions DC energy transfer mode in context."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "service discovery",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "service detail request",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "service detail response",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "message": "service discovery",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "message": "service detail request",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "DC",
+        "message": "service detail response",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

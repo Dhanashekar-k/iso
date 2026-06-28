@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001602",
+  "parsed": {
+    "proxy_description": "SECC verifies challenge signature and sends authorization response in PnC scenario.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "challenge signature",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authorization response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "authorization response message",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "authorization response message",
+        "target": "PnC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "authorization response message",
+        "target": "challenge signature",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "authorization response message",
+        "target": "certificate",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "PnC",
+      "challenge signature",
+      "certificate",
+      "authorization response"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Explicit mention of PnC scenario."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "authorization response message",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "authorization response message",
+        "sender": "SECC",
+        "evidence_quote": "sends the corresponding authorization response message",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

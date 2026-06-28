@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001365",
+  "parsed": {
+    "proxy_description": "Handshake sequence failure response",
+    "concepts": [
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Failed_NoNegotiation",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SchemaID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ResponseCode",
+        "target": "Failed_NoNegotiation",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "response message",
+        "target": "SchemaID",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "handshake",
+      "protocol negotiation",
+      "ResponseCode",
+      "Failed_NoNegotiation",
+      "SchemaID"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Protocol negotiation failure response"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "Failed_NoNegotiation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "response message",
+        "request": null,
+        "response": "response message",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "Failed_NoNegotiation",
+        "field": "SchemaID",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-172"
+        ],
+        "evidence_quote": "ResponseCode in the response message shall be equal to Failed_NoNegotiation",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

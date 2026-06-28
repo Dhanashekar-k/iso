@@ -1,0 +1,149 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001203",
+  "parsed": {
+    "proxy_description": "EVCC uses OEM provisioning certificate private key with public key for session key calculation when ECDHCurve is SECP521.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHCurve",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECP521",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "public key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "ECDHCurve",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ECDHCurve",
+        "target": "SECP521",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "OEM provisioning certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "private key",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "public key",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "session key",
+        "target": "V2G20-2531",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "session key",
+        "target": "V2G20-2533",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "session key",
+        "target": "V2G20-2535",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "ECDHCurve",
+      "SECP521",
+      "OEM provisioning certificate",
+      "private key",
+      "public key",
+      "session key",
+      "V2G20-2531",
+      "V2G20-2533",
+      "V2G20-2535"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to EVCC and charging session key generation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2533",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "V2G20-2533",
+        "evidence_quote": "[V2G20-2533] If the EVCC receives the parameter ECDHCurve set to \"SECP521\", it shall use the OEM provisioning certificate private key along with the public key calculated from [V2G20-2531] for calculation of the session key as defined by [V2G20-2535].",
+        "requirement_ids": [
+          "V2G20-2531",
+          "V2G20-2533",
+          "V2G20-2535"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

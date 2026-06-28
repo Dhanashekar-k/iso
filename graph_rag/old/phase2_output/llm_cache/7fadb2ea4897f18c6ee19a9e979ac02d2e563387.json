@@ -1,0 +1,119 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:138",
+  "parsed": {
+    "proxy_description": "Schema diagram showing EVEnergyOfferType composition in ISO 15118-20 standard.",
+    "concepts": [
+      {
+        "name": "EVEnergyOfferType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVAbsolutePriceSchedule",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Station Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVEnergyOfferType",
+        "target": "EVPowerSchedule",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVEnergyOfferType",
+        "target": "EVAbsolutePriceSchedule",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerSchedule",
+        "target": "TimeAnchor",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerSchedule",
+        "target": "EVPowerScheduleEntries",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVEnergyOfferType",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicated_between"
+      },
+      {
+        "source": "EVEnergyOfferType",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicated_between"
+      }
+    ],
+    "keywords": [
+      "EVEnergyOfferType",
+      "EVPowerSchedule",
+      "EVAbsolutePriceSchedule",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Part of the ISO 15118-20 standard"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "EVEnergyOfferType composition",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

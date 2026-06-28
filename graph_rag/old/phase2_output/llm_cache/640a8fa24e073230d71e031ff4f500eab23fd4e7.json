@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000467",
+  "parsed": {
+    "proxy_description": "EVCC declines wireless connection if CSO authentication fails.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CSO",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "authentication",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "CSO",
+        "relation": "authenticates",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "CSO",
+      "authentication",
+      "wireless connection"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for connection setup."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC declines connection on authentication failure.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC authentication failure handling",
+        "evidence_quote": "If the EVCC is unable to successfully authenticate the CSO’s authentication server, it shall decline to establish a wireless connection with the CSO’s access point.",
+        "requirement_ids": [
+          "V2G20-2259"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

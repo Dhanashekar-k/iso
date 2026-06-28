@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:87",
+  "parsed": {
+    "proxy_description": "Table 87 defines the ACDP_SystemStatusReq message structure, including Header and EVTechnicalStatus fields.",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatusReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTechnicalStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatusReq",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusReq",
+        "target": "EVTechnicalStatus",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_SystemStatusReq",
+        "target": "V2G20-4010",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_SystemStatusReq",
+      "Header",
+      "EVTechnicalStatus",
+      "MessageHeaderType",
+      "EVTechnicalStatusType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The message is part of the common ACDP communication."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_SystemStatusReq",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "type": "complexType:MessageHeaderType",
+        "semantics": "Contains general information, used for all messages.",
+        "evidence_quote": "Header | complexType:MessageHeaderTyperefer to 8.3.3 | Contains general information, used for all messages.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVTechnicalStatus",
+        "type": "complexType:EVTechnicalStatusType",
+        "semantics": "This element provides detailed EV technical status",
+        "evidence_quote": "EVTechnicalStatus | complexType:EVTechnicalStatusTyperefer to 8.3.5.7.1 | This element provides detailed EV technical status",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      }
+    ]
+  }
+}

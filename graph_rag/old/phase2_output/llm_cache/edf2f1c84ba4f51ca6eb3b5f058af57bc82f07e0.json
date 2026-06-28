@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001292",
+  "parsed": {
+    "proxy_description": "SDP client sends new SECC discovery request after unsuccessful wait",
+    "concepts": [
+      {
+        "name": "SDP client",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC discovery request message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC discovery response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "counter for sent SECC discovery request messages",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP client",
+        "target": "SECC discovery request message",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SDP client",
+        "target": "counter for sent SECC discovery request messages",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC discovery",
+      "request message",
+      "response message",
+      "counter",
+      "increment"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General procedure for handling discovery messages"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Involves multiple message exchanges"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery request message",
+        "confidence": 0.0
+      },
+      {
+        "tag": "action_candidate",
+        "value": "send new SECC discovery request message and increment counter",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "Send new SECC discovery request",
+        "message": "SECC discovery request message",
+        "sender": "SDP client",
+        "action": "send new SECC discovery request message and increment counter for sent SECC discovery request messages",
+        "evidence_quote": "After unsuccessfully waiting for an SECC discovery response message the SDP client shall send a new SECC discovery request message and increment the counter for sent SECC discovery request messages.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:3:row_1",
+  "parsed": {
+    "proxy_description": "Firewall rule allowing UDP traffic from EVCC Port to specific destinations on trusted interface.",
+    "concepts": [
+      {
+        "name": "all",
+        "type": "source",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC Port (dynamic range)",
+        "type": "source",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ff02:01",
+        "type": "destination",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "15118",
+        "type": "destination",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "UDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "untrusted",
+        "type": "interface",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "trusted",
+        "type": "interface",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "allow",
+        "type": "action",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "allow",
+        "target": "UDP",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "all",
+        "target": "allow",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC Port (dynamic range)",
+        "target": "allow",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ff02:01",
+        "target": "allow",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "15118",
+        "target": "allow",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "untrusted",
+        "target": "allow",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "trusted",
+        "target": "allow",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "firewall",
+      "UDP",
+      "EVCC",
+      "allow",
+      "untrusted",
+      "trusted"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General firewall rule applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "allow UDP from EVCC Port to ff02:01 and 15118",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Firewall rule for UDP traffic",
+        "sender": "all",
+        "receiver": "ff02:01",
+        "action": "allow",
+        "protocol": "UDP",
+        "source": "EVCC Port (dynamic range)",
+        "destination": "15118",
+        "field": "Source",
+        "value": "EVCC Port (dynamic range)",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Source: all | Source: EVCC Port (dynamic range) | Destination: ff02:01 | Destination: 15118 | Protocol: UDP | Interface: untrusted | Interface: trusted | Action: allow",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

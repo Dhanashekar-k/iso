@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:3:row_8",
+  "parsed": {
+    "proxy_description": "Firewall rule allowing all traffic on trusted interfaces",
+    "concepts": [
+      {
+        "name": "firewall rule",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "allow",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "trusted",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "all",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "firewall rule",
+        "target": "allow",
+        "relation": "allows",
+        "confidence": 0.0
+      },
+      {
+        "source": "firewall rule",
+        "target": "trusted",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "firewall",
+      "allow",
+      "trusted",
+      "all"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "action_candidate",
+        "value": "allow",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "all",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "allow",
+        "evidence_quote": "Action: allow",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "field": "Interface",
+        "value": "trusted",
+        "evidence_quote": "Interface: trusted",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "field": "Source",
+        "value": "all",
+        "evidence_quote": "Source: all",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "field": "Destination",
+        "value": "all",
+        "evidence_quote": "Destination: all",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

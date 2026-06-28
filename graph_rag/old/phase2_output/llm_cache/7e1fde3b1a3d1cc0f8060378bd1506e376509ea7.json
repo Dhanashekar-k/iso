@@ -1,0 +1,139 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:50",
+  "parsed": {
+    "proxy_description": "Schema diagram detailing PowerDeliveryReqType message composition.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReqType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:V2GRequestType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeProgress",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_ChannelSelection",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReqType",
+        "target": "v2gci_ct:V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "PowerDeliveryReqType",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReqType",
+        "target": "ChargeProgress",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReqType",
+        "target": "EVPowerProfile",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReqType",
+        "target": "BPT_ChannelSelection",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReqType",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryReqType",
+      "v2gci_ct:V2GRequestType",
+      "EVProcessing",
+      "ChargeProgress",
+      "EVPowerProfile",
+      "BPT_ChannelSelection",
+      "Header"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "common",
+        "name": "PowerDeliveryReqType",
+        "message": "PowerDeliveryReqType",
+        "request": "PowerDeliveryReq",
+        "response": "PowerDeliveryRes",
+        "evidence_quote": "This schema diagram details the composition of the PowerDeliveryReqType message as part of the ISO 15118-20 standard.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint_candidate",
+        "mode": "common",
+        "name": "EVPowerProfile",
+        "field": "EVPowerProfile",
+        "value": "is_optional",
+        "evidence_quote": "the optional nature of EVPowerProfile and BPT_ChannelSelection through dashed lines.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint_candidate",
+        "mode": "common",
+        "name": "BPT_ChannelSelection",
+        "field": "BPT_ChannelSelection",
+        "value": "is_optional",
+        "evidence_quote": "the optional nature of EVPowerProfile and BPT_ChannelSelection through dashed lines.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

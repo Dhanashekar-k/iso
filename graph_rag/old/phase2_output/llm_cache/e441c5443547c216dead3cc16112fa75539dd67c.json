@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003196",
+  "parsed": {
+    "proxy_description": "DC_ChargeParameterDiscoveryRes message with FAILED_WrongChargeParameter ResponseCode when EV_EnergyTransferParameter is invalid.",
+    "concepts": [
+      {
+        "name": "DC_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_WrongChargeParameter",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC_ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV_EnergyTransferParameter",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_ChargeParameterDiscoveryRes",
+        "target": "DC_ChargeParameterDiscoveryReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeParameterDiscoveryRes",
+        "target": "FAILED_WrongChargeParameter",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "DC_ChargeParameterDiscoveryReq",
+        "target": "EV_EnergyTransferParameter",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_ChargeParameterDiscoveryRes",
+      "FAILED_WrongChargeParameter",
+      "EV_EnergyTransferParameter",
+      "DC_ChargeParameterDiscoveryReq"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "DC requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_ChargeParameterDiscoveryRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "DC",
+        "name": "DC_ChargeParameterDiscoveryRes",
+        "request": "DC_ChargeParameterDiscoveryReq",
+        "response": "DC_ChargeParameterDiscoveryRes",
+        "evidence_quote": "if the content of attribute EV_EnergyTransferParameter in the DC_ChargeParameterDiscoveryReq message is not valid",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

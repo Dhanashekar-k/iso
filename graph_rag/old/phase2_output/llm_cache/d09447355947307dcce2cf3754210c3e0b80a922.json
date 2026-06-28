@@ -1,0 +1,126 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001079",
+  "parsed": {
+    "proxy_description": "Encryption requirements for EVCC contract certificate private keys without TPM 2.0 using AES-GCM-256.",
+    "concepts": [
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SA (eMSP)",
+        "type": "actor",
+        "aliases": [
+          "SA",
+          "eMSP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHE protocol",
+        "type": "protocol_object",
+        "aliases": [
+          "ECDHE"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA (eMSP)",
+        "target": "contract certificate private key",
+        "relation": "encrypts",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "AES-GCM-256",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "contract certificate private key",
+        "target": "session key",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "session key",
+        "target": "ECDHE protocol",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "derived_from"
+      }
+    ],
+    "keywords": [
+      "encryption",
+      "AES-GCM-256",
+      "contract certificate",
+      "private key",
+      "EVCC",
+      "SA",
+      "eMSP",
+      "ECDHE"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General encryption requirement for EVCC."
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to contract certificate handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "AES-GCM-256 encryption for private keys",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Encryption of contract certificate private key",
+        "message": "contract certificate private key",
+        "sender": "SA (eMSP)",
+        "receiver": "EVCC",
+        "action": "Encrypt using AES-GCM-256",
+        "evidence_quote": "The 521-bit private key corresponding to the contract certificate shall be encrypted by the sender (the SA (eMSP)) using the session key derived in the ECDHE protocol.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:142:row_4",
+  "parsed": {
+    "proxy_description": "Table row defining PowerRangeStart field in EVPriceRuleType",
+    "concepts": [
+      {
+        "name": "PowerRangeStart",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RationalNumberType",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 142",
+        "target": "PowerRangeStart",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerRangeStart",
+        "target": "RationalNumberType",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerRangeStart",
+      "RationalNumberType",
+      "EnergyFee"
+    ],
+    "classification": "definition",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PowerRangeStart",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "PowerRangeStart",
+        "type": "RationalNumberType",
+        "reference": "8.3.5.3.8",
+        "semantics": "The EnergyFee applies between this value and the value of the PowerRangeStart of the subsequent EVPriceRule. If the power is below this value, the EnergyFee of the previous EVPriceRule applies.",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "The EnergyFee applies between this value and the value of the PowerRangeStart of the subsequent EVPriceRule. If the power is below this value, the EnergyFee of the previous EVPriceRule applies.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003450",
+  "parsed": {
+    "proxy_description": "SECC responds with AuthorizationRes to AuthorizationReq with PnC service",
+    "concepts": [
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AuthorizationRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "AuthorizationReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationReq",
+      "AuthorizationRes",
+      "SECC",
+      "EVCC",
+      "PnC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Common message flow in V2G20 protocol"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq and AuthorizationRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "message": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "requirement_ids": [
+          "V2G20-2232"
+        ],
+        "evidence_quote": "After receiving the AuthorizationReq with SelectedAuthorizationService set to 'PnC', the SECC shall respond with an AuthorizationRes",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

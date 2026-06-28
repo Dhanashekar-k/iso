@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001581",
+  "parsed": {
+    "proxy_description": "AuthorizationSetupRes message handling by SECC when authorization is pre-completed or unnecessary.",
+    "concepts": [
+      {
+        "name": "AuthorizationSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM",
+        "type": "authorization",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC",
+        "type": "authorization",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AuthorizationSetupRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationSetupRes",
+        "target": "AuthorizationServices",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "AuthorizationSetupRes",
+        "relation": "has_guard",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationSetupRes",
+      "SECC",
+      "EIM",
+      "PnC",
+      "AuthorizationServices"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General authorization handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationSetupRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "AuthorizationSetupRes",
+        "message": "AuthorizationSetupRes",
+        "request": "AuthorizationSetupReq",
+        "response": "AuthorizationSetupRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": "authorization has already been completed or is not necessary",
+        "evidence_quote": "In case authorization has already been completed by the time AuthorizationSetupReq is received by the SECC or authorization is not necessary, the SECC shall only offer EIM in AuthorizationSetupRes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

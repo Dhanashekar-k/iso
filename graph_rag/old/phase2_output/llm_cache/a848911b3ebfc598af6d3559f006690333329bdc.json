@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000733",
+  "parsed": {
+    "proxy_description": "CRL validity period constraint via V2G20-2453",
+    "concepts": [
+      {
+        "name": "CRL validity period",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.5
+      }
+    ],
+    "relations": [
+      {
+        "source": "CRL validity period",
+        "target": "V2G20-2453",
+        "relation": "constrains",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "CRL",
+      "validity period",
+      "V2G20-2453",
+      "certificate revocation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "CRL validity is a common security measure"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "The CRL validity period cannot be longer than specified by V2G20-2453",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CRL validity period constraint",
+        "evidence_quote": "The CRL validity cannot be longer than as specified by [V2G20-2453], but it can be shorter than specified by [V2G20-2453].",
+        "requirement_ids": [
+          "V2G20-2453"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

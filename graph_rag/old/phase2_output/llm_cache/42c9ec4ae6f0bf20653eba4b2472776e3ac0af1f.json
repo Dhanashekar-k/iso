@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003980",
+  "parsed": {
+    "proxy_description": "SalesTariff data signing and verification process using eMSP sub-CA2 certificate.",
+    "concepts": [
+      {
+        "name": "SalesTariff",
+        "type": "data",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA2",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "eMSP",
+        "target": "SalesTariff",
+        "relation": "signs",
+        "confidence": 0.0
+      },
+      {
+        "source": "SalesTariff",
+        "target": "private key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "SalesTariff",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "verifies"
+      },
+      {
+        "source": "SalesTariff",
+        "target": "EIM",
+        "relation": "prohibits",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SalesTariff",
+      "eMSP",
+      "sub-CA2",
+      "private key",
+      "EVCC",
+      "verification",
+      "signing"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Related to charging and metering."
+      },
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security mechanism."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SalesTariff signing and verification",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SalesTariff signing",
+        "evidence_quote": "SalesTariff is data that is signed by the eMSP using the private key of the eMSP sub-CA2 certificate.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:001030__text-unit:001031",
+  "parsed": {
+    "proxy_description": "Security mechanism for transferring r and s values in XML messages",
+    "concepts": [
+      {
+        "name": "r-value",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "s-value",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDSA",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EdDSA",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1000",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1000",
+        "target": "r-value",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1000",
+        "target": "s-value",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "r-value",
+        "target": "V2G20-1000",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "constrained_by"
+      },
+      {
+        "source": "s-value",
+        "target": "V2G20-1000",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "constrained_by"
+      },
+      {
+        "source": "ECDSA",
+        "target": "r-value",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      },
+      {
+        "source": "EdDSA",
+        "target": "r-value",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      },
+      {
+        "source": "ECDSA",
+        "target": "s-value",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      },
+      {
+        "source": "EdDSA",
+        "target": "s-value",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "produces"
+      }
+    ],
+    "keywords": [
+      "r-value",
+      "s-value",
+      "ECDSA",
+      "EdDSA",
+      "security",
+      "XML",
+      "message",
+      "V2G20-1000"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security mechanism for message transfer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "r-value padding",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "s-value padding",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "r-value padding",
+        "field": "r-value",
+        "value": "filled with leading zeros if shorter than maximum length",
+        "evidence_quote": "If any of these values is shorter, it shall be filled up with leading zeros.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "s-value padding",
+        "field": "s-value",
+        "value": "filled with leading zeros if shorter than maximum length",
+        "evidence_quote": "If any of these values is shorter, it shall be filled up with leading zeros.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

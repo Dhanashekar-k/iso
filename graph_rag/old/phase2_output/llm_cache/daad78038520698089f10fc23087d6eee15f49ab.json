@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000595",
+  "parsed": {
+    "proxy_description": "Nonce entropy requirement in ServerHello message",
+    "concepts": [
+      {
+        "name": "nonce",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2610",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ServerHello",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello",
+        "target": "nonce",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "nonce",
+        "target": "V2G20-2610",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "nonce",
+      "ServerHello",
+      "entropy",
+      "SECC",
+      "V2G20-2610",
+      "TLS"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security requirement for nonce entropy"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "nonce entropy >=231 bits",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "nonce entropy",
+        "message": "ServerHello",
+        "sender": "SECC",
+        "requirement_ids": [
+          "V2G20-2610"
+        ],
+        "evidence_quote": "The 'nonce' sent by the SECC in the 'ServerHello' message shall have a minimum of 231 bits of entropy",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

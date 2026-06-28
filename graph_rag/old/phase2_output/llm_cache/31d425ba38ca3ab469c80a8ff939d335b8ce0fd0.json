@@ -1,0 +1,178 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000111__text-unit:000116",
+  "parsed": {
+    "proxy_description": "V2G entity and related concepts in V2G communication",
+    "concepts": [
+      {
+        "name": "V2G entity",
+        "type": "protocol_object",
+        "aliases": [
+          "V2GTP entity"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Supply Equipment Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G messages",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G setup",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G transfer protocol",
+        "type": "protocol",
+        "aliases": [
+          "V2GTP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G entity",
+        "target": "V2G transfer protocol",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "supports"
+      },
+      {
+        "source": "V2G root CA certificate",
+        "target": "sub-CA certificates",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issues"
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G communication",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "participate_in"
+      },
+      {
+        "source": "SECC",
+        "target": "V2G communication",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "participate_in"
+      }
+    ],
+    "keywords": [
+      "V2G entity",
+      "EVCC",
+      "SECC",
+      "V2G messages",
+      "V2G setup",
+      "V2G transfer protocol",
+      "V2GTP",
+      "V2G root CA certificate",
+      "sub-CA certificates",
+      "contract certificate",
+      "SECC certificates"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G communication concepts"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "V2G setup",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "V2G messages",
+        "confidence": 0.0
+      },
+      {
+        "tag": "protocol_object",
+        "value": "V2G transfer protocol",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "V2G setup",
+        "evidence_quote": "setup phase for V2G messaging",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_candidate",
+        "mode": "common",
+        "name": "V2G messages",
+        "evidence_quote": "V2G message message exchanged on application layer",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "service_rule",
+        "mode": "common",
+        "name": "V2G transfer protocol",
+        "evidence_quote": "V2G transfer protocol V2GTP communication protocol to transfer V2G messages (3.66) between two V2GTP entities",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

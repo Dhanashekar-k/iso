@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001775",
+  "parsed": {
+    "proxy_description": "SECC responds with ChargeLoopRes including MeterInfo if V2G20-1081 applies.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterInfo",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1081",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1082",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ChargeLoopRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeLoopRes",
+        "target": "MeterInfo",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ChargeLoopRes",
+        "target": "V2G20-1082",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfo",
+        "target": "V2G20-1081",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeteringConfirmationReq/Res",
+      "SECC",
+      "ChargeLoopRes",
+      "MeterInfo",
+      "V2G20-1081",
+      "V2G20-1082"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "No specific scenario mentioned"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ChargeLoopRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ChargeLoopRes",
+        "message": "ChargeLoopRes",
+        "request": null,
+        "response": "ChargeLoopRes",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "MeterInfo",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1082",
+          "V2G20-1081"
+        ],
+        "evidence_quote": "[V2G20-1082] If [V2G20-1081] applies, the SECC shall respond with the ChargeLoopRes including the MeterInfo element.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,3272 @@
+{
+  "mode": "ACDP",
+  "fsm_id": "Figure 218",
+  "initial_state": "SupportedAppProtocol",
+  "terminal_states": [
+    "SessionStop"
+  ],
+  "has_renegotiation": false,
+  "states": [
+    {
+      "id": "SupportedAppProtocol",
+      "message_pair": {
+        "request": "SupportedAppProtocolReq",
+        "response": "SupportedAppProtocolRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": false
+      },
+      "is_initial": true,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Msg_Timeout(MessageType)"
+      ],
+      "incoming_transitions": [],
+      "outgoing_transitions": [
+        "t1",
+        "t37"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "SessionSetup",
+      "message_pair": {
+        "request": "SessionSetupReq",
+        "response": "SessionSetupRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "TimeStamp",
+        "V2G_EVCC_Msg_Timeout(MessageType)",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_CommunicationSetup_Timer",
+        "V2G_SECC_Msg_Performance_Time",
+        "timer (3.61)"
+      ],
+      "incoming_transitions": [
+        "t1"
+      ],
+      "outgoing_transitions": [
+        "t2",
+        "t29",
+        "t38"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "ACDP_VehiclePositioning",
+      "message_pair": {
+        "request": "ACDP_VehiclePositioningReq",
+        "response": "ACDP_VehiclePositioningRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Msg_Timeout_ACDP_VehiclePositioningReq",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time_ACDP_VehiclePositioningReq"
+      ],
+      "incoming_transitions": [
+        "t2"
+      ],
+      "outgoing_transitions": [
+        "t3",
+        "t4",
+        "t39"
+      ],
+      "self_loop_transitions": [
+        "t3"
+      ]
+    },
+    {
+      "id": "AuthorizationSetup",
+      "message_pair": {
+        "request": "AuthorizationSetupReq",
+        "response": "AuthorizationSetupRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "incoming_transitions": [
+        "t4"
+      ],
+      "outgoing_transitions": [
+        "t5",
+        "t6",
+        "t40"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "CertificateInstallation",
+      "message_pair": {
+        "request": "CertificateInstallationReq",
+        "response": "CertificateInstallationRes",
+        "sender": "secc",
+        "receiver": "evcc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t6"
+      ],
+      "outgoing_transitions": [
+        "t7",
+        "t8",
+        "t41"
+      ],
+      "self_loop_transitions": [
+        "t7"
+      ]
+    },
+    {
+      "id": "Authorization",
+      "message_pair": {
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G EVCC Sequence Performance Timeout",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t5",
+        "t8"
+      ],
+      "outgoing_transitions": [
+        "t9",
+        "t10",
+        "t42"
+      ],
+      "self_loop_transitions": [
+        "t9"
+      ]
+    },
+    {
+      "id": "ServiceDiscovery",
+      "message_pair": {
+        "request": "ServiceDiscoveryReq",
+        "response": "ServiceDiscoveryRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "incoming_transitions": [
+        "t10"
+      ],
+      "outgoing_transitions": [
+        "t11",
+        "t43"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "ServiceDetail",
+      "message_pair": {
+        "request": "ServiceDetailReq",
+        "response": "ServiceDetailRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "incoming_transitions": [
+        "t11"
+      ],
+      "outgoing_transitions": [
+        "t12",
+        "t13",
+        "t44"
+      ],
+      "self_loop_transitions": [
+        "t12"
+      ]
+    },
+    {
+      "id": "ServiceSelection",
+      "message_pair": {
+        "request": "ServiceSelectionReq",
+        "response": "ServiceSelectionRes",
+        "sender": "secc",
+        "receiver": "evcc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [],
+      "incoming_transitions": [
+        "t13"
+      ],
+      "outgoing_transitions": [
+        "t14",
+        "t45"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "ScheduleExchange",
+      "message_pair": {
+        "request": "ScheduleExchangeReq",
+        "response": "ScheduleExchangeRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "incoming_transitions": [
+        "t15"
+      ],
+      "outgoing_transitions": [
+        "t16",
+        "t17",
+        "t28",
+        "t46"
+      ],
+      "self_loop_transitions": [
+        "t16"
+      ]
+    },
+    {
+      "id": "DC_ChargeParameterDiscovery",
+      "message_pair": {
+        "request": "DC_ChargeParameterDiscoveryReq",
+        "response": "DC_ChargeParameterDiscoveryRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [],
+      "incoming_transitions": [
+        "t14",
+        "t29"
+      ],
+      "outgoing_transitions": [
+        "t15",
+        "t47"
+      ],
+      "self_loop_transitions": []
+    },
+    {
+      "id": "ACDP_Connect",
+      "message_pair": {
+        "request": "ACDP_ConnectReq",
+        "response": "ACDP_ConnectRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Msg_Timeout_ACDP_ConnectReq",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Msg_Performance_Time_ACDP_ConnectReq",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t17"
+      ],
+      "outgoing_transitions": [
+        "t18",
+        "t19",
+        "t30"
+      ],
+      "self_loop_transitions": [
+        "t18"
+      ]
+    },
+    {
+      "id": "DC_CableCheck",
+      "message_pair": {
+        "request": "DC_CableCheckReq",
+        "response": "DC_CableCheckRes",
+        "sender": "secc",
+        "receiver": "evcc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_DC_CableCheck_Timer",
+        "V2G_EVCC_Msg_Timeout",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t19"
+      ],
+      "outgoing_transitions": [
+        "t20",
+        "t21",
+        "t31",
+        "t48"
+      ],
+      "self_loop_transitions": [
+        "t20"
+      ]
+    },
+    {
+      "id": "DC_PreCharge",
+      "message_pair": {
+        "request": "DC_PreChargeReq",
+        "response": "DC_PreChargeRes",
+        "sender": "secc",
+        "receiver": "evcc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_DC_PreCharge_Timer",
+        "V2G_EVCC_Msg_Timeout",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "incoming_transitions": [
+        "t21"
+      ],
+      "outgoing_transitions": [
+        "t22",
+        "t23",
+        "t32",
+        "t49"
+      ],
+      "self_loop_transitions": [
+        "t22"
+      ]
+    },
+    {
+      "id": "PowerDelivery",
+      "message_pair": {
+        "request": "PowerDeliveryReq",
+        "response": "PowerDeliveryRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_EVCC_Sequence_Timer",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Msg_Timer"
+      ],
+      "incoming_transitions": [
+        "t23",
+        "t26",
+        "t28"
+      ],
+      "outgoing_transitions": [
+        "t24",
+        "t25",
+        "t33"
+      ],
+      "self_loop_transitions": [
+        "t24"
+      ]
+    },
+    {
+      "id": "DC_ChargeLoop",
+      "message_pair": {
+        "request": "DC_ChargeLoopReq",
+        "response": "DC_ChargeLoopRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Msg_Timeout",
+        "V2G_EVCC_Sequence_Performance_Time",
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t25"
+      ],
+      "outgoing_transitions": [
+        "t26",
+        "t27",
+        "t34"
+      ],
+      "self_loop_transitions": [
+        "t27"
+      ]
+    },
+    {
+      "id": "ACDP_Disconnect",
+      "message_pair": {
+        "request": "ACDP_DisconnectReq",
+        "response": "ACDP_DisconnectRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": false,
+      "timers_active": [
+        "V2G_EVCC_Msg_Timeout_ACDP_DisconnectReq",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Msg_Performance_Time_ACDP_DisconnectReq"
+      ],
+      "incoming_transitions": [
+        "t30",
+        "t31",
+        "t32",
+        "t33",
+        "t34"
+      ],
+      "outgoing_transitions": [
+        "t35",
+        "t36"
+      ],
+      "self_loop_transitions": [
+        "t35"
+      ]
+    },
+    {
+      "id": "SessionStop",
+      "message_pair": {
+        "request": "SessionStopReq",
+        "response": "SessionStopRes",
+        "sender": "evcc",
+        "receiver": "secc",
+        "phase2_confirmed": true
+      },
+      "is_initial": false,
+      "is_terminal": true,
+      "timers_active": [
+        "V2G_EVCC_Sequence_Performance_Timeout",
+        "V2G_EVCC_Sequence_Timer",
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "incoming_transitions": [
+        "t36",
+        "t37",
+        "t38",
+        "t39",
+        "t40",
+        "t41",
+        "t42",
+        "t43",
+        "t44",
+        "t45",
+        "t46",
+        "t47",
+        "t48",
+        "t49"
+      ],
+      "outgoing_transitions": [],
+      "self_loop_transitions": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "from": "SupportedAppProtocol",
+      "to": "SessionSetup",
+      "is_self_loop": false,
+      "trigger": "SupportedAppProtocolRes",
+      "guard_conditions": [
+        {
+          "description": "allowed_next_request == SessionSetupReq",
+          "fact_id": "fact:8a43bf19c30d",
+          "requirement_ids": [
+            "V2G20-1484"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed",
+        "OK_SuccessfulNegotiation": "from_phase2"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1747"
+      ],
+      "secc_refs": [
+        "V2G20-1484"
+      ],
+      "enriched_from_phase2": [
+        "fact:88744ee4a7b5",
+        "fact:db4cd66f6cbc",
+        "fact:f59da44649c6",
+        "fact:50899d33398c",
+        "fact:b02f7b7fdcac",
+        "fact:8a43bf19c30d"
+      ]
+    },
+    {
+      "id": "t2",
+      "from": "SessionSetup",
+      "to": "ACDP_VehiclePositioning",
+      "is_self_loop": false,
+      "trigger": "SessionSetupRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4046"
+      ],
+      "secc_refs": [
+        "V2G20-4067"
+      ],
+      "enriched_from_phase2": [
+        "fact:0b3c942fe41d",
+        "fact:ef7c4688b1c4",
+        "fact:85360f495810",
+        "fact:3e7a19f1ca89"
+      ]
+    },
+    {
+      "id": "t3",
+      "from": "ACDP_VehiclePositioning",
+      "to": "ACDP_VehiclePositioning",
+      "is_self_loop": true,
+      "trigger": "ACDP_VehiclePositioningRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [
+        {
+          "field": "EVMobilityStatus",
+          "description": "EVMobilityStatus",
+          "fact_id": "fact:1386f481dabd",
+          "requirement_ids": [
+            "V2G20-4048"
+          ]
+        }
+      ],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4047",
+        "V2G20-4048"
+      ],
+      "secc_refs": [
+        "V2G20-4068"
+      ],
+      "enriched_from_phase2": [
+        "fact:78a7df7ffc44",
+        "fact:b90158e9f887",
+        "fact:c282a8c7e4c4",
+        "fact:fbd9c4ef09c5",
+        "fact:58d7365ce3cc",
+        "fact:f734eaca43cb",
+        "fact:1386f481dabd",
+        "fact:bbd6bf63f1e9",
+        "fact:a4814d9ae0b3"
+      ]
+    },
+    {
+      "id": "t4",
+      "from": "ACDP_VehiclePositioning",
+      "to": "AuthorizationSetup",
+      "is_self_loop": false,
+      "trigger": "ACDP_VehiclePositioningRes",
+      "guard_conditions": [
+        {
+          "description": "EVSEProcessing == \"Finished\"",
+          "fact_id": "fact:67e6b46a58ab",
+          "requirement_ids": [
+            "V2G20-4049"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4049"
+      ],
+      "secc_refs": [
+        "V2G20-4069"
+      ],
+      "enriched_from_phase2": [
+        "fact:1c7443f92745",
+        "fact:67e6b46a58ab",
+        "fact:ad56a28f1e85",
+        "fact:5b05a6a7dad0",
+        "fact:54e23e4ec3cb",
+        "fact:09987066ebc2",
+        "fact:82579904923c",
+        "fact:9f3947d2a17c"
+      ]
+    },
+    {
+      "id": "t5",
+      "from": "AuthorizationSetup",
+      "to": "Authorization",
+      "is_self_loop": false,
+      "trigger": "AuthorizationSetupRes",
+      "guard_conditions": [
+        {
+          "description": "CertificateInstallationService == \"False\"",
+          "fact_id": "fact:f97f8c30ebc1",
+          "requirement_ids": [
+            "V2G20-1971"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G EVCC Sequence Performance Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1577"
+      ],
+      "secc_refs": [
+        "V2G20-1971"
+      ],
+      "enriched_from_phase2": [
+        "fact:c5942309713f",
+        "fact:4b8261efba87",
+        "fact:f97f8c30ebc1",
+        "fact:4521975d725e",
+        "fact:45232a2fe19f",
+        "fact:afed2c309446"
+      ]
+    },
+    {
+      "id": "t6",
+      "from": "AuthorizationSetup",
+      "to": "CertificateInstallation",
+      "is_self_loop": false,
+      "trigger": "AuthorizationSetupRes",
+      "guard_conditions": [
+        {
+          "description": "CertificateInstallationService == \"True\"",
+          "fact_id": "fact:e8c88c82de16",
+          "requirement_ids": [
+            "V2G20-1970"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1576"
+      ],
+      "secc_refs": [
+        "V2G20-1970"
+      ],
+      "enriched_from_phase2": [
+        "fact:28ed71befd42",
+        "fact:0b353c2f1ba3",
+        "fact:e8c88c82de16",
+        "fact:f07b9c2d6bdd"
+      ]
+    },
+    {
+      "id": "t7",
+      "from": "CertificateInstallation",
+      "to": "CertificateInstallation",
+      "is_self_loop": true,
+      "trigger": "CertificateInstallationRes",
+      "guard_conditions": [
+        {
+          "description": "data required for CertificateInstallationRes is not yet available",
+          "fact_id": "fact:82c7373b4c62",
+          "requirement_ids": [
+            "V2G20-1972"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "Ongoing": "self_loop",
+        "OK": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1578",
+        "V2G20-1579"
+      ],
+      "secc_refs": [
+        "V2G20-1972"
+      ],
+      "enriched_from_phase2": [
+        "fact:aeb64323fc56",
+        "fact:0f2ff8fc24f6",
+        "fact:a130f1040bb0",
+        "fact:1b455822c4de",
+        "fact:82c7373b4c62",
+        "fact:001fb584096d",
+        "fact:be7299ffacc8",
+        "fact:0ee3f2054548",
+        "fact:635950039418"
+      ]
+    },
+    {
+      "id": "t8",
+      "from": "CertificateInstallation",
+      "to": "Authorization",
+      "is_self_loop": false,
+      "trigger": "CertificateInstallationRes",
+      "guard_conditions": [
+        {
+          "description": "data required for CertificateInstallationRes is available and additional contract certificate chains are available",
+          "fact_id": "fact:d0c239c66b54",
+          "requirement_ids": [
+            "V2G20-1973"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1580",
+        "V2G20-1581"
+      ],
+      "secc_refs": [
+        "V2G20-1973",
+        "V2G20-1975",
+        "V2G20-1976"
+      ],
+      "enriched_from_phase2": [
+        "fact:2c9424133039",
+        "fact:444f3b5969a4",
+        "fact:f4332cfaeab4",
+        "fact:a46ca0c594ce",
+        "fact:ef4c882875d2",
+        "fact:bb7f92d156b7",
+        "fact:55ef27d6134c",
+        "fact:d0c239c66b54",
+        "fact:10ab4ef0a5c9",
+        "fact:c3570a24394f"
+      ]
+    },
+    {
+      "id": "t9",
+      "from": "Authorization",
+      "to": "Authorization",
+      "is_self_loop": true,
+      "trigger": "AuthorizationRes",
+      "guard_conditions": [
+        {
+          "description": "authorization is still ongoing",
+          "fact_id": "fact:979ca9ca9d24",
+          "requirement_ids": [
+            "V2G20-1977"
+          ]
+        },
+        {
+          "description": "ResponseCode = OK AND EVSEProcessing = Ongoing",
+          "fact_id": "fact:761216e95ec3",
+          "requirement_ids": [
+            "V2G20-1582"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "Ongoing": "self_loop",
+        "ResponseCode per [V2G20-1977]": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [
+        {
+          "description": "Handling of issues with contract certificate provided via AuthorizationReq.",
+          "fact_id": "fact:9e568a3c4969",
+          "requirement_ids": [
+            "V2G20-1583"
+          ]
+        }
+      ],
+      "evcc_refs": [
+        "V2G20-1582",
+        "V2G20-1583"
+      ],
+      "secc_refs": [
+        "V2G20-1977",
+        "V2G20-1978"
+      ],
+      "enriched_from_phase2": [
+        "fact:821558975bce",
+        "fact:979ca9ca9d24",
+        "fact:fb61225eaa04",
+        "fact:f318907d9f4a",
+        "fact:a453634ceb02",
+        "fact:9e568a3c4969",
+        "fact:f4b5bfa25714",
+        "fact:e8210040b477",
+        "fact:761216e95ec3",
+        "fact:608beb44203f"
+      ]
+    },
+    {
+      "id": "t10",
+      "from": "Authorization",
+      "to": "ServiceDiscovery",
+      "is_self_loop": false,
+      "trigger": "AuthorizationRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1584"
+      ],
+      "secc_refs": [
+        "V2G20-1979"
+      ],
+      "enriched_from_phase2": [
+        "fact:d1564c15f17d",
+        "fact:53f8a37b665a",
+        "fact:856b43636815"
+      ]
+    },
+    {
+      "id": "t11",
+      "from": "ServiceDiscovery",
+      "to": "ServiceDetail",
+      "is_self_loop": false,
+      "trigger": "ServiceDiscoveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1580"
+      ],
+      "secc_refs": [
+        "V2G20-1980"
+      ],
+      "enriched_from_phase2": [
+        "fact:c9eceb2c80ec",
+        "fact:b5095cdf3805",
+        "fact:3023edc4c6ac",
+        "fact:bb7f92d156b7"
+      ]
+    },
+    {
+      "id": "t12",
+      "from": "ServiceDetail",
+      "to": "ServiceDetail",
+      "is_self_loop": true,
+      "trigger": "ServiceDetailRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1586",
+        "V2G20-1587"
+      ],
+      "secc_refs": [
+        "V2G20-1981"
+      ],
+      "enriched_from_phase2": [
+        "fact:05996c81fd43",
+        "fact:7de3d9493bd4",
+        "fact:ee6c3a402af9",
+        "fact:bca7e6db0b2e"
+      ]
+    },
+    {
+      "id": "t13",
+      "from": "ServiceDetail",
+      "to": "ServiceSelection",
+      "is_self_loop": false,
+      "trigger": "ServiceDetailRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1589"
+      ],
+      "secc_refs": [
+        "V2G20-1981"
+      ],
+      "enriched_from_phase2": [
+        "fact:05996c81fd43"
+      ]
+    },
+    {
+      "id": "t14",
+      "from": "ServiceSelection",
+      "to": "DC_ChargeParameterDiscovery",
+      "is_self_loop": false,
+      "trigger": "ServiceSelectionRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1590"
+      ],
+      "secc_refs": [
+        "V2G20-1983"
+      ],
+      "enriched_from_phase2": [
+        "fact:f74d6bfffed5",
+        "fact:677abeaaa7d8",
+        "fact:f1c77e7be0ea",
+        "fact:a56df552c36f"
+      ]
+    },
+    {
+      "id": "t15",
+      "from": "DC_ChargeParameterDiscovery",
+      "to": "ScheduleExchange",
+      "is_self_loop": false,
+      "trigger": "DC_ChargeParameterDiscoveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2659"
+      ],
+      "secc_refs": [
+        "V2G20-2658"
+      ],
+      "enriched_from_phase2": [
+        "fact:802afbef24ba",
+        "fact:1ba01ed6a8b4",
+        "fact:5e1eee3cd19a",
+        "fact:9f2fdc0a10bf"
+      ]
+    },
+    {
+      "id": "t16",
+      "from": "ScheduleExchange",
+      "to": "ScheduleExchange",
+      "is_self_loop": true,
+      "trigger": "ScheduleExchangeRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [
+        {
+          "description": "SECC must respond to ScheduleExchangeReq with ScheduleExchangeRes (EVSEProcessing = \"Ongoing\") within V2G_SECC_Msg_Performance_Time. Next allowed request is ScheduleExchangeReq. V2G_SECC_Sequence_Timeout is set according to Table 215.",
+          "fact_id": "fact:9a875d9c853d",
+          "requirement_ids": [
+            "V2G20-1986"
+          ]
+        }
+      ],
+      "evcc_refs": [
+        "V2G20-1593"
+      ],
+      "secc_refs": [
+        "V2G20-1986",
+        "V2G20-1987"
+      ],
+      "enriched_from_phase2": [
+        "fact:ebaf9ee691a1",
+        "fact:e49cbfccbf30",
+        "fact:9a875d9c853d",
+        "fact:8d0f54b28146",
+        "fact:c4a9dbe9b15e"
+      ]
+    },
+    {
+      "id": "t17",
+      "from": "ScheduleExchange",
+      "to": "ACDP_Connect",
+      "is_self_loop": false,
+      "trigger": "ScheduleExchangeRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4050"
+      ],
+      "secc_refs": [
+        "V2G20-4070"
+      ],
+      "enriched_from_phase2": [
+        "fact:fa2a06bf2d9d",
+        "fact:e1286cc55920",
+        "fact:d172847782f8"
+      ]
+    },
+    {
+      "id": "t18",
+      "from": "ACDP_Connect",
+      "to": "ACDP_Connect",
+      "is_self_loop": true,
+      "trigger": "ACDP_ConnectRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_SECC_Msg_Performance_Time",
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4051"
+      ],
+      "secc_refs": [
+        "V2G20-4071"
+      ],
+      "enriched_from_phase2": [
+        "fact:f55e55720b0e",
+        "fact:59df3ef02023",
+        "fact:03af64462a88",
+        "fact:3c1b2ec27707",
+        "fact:50809ba44f42"
+      ]
+    },
+    {
+      "id": "t19",
+      "from": "ACDP_Connect",
+      "to": "DC_CableCheck",
+      "is_self_loop": false,
+      "trigger": "ACDP_ConnectRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4052"
+      ],
+      "secc_refs": [
+        "V2G20-4072"
+      ],
+      "enriched_from_phase2": [
+        "fact:b03051c73700",
+        "fact:504932e27c79",
+        "fact:b7dcd254664b",
+        "fact:13b98ae3c2bd",
+        "fact:e1010e5cecf1"
+      ]
+    },
+    {
+      "id": "t20",
+      "from": "DC_CableCheck",
+      "to": "DC_CableCheck",
+      "is_self_loop": true,
+      "trigger": "DC_CableCheckRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop",
+        "OK": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1431"
+      ],
+      "secc_refs": [
+        "V2G20-2003"
+      ],
+      "enriched_from_phase2": [
+        "fact:d1b953eeab74",
+        "fact:c109422442a5",
+        "fact:0312e7ed889b",
+        "fact:133ccbc5e865",
+        "fact:145e750481e4",
+        "fact:8d1f31a357a9",
+        "fact:ca9a21ff355b",
+        "fact:ec244f70eab2"
+      ]
+    },
+    {
+      "id": "t21",
+      "from": "DC_CableCheck",
+      "to": "DC_PreCharge",
+      "is_self_loop": false,
+      "trigger": "DC_CableCheckRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1432"
+      ],
+      "secc_refs": [
+        "V2G20-2004"
+      ],
+      "enriched_from_phase2": [
+        "fact:44abd799dcea",
+        "fact:a1bda9cca061",
+        "fact:10604be079d4",
+        "fact:66abf9145d5d",
+        "fact:ac2bee410605",
+        "fact:04d6cb824e87"
+      ]
+    },
+    {
+      "id": "t22",
+      "from": "DC_PreCharge",
+      "to": "DC_PreCharge",
+      "is_self_loop": true,
+      "trigger": "DC_PreChargeRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1433",
+        "V2G20-1434"
+      ],
+      "secc_refs": [
+        "V2G20-2005"
+      ],
+      "enriched_from_phase2": [
+        "fact:fe9ffdffe497",
+        "fact:e4d2f71d3452",
+        "fact:5e602fa9e887",
+        "fact:aafa647a11c7",
+        "fact:fd3ab8f16ff0",
+        "fact:2d3b2b86d8a8",
+        "fact:f141775a7013",
+        "fact:4c2cfb079f75",
+        "fact:d6d5278494ee"
+      ]
+    },
+    {
+      "id": "t23",
+      "from": "DC_PreCharge",
+      "to": "PowerDelivery",
+      "is_self_loop": false,
+      "trigger": "DC_PreChargeRes",
+      "guard_conditions": [
+        {
+          "description": "EVProcessing == \"Finished\"",
+          "fact_id": "fact:0129b6e6038f",
+          "requirement_ids": [
+            "V2G20-2006"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1435"
+      ],
+      "secc_refs": [
+        "V2G20-2006"
+      ],
+      "enriched_from_phase2": [
+        "fact:db00f020c58f",
+        "fact:1774d81a2bd7",
+        "fact:0129b6e6038f",
+        "fact:ea96732827fd",
+        "fact:67d995473cf6",
+        "fact:fcb0aa2ada14"
+      ]
+    },
+    {
+      "id": "t24",
+      "from": "PowerDelivery",
+      "to": "PowerDelivery",
+      "is_self_loop": true,
+      "trigger": "PowerDeliveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1436"
+      ],
+      "secc_refs": [
+        "V2G20-2007",
+        "V2G20-2008"
+      ],
+      "enriched_from_phase2": [
+        "fact:8427583319e3",
+        "fact:dea9e55687ac",
+        "fact:32b83ad6028b",
+        "fact:368169dee1c6",
+        "fact:8b3d8d03ae06",
+        "fact:e9482df3da35",
+        "fact:0ec78c31267e"
+      ]
+    },
+    {
+      "id": "t25",
+      "from": "PowerDelivery",
+      "to": "DC_ChargeLoop",
+      "is_self_loop": false,
+      "trigger": "PowerDeliveryRes",
+      "guard_conditions": [
+        {
+          "description": "ChargeProgress == \"Start\" AND ServiceName IN {\"DC\", \"DC_BPT\"}",
+          "fact_id": "fact:8c1b7540d8f8",
+          "requirement_ids": [
+            "V2G20-2010"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [
+        "V2G_SECC_Sequence_Timeout",
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1438"
+      ],
+      "secc_refs": [
+        "V2G20-2010"
+      ],
+      "enriched_from_phase2": [
+        "fact:5fdf09820797",
+        "fact:63c552a13cb8",
+        "fact:8c1b7540d8f8",
+        "fact:bbf275505619",
+        "fact:6bd9b8e58a74"
+      ]
+    },
+    {
+      "id": "t26",
+      "from": "DC_ChargeLoop",
+      "to": "PowerDelivery",
+      "is_self_loop": false,
+      "trigger": "DC_ChargeLoopRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1444"
+      ],
+      "secc_refs": [
+        "V2G20-2016"
+      ],
+      "enriched_from_phase2": [
+        "fact:c13c2c9ca02d",
+        "fact:7cca5c3c3352"
+      ]
+    },
+    {
+      "id": "t27",
+      "from": "DC_ChargeLoop",
+      "to": "DC_ChargeLoop",
+      "is_self_loop": true,
+      "trigger": "DC_ChargeLoopRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "Ongoing": "self_loop",
+        "OK": "self_loop"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-1441"
+      ],
+      "secc_refs": [
+        "V2G20-2013"
+      ],
+      "enriched_from_phase2": [
+        "fact:ee9cfc60d019",
+        "fact:e78016626c99",
+        "fact:88dd7975bfb8",
+        "fact:12b6ce0f2e0e"
+      ]
+    },
+    {
+      "id": "t28",
+      "from": "ScheduleExchange",
+      "to": "PowerDelivery",
+      "is_self_loop": false,
+      "trigger": "ScheduleExchangeRes",
+      "guard_conditions": [
+        {
+          "description": "DC was selected as the energy transfer mode and the first PowerScheduleEntry in the ScheduleExchangeRes is set to 0W and GoToPause is set to TRUE",
+          "fact_id": "fact:3c6500ff6b62",
+          "requirement_ids": [
+            "V2G20-2122"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2123"
+      ],
+      "secc_refs": [
+        "V2G20-2122"
+      ],
+      "enriched_from_phase2": [
+        "fact:62fa7f0ad109",
+        "fact:d2b0cbb8c072",
+        "fact:e7a630e7db0e",
+        "fact:3c6500ff6b62"
+      ]
+    },
+    {
+      "id": "t29",
+      "from": "SessionSetup",
+      "to": "DC_ChargeParameterDiscovery",
+      "is_self_loop": false,
+      "trigger": "SessionSetupRes",
+      "guard_conditions": [
+        {
+          "description": "V2G_EVCC_Sequence_Timer < V2G_EVCC_Sequence_Performance_Time",
+          "fact_id": "fact:6b6db58e90c7",
+          "requirement_ids": [
+            "V2G20-2098"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2098"
+      ],
+      "secc_refs": [
+        "V2G20-1032"
+      ],
+      "enriched_from_phase2": [
+        "fact:676ea752688e",
+        "fact:fb06bb361a4b",
+        "fact:c2388547fca6",
+        "fact:6b6db58e90c7",
+        "fact:46a4b8e378c3",
+        "fact:80f033c61e05",
+        "fact:b26b6693067e",
+        "fact:b7bce81a1d71"
+      ]
+    },
+    {
+      "id": "t30",
+      "from": "ACDP_Connect",
+      "to": "ACDP_Disconnect",
+      "is_self_loop": false,
+      "trigger": "ACDP_ConnectRes",
+      "guard_conditions": [
+        {
+          "description": "ResponseCode ≠ OK",
+          "fact_id": "fact:fc5cf0c5012a",
+          "requirement_ids": [
+            "V2G20-4039"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4039"
+      ],
+      "secc_refs": [
+        "V2G20-4061"
+      ],
+      "enriched_from_phase2": [
+        "fact:07f3c8d6e918",
+        "fact:fc5cf0c5012a"
+      ]
+    },
+    {
+      "id": "t31",
+      "from": "DC_CableCheck",
+      "to": "ACDP_Disconnect",
+      "is_self_loop": false,
+      "trigger": "DC_CableCheckRes",
+      "guard_conditions": [
+        {
+          "description": "ResponseCode ≠ OK",
+          "fact_id": "fact:2bc72d2ea813",
+          "requirement_ids": [
+            "V2G20-4040"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4040"
+      ],
+      "secc_refs": [
+        "V2G20-4061"
+      ],
+      "enriched_from_phase2": [
+        "fact:07f3c8d6e918",
+        "fact:2bc72d2ea813"
+      ]
+    },
+    {
+      "id": "t32",
+      "from": "DC_PreCharge",
+      "to": "ACDP_Disconnect",
+      "is_self_loop": false,
+      "trigger": "DC_PreChargeRes",
+      "guard_conditions": [
+        {
+          "description": "ResponseCode ≠ OK of PreChargeRes",
+          "fact_id": "fact:5e99f86036bc",
+          "requirement_ids": [
+            "V2G20-4041"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4041"
+      ],
+      "secc_refs": [
+        "V2G20-4061"
+      ],
+      "enriched_from_phase2": [
+        "fact:07f3c8d6e918",
+        "fact:5e99f86036bc"
+      ]
+    },
+    {
+      "id": "t33",
+      "from": "PowerDelivery",
+      "to": "ACDP_Disconnect",
+      "is_self_loop": false,
+      "trigger": "PowerDeliveryRes",
+      "guard_conditions": [
+        {
+          "description": "ResponseCode ≠ OK of PowerDeliveryRes",
+          "fact_id": "fact:7ead80b016f0",
+          "requirement_ids": [
+            "V2G20-4042"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4042",
+        "V2G20-4053"
+      ],
+      "secc_refs": [
+        "V2G20-4061",
+        "V2G20-4073"
+      ],
+      "enriched_from_phase2": [
+        "fact:80b80f6d0558",
+        "fact:07f3c8d6e918",
+        "fact:7ead80b016f0",
+        "fact:a1e824dbf498",
+        "fact:c7302847e3f0",
+        "fact:78e69a2891c1"
+      ]
+    },
+    {
+      "id": "t34",
+      "from": "DC_ChargeLoop",
+      "to": "ACDP_Disconnect",
+      "is_self_loop": false,
+      "trigger": "DC_ChargeLoopRes",
+      "guard_conditions": [
+        {
+          "description": "ResponseCode = FAILED",
+          "fact_id": "fact:5a500335e8d2",
+          "requirement_ids": [
+            "V2G20-4043"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "proceed"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4043"
+      ],
+      "secc_refs": [
+        "V2G20-4061"
+      ],
+      "enriched_from_phase2": [
+        "fact:07f3c8d6e918",
+        "fact:5a500335e8d2"
+      ]
+    },
+    {
+      "id": "t35",
+      "from": "ACDP_Disconnect",
+      "to": "ACDP_Disconnect",
+      "is_self_loop": true,
+      "trigger": "ACDP_DisconnectRes",
+      "guard_conditions": [
+        {
+          "description": "V2G_EVCC_Sequence_Timer < V2G_EVCC_Sequence_Performance_Time",
+          "fact_id": "fact:40a1b2ee4aae",
+          "requirement_ids": [
+            "V2G20-4054"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "Ongoing": "self_loop"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4054"
+      ],
+      "secc_refs": [
+        "V2G20-4074"
+      ],
+      "enriched_from_phase2": [
+        "fact:e51d8db8a0b6",
+        "fact:4b4e2554d9fc",
+        "fact:51b39eef045c",
+        "fact:4c3186a7fcab",
+        "fact:40a1b2ee4aae",
+        "fact:0446ab06d290",
+        "fact:ed4a3ed2b03a"
+      ]
+    },
+    {
+      "id": "t36",
+      "from": "ACDP_Disconnect",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ACDP_DisconnectRes",
+      "guard_conditions": [
+        {
+          "description": "ResponseCode ≠ OK",
+          "fact_id": "fact:e450b1c36aa6",
+          "requirement_ids": [
+            "V2G20-4044"
+          ]
+        },
+        {
+          "description": "V2G_EVCC_Sequence_Timer < V2G_EVCC_Sequence_Performance_Time",
+          "fact_id": "fact:e5e27337802d",
+          "requirement_ids": [
+            "V2G20-4055"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "OK": "normal_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_SECC_Sequence_Timeout"
+      ],
+      "timer_stops": [
+        "V2G_SECC_Msg_Performance_Time"
+      ],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4044",
+        "V2G20-4055"
+      ],
+      "secc_refs": [
+        "V2G20-4075"
+      ],
+      "enriched_from_phase2": [
+        "fact:e450b1c36aa6",
+        "fact:3debb5498bf8",
+        "fact:e5e27337802d",
+        "fact:613e50bf7fe5",
+        "fact:2c235bdc73a9",
+        "fact:c7b8da8eb145",
+        "fact:5c5923cb6562",
+        "fact:492f239489fc",
+        "fact:05f7f515e029",
+        "fact:cde8fda316ea"
+      ]
+    },
+    {
+      "id": "t37",
+      "from": "SupportedAppProtocol",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "SupportedAppProtocolRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "OK": "normal_to_session_stop"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4029"
+      ],
+      "secc_refs": [
+        "V2G20-4062"
+      ],
+      "enriched_from_phase2": [
+        "fact:264008fdce31"
+      ]
+    },
+    {
+      "id": "t38",
+      "from": "SessionSetup",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "SessionSetupRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4030"
+      ],
+      "secc_refs": [
+        "V2G20-2645",
+        "V2G20-4062"
+      ],
+      "enriched_from_phase2": [
+        "fact:264008fdce31",
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:8f5fd3699768"
+      ]
+    },
+    {
+      "id": "t39",
+      "from": "ACDP_VehiclePositioning",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ACDP_VehiclePositioningRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-4031"
+      ],
+      "secc_refs": [
+        "V2G20-4060"
+      ],
+      "enriched_from_phase2": [
+        "fact:4f7d5a054c85",
+        "fact:269cb47c114c"
+      ]
+    },
+    {
+      "id": "t40",
+      "from": "AuthorizationSetup",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "AuthorizationSetupRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [
+        {
+          "description": "When EVCC uses ServiceName = DC_ACDP and ResponseCode ≠ OK in AuthorizationSetupRes, EVCC sends SessionStopReq.",
+          "fact_id": "fact:cc039ffc8850",
+          "requirement_ids": [
+            "V2G20-4035"
+          ]
+        }
+      ],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4035"
+      ],
+      "secc_refs": [
+        "V2G20-2645",
+        "V2G20-4060"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:cc039ffc8850",
+        "fact:4f7d5a054c85"
+      ]
+    },
+    {
+      "id": "t41",
+      "from": "CertificateInstallation",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "CertificateInstallationRes",
+      "guard_conditions": [
+        {
+          "description": "ResponseCode ≠ OK",
+          "fact_id": "fact:7f53f45418b5",
+          "requirement_ids": [
+            "V2G20-4037"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4037"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:7f53f45418b5",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:853ae4e607f1"
+      ]
+    },
+    {
+      "id": "t42",
+      "from": "Authorization",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "AuthorizationRes",
+      "guard_conditions": [
+        {
+          "description": "ResponseCode ≠ OK",
+          "fact_id": "fact:e5de425abfe7",
+          "requirement_ids": [
+            "V2G20-4036"
+          ]
+        }
+      ],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4036"
+      ],
+      "secc_refs": [
+        "V2G20-2645",
+        "V2G20-4060"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:e5de425abfe7",
+        "fact:4f7d5a054c85"
+      ]
+    },
+    {
+      "id": "t43",
+      "from": "ServiceDiscovery",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ServiceDiscoveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4032"
+      ],
+      "secc_refs": [
+        "V2G20-1957",
+        "V2G20-2645",
+        "V2G20-4060"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:4f7d5a054c85",
+        "fact:c9f889c8485e",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:06af3774d82a"
+      ]
+    },
+    {
+      "id": "t44",
+      "from": "ServiceDetail",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ServiceDetailRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4033"
+      ],
+      "secc_refs": [
+        "V2G20-2645",
+        "V2G20-4060"
+      ],
+      "enriched_from_phase2": [
+        "fact:ef0ab145f6da",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:4f7d5a054c85",
+        "fact:853ae4e607f1"
+      ]
+    },
+    {
+      "id": "t45",
+      "from": "ServiceSelection",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ServiceSelectionRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [
+        {
+          "description": "When EVCC uses ServiceName = DC_ACDP and ResponseCode ≠ OK in ServiceSelectionRes, EVCC sends SessionStopReq.",
+          "fact_id": "fact:356a586cea1b",
+          "requirement_ids": [
+            "V2G20-4034"
+          ]
+        }
+      ],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4034"
+      ],
+      "secc_refs": [
+        "V2G20-2645",
+        "V2G20-4060"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:4f7d5a054c85",
+        "fact:356a586cea1b"
+      ]
+    },
+    {
+      "id": "t46",
+      "from": "ScheduleExchange",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "ScheduleExchangeRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4079"
+      ],
+      "secc_refs": [
+        "V2G20-2645",
+        "V2G20-4060"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:4f7d5a054c85",
+        "fact:2d02bf2bfdb3"
+      ]
+    },
+    {
+      "id": "t47",
+      "from": "DC_ChargeParameterDiscovery",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "DC_ChargeParameterDiscoveryRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644",
+        "V2G20-4038"
+      ],
+      "secc_refs": [
+        "V2G20-2645",
+        "V2G20-4060"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad",
+        "fact:4f7d5a054c85",
+        "fact:44595d85c93d"
+      ]
+    },
+    {
+      "id": "t48",
+      "from": "DC_CableCheck",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "DC_CableCheckRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    },
+    {
+      "id": "t49",
+      "from": "DC_PreCharge",
+      "to": "SessionStop",
+      "is_self_loop": false,
+      "trigger": "DC_PreChargeRes",
+      "guard_conditions": [],
+      "response_code_behavior": {
+        "FAILED": "error_to_session_stop"
+      },
+      "timer_starts": [
+        "V2G_EVCC_Sequence_Performance_Timeout"
+      ],
+      "timer_stops": [],
+      "field_constraints": [],
+      "error_handling_rules": [],
+      "evcc_refs": [
+        "V2G20-2644"
+      ],
+      "secc_refs": [
+        "V2G20-2645"
+      ],
+      "enriched_from_phase2": [
+        "fact:853ae4e607f1",
+        "fact:7f61aaecc772",
+        "fact:0614a281ecad"
+      ]
+    }
+  ],
+  "timers": [
+    {
+      "name": "V2G_EVCC_Sequence_Performance_Timeout",
+      "owner": "evcc",
+      "applies_to_states": [
+        "transition from DC_CableCheckRes to DC_PreChargeReq"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-1432"
+      ],
+      "fact_id": "fact:a1bda9cca061"
+    },
+    {
+      "name": "V2G_SECC_Msg_Performance_Time",
+      "owner": "secc",
+      "applies_to_states": [
+        "message_response"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-4069"
+      ],
+      "fact_id": "fact:09987066ebc2"
+    },
+    {
+      "name": "V2G_SECC_Sequence_Timeout",
+      "owner": "secc",
+      "applies_to_states": [
+        "sequence"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-4069"
+      ],
+      "fact_id": "fact:9f3947d2a17c"
+    },
+    {
+      "name": "V2G_EVCC_Sequence_Timer",
+      "owner": "evcc",
+      "applies_to_states": [
+        "transition"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-4055"
+      ],
+      "fact_id": "fact:3debb5498bf8"
+    },
+    {
+      "name": "V2G EVCC Sequence Performance Timeout",
+      "owner": "evcc",
+      "applies_to_states": [
+        "sending AuthorizationReq"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-1577"
+      ],
+      "fact_id": "fact:4521975d725e"
+    },
+    {
+      "name": "V2G_EVCC_Msg_Timeout",
+      "owner": "evcc",
+      "applies_to_states": [
+        "DC_ChargeLoop"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:e0e062a82a74"
+    },
+    {
+      "name": "V2G_EVCC_Sequence_Performance_Time",
+      "owner": "evcc",
+      "applies_to_states": [
+        "DC_ChargeLoop"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:dc453111578e"
+    },
+    {
+      "name": "V2G_EVCC_DC_PreCharge_Timer",
+      "owner": "evcc",
+      "applies_to_states": [
+        "DC_PreCharge"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:e7bc8e816b6e"
+    },
+    {
+      "name": "V2G_EVCC_Msg_Timeout_ACDP_DisconnectReq",
+      "owner": "evcc",
+      "applies_to_states": [
+        "ACDP_Disconnect"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:0d6a6961c983"
+    },
+    {
+      "name": "V2G_SECC_Msg_Performance_Time_ACDP_DisconnectReq",
+      "owner": "secc",
+      "applies_to_states": [
+        "ACDP_Disconnect"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:6678bbb61ed9"
+    },
+    {
+      "name": "V2G_EVCC_DC_CableCheck_Timer",
+      "owner": "evcc",
+      "applies_to_states": [
+        "DC_CableCheck"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:13fc48fa7459"
+    },
+    {
+      "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+      "owner": "evcc",
+      "applies_to_states": [
+        "SupportedAppProtocol"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:12ff58c93b95"
+    },
+    {
+      "name": "V2G_SECC_CommunicationSetup_Timer",
+      "owner": "secc",
+      "applies_to_states": [
+        "SessionSetup"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-716"
+      ],
+      "fact_id": "fact:41b8d28452fa"
+    },
+    {
+      "name": "timer (3.61)",
+      "owner": "evcc",
+      "applies_to_states": [
+        "SessionSetup"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:588ac28a939a"
+    },
+    {
+      "name": "TimeStamp",
+      "owner": "secc",
+      "applies_to_states": [
+        "SessionSetup"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:14262bbfd6ad"
+    },
+    {
+      "name": "V2G_EVCC_Msg_Timeout_ACDP_VehiclePositioningReq",
+      "owner": "evcc",
+      "applies_to_states": [
+        "ACDP_VehiclePositioning"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:c751ce116bd4"
+    },
+    {
+      "name": "V2G_SECC_Msg_Performance_Time_ACDP_VehiclePositioningReq",
+      "owner": "secc",
+      "applies_to_states": [
+        "ACDP_VehiclePositioning"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:69275891a7bd"
+    },
+    {
+      "name": "V2G_SECC_Msg_Timer",
+      "owner": "secc",
+      "applies_to_states": [
+        "PowerDelivery"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [
+        "V2G20-862"
+      ],
+      "fact_id": "fact:108798324e2d"
+    },
+    {
+      "name": "V2G_EVCC_Msg_Timeout_ACDP_ConnectReq",
+      "owner": "evcc",
+      "applies_to_states": [
+        "ACDP_Connect"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:3621640ae9dd"
+    },
+    {
+      "name": "V2G_SECC_Msg_Performance_Time_ACDP_ConnectReq",
+      "owner": "secc",
+      "applies_to_states": [
+        "ACDP_Connect"
+      ],
+      "on_expiry": "session_stop",
+      "abstract_bound": 3,
+      "requirement_ids": [],
+      "fact_id": "fact:b86ae0760615"
+    }
+  ],
+  "properties": {
+    "safety": [
+      {
+        "id": "S_ACDP_PowerDelivery_before_ACDP_Connect",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching ACDP_Connect",
+        "ctl_template": "AG(evcc.state = ACDP_Connect -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "ACDP_Connect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_PowerDelivery_before_ACDP_Disconnect",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching ACDP_Disconnect",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_PowerDelivery_before_ACDP_VehiclePositioning",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching ACDP_VehiclePositioning",
+        "ctl_template": "AG(evcc.state = ACDP_VehiclePositioning -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "ACDP_VehiclePositioning"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_PowerDelivery_before_DC_CableCheck",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching DC_CableCheck",
+        "ctl_template": "AG(evcc.state = DC_CableCheck -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "DC_CableCheck"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_PowerDelivery_before_DC_ChargeLoop",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching DC_ChargeLoop",
+        "ctl_template": "AG(evcc.state = DC_ChargeLoop -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "DC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_PowerDelivery_before_DC_ChargeParameterDiscovery",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching DC_ChargeParameterDiscovery",
+        "ctl_template": "AG(evcc.state = DC_ChargeParameterDiscovery -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "DC_ChargeParameterDiscovery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_PowerDelivery_before_DC_PreCharge",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through PowerDelivery before reaching DC_PreCharge",
+        "ctl_template": "AG(evcc.state = DC_PreCharge -> evcc.passed_PowerDelivery)",
+        "related_states": [
+          "PowerDelivery",
+          "DC_PreCharge"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ScheduleExchange_before_ACDP_Connect",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ScheduleExchange before reaching ACDP_Connect",
+        "ctl_template": "AG(evcc.state = ACDP_Connect -> evcc.passed_ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange",
+          "ACDP_Connect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ScheduleExchange_before_ACDP_Disconnect",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ScheduleExchange before reaching ACDP_Disconnect",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> evcc.passed_ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange",
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ScheduleExchange_before_ACDP_VehiclePositioning",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ScheduleExchange before reaching ACDP_VehiclePositioning",
+        "ctl_template": "AG(evcc.state = ACDP_VehiclePositioning -> evcc.passed_ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange",
+          "ACDP_VehiclePositioning"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ScheduleExchange_before_DC_CableCheck",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ScheduleExchange before reaching DC_CableCheck",
+        "ctl_template": "AG(evcc.state = DC_CableCheck -> evcc.passed_ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange",
+          "DC_CableCheck"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ScheduleExchange_before_DC_ChargeLoop",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ScheduleExchange before reaching DC_ChargeLoop",
+        "ctl_template": "AG(evcc.state = DC_ChargeLoop -> evcc.passed_ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange",
+          "DC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ScheduleExchange_before_DC_ChargeParameterDiscovery",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ScheduleExchange before reaching DC_ChargeParameterDiscovery",
+        "ctl_template": "AG(evcc.state = DC_ChargeParameterDiscovery -> evcc.passed_ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange",
+          "DC_ChargeParameterDiscovery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ScheduleExchange_before_DC_PreCharge",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ScheduleExchange before reaching DC_PreCharge",
+        "ctl_template": "AG(evcc.state = DC_PreCharge -> evcc.passed_ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange",
+          "DC_PreCharge"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ServiceSelection_before_ACDP_Connect",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching ACDP_Connect",
+        "ctl_template": "AG(evcc.state = ACDP_Connect -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "ACDP_Connect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ServiceSelection_before_ACDP_Disconnect",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching ACDP_Disconnect",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ServiceSelection_before_ACDP_VehiclePositioning",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching ACDP_VehiclePositioning",
+        "ctl_template": "AG(evcc.state = ACDP_VehiclePositioning -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "ACDP_VehiclePositioning"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ServiceSelection_before_DC_CableCheck",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching DC_CableCheck",
+        "ctl_template": "AG(evcc.state = DC_CableCheck -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "DC_CableCheck"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ServiceSelection_before_DC_ChargeLoop",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching DC_ChargeLoop",
+        "ctl_template": "AG(evcc.state = DC_ChargeLoop -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "DC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ServiceSelection_before_DC_ChargeParameterDiscovery",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching DC_ChargeParameterDiscovery",
+        "ctl_template": "AG(evcc.state = DC_ChargeParameterDiscovery -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "DC_ChargeParameterDiscovery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_ServiceSelection_before_DC_PreCharge",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through ServiceSelection before reaching DC_PreCharge",
+        "ctl_template": "AG(evcc.state = DC_PreCharge -> evcc.passed_ServiceSelection)",
+        "related_states": [
+          "ServiceSelection",
+          "DC_PreCharge"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_SessionSetup_before_ACDP_Connect",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching ACDP_Connect",
+        "ctl_template": "AG(evcc.state = ACDP_Connect -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "ACDP_Connect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_SessionSetup_before_ACDP_Disconnect",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching ACDP_Disconnect",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_SessionSetup_before_ACDP_VehiclePositioning",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching ACDP_VehiclePositioning",
+        "ctl_template": "AG(evcc.state = ACDP_VehiclePositioning -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "ACDP_VehiclePositioning"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_SessionSetup_before_DC_CableCheck",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching DC_CableCheck",
+        "ctl_template": "AG(evcc.state = DC_CableCheck -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "DC_CableCheck"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_SessionSetup_before_DC_ChargeLoop",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching DC_ChargeLoop",
+        "ctl_template": "AG(evcc.state = DC_ChargeLoop -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "DC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_SessionSetup_before_DC_ChargeParameterDiscovery",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching DC_ChargeParameterDiscovery",
+        "ctl_template": "AG(evcc.state = DC_ChargeParameterDiscovery -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "DC_ChargeParameterDiscovery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_SessionSetup_before_DC_PreCharge",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC must pass through SessionSetup before reaching DC_PreCharge",
+        "ctl_template": "AG(evcc.state = DC_PreCharge -> evcc.passed_SessionSetup)",
+        "related_states": [
+          "SessionSetup",
+          "DC_PreCharge"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_deadlock_free",
+        "type": "safety",
+        "source": "structural",
+        "description": "From any reachable state, SessionStop is eventually reachable",
+        "ctl_template": "AG(EF(evcc.state = SessionStop))",
+        "related_states": [
+          "SessionStop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_req_res_alternation",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC and SECC strictly alternate: no two consecutive requests without a response",
+        "ctl_template": "AG(channel = req_sent -> AX(channel != req_sent))",
+        "related_states": [],
+        "requirement_ids": []
+      },
+      {
+        "id": "S_ACDP_initial_state",
+        "type": "safety",
+        "source": "structural",
+        "description": "EVCC always starts in SupportedAppProtocol",
+        "ctl_template": "INIT evcc.state = SupportedAppProtocol",
+        "related_states": [
+          "SupportedAppProtocol"
+        ],
+        "requirement_ids": [
+          "V2G20-1746",
+          "V2G20-1483"
+        ]
+      },
+      {
+        "id": "S_ACDP_ACDP_Connect_before_DC_CableCheck",
+        "type": "safety",
+        "source": "structural",
+        "description": "ACDP_Connect must be completed before DC_CableCheck",
+        "ctl_template": "AG(evcc.state = DC_CableCheck -> evcc.passed_ACDP_Connect)",
+        "related_states": [
+          "ACDP_Connect",
+          "DC_CableCheck"
+        ],
+        "requirement_ids": [
+          "V2G20-4052",
+          "V2G20-4072"
+        ]
+      },
+      {
+        "id": "S_ACDP_DC_CableCheck_before_DC_PreCharge",
+        "type": "safety",
+        "source": "structural",
+        "description": "DC_CableCheck must be completed before DC_PreCharge",
+        "ctl_template": "AG(evcc.state = DC_PreCharge -> evcc.passed_DC_CableCheck)",
+        "related_states": [
+          "DC_CableCheck",
+          "DC_PreCharge"
+        ],
+        "requirement_ids": [
+          "V2G20-1432",
+          "V2G20-2004"
+        ]
+      },
+      {
+        "id": "S_ACDP_ACDP_Connect_before_ACDP_Disconnect",
+        "type": "safety",
+        "source": "structural",
+        "description": "ACDP_Connect must be completed before ACDP_Disconnect",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> evcc.passed_ACDP_Connect)",
+        "related_states": [
+          "ACDP_Connect",
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": [
+          "V2G20-4039",
+          "V2G20-4061"
+        ]
+      },
+      {
+        "id": "S_ACDP_DC_CableCheck_before_ACDP_Disconnect",
+        "type": "safety",
+        "source": "structural",
+        "description": "DC_CableCheck must be completed before ACDP_Disconnect",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> evcc.passed_DC_CableCheck)",
+        "related_states": [
+          "DC_CableCheck",
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": [
+          "V2G20-4040",
+          "V2G20-4061"
+        ]
+      },
+      {
+        "id": "S_ACDP_DC_PreCharge_before_ACDP_Disconnect",
+        "type": "safety",
+        "source": "structural",
+        "description": "DC_PreCharge must be completed before ACDP_Disconnect",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> evcc.passed_DC_PreCharge)",
+        "related_states": [
+          "DC_PreCharge",
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": [
+          "V2G20-4041",
+          "V2G20-4061"
+        ]
+      },
+      {
+        "id": "S_ACDP_DC_ChargeLoop_before_ACDP_Disconnect",
+        "type": "safety",
+        "source": "structural",
+        "description": "DC_ChargeLoop must be completed before ACDP_Disconnect",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> evcc.passed_DC_ChargeLoop)",
+        "related_states": [
+          "DC_ChargeLoop",
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": [
+          "V2G20-4043",
+          "V2G20-4061"
+        ]
+      },
+      {
+        "id": "S_ACDP_ACDP_Disconnect_before_stop",
+        "type": "safety",
+        "source": "structural",
+        "description": "ACDP_Disconnect should be visited before normal SessionStop",
+        "ctl_template": "AG(evcc.state = SessionStop & !error_exit -> evcc.passed_ACDP_Disconnect)",
+        "related_states": [
+          "ACDP_Disconnect",
+          "SessionStop"
+        ],
+        "requirement_ids": [
+          "V2G20-4044",
+          "V2G20-4055",
+          "V2G20-4075"
+        ]
+      },
+      {
+        "id": "S_ACDP_SupportedAppProtocol_before_stop",
+        "type": "safety",
+        "source": "structural",
+        "description": "SupportedAppProtocol should be visited before normal SessionStop",
+        "ctl_template": "AG(evcc.state = SessionStop & !error_exit -> evcc.passed_SupportedAppProtocol)",
+        "related_states": [
+          "SupportedAppProtocol",
+          "SessionStop"
+        ],
+        "requirement_ids": [
+          "V2G20-4029",
+          "V2G20-4062"
+        ]
+      },
+      {
+        "id": "S_ACDP_p2_fact:80f033c61e05",
+        "type": "safety",
+        "source": "phase2",
+        "description": "Common requirements for pause functionality when using ServiceName = DC_ACDP",
+        "ctl_template": "",
+        "related_states": [],
+        "requirement_ids": [
+          "V2G20-1032",
+          "V2G20-1058",
+          "V2G20-1061",
+          "V2G20-1613",
+          "V2G20-1614",
+          "V2G20-1847",
+          "V2G20-2545",
+          "V2G20-2623"
+        ],
+        "fact_id": "fact:80f033c61e05"
+      },
+      {
+        "id": "S_ACDP_sec_fact:be6278ba35bd",
+        "type": "safety",
+        "source": "phase2_security",
+        "description": "TLS is mandatory for transport communication between EVCC and SECC",
+        "ctl_template": "",
+        "related_states": [],
+        "requirement_ids": [],
+        "fact_id": "fact:be6278ba35bd"
+      },
+      {
+        "id": "S_ACDP_sec_fact:30b881b0dd62",
+        "type": "safety",
+        "source": "phase2_security",
+        "description": "EVCC and SECC authenticate each other via transport layer security (TLS)",
+        "ctl_template": "",
+        "related_states": [],
+        "requirement_ids": [],
+        "fact_id": "fact:30b881b0dd62"
+      },
+      {
+        "id": "S_ACDP_sec_fact:bb41aa5ea7b7",
+        "type": "safety",
+        "source": "phase2_security",
+        "description": "Prevent indefinite TLS session extension to mitigate security risks like prolonged session continuation post-certificate expiration or revocation.",
+        "ctl_template": "",
+        "related_states": [],
+        "requirement_ids": [],
+        "fact_id": "fact:bb41aa5ea7b7"
+      },
+      {
+        "id": "S_ACDP_sec_fact:4f7d5a054c85",
+        "type": "safety",
+        "source": "phase2_security",
+        "description": "",
+        "ctl_template": "",
+        "related_states": [],
+        "requirement_ids": [
+          "V2G20-4060"
+        ],
+        "fact_id": "fact:4f7d5a054c85"
+      }
+    ],
+    "liveness": [
+      {
+        "id": "L_ACDP_exit_ACDP_Connect",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at ACDP_Connect must eventually exit",
+        "ctl_template": "AG(evcc.state = ACDP_Connect -> AF(evcc.state != ACDP_Connect))",
+        "related_states": [
+          "ACDP_Connect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_ACDP_Disconnect",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at ACDP_Disconnect must eventually exit",
+        "ctl_template": "AG(evcc.state = ACDP_Disconnect -> AF(evcc.state != ACDP_Disconnect))",
+        "related_states": [
+          "ACDP_Disconnect"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_ACDP_VehiclePositioning",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at ACDP_VehiclePositioning must eventually exit",
+        "ctl_template": "AG(evcc.state = ACDP_VehiclePositioning -> AF(evcc.state != ACDP_VehiclePositioning))",
+        "related_states": [
+          "ACDP_VehiclePositioning"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_Authorization",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at Authorization must eventually exit",
+        "ctl_template": "AG(evcc.state = Authorization -> AF(evcc.state != Authorization))",
+        "related_states": [
+          "Authorization"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_CertificateInstallation",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at CertificateInstallation must eventually exit",
+        "ctl_template": "AG(evcc.state = CertificateInstallation -> AF(evcc.state != CertificateInstallation))",
+        "related_states": [
+          "CertificateInstallation"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_DC_CableCheck",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at DC_CableCheck must eventually exit",
+        "ctl_template": "AG(evcc.state = DC_CableCheck -> AF(evcc.state != DC_CableCheck))",
+        "related_states": [
+          "DC_CableCheck"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_DC_ChargeLoop",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at DC_ChargeLoop must eventually exit",
+        "ctl_template": "AG(evcc.state = DC_ChargeLoop -> AF(evcc.state != DC_ChargeLoop))",
+        "related_states": [
+          "DC_ChargeLoop"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_DC_PreCharge",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at DC_PreCharge must eventually exit",
+        "ctl_template": "AG(evcc.state = DC_PreCharge -> AF(evcc.state != DC_PreCharge))",
+        "related_states": [
+          "DC_PreCharge"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_PowerDelivery",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at PowerDelivery must eventually exit",
+        "ctl_template": "AG(evcc.state = PowerDelivery -> AF(evcc.state != PowerDelivery))",
+        "related_states": [
+          "PowerDelivery"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_ScheduleExchange",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at ScheduleExchange must eventually exit",
+        "ctl_template": "AG(evcc.state = ScheduleExchange -> AF(evcc.state != ScheduleExchange))",
+        "related_states": [
+          "ScheduleExchange"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_exit_ServiceDetail",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Self-loop at ServiceDetail must eventually exit",
+        "ctl_template": "AG(evcc.state = ServiceDetail -> AF(evcc.state != ServiceDetail))",
+        "related_states": [
+          "ServiceDetail"
+        ],
+        "requirement_ids": []
+      },
+      {
+        "id": "L_ACDP_session_terminates",
+        "type": "liveness",
+        "source": "structural",
+        "description": "Every session eventually reaches SessionStop",
+        "ctl_template": "AF(evcc.state = SessionStop)",
+        "related_states": [
+          "SessionStop"
+        ],
+        "requirement_ids": []
+      }
+    ],
+    "fairness": [
+      {
+        "id": "F_ACDP_ACDP_Connect",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at ACDP_Connect is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = ACDP_Connect)",
+        "related_states": [
+          "ACDP_Connect"
+        ]
+      },
+      {
+        "id": "F_ACDP_ACDP_Disconnect",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at ACDP_Disconnect is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = ACDP_Disconnect)",
+        "related_states": [
+          "ACDP_Disconnect"
+        ]
+      },
+      {
+        "id": "F_ACDP_ACDP_VehiclePositioning",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at ACDP_VehiclePositioning is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = ACDP_VehiclePositioning)",
+        "related_states": [
+          "ACDP_VehiclePositioning"
+        ]
+      },
+      {
+        "id": "F_ACDP_Authorization",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at Authorization is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = Authorization)",
+        "related_states": [
+          "Authorization"
+        ]
+      },
+      {
+        "id": "F_ACDP_CertificateInstallation",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at CertificateInstallation is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = CertificateInstallation)",
+        "related_states": [
+          "CertificateInstallation"
+        ]
+      },
+      {
+        "id": "F_ACDP_DC_CableCheck",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at DC_CableCheck is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = DC_CableCheck)",
+        "related_states": [
+          "DC_CableCheck"
+        ]
+      },
+      {
+        "id": "F_ACDP_DC_ChargeLoop",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at DC_ChargeLoop is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = DC_ChargeLoop)",
+        "related_states": [
+          "DC_ChargeLoop"
+        ]
+      },
+      {
+        "id": "F_ACDP_DC_PreCharge",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at DC_PreCharge is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = DC_PreCharge)",
+        "related_states": [
+          "DC_PreCharge"
+        ]
+      },
+      {
+        "id": "F_ACDP_PowerDelivery",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at PowerDelivery is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = PowerDelivery)",
+        "related_states": [
+          "PowerDelivery"
+        ]
+      },
+      {
+        "id": "F_ACDP_ScheduleExchange",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at ScheduleExchange is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = ScheduleExchange)",
+        "related_states": [
+          "ScheduleExchange"
+        ]
+      },
+      {
+        "id": "F_ACDP_ServiceDetail",
+        "type": "fairness",
+        "source": "structural",
+        "description": "Fairness: self-loop at ServiceDetail is not taken infinitely often",
+        "nusmv_template": "FAIRNESS !(evcc.state = ServiceDetail)",
+        "related_states": [
+          "ServiceDetail"
+        ]
+      }
+    ]
+  },
+  "reconciliation_report": {
+    "mode": "ACDP",
+    "fsm_states": 18,
+    "fsm_transitions": 49,
+    "ir_transitions": 49,
+    "transitions_enriched": 49,
+    "transitions_with_guards": 20,
+    "transitions_with_timers": 34,
+    "fsm_v2g20_refs": 101,
+    "refs_matched_in_phase2": 96,
+    "ref_match_percent": 95.0,
+    "unmatched_refs": [
+      "V2G20-1589",
+      "V2G20-1976",
+      "V2G20-1978",
+      "V2G20-2016",
+      "V2G20-4029"
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000875",
+  "parsed": {
+    "proxy_description": "TLS session resumption with pre_shared_key extension",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [
+          "ClientHello message"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "pre_shared_key",
+        "type": "field",
+        "aliases": [
+          "pre_shared_key extension"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "NewSessionTicket",
+        "type": "message",
+        "aliases": [
+          "NewSessionTicket message"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2028",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2044",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ClientHello",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "NewSessionTicket",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2028",
+        "target": "V2G20-2044",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "V2G20-2028 is referenced as a constraint for V2G20-2044"
+      }
+    ],
+    "keywords": [
+      "TLS session resumption",
+      "pre_shared_key",
+      "ClientHello",
+      "NewSessionTicket",
+      "SECC",
+      "EVCC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "TLS session resumption is a common TLS feature"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ClientHello",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "NewSessionTicket",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "ClientHello and NewSessionTicket",
+        "message": "ClientHello",
+        "request": "ClientHello",
+        "response": "NewSessionTicket",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "SECC shall send a NewSessionTicket message after processing a ClientHello message",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

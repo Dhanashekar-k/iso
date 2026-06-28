@@ -1,0 +1,82 @@
+{
+  "_description": "Shared protocol context for ISO 15118-20 pipeline. All ISO-specific data lives here — not hardcoded in Python modules.",
+
+  "mode_state_paths": {
+    "AC": [
+      "SupportedAppProtocol", "SessionSetup", "AuthorizationSetup",
+      "Authorization", "CertificateInstallation", "ServiceDiscovery",
+      "ServiceDetail", "ServiceSelection", "AC_ChargeParameterDiscovery",
+      "ScheduleExchange", "PowerDelivery", "AC_ChargeLoop", "SessionStop"
+    ],
+    "DC": [
+      "SupportedAppProtocol", "SessionSetup", "AuthorizationSetup",
+      "Authorization", "CertificateInstallation", "ServiceDiscovery",
+      "ServiceDetail", "ServiceSelection", "DC_ChargeParameterDiscovery",
+      "ScheduleExchange", "DC_CableCheck", "DC_PreCharge", "PowerDelivery",
+      "DC_ChargeLoop", "DC_WeldingDetection", "SessionStop"
+    ],
+    "WPT": [
+      "SupportedAppProtocol", "SessionSetup", "WPT_Pairing",
+      "WPT_FinePositioning", "WPT_FinePositioningSetup",
+      "AuthorizationSetup", "Authorization", "CertificateInstallation",
+      "ServiceDiscovery", "ServiceDetail", "ServiceSelection",
+      "WPT_ChargeParameterDiscovery", "ScheduleExchange",
+      "WPT_AlignmentCheck", "PowerDelivery", "WPT_ChargeLoop",
+      "SessionStop"
+    ],
+    "ACDP": [
+      "SupportedAppProtocol", "SessionSetup", "ACDP_VehiclePositioning",
+      "AuthorizationSetup", "CertificateInstallation", "Authorization",
+      "ServiceDiscovery", "ServiceDetail", "ServiceSelection",
+      "ScheduleExchange", "DC_ChargeParameterDiscovery", "ACDP_Connect",
+      "DC_CableCheck", "DC_PreCharge", "PowerDelivery", "DC_ChargeLoop",
+      "ACDP_Disconnect", "SessionStop"
+    ]
+  },
+
+  "major_sections": {
+    "3.6": "charging limit",
+    "3.10": "communication setup timer",
+    "3.11": "contract certificate",
+    "3.19": "EMAID",
+    "3.32": "message timer",
+    "3.49": "sequence timer",
+    "3.60": "timeout",
+    "3.61": "timer",
+    "7.3": "security concept",
+    "7.3.2": "certificate and key management",
+    "7.3.4": "support and application of TLS",
+    "7.5.1": "data link layer security for WLAN",
+    "7.7.3": "TLS",
+    "7.8": "V2G transfer protocol",
+    "7.9.2": "message security",
+    "7.9.2.5": "certificate provisioning",
+    "7.10": "SECC discovery protocol",
+    "8.2": "protocol handshake",
+    "8.3": "V2G message definitions",
+    "8.4": "service selection",
+    "8.5": "V2G communication timing",
+    "8.5.5": "session setup and ready to charge",
+    "8.6": "message sequencing and error handling",
+    "8.6.2": "basic definitions for error handling",
+    "8.6.4": "request-response message sequence requirements",
+    "8.6.6": "message sequence diagrams",
+    "B": "certificate profiles",
+    "H": "application of certificates"
+  },
+
+  "attacker_model": {
+    "allowed": [
+      "observe", "block", "delay", "replay", "reorder", "relay",
+      "interleave sessions", "initiate dishonest endpoint sessions",
+      "construct messages from known terms"
+    ],
+    "forbidden": [
+      "breaking TLS", "decrypting honest TLS without endpoint control",
+      "forging signatures", "stealing private keys",
+      "bypassing correct certificate validation", "memory corruption"
+    ]
+  },
+
+  "valid_modes": ["AC", "DC", "WPT", "ACDP"]
+}

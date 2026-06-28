@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003449",
+  "parsed": {
+    "proxy_description": "SECC responds to invalid AuthorizationReq with specific AuthorizationRes",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "[V2G20-2229]",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AuthorizationReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "AuthorizationRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "[V2G20-2229]",
+        "target": "AuthorizationRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "AuthorizationReq",
+      "AuthorizationRes",
+      "ResponseCode",
+      "V2G20-2229"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Describes common message flow in the protocol"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq and AuthorizationRes handling",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "AuthorizationReq and AuthorizationRes",
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "After receiving the AuthorizationReq with SelectedAuthorizationService set to 'PnC' if the challenge response contained in the AuthorizationReq message (in attribute GenChallenge) is not valid versus the GenChallenge provided in AuthorizationSetupRes, the SECC shall respond with an AuthorizationRes with EVSEProcessing set to 'Finished' and ResponseCode per [V2G20-2216] within V2G_SECC_Msg_Performance_Time according to Table 215.",
+        "requirement_ids": [
+          "V2G20-2229"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

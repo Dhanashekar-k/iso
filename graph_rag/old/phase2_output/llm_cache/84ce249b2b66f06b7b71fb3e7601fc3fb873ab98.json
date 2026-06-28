@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002072",
+  "parsed": {
+    "proxy_description": "ACDP charging method involving EV immobilization and mobilization based on ACDP position.",
+    "concepts": [
+      {
+        "name": "ACDP",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "immobilization",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "mobilization",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "hand brake",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "home position",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP",
+        "target": "immobilization",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "triggers"
+      },
+      {
+        "source": "hand brake",
+        "target": "immobilization",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "controls"
+      },
+      {
+        "source": "EV",
+        "target": "mobilization",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "depends_on": "ACDP is at home position",
+        "original_relation": "depends_on"
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "EV",
+      "immobilization",
+      "mobilization",
+      "hand brake",
+      "home position"
+    ],
+    "classification": "explanation",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.8,
+        "reason": "Describes ACDP-specific charging method"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_candidate",
+        "value": "EV immobilization to mobilization",
+        "confidence": 0.8
+      },
+      {
+        "tag": "guard_candidate",
+        "value": "ACDP is at home position",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_hint",
+        "mode": "ACDP",
+        "source_state": "mobilized",
+        "target_state": "immobilized",
+        "guard": "ACDP is not at home position",
+        "action": "Immobilize EV",
+        "evidence_quote": "Before the ACDP can be activated the EV becomes immobilized.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "transition_hint",
+        "mode": "ACDP",
+        "source_state": "immobilized",
+        "target_state": "mobilized",
+        "guard": "ACDP is at home position",
+        "action": "Release hand brake",
+        "evidence_quote": "In this case the mobilization of the EV waits until the ACDP is in home position.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

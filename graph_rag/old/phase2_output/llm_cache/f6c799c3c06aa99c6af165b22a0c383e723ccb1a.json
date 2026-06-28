@@ -1,0 +1,122 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003372",
+  "parsed": {
+    "proxy_description": "EVCC sends WPT_ChargeLoopReq after receiving PowerDeliveryRes with OK response code to start energy transfer.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceName = WPT",
+        "type": "field",
+        "aliases": [
+          "WPT"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 204",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 218",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-5037",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "WPT_ChargeLoopReq",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "V2G20-5037",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "PowerDeliveryRes",
+      "WPT_ChargeLoopReq",
+      "ServiceName",
+      "Table 204",
+      "Table 218",
+      "V2G20-5037"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Message flow specific to Wireless Power Transfer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_ChargeLoopReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "WPT_ChargeLoopReq",
+        "message": "WPT_ChargeLoopReq",
+        "request": "PowerDeliveryRes",
+        "response": "WPT_ChargeLoopReq",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "ResponseCode = OK",
+        "action": "Send WPT_ChargeLoopReq",
+        "timer": "V2G_EVCC_Sequence_Performance_Timeout",
+        "response_code": "OK",
+        "field": "ServiceName",
+        "value": "WPT",
+        "row_id": "Table 218",
+        "requirement_ids": [
+          "V2G20-5037"
+        ],
+        "evidence_quote": "after receiving the PowerDeliveryRes with 'ResponseCode = OK', the EVCC shall send an WPT_ChargeLoopReq",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

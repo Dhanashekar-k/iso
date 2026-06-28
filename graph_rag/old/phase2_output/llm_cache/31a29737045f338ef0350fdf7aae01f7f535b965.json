@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001595",
+  "parsed": {
+    "proxy_description": "Authorization service selection affects element usage.",
+    "concepts": [
+      {
+        "name": "EIM",
+        "type": "authorization",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC",
+        "type": "authorization",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EIM_AReqAuthorizationMode",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC_AReqAuthorizationMode",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EIM",
+        "target": "EIM_AReqAuthorizationMode",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "EIM",
+        "target": "PnC_AReqAuthorizationMode",
+        "relation": "prohibits",
+        "confidence": 0.0
+      },
+      {
+        "source": "EIM",
+        "target": "V2G20-2561",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "authorization",
+      "EIM",
+      "PnC",
+      "AReqAuthorizationMode"
+    ],
+    "classification": "authorization_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "relates to authorization services"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "authorization_rule",
+        "mode": "common",
+        "name": "Authorization service element usage",
+        "evidence_quote": "In case EIM was selected as authorization service, unless otherwise stated, anytime an element is prefixed with EIM (e.g. EIM_AReqAuthorizationMode), it shall be used. Anytime an element is prefixed with PnC (e.g. PnC_AReqAuthorizationMode), it shall not be used.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000676",
+  "parsed": {
+    "proxy_description": "Rule for EVCC handling of PE certificate chain revocation status.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PE certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "revocation status",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "PE certificate chain",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PE certificate chain",
+        "target": "private SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PE certificate chain",
+        "target": "revocation status",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2417",
+        "target": "EVCC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "PE certificate chain",
+      "revocation status",
+      "private SECC"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security procedure for certificate validation."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Certificate validation rule for PE chains",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "PE Certificate Chain Validation Rule",
+        "message": "",
+        "request": "",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "",
+        "receiver": "",
+        "guard": "If the revocation status of at least one certificate of the received PE certificate chain from the private SECC is available, but the revocation status of all other certificates of the received PE certificate chain from the private SECC is not available or cannot be determined",
+        "action": "the EVCC shall consider the entire PE certificate chain to have failed validation",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-2417"
+        ],
+        "evidence_quote": "If the revocation status of at least one certificate of the received PE certificate chain from the private SECC is available, but the revocation status of all other certificates of the received PE certificate chain from the private SECC is not available or cannot be determined, the EVCC shall consider the entire PE certificate chain to have failed validation.",
+        "confidence": 1.0
+      }
+    ]
+  }
+}

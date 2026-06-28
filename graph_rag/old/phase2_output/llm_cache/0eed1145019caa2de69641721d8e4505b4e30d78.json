@@ -1,0 +1,141 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:64",
+  "parsed": {
+    "proxy_description": "Schema diagram showing DC_CableCheckReq message structure extending V2GRequestType with Header component.",
+    "concepts": [
+      {
+        "name": "DC_CableCheckReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2GRequestType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1279",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "DC_CableCheckReq",
+        "target": "V2GRequestType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "DC_CableCheckReq",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1279",
+        "target": "DC_CableCheckReq",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1279",
+        "target": "V2GRequestType",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "DC_CableCheckReq",
+      "V2GRequestType",
+      "Header",
+      "EVCC",
+      "SECC",
+      "ISO 15118-20",
+      "V2G20-1279"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 0.5,
+        "reason": "Related to DC cable check process"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "DC_CableCheckReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_candidate",
+        "mode": "DC",
+        "name": "DC_CableCheckReq",
+        "message": "DC_CableCheckReqType",
+        "request": "DC_CableCheckReq",
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "Header",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1279"
+        ],
+        "evidence_quote": "DC_CableCheckReqType extends v2gci_ct:V2GRequestType",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

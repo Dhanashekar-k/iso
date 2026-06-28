@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000759__text-unit:000760",
+  "parsed": {
+    "proxy_description": "EVCC includes named groups as per Table 7 or configurable mechanism defined by V2G20-2320.",
+    "concepts": [
+      {
+        "name": "V2G20-1638",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "named groups",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 7",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1638",
+        "target": "EVCC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1638",
+        "target": "V2G20-2320",
+        "relation": "references_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1638",
+        "target": "Table 7",
+        "relation": "references_table",
+        "confidence": 0.0
+      },
+      {
+        "source": "NOTE 9",
+        "target": "named groups",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "named groups",
+      "Table 7",
+      "configurable mechanism",
+      "preference order"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Applies to general V2G security"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "named groups order",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "named groups order",
+        "requirement_ids": [
+          "V2G20-1638",
+          "V2G20-2320"
+        ],
+        "evidence_quote": "The EVCC shall include the named groups in the order as they appear in Table 7 or as per the configurable mechanism as defined by [V2G20-2320].",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

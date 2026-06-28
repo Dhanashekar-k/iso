@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000043",
+  "parsed": {
+    "proxy_description": "Timer monitoring time between TLS connection establishment and SessionSetupRes reception by EVCC.",
+    "concepts": [
+      {
+        "name": "timer (3.61)",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC (3.21)",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "timer (3.61)",
+        "target": "EVCC (3.21)",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "used_by"
+      }
+    ],
+    "keywords": [
+      "timer",
+      "TLS",
+      "SessionSetupRes",
+      "EVCC",
+      "communication setup"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Related to general communication setup timer"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "communication setup timer",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "timer (3.61)",
+        "used_by": "EVCC (3.21)",
+        "evidence_quote": "timer (3.61) monitoring the time between establishment of TLS connection and reception of SessionSetupRes by EVCC (3.21)",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

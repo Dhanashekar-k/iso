@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000711__text-unit:000712",
+  "parsed": {
+    "proxy_description": "Security rule for private SECC handling certificate revocation",
+    "concepts": [
+      {
+        "name": "private SECC supporting PnC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "revocation status",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC supporting PnC",
+        "target": "vehicle certificate chain",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC supporting PnC",
+        "target": "revocation status",
+        "relation": "checks_revocation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "revocation status",
+      "certificate chain",
+      "SECC",
+      "PnC",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "relates to general security practices for certificate validation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "certificate revocation check",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2440",
+        "evidence_quote": "If the revocation status of any certificate in vehicle certificate chain is not available or cannot be determined, the private SECC supporting PnC shall consider that the received vehicle certificate chain has failed validation.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000230",
+  "parsed": {
+    "proxy_description": "Certificate structure details for OCSP signer and contract certificates.",
+    "concepts": [
+      {
+        "name": "OCSP signer certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "trust anchor",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 6",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OCSP signer certificate",
+        "target": "contract certificate",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "trust anchor",
+        "target": "certificate chain",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "eMSP root CA certificate",
+        "target": "trust anchor",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_definition"
+      },
+      {
+        "source": "V2G root CA certificate",
+        "target": "trust anchor",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_definition"
+      }
+    ],
+    "keywords": [
+      "OCSP signer certificate",
+      "contract certificate",
+      "eMSP root CA",
+      "V2G root CA",
+      "trust anchor",
+      "certificate chain",
+      "Figure 6"
+    ],
+    "classification": "certificate_structure",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate structure relevant across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "OCSP signer certificate",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "contract certificate",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "OCSP signer certificate response",
+        "request": "contract certificate",
+        "response": "OCSP signer certificate",
+        "evidence_quote": "The OCSP signer certificate used to sign the OCSP response for contract certificate status shall be generated using a certificate chain that uses either an eMSP root CA certificate or a V2G root CA certificate as the trust anchor.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "certificate_chain_trust_anchor",
+        "field": "certificate chain",
+        "value": "eMSP root CA certificate or V2G root CA certificate",
+        "evidence_quote": "The OCSP signer certificate used to sign the OCSP response for contract certificate status shall be generated using a certificate chain that uses either an eMSP root CA certificate or a V2G root CA certificate as the trust anchor.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

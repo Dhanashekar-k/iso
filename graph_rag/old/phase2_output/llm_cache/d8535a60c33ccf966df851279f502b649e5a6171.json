@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:147",
+  "parsed": {
+    "proxy_description": "Table 147 defines the structure and semantics of PriceRuleStackType, including Duration and PriceRule elements.",
+    "concepts": [
+      {
+        "name": "PriceRuleStackType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Duration",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceRule",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceRuleStackType",
+        "target": "Duration",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceRuleStackType",
+        "target": "PriceRule",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PriceRuleStackType",
+      "Duration",
+      "PriceRule",
+      "semantics",
+      "type"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The table describes common pricing rule structures in the ISO 15118-20 standard."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Duration",
+        "field": "Duration",
+        "value": "simpleType:xs:unsignedInt",
+        "evidence_quote": "Duration of the stack of price rulesThe amount of seconds that define the duration of the given PriceRule(s).Note that this allows for roughly 17,8 h per PriceRuleStack.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PriceRule",
+        "field": "PriceRule",
+        "value": "complexType:PriceRuleTypeRefer to 8.3.5.3.54",
+        "evidence_quote": "Contains the PriceRule(s).",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      }
+    ]
+  }
+}

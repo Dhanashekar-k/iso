@@ -1,0 +1,878 @@
+{
+  "retrieval_plan_id": "step2_1779179396",
+  "original_query": "Generate a grounded attack hypothesis against ISO 15118-20 where an on-path adversary reduces effective charging performance without changing negotiated charging limits, forging messages, or triggering protocol errors.",
+  "planner_summary": {
+    "attack_family": "performance_degradation",
+    "normalized_goal": "The attacker wants to reduce effective charging performance without altering negotiated limits or causing protocol errors.",
+    "mode_routing": {
+      "explicit_mode_detected": false,
+      "modes_to_run": [
+        "AC",
+        "DC",
+        "WPT",
+        "ACDP"
+      ],
+      "run_strategy": "common",
+      "why": "The attack could affect all modes due to the general nature of charging performance."
+    },
+    "relevant_states": {
+      "attack_entry_state": "PowerDelivery",
+      "downstream_bad_effect_state": "AC_ChargeLoop",
+      "supporting_states": [
+        "ScheduleExchange",
+        "ServiceSelection"
+      ],
+      "why_these_states": "The PowerDelivery state is where charging performance is actively managed, and the AC_ChargeLoop state reflects the ongoing charging process, which can be impacted by performance degradation."
+    },
+    "attacker_model": {
+      "allowed": [
+        "observe",
+        "block",
+        "delay",
+        "replay",
+        "reorder",
+        "relay"
+      ],
+      "forbidden": [
+        "breaking TLS",
+        "decrypting honest TLS without endpoint control",
+        "forging signatures",
+        "stealing private keys",
+        "bypassing correct certificate validation",
+        "memory corruption"
+      ]
+    }
+  },
+  "planner_gap_analysis": {
+    "overall_quality": "adequate",
+    "gaps": [
+      {
+        "gap_type": "missing_upstream_state",
+        "description": "The planner starts from the PowerDelivery state, which may be too late to understand how performance degradation can be introduced. Upstream states like ServiceSelection and ScheduleExchange should be inspected to see how they influence the PowerDelivery state.",
+        "severity": "critical",
+        "suggested_fix": "Retrieve evidence from the ServiceSelection and ScheduleExchange states to understand their impact on the PowerDelivery state."
+      },
+      {
+        "gap_type": "weak_retrieval_query",
+        "description": "The retrieval queries do not explicitly address the impact of message delays or reordering on charging performance, which is critical for the attack hypothesis.",
+        "severity": "important",
+        "suggested_fix": "Add queries such as 'How do message delays affect the performance of charging in ISO 15118-20?' and 'What are the implications of message reordering on the charging process?'"
+      },
+      {
+        "gap_type": "missing_timer_evidence",
+        "description": "The planner does not address specific timer values that could affect the timing of messages and thus the performance degradation.",
+        "severity": "important",
+        "suggested_fix": "Retrieve specific timer values from section 3.10 and section 8.5 that could impact the timing of messages during the charging process."
+      },
+      {
+        "gap_type": "missing_message_definition",
+        "description": "The planner does not include queries related to the definitions of messages exchanged during the PowerDelivery state, which could be crucial for understanding how performance can be degraded.",
+        "severity": "important",
+        "suggested_fix": "Add queries to retrieve definitions and roles of messages exchanged in the PowerDelivery state."
+      },
+      {
+        "gap_type": "incomplete_causal_chain",
+        "description": "The causal chain from the entry state to the bad effect state may not fully account for how upstream states influence the performance degradation observed in the AC_ChargeLoop state.",
+        "severity": "important",
+        "suggested_fix": "Ensure that the causal chain is complete by analyzing how the ServiceSelection and ScheduleExchange states can lead to performance issues in the PowerDelivery and AC_ChargeLoop states."
+      }
+    ],
+    "upstream_states_to_add": [
+      "ServiceSelection",
+      "ScheduleExchange"
+    ],
+    "downstream_states_to_add": [
+      "AC_ChargeLoop"
+    ],
+    "missing_concepts": [
+      "impact of message delays and reordering on charging performance",
+      "definitions of messages exchanged during PowerDelivery"
+    ],
+    "retrieval_query_improvements": [
+      "How do message delays affect the performance of charging in ISO 15118-20?",
+      "What are the implications of message reordering on the charging process?",
+      "What are the definitions and roles of messages exchanged during the PowerDelivery state?"
+    ],
+    "mode_specific_gaps": {
+      "AC": "Missing evidence on how AC-specific parameters in ServiceSelection and ScheduleExchange affect performance.",
+      "DC": "Missing evidence on how DC-specific parameters in ServiceSelection and ScheduleExchange affect performance.",
+      "WPT": "Missing evidence on how WPT-specific parameters in ServiceSelection and ScheduleExchange affect performance.",
+      "ACDP": "Missing evidence on how ACDP-specific parameters in ServiceSelection and ScheduleExchange affect performance."
+    }
+  },
+  "retrieval_tasks": {
+    "common_core": [
+      {
+        "task_id": "cc_1",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What are the definitions of timers used in ISO 15118-20 and their impact on charging performance?",
+        "graph_start_nodes": [
+          "PowerDelivery",
+          "ScheduleExchange",
+          "ServiceSelection"
+        ],
+        "expansion_targets": [
+          "timers",
+          "messages",
+          "fields"
+        ],
+        "evidence_required": [
+          "specific timer values and their roles in performance"
+        ],
+        "priority": "high",
+        "rationale": "Understanding timer definitions and their impact is crucial for analyzing performance degradation."
+      },
+      {
+        "task_id": "cc_2",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What are the security concepts outlined in ISO 15118-20 that ensure message integrity during charging?",
+        "graph_start_nodes": [
+          "PowerDelivery",
+          "ServiceSelection"
+        ],
+        "expansion_targets": [
+          "security concepts",
+          "error_handling"
+        ],
+        "evidence_required": [
+          "details on TLS and message integrity mechanisms"
+        ],
+        "priority": "medium",
+        "rationale": "Security concepts are essential to ensure that performance degradation does not stem from security vulnerabilities."
+      },
+      {
+        "task_id": "cc_3",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "How does message sequencing affect the performance of charging in ISO 15118-20?",
+        "graph_start_nodes": [
+          "PowerDelivery",
+          "AC_ChargeLoop"
+        ],
+        "expansion_targets": [
+          "messages",
+          "fields"
+        ],
+        "evidence_required": [
+          "impact of message sequencing on performance"
+        ],
+        "priority": "high",
+        "rationale": "Message sequencing is critical for understanding how performance can be degraded without triggering errors."
+      },
+      {
+        "task_id": "cc_4",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What are the error handling mechanisms in ISO 15118-20 that could relate to performance issues?",
+        "graph_start_nodes": [
+          "PowerDelivery",
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "error_handling",
+          "messages"
+        ],
+        "evidence_required": [
+          "error handling definitions and their implications on performance"
+        ],
+        "priority": "medium",
+        "rationale": "Error handling mechanisms may provide insights into how performance can be affected without triggering protocol errors."
+      },
+      {
+        "task_id": "cc_5",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What are the definitions and roles of messages exchanged during the PowerDelivery state in ISO 15118-20?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "messages"
+        ],
+        "evidence_required": [
+          "message definitions and their impact on performance"
+        ],
+        "priority": "high",
+        "rationale": "Understanding message definitions is crucial for analyzing how performance can be degraded."
+      },
+      {
+        "task_id": "cc_6",
+        "task_type": "common_core",
+        "mode": null,
+        "query": "What are the timing requirements for V2G communication in ISO 15118-20?",
+        "graph_start_nodes": [
+          "PowerDelivery",
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "timers",
+          "fields"
+        ],
+        "evidence_required": [
+          "specific timing values and their implications"
+        ],
+        "priority": "high",
+        "rationale": "Timing requirements are essential for understanding how delays can impact performance."
+      }
+    ],
+    "mode_specific": [
+      {
+        "task_id": "ms_AC_1",
+        "task_type": "mode_specific",
+        "mode": "AC",
+        "query": "How do AC-specific parameters in ServiceSelection affect charging performance?",
+        "graph_start_nodes": [
+          "ServiceSelection"
+        ],
+        "expansion_targets": [
+          "fields",
+          "messages"
+        ],
+        "evidence_required": [
+          "AC-specific parameters and their impact"
+        ],
+        "priority": "high",
+        "rationale": "AC-specific parameters are critical for understanding performance degradation in AC mode."
+      },
+      {
+        "task_id": "ms_DC_1",
+        "task_type": "mode_specific",
+        "mode": "DC",
+        "query": "What are the DC-specific parameters in ScheduleExchange that influence charging performance?",
+        "graph_start_nodes": [
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "fields",
+          "messages"
+        ],
+        "evidence_required": [
+          "DC-specific parameters and their impact"
+        ],
+        "priority": "high",
+        "rationale": "DC-specific parameters are essential for analyzing performance degradation in DC mode."
+      },
+      {
+        "task_id": "ms_WPT_1",
+        "task_type": "mode_specific",
+        "mode": "WPT",
+        "query": "How do WPT-specific parameters in ServiceSelection affect charging performance?",
+        "graph_start_nodes": [
+          "ServiceSelection"
+        ],
+        "expansion_targets": [
+          "fields",
+          "messages"
+        ],
+        "evidence_required": [
+          "WPT-specific parameters and their impact"
+        ],
+        "priority": "high",
+        "rationale": "WPT-specific parameters are crucial for understanding performance degradation in WPT mode."
+      },
+      {
+        "task_id": "ms_ACDP_1",
+        "task_type": "mode_specific",
+        "mode": "ACDP",
+        "query": "What are the ACDP-specific parameters in ScheduleExchange that influence charging performance?",
+        "graph_start_nodes": [
+          "ScheduleExchange"
+        ],
+        "expansion_targets": [
+          "fields",
+          "messages"
+        ],
+        "evidence_required": [
+          "ACDP-specific parameters and their impact"
+        ],
+        "priority": "high",
+        "rationale": "ACDP-specific parameters are vital for analyzing performance degradation in ACDP mode."
+      }
+    ],
+    "planner_original": [
+      {
+        "task_id": "planner_q1",
+        "task_type": "planner_original",
+        "mode": null,
+        "query": "What are the charging limits defined in ISO 15118-20 section 3.6?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "transitions",
+          "requirements",
+          "messages"
+        ],
+        "evidence_required": [],
+        "priority": "medium",
+        "rationale": "Original planner retrieval query"
+      },
+      {
+        "task_id": "planner_q2",
+        "task_type": "planner_original",
+        "mode": null,
+        "query": "How does the communication setup timer in section 3.10 affect charging performance?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "transitions",
+          "requirements",
+          "messages"
+        ],
+        "evidence_required": [],
+        "priority": "medium",
+        "rationale": "Original planner retrieval query"
+      },
+      {
+        "task_id": "planner_q3",
+        "task_type": "planner_original",
+        "mode": null,
+        "query": "What are the timing requirements for V2G communication in section 8.5?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "transitions",
+          "requirements",
+          "messages"
+        ],
+        "evidence_required": [],
+        "priority": "medium",
+        "rationale": "Original planner retrieval query"
+      },
+      {
+        "task_id": "planner_q4",
+        "task_type": "planner_original",
+        "mode": null,
+        "query": "What is the impact of message sequencing on charging performance as described in section 8.6?",
+        "graph_start_nodes": [
+          "PowerDelivery"
+        ],
+        "expansion_targets": [
+          "transitions",
+          "requirements",
+          "messages"
+        ],
+        "evidence_required": [],
+        "priority": "medium",
+        "rationale": "Original planner retrieval query"
+      }
+    ]
+  },
+  "graph_expansion_policy": {
+    "max_hops": 2,
+    "expand_upstream": true,
+    "expand_downstream": true,
+    "include_requirement_ids": true,
+    "include_message_definitions": true,
+    "include_timer_definitions": true,
+    "include_field_definitions": true,
+    "include_error_handling": true,
+    "include_tables_figures": true
+  },
+  "retrieval_log": [
+    {
+      "task_id": "cc_1",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What are the definitions of timers used in ISO 15118-20 and their impact on charging performance?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the definitions of timers used in ISO 15118-20 and their impact on charging performance? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "cc_2",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What are the security concepts outlined in ISO 15118-20 that ensure message integrity during charging?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the security concepts outlined in ISO 15118-20 that ensure message integrity during charging? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "cc_3",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "How does message sequencing affect the performance of charging in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query How does message sequencing affect the performance of charging in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "cc_4",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What are the error handling mechanisms in ISO 15118-20 that could relate to performance issues?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the error handling mechanisms in ISO 15118-20 that could relate to performance issues? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "cc_5",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What are the definitions and roles of messages exchanged during the PowerDelivery state in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the definitions and roles of messages exchanged during the PowerDelivery state in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "cc_6",
+      "task_type": "common_core",
+      "mode": null,
+      "query": "What are the timing requirements for V2G communication in ISO 15118-20?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the timing requirements for V2G communication in ISO 15118-20? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "ms_AC_1",
+      "task_type": "mode_specific",
+      "mode": "AC",
+      "query": "How do AC-specific parameters in ServiceSelection affect charging performance?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query How do AC-specific parameters in ServiceSelection affect charging performance? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "ms_DC_1",
+      "task_type": "mode_specific",
+      "mode": "DC",
+      "query": "What are the DC-specific parameters in ScheduleExchange that influence charging performance?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the DC-specific parameters in ScheduleExchange that influence charging performance? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "ms_WPT_1",
+      "task_type": "mode_specific",
+      "mode": "WPT",
+      "query": "How do WPT-specific parameters in ServiceSelection affect charging performance?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query How do WPT-specific parameters in ServiceSelection affect charging performance? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "ms_ACDP_1",
+      "task_type": "mode_specific",
+      "mode": "ACDP",
+      "query": "What are the ACDP-specific parameters in ScheduleExchange that influence charging performance?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the ACDP-specific parameters in ScheduleExchange that influence charging performance? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "planner_q1",
+      "task_type": "planner_original",
+      "mode": null,
+      "query": "What are the charging limits defined in ISO 15118-20 section 3.6?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the charging limits defined in ISO 15118-20 section 3.6? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "planner_q2",
+      "task_type": "planner_original",
+      "mode": null,
+      "query": "How does the communication setup timer in section 3.10 affect charging performance?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query How does the communication setup timer in section 3.10 affect charging performance? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "planner_q3",
+      "task_type": "planner_original",
+      "mode": null,
+      "query": "What are the timing requirements for V2G communication in section 8.5?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What are the timing requirements for V2G communication in section 8.5? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    },
+    {
+      "task_id": "planner_q4",
+      "task_type": "planner_original",
+      "mode": null,
+      "query": "What is the impact of message sequencing on charging performance as described in section 8.6?",
+      "error": "Phase 3 search failed (exit 1).\nCMD: /home/shekar/thesis/venv/bin/python /home/shekar/thesis/goal_rag/run_phase3_shared.py search --index-root /home/shekar/thesis/goal_rag/phase3_index --query What is the impact of message sequencing on charging performance as described in section 8.6? --top-k 15 --dense-k 40 --bm25-k 40 --graph-seed-k 5 --device cpu --json\nSTDERR:\nTraceback (most recent call last):\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1833, in <module>\n    main()\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1829, in main\n    args.func(args)\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 1514, in search_index\n    encoder = EmbeddingEncoder(\n  File \"/home/shekar/thesis/goal_rag/run_phase3_shared.py\", line 565, in __init__\n    from sentence_transformers import SentenceTransformer\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/__init__.py\", line 10, in <module>\n    from sentence_transformers.backend import (\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/__init__.py\", line 3, in <module>\n    from .load import load_onnx_model, load_openvino_model\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/sentence_transformers/backend/load.py\", line 7, in <module>\n    from transformers.configuration_utils import PretrainedConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 33, in <module>\n    from .generation.configuration_utils import GenerationConfig\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py\", line 62, in <module>\n    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/transformers/generation/logits_process.py\", line 21, in <module>\n    import torch\n  File \"/home/shekar/thesis/venv/lib/python3.10/site-packages/torch/__init__.py\", line 442, in <module>\n    from torch._C import *  # noqa: F403\nImportError: /home/shekar/thesis/venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so: undefined symbol: ncclCommWindowDeregister\n"
+    }
+  ],
+  "evidence_pool": {
+    "total": 0,
+    "modality_counts": {},
+    "requirement_refs": [],
+    "section_titles": [],
+    "items": []
+  },
+  "self_reflection_history": [
+    {
+      "round": 1,
+      "sufficiency": {
+        "sufficient": false,
+        "confidence": 0.0,
+        "checklist_results": {
+          "has_state_path": false,
+          "has_message_definitions": false,
+          "has_timer_timeout_rules": false,
+          "has_error_handling_rules": false,
+          "has_downstream_effect_evidence": false,
+          "has_mode_specific_evidence": false,
+          "has_dolev_yao_compatibility": false,
+          "has_requirement_ids": false,
+          "has_causal_chain": false
+        },
+        "missing_evidence": [
+          {
+            "description": "State path from PowerDelivery to AC_ChargeLoop",
+            "target_type": "state",
+            "follow_up_query": "What are the state transitions from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Exact message definitions for states involved in charging performance",
+            "target_type": "message",
+            "follow_up_query": "What are the message definitions relevant to charging performance in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Timer and timeout rules for communication setup and message sequencing",
+            "target_type": "timer",
+            "follow_up_query": "What are the timer and timeout rules specified in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Requirement IDs for key claims related to performance degradation",
+            "target_type": "requirement",
+            "follow_up_query": "What are the relevant requirement IDs in ISO 15118-20 related to performance degradation?",
+            "priority": "high"
+          },
+          {
+            "description": "Causal chain evidence from entry state to bad effect",
+            "target_type": "causal chain",
+            "follow_up_query": "What is the causal chain from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Error-handling rules for the protocol",
+            "target_type": "section",
+            "follow_up_query": "What are the error-handling rules in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence of downstream effects on charging performance",
+            "target_type": "physical",
+            "follow_up_query": "What evidence exists regarding downstream effects on charging performance in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Mode-specific evidence for AC, DC, WPT, and ACDP",
+            "target_type": "mode",
+            "follow_up_query": "What mode-specific evidence is available for AC, DC, WPT, and ACDP in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence that attacker action stays within Dolev-Yao assumptions",
+            "target_type": "section",
+            "follow_up_query": "What evidence supports Dolev-Yao assumptions in the context of ISO 15118-20?",
+            "priority": "medium"
+          }
+        ],
+        "contradictions": [],
+        "reason": "There is no evidence in the pool to support any aspect of the attack hypothesis, including state paths, message definitions, timer rules, or causal chains."
+      }
+    },
+    {
+      "round": 2,
+      "sufficiency": {
+        "sufficient": false,
+        "confidence": 0.0,
+        "checklist_results": {
+          "has_state_path": false,
+          "has_message_definitions": false,
+          "has_timer_timeout_rules": false,
+          "has_error_handling_rules": false,
+          "has_downstream_effect_evidence": false,
+          "has_mode_specific_evidence": false,
+          "has_dolev_yao_compatibility": false,
+          "has_requirement_ids": false,
+          "has_causal_chain": false
+        },
+        "missing_evidence": [
+          {
+            "description": "State path from PowerDelivery to AC_ChargeLoop",
+            "target_type": "state",
+            "follow_up_query": "What is the state transition path from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Exact message definitions for states involved in the attack",
+            "target_type": "message",
+            "follow_up_query": "What are the message definitions for the PowerDelivery and AC_ChargeLoop states in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Timer and timeout rules for communication setup and message sequencing",
+            "target_type": "timer",
+            "follow_up_query": "What are the timer and timeout rules for communication in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Error-handling rules relevant to the charging process",
+            "target_type": "error",
+            "follow_up_query": "What are the error-handling rules in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Requirement IDs for key claims related to performance degradation",
+            "target_type": "requirement",
+            "follow_up_query": "What are the relevant requirement IDs (V2G20-xxx) for performance degradation in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Evidence of downstream effects on charging performance",
+            "target_type": "physical",
+            "follow_up_query": "What are the downstream effects of communication delays on charging performance in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Mode-specific evidence for AC, DC, WPT, and ACDP",
+            "target_type": "mode",
+            "follow_up_query": "What is the mode-specific evidence for AC, DC, WPT, and ACDP in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence of Dolev-Yao compatibility in the context of the attack",
+            "target_type": "dolev_yao",
+            "follow_up_query": "How does ISO 15118-20 ensure Dolev-Yao compatibility?",
+            "priority": "medium"
+          }
+        ],
+        "contradictions": [],
+        "reason": "There is no evidence in the pool to support any part of the attack hypothesis, including the state path, message definitions, timer rules, or any other required evidence."
+      }
+    },
+    {
+      "round": 3,
+      "sufficiency": {
+        "sufficient": false,
+        "confidence": 0.0,
+        "checklist_results": {
+          "has_state_path": false,
+          "has_message_definitions": false,
+          "has_timer_timeout_rules": false,
+          "has_error_handling_rules": false,
+          "has_downstream_effect_evidence": false,
+          "has_mode_specific_evidence": false,
+          "has_dolev_yao_compatibility": false,
+          "has_requirement_ids": false,
+          "has_causal_chain": false
+        },
+        "missing_evidence": [
+          {
+            "description": "State path from PowerDelivery to AC_ChargeLoop",
+            "target_type": "state",
+            "follow_up_query": "What is the state transition path from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Exact message definitions for states involved in charging performance",
+            "target_type": "message",
+            "follow_up_query": "What are the message definitions relevant to charging performance in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Timer and timeout rules for communication setup and message sequencing",
+            "target_type": "timer",
+            "follow_up_query": "What are the timer and timeout rules for communication in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Requirement IDs for key claims related to performance degradation",
+            "target_type": "requirement",
+            "follow_up_query": "What are the relevant requirement IDs for performance degradation in ISO 15118-20?",
+            "priority": "high"
+          },
+          {
+            "description": "Error-handling rules in the context of charging performance",
+            "target_type": "section",
+            "follow_up_query": "What are the error-handling rules defined in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence of downstream effects on charging performance",
+            "target_type": "physical effect",
+            "follow_up_query": "What are the downstream effects of communication timing on charging performance in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Mode-specific evidence for AC, DC, WPT, and ACDP",
+            "target_type": "mode",
+            "follow_up_query": "What mode-specific evidence exists for AC, DC, WPT, and ACDP in ISO 15118-20?",
+            "priority": "medium"
+          },
+          {
+            "description": "Evidence that attacker actions stay within Dolev-Yao assumptions",
+            "target_type": "section",
+            "follow_up_query": "How does ISO 15118-20 ensure Dolev-Yao compatibility?",
+            "priority": "medium"
+          }
+        ],
+        "contradictions": [],
+        "reason": "There is no evidence in the pool to support any aspect of the attack hypothesis, including the necessary state path, message definitions, timer rules, and mode-specific evidence."
+      }
+    }
+  ],
+  "sufficiency_status": {
+    "sufficient": false,
+    "confidence": 0.0,
+    "checklist_results": {
+      "has_state_path": false,
+      "has_message_definitions": false,
+      "has_timer_timeout_rules": false,
+      "has_error_handling_rules": false,
+      "has_downstream_effect_evidence": false,
+      "has_mode_specific_evidence": false,
+      "has_dolev_yao_compatibility": false,
+      "has_requirement_ids": false,
+      "has_causal_chain": false
+    },
+    "missing_evidence": [
+      {
+        "description": "State path from PowerDelivery to AC_ChargeLoop",
+        "target_type": "state",
+        "follow_up_query": "What are the state transitions from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+        "priority": "high"
+      },
+      {
+        "description": "Exact message definitions for states involved in charging performance",
+        "target_type": "message",
+        "follow_up_query": "What are the message definitions relevant to charging performance in ISO 15118-20?",
+        "priority": "high"
+      },
+      {
+        "description": "Timer/timeout rules that could affect charging performance",
+        "target_type": "timer",
+        "follow_up_query": "What are the timer and timeout rules specified in ISO 15118-20?",
+        "priority": "high"
+      },
+      {
+        "description": "Error-handling rules in the context of charging performance",
+        "target_type": "error",
+        "follow_up_query": "What are the error-handling rules in ISO 15118-20?",
+        "priority": "medium"
+      },
+      {
+        "description": "Evidence of downstream effects on charging performance",
+        "target_type": "section",
+        "follow_up_query": "What downstream effects are documented in ISO 15118-20 related to charging performance?",
+        "priority": "medium"
+      },
+      {
+        "description": "Mode-specific evidence for AC, DC, WPT, ACDP",
+        "target_type": "mode",
+        "follow_up_query": "What mode-specific evidence exists in ISO 15118-20 for AC, DC, WPT, ACDP?",
+        "priority": "medium"
+      },
+      {
+        "description": "Evidence that attacker actions stay within Dolev-Yao assumptions",
+        "target_type": "section",
+        "follow_up_query": "What evidence supports Dolev-Yao assumptions in ISO 15118-20?",
+        "priority": "medium"
+      },
+      {
+        "description": "Requirement IDs for claims related to charging performance",
+        "target_type": "requirement",
+        "follow_up_query": "What are the requirement IDs related to charging performance in ISO 15118-20?",
+        "priority": "high"
+      },
+      {
+        "description": "Causal chain evidence from entry state to bad effect",
+        "target_type": "causal chain",
+        "follow_up_query": "What is the causal chain from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+        "priority": "high"
+      }
+    ],
+    "contradictions": [],
+    "reason": "There is no evidence in the pool to support any part of the attack hypothesis, including the necessary state path, message definitions, timer rules, or any other required evidence."
+  },
+  "evidence_checklist": {
+    "has_state_path": false,
+    "has_message_definitions": false,
+    "has_timer_timeout_rules": false,
+    "has_error_handling_rules": false,
+    "has_downstream_effect_evidence": false,
+    "has_mode_specific_evidence": false,
+    "has_dolev_yao_compatibility": false,
+    "has_requirement_ids": false,
+    "has_causal_chain": false
+  },
+  "missing_evidence_if_any": [
+    {
+      "description": "State path from PowerDelivery to AC_ChargeLoop",
+      "target_type": "state",
+      "follow_up_query": "What are the state transitions from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+      "priority": "high"
+    },
+    {
+      "description": "Exact message definitions for states involved in charging performance",
+      "target_type": "message",
+      "follow_up_query": "What are the message definitions relevant to charging performance in ISO 15118-20?",
+      "priority": "high"
+    },
+    {
+      "description": "Timer/timeout rules that could affect charging performance",
+      "target_type": "timer",
+      "follow_up_query": "What are the timer and timeout rules specified in ISO 15118-20?",
+      "priority": "high"
+    },
+    {
+      "description": "Error-handling rules in the context of charging performance",
+      "target_type": "error",
+      "follow_up_query": "What are the error-handling rules in ISO 15118-20?",
+      "priority": "medium"
+    },
+    {
+      "description": "Evidence of downstream effects on charging performance",
+      "target_type": "section",
+      "follow_up_query": "What downstream effects are documented in ISO 15118-20 related to charging performance?",
+      "priority": "medium"
+    },
+    {
+      "description": "Mode-specific evidence for AC, DC, WPT, ACDP",
+      "target_type": "mode",
+      "follow_up_query": "What mode-specific evidence exists in ISO 15118-20 for AC, DC, WPT, ACDP?",
+      "priority": "medium"
+    },
+    {
+      "description": "Evidence that attacker actions stay within Dolev-Yao assumptions",
+      "target_type": "section",
+      "follow_up_query": "What evidence supports Dolev-Yao assumptions in ISO 15118-20?",
+      "priority": "medium"
+    },
+    {
+      "description": "Requirement IDs for claims related to charging performance",
+      "target_type": "requirement",
+      "follow_up_query": "What are the requirement IDs related to charging performance in ISO 15118-20?",
+      "priority": "high"
+    },
+    {
+      "description": "Causal chain evidence from entry state to bad effect",
+      "target_type": "causal chain",
+      "follow_up_query": "What is the causal chain from PowerDelivery to AC_ChargeLoop in ISO 15118-20?",
+      "priority": "high"
+    }
+  ],
+  "final_evidence_bundle": {
+    "top_evidence": [],
+    "all_requirement_refs": [],
+    "all_sections_covered": [],
+    "modality_distribution": {},
+    "total_evidence_items": 0,
+    "confidence": 0.0
+  },
+  "next_stage_instruction": "Generate a grounded attack hypothesis for attack family 'performance_degradation'. Goal: The attacker wants to reduce effective charging performance without altering negotiated limits or causing protocol errors. Modes: AC, DC, WPT, ACDP. Entry state: PowerDelivery. Bad-effect state: AC_ChargeLoop. Evidence pool contains 0 items with 0 requirement references. Evidence confidence: 0.00. Note: some evidence may still be missing: State path from PowerDelivery to AC_ChargeLoop; Exact message definitions for states involved in charging performance; Timer/timeout rules that could affect charging performance Use ONLY the provided evidence to build the attack hypothesis. Cite requirement IDs (V2G20-xxx) and evidence IDs for every claim. Do NOT assume broken cryptography or capabilities outside the Dolev-Yao model.",
+  "pipeline_meta": {
+    "elapsed_seconds": 140.22,
+    "total_retrieval_calls": 20,
+    "queries_tried": [
+      "how do ac-specific parameters in serviceselection affect charging performance?",
+      "how do wpt-specific parameters in serviceselection affect charging performance?",
+      "how does message sequencing affect the performance of charging in iso 15118-20?",
+      "how does the communication setup timer in section 3.10 affect charging performance?",
+      "what are the acdp-specific parameters in scheduleexchange that influence charging performance?",
+      "what are the charging limits defined in iso 15118-20 section 3.6?",
+      "what are the dc-specific parameters in scheduleexchange that influence charging performance?",
+      "what are the definitions and roles of messages exchanged during the powerdelivery state in iso 15118-20?",
+      "what are the definitions of timers used in iso 15118-20 and their impact on charging performance?",
+      "what are the error handling mechanisms in iso 15118-20 that could relate to performance issues?",
+      "what are the message definitions for the powerdelivery and ac_chargeloop states in iso 15118-20?",
+      "what are the message definitions relevant to charging performance in iso 15118-20?",
+      "what are the security concepts outlined in iso 15118-20 that ensure message integrity during charging?",
+      "what are the state transitions from powerdelivery to ac_chargeloop in iso 15118-20?",
+      "what are the timer and timeout rules for communication in iso 15118-20?",
+      "what are the timer and timeout rules specified in iso 15118-20?",
+      "what are the timing requirements for v2g communication in iso 15118-20?",
+      "what are the timing requirements for v2g communication in section 8.5?",
+      "what is the impact of message sequencing on charging performance as described in section 8.6?",
+      "what is the state transition path from powerdelivery to ac_chargeloop in iso 15118-20?"
+    ],
+    "reflection_rounds": 3,
+    "model": "gpt-4o-mini"
+  }
+}

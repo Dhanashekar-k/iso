@@ -1,0 +1,187 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002618__text-unit:002620",
+  "parsed": {
+    "proxy_description": "Scheduled_AC_CLReqControlModeType implementation requirements for SECC and EVCC.",
+    "concepts": [
+      {
+        "name": "Scheduled_AC_CLReqControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1757",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 162",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 171",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTargetEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1757",
+        "target": "Scheduled_AC_CLReqControlModeType",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "Table 162",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "Figure 171",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "EVTargetEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "EVMaximumEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "EVMinimumEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlModeType",
+        "target": "EVMaximumChargePower",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Scheduled_AC_CLReqControlModeType",
+      "V2G20-1757",
+      "Table 162",
+      "Figure 171",
+      "EVTargetEnergyRequest",
+      "EVMaximumEnergyRequest",
+      "EVMinimumEnergyRequest",
+      "EVMaximumChargePower"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "The section and context specifically address AC charging control modes."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVTargetEnergyRequest",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumEnergyRequest",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumEnergyRequest",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumChargePower",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVTargetEnergyRequest",
+        "field": "EVTargetEnergyRequest",
+        "value": "Optional: The energy request of the EV to fulfil the target SOC as specified by the owner.",
+        "evidence_quote": "Optional: The energy request of the EV it needs to fulfil the target SOC as specified by the owner.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMaximumEnergyRequest",
+        "field": "EVMaximumEnergyRequest",
+        "value": "Optional: Maximum acceptable energy level of the EV",
+        "evidence_quote": "Optional: Maximum acceptable energy level of the EV",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMinimumEnergyRequest",
+        "field": "EVMinimumEnergyRequest",
+        "value": "Optional: The energy request of the EV to fulfil the minimum SOC as specified by the owner.",
+        "evidence_quote": "Optional: The energy request of the EV it needs to fulfil the minimum SOC as specified by the owner.",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMaximumChargePower",
+        "field": "EVMaximumChargePower",
+        "value": "Optional: Maximum charge power allowed by the EV",
+        "evidence_quote": "Optional: Maximum charge power allowed by the EV",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

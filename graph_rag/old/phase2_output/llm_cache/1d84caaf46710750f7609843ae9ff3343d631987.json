@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001055",
+  "parsed": {
+    "proxy_description": "SA (eMSP) indicates to CPS the curves for signing SignedInstallationData.",
+    "concepts": [
+      {
+        "name": "SA (eMSP)",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SignedInstallationData",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA (eMSP)",
+        "target": "CPS",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "CPS",
+        "target": "curves",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "SA",
+      "CPS",
+      "curves",
+      "SignedInstallationData"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security requirement for certificate installation."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SA may indicate curves to CPS for signing.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "SA indicates curves to CPS",
+        "evidence_quote": "The SA (eMSP) may indicate to the CPS the curves it wants the CPS to use for the CPS certificates that are used to sign the SignedInstallationData.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

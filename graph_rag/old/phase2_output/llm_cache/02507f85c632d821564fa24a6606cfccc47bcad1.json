@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002625",
+  "parsed": {
+    "proxy_description": "Semantics and type definitions for Dynamic AC CLRes Control Mode Type elements.",
+    "concepts": [
+      {
+        "name": "Dynamic_AC_CLResControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MinimumSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TargetSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Dynamic_AC_CLResControlModeType",
+        "target": "DepartureTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_AC_CLResControlModeType",
+        "target": "MinimumSOC",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_AC_CLResControlModeType",
+        "target": "TargetSOC",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Dynamic AC CLRes Control Mode Type",
+      "DepartureTime",
+      "MinimumSOC",
+      "TargetSOC",
+      "MobilityNeedsMode"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "The section pertains to AC charging control modes."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "DepartureTime is of type unsignedInt and optional.",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MinimumSOC is of type percentValueType and optional.",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TargetSOC is of type percentValueType and optional.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "DepartureTime",
+        "field": "DepartureTime",
+        "value": "unsignedInt",
+        "evidence_quote": "simpleType: xs:unsignedInt",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "MinimumSOC",
+        "field": "MinimumSOC",
+        "value": "percentValueType",
+        "evidence_quote": "simpleType: percentValueType refer to Annex A for the type definition",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "TargetSOC",
+        "field": "TargetSOC",
+        "value": "percentValueType",
+        "evidence_quote": "simpleType: percentValueType refer to Annex A for the type definition",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

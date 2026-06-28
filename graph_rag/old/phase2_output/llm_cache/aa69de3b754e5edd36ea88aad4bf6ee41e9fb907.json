@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002613__text-unit:002615",
+  "parsed": {
+    "proxy_description": "Dynamic_AC_CLReqControlModeType message structure and its extensions in ISO 15118-20 standard.",
+    "concepts": [
+      {
+        "name": "Dynamic_AC_CLReqControlModeType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "v2gci_ct:Dynamic_CLReqControlModeType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTargetEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Dynamic_AC_CLReqControlModeType",
+        "target": "v2gci_ct:Dynamic_CLReqControlModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "Dynamic_AC_CLReqControlModeType",
+        "target": "DepartureTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_AC_CLReqControlModeType",
+        "target": "EVTargetEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_AC_CLReqControlModeType",
+        "target": "V2G20-1758",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "Dynamic_AC_CLReqControlModeType",
+        "target": "V2G20-2104",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Dynamic_AC_CLReqControlModeType",
+      "v2gci_ct:Dynamic_CLReqControlModeType",
+      "DepartureTime",
+      "EVTargetEnergyRequest",
+      "ISO 15118-20",
+      "AC charging"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "The evidence discusses AC charging control modes."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "Dynamic_AC_CLReqControlModeType",
+        "evidence_quote": "This schema diagram illustrates the structure of the Dynamic_AC_CLReqControlModeType element within the ISO 15118-20 standard.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "DepartureTime",
+        "value": "simpleType:xs:unsignedInt",
+        "evidence_quote": "Optional:DepartureTime given to the EVCC by the user, will overwrite the last given DepartureTime.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "field": "EVTargetEnergyRequest",
+        "value": "complexType:RationalNumberType",
+        "evidence_quote": "The energy request of the EV it needs to fulfil the target SOC as specified by the owner.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

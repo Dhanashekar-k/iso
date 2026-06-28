@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000303__text-unit:000304",
+  "parsed": {
+    "proxy_description": "Storing two V2G root CA certificates is required by V2G20-2352 for handling current and future valid certificates, with an exception for private SECC.",
+    "concepts": [
+      {
+        "name": "V2G root CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2352",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2352",
+        "target": "V2G root CA certificates",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2352",
+        "target": "private SECC",
+        "relation": "prohibits",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G root CA certificates",
+      "V2G20-2352",
+      "private SECC",
+      "storing",
+      "certificates",
+      "requirement"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Discusses certificate storage requirements and exceptions."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "V2G20-2352",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "V2G20-2352",
+        "requirement_ids": [
+          "V2G20-2352"
+        ],
+        "evidence_quote": "Storing two V2G root CA certificates is required by [V2G20-2352] to be able to store the currently valid V2G root CA certificate of a specific V2G root CA and additionally the new V2G root CA certificate of that V2G root CA that will be valid after the previous V2G root CA certificate has expired.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

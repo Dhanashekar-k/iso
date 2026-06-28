@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003508",
+  "parsed": {
+    "proxy_description": "WPT message flow with alignment check request and timeout setting.",
+    "concepts": [
+      {
+        "name": "WPT_AlignmentCheckReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Sequence_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 218",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_AlignmentCheckReq",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_SECC_Sequence_Timeout",
+        "target": "V2G20-5093",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_AlignmentCheckReq",
+      "V2G_SECC_Sequence_Timeout",
+      "Table 218"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "References WPT-specific messages and timeouts."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_AlignmentCheckReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_SECC_Sequence_Timeout",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "WPT_AlignmentCheckReq",
+        "message": "WPT_AlignmentCheckReq",
+        "request": "WPT_AlignmentCheckReq",
+        "sender": "SECC",
+        "evidence_quote": "The next allowed request shall be WPT_AlignmentCheckReq.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "WPT",
+        "name": "V2G_SECC_Sequence_Timeout",
+        "timer": "V2G_SECC_Sequence_Timeout",
+        "evidence_quote": "The V2G_SECC_Sequence_Timeout is set according to Table 218.",
+        "requirement_ids": [
+          "V2G20-5093"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003233",
+  "parsed": {
+    "proxy_description": "AC requirement specifying conditions under which EVC does not initiate ServiceRenegotiation.",
+    "concepts": [
+      {
+        "name": "V2G20-1965",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceRenegotiationSupported",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSENotification",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1965",
+        "target": "ServiceRenegotiationSupported",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1965",
+        "target": "EVSENotification",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1965",
+        "target": "EVC",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ServiceDiscoveryRes",
+      "ServiceRenegotiationSupported",
+      "EVSENotification",
+      "AC_ChargeLoopRes",
+      "EVC"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "The evidence is part of the AC requirements section."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "transition_guard",
+        "value": "ServiceRenegotiationSupported == False and EVSENotification == ServiceRenegotiation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "transition_guard",
+        "mode": "AC",
+        "name": "ServiceRenegotiationNotInitiated",
+        "guard": "ServiceRenegotiationSupported == False and EVSENotification == ServiceRenegotiation",
+        "evidence_quote": "If the first ServiceDiscoveryRes message of the service session had the parameter ServiceRenegotiationSupported set to \"False\" and if the parameter EVSENotification in EVSEStatus is equal to \"ServiceRenegotiation\" in AC_ChargeLoopRes, the EVC shall not initiate a ServiceRenegotiation.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

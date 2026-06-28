@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001800",
+  "parsed": {
+    "proxy_description": "AC_ChargeParameterDiscoveryReq/Res messages handling in dynamic control mode",
+    "concepts": [
+      {
+        "name": "AC_ChargeParameterDiscoveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_ChargeParameterDiscoveryReq",
+        "target": "EVSE",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeParameterDiscoveryRes",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AC_ChargeParameterDiscoveryReq",
+      "AC_ChargeParameterDiscoveryRes",
+      "EVSE",
+      "dynamic control mode",
+      "energy transfer parameters"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.85,
+        "reason": "The section is specifically about AC charging parameter discovery messages"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeParameterDiscoveryReq",
+        "confidence": 0.85
+      },
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeParameterDiscoveryRes",
+        "confidence": 0.85
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "AC_ChargeParameterDiscoveryReq",
+        "message": "AC_ChargeParameterDiscoveryReq",
+        "sender": "EVSE",
+        "receiver": "EVCC",
+        "confidence": 0.85
+      },
+      {
+        "fact_type": "message",
+        "mode": "AC",
+        "name": "AC_ChargeParameterDiscoveryRes",
+        "message": "AC_ChargeParameterDiscoveryRes",
+        "sender": "EVCC",
+        "receiver": "EVSE",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

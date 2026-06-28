@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003969",
+  "parsed": {
+    "proxy_description": "OEM preference for single root CA certificate usage in V2G communication.",
+    "concepts": [
+      {
+        "name": "OEM",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OEM",
+        "target": "V2G root CA certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G root CA certificate",
+        "relation": "uses_certificate",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OEM",
+      "V2G root CA certificate",
+      "vehicle certificate",
+      "OEM provisioning certificate",
+      "TLS session setup"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G certificate structure discussion."
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Relevance to Automated Connection to the Distribution Point."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "OEM prefers single root CA for signing.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "OEM single root CA preference",
+        "evidence_quote": "OEM would use OEM root CA certificate for signing both the vehicle certificate chain and the OEM provisioning certificate chain or the OEM will use V2G root CA certificate to sign both the vehicle certificate chain and the OEM provisioning certificate chain.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

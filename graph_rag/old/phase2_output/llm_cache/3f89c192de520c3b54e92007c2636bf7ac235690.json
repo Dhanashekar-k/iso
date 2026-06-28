@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000701",
+  "parsed": {
+    "proxy_description": "Private SECC validates EVCC certificate chain during TLS handshake, with revocation checks if PnC is supported.",
+    "concepts": [
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TLS",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PnC",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "private SECC",
+        "target": "certificate chain",
+        "relation": "validates",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "V2G20-1001",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "V2G20-2324",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "V2G20-2325",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "TLS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "private SECC",
+      "EVCC",
+      "TLS",
+      "certificate chain",
+      "PnC",
+      "revocation",
+      "validation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Discusses certificate validation and revocation."
+      },
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to general security practices."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "private SECC validates EVCC certificate chain",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Chain Validation",
+        "evidence_quote": "The private SECC shall validate... the certificate chain that was provided by the EVCC during the TLS handshake.",
+        "requirement_ids": [
+          "V2G20-1001",
+          "V2G20-2324",
+          "V2G20-2325",
+          "V2G20-2434"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

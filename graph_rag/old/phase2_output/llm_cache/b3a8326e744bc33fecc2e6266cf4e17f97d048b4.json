@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:225:row_0",
+  "parsed": {
+    "proxy_description": "Table row describing AC ResponseCodes and related messages",
+    "concepts": [
+      {
+        "name": "ResponseCode (Enumeration)",
+        "type": "response_code",
+        "aliases": [
+          "ResponseCode"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [
+          "AC_ChargeParameterDiscoveryRes"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [
+          "AC_ChargeLoopRes"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AC_ChargeParameterDiscoveryRes",
+        "target": "ResponseCode (Enumeration)",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      },
+      {
+        "source": "AC_ChargeLoopRes",
+        "target": "ResponseCode (Enumeration)",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ResponseCode",
+      "AC_ChargeParameterDiscoveryRes",
+      "AC_ChargeLoopRes"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.9,
+        "reason": "Table is part of AC requirements section"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "ResponseCode (Enumeration)",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "AC",
+        "name": "ResponseCode (Enumeration)",
+        "message": "AC_ChargeParameterDiscoveryRes",
+        "request": "AC_ChargeParameterDiscoveryReq",
+        "response": "AC_ChargeParameterDiscoveryRes",
+        "evidence_quote": "AC_ChargeParameterDiscoveryRes | AC_ChargeLoopRes",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "AC",
+        "name": "ResponseCode (Enumeration)",
+        "message": "AC_ChargeLoopRes",
+        "request": "AC_ChargeLoopReq",
+        "response": "AC_ChargeLoopRes",
+        "evidence_quote": "AC_ChargeParameterDiscoveryRes | AC_ChargeLoopRes",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

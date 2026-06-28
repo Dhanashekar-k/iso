@@ -1,0 +1,126 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003229",
+  "parsed": {
+    "proxy_description": "EVCC sends SessionStopReq with ChargingSession set to Terminate and waits for SessionStopRes.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionStopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargingSession",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTerminationCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_EVCC_Sequence_Performance_Timeout",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionStopReq",
+        "target": "EVCC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "SessionStopRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "ChargingSession",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "EVTerminationCode",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionStopReq",
+        "target": "V2G_EVCC_Sequence_Performance_Timeout",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionStopReq",
+      "SessionStopRes",
+      "ChargingSession",
+      "EVTerminationCode",
+      "V2G_EVCC_Sequence_Performance_Timeout",
+      "Table 215"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General session stop requirement"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SessionStopReq and SessionStopRes messages",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "SessionStopReq",
+        "request": "SessionStopReq",
+        "response": "SessionStopRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "EVCC shall send a SessionStopReq message with parameter ChargingSession set to Terminate and wait for SessionStopRes.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

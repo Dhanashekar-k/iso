@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002977__text-unit:002980",
+  "parsed": {
+    "proxy_description": "Timing parameters for V2G communication session setup and ready to charge time.",
+    "concepts": [
+      {
+        "name": "Table 220",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 221",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 213",
+        "type": "figure",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Figure 213",
+        "target": "Table 220",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Table 220",
+        "target": "Common",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "introduces_entity"
+      },
+      {
+        "source": "Table 221",
+        "target": "Common",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "introduces_entity"
+      }
+    ],
+    "keywords": [
+      "timing parameters",
+      "communication session setup",
+      "ready to charge time",
+      "Table 220",
+      "Table 221",
+      "Figure 213"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The section is titled Common and deals with common timing parameters."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "V2G_SECC_CommunicationSetup_Performance_Time",
+        "value": "18",
+        "evidence_quote": "V2G_SECC_CommunicationSetup_Performance_Time",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "V2G_EVCC_CommunicationSetup_Timeout",
+        "value": "20",
+        "evidence_quote": "V2G_EVCC_CommunicationSetup_Timeout",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ]
+      }
+    ]
+  }
+}

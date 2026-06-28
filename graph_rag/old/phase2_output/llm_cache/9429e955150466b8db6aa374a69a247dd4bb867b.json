@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000194",
+  "parsed": {
+    "proxy_description": "Certificate parameters and their constraints under V2G20-1234",
+    "concepts": [
+      {
+        "name": "certificate parameters",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1234",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "certificate parameters",
+        "target": "V2G20-1234",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-1234",
+        "target": "certificate parameters",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "certificate parameters",
+      "mandatory",
+      "optional",
+      "fixed length",
+      "variable length",
+      "OCSP responder address",
+      "V2G20-1234"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Certificate management is common across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "certificate parameters",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "certificate parameters",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": null,
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "certificate parameters",
+        "value": "must be adjusted to meet size limits",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-1234"
+        ],
+        "evidence_quote": "experiment with different optional parameters... to stay within the bounds of [V2G20-1234]",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

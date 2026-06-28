@@ -1,0 +1,152 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000620",
+  "parsed": {
+    "proxy_description": "EVCC requests OCSP responses via status_request extension, private SECC responds with OCSP in ServerHello if PnC supported.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "private SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "status_request",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP response",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2391",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2319",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2674",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "status_request",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "OCSP response",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "ServerHello",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "private SECC",
+        "target": "V2G20-2391",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "private SECC",
+      "status_request",
+      "OCSP response",
+      "ServerHello",
+      "certificate chain",
+      "V2G20-2391",
+      "V2G20-2319",
+      "V2G20-2674",
+      "V2G20-2320"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security usage in transport layer"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "status_request",
+        "message": "status_request",
+        "request": "status_request",
+        "response": "OCSP response",
+        "sender": "EVCC",
+        "receiver": "private SECC",
+        "evidence_quote": "EVCC used the status_request extension to request OCSP response",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "ServerHello",
+        "message": "ServerHello",
+        "request": "ServerHello",
+        "response": "OCSP response",
+        "sender": "private SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "private SECC shall include OCSP response in ServerHello message",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

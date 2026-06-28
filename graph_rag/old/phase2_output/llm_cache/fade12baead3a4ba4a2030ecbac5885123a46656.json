@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001975",
+  "parsed": {
+    "proxy_description": "WPT_ChargeParameterDiscoveryRes message with WARNING_WPT response code",
+    "concepts": [
+      {
+        "name": "WPT_ChargeParameterDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_WPT",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WPT_ChargeParameterDiscoveryRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeParameterDiscoveryRes",
+        "target": "WARNING_WPT",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeParameterDiscoveryRes",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeParameterDiscoveryRes",
+        "target": "[V2G20-5066]",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_ChargeParameterDiscoveryRes",
+      "WARNING_WPT",
+      "SECC",
+      "EVCC",
+      "response code"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Related to Wireless Power Transfer"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "WPT_ChargeParameterDiscoveryRes",
+        "message": "WPT_ChargeParameterDiscoveryRes",
+        "request": null,
+        "response": "WARNING_WPT",
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": "WARNING_WPT",
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-5066"
+        ],
+        "evidence_quote": "The SECC shall respond with a WPT_ChargeParameterDiscoveryRes with the ResponseCode = WARNING_WPT",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

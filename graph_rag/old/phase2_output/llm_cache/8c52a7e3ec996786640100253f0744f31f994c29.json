@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:128:row_0",
+  "parsed": {
+    "proxy_description": "Table row defining GenChallenge element in PnC_ASResAuthorizationModeType",
+    "concepts": [
+      {
+        "name": "GenChallenge",
+        "type": "field",
+        "aliases": [
+          "genChallengeType"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "AuthorizationSetupRes",
+        "type": "message",
+        "aliases": [
+          "AuthorizationSetupRes"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "GenChallenge",
+        "target": "AuthorizationSetupRes",
+        "relation": "contains_field",
+        "confidence": 0.8
+      },
+      {
+        "source": "Table 128",
+        "target": "GenChallenge",
+        "relation": "defines_entity",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "GenChallenge",
+      "AuthorizationSetupRes",
+      "challenge",
+      "random number",
+      "SECC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General authorization setup response"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "GenChallenge",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "GenChallenge",
+        "message": "AuthorizationSetupRes",
+        "sender": "SECC",
+        "evidence_quote": "The challenge sent by the SECC in AuthorizationSetupRes message.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

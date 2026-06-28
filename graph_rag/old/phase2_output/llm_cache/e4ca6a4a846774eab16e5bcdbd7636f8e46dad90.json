@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:216:row_4",
+  "parsed": {
+    "proxy_description": "AC EVCC and SECC timeouts and performance times for WPT_ChargeLoopReq message",
+    "concepts": [
+      {
+        "name": "WPT_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "0,5",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_ChargeLoopReq",
+        "target": "0,5",
+        "relation": "uses_timer",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_ChargeLoopReq",
+      "0,5",
+      "AC",
+      "EVCC",
+      "SECC",
+      "timeouts",
+      "performance times"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Table 216 focuses on AC specific message sequence and session timing"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "0,5",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer/timeout_rule",
+        "mode": "AC",
+        "name": "WPT_ChargeLoopReq Timer",
+        "message": "WPT_ChargeLoopReq",
+        "timer": "0,5 seconds",
+        "evidence_quote": "WPT_ChargeLoopReq | 0,5",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

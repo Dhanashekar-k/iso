@@ -1,0 +1,143 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001750",
+  "parsed": {
+    "proxy_description": "EVCC processes SignedInstallationData and checks ECC algorithm.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SignedInstallationData",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECC algorithm",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM provisioning certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECP521_EncryptedPrivateKey",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "SignedInstallationData",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "receives"
+      },
+      {
+        "source": "EVCC",
+        "target": "ECC algorithm",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "checks"
+      },
+      {
+        "source": "EVCC",
+        "target": "OEM provisioning certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "SECP521_EncryptedPrivateKey",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "processes"
+      },
+      {
+        "source": "V2G20-2707",
+        "target": "ECC algorithm check",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "TPM",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "SignedInstallationData",
+      "ECC algorithm",
+      "OEM provisioning certificate",
+      "SECP521_EncryptedPrivateKey",
+      "TPM"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate installation."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC processes SignedInstallationData with ECC algorithm check.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "ECC algorithm check",
+        "message": "SignedInstallationData",
+        "request": "SignedInstallationData",
+        "response": "",
+        "state": "",
+        "source_state": "",
+        "target_state": "",
+        "sender": "EVCC",
+        "receiver": "EVCC",
+        "guard": "",
+        "action": "",
+        "timer": "",
+        "response_code": "",
+        "field": "",
+        "value": "",
+        "row_id": "",
+        "requirement_ids": [
+          "V2G20-2707"
+        ],
+        "evidence_quote": "Upon reception of SignedInstallationData, the EVCC shall check that the received encrypted contract key uses the ECC algorithm.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

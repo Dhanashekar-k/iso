@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002869",
+  "parsed": {
+    "proxy_description": "SECC responds with FAILED_ServiceSelectionInvalid when EVCC provides unoffered ServiceID and ParameterSetID pair in ServiceSelectionReq.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelectionReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_ServiceSelectionInvalid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ParameterSetID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "[V2G20-433]",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "ResponseCode",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "ServiceSelectionReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ResponseCode",
+        "target": "[V2G20-433]",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "EVCC",
+      "ServiceSelectionReq",
+      "ResponseCode",
+      "FAILED_ServiceSelectionInvalid",
+      "ServiceID",
+      "ParameterSetID",
+      "[V2G20-433]"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General service selection handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ServiceSelectionReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_ServiceSelectionInvalid",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "ServiceSelectionReq and ResponseCode",
+        "request": "ServiceSelectionReq",
+        "response": "ResponseCode",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "SECC shall respond with a negative ResponseCode 'FAILED_ServiceSelectionInvalid' if the EVCC provided a not previously offered ServiceID, ParameterSetID pair in the ServiceSelectionReq.",
+        "requirement_ids": [
+          "[V2G20-433]"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

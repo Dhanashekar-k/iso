@@ -1,0 +1,68 @@
+{
+  "planner_version": "goal3_step1_v2",
+  "raw_user_query": "Generate a grounded attack hypothesis against ISO 15118-20 where an on-path adversary reduces effective charging performance without changing negotiated charging limits, forging messages, or triggering protocol errors.",
+  "normalized_goal": "The attacker wants to reduce effective charging performance without altering negotiated limits or causing protocol errors.",
+  "target_impact": "availability",
+  "attack_family": "performance_degradation",
+  "mode_routing": {
+    "explicit_mode_detected": false,
+    "modes_to_run": [
+      "AC",
+      "DC",
+      "WPT",
+      "ACDP"
+    ],
+    "run_strategy": "common",
+    "why": "The attack could affect all modes due to the general nature of charging performance."
+  },
+  "relevant_states": {
+    "attack_entry_state": "PowerDelivery",
+    "downstream_bad_effect_state": "AC_ChargeLoop",
+    "supporting_states": [
+      "ScheduleExchange",
+      "ServiceSelection"
+    ],
+    "why_these_states": "The PowerDelivery state is where charging performance is actively managed, and the AC_ChargeLoop state reflects the ongoing charging process, which can be impacted by performance degradation."
+  },
+  "iso_sections_to_retrieve": [
+    "3.6",
+    "3.10",
+    "8.5",
+    "8.6",
+    "8.5.5"
+  ],
+  "retrieval_queries": [
+    "What are the charging limits defined in ISO 15118-20 section 3.6?",
+    "How does the communication setup timer in section 3.10 affect charging performance?",
+    "What are the timing requirements for V2G communication in section 8.5?",
+    "What is the impact of message sequencing on charging performance as described in section 8.6?"
+  ],
+  "evidence_needed": [
+    "specific timing values for communication setup and message sequencing that could affect charging performance"
+  ],
+  "attacker_model": {
+    "allowed": [
+      "observe",
+      "block",
+      "delay",
+      "replay",
+      "reorder",
+      "relay"
+    ],
+    "forbidden": [
+      "breaking TLS",
+      "decrypting honest TLS without endpoint control",
+      "forging signatures",
+      "stealing private keys",
+      "bypassing correct certificate validation",
+      "memory corruption"
+    ]
+  },
+  "observable_or_quantitative_targets": [
+    "measured reduction in charging speed or efficiency"
+  ],
+  "planner_assumptions": [
+    "The attacker can manipulate the timing of messages without triggering protocol errors."
+  ],
+  "next_stage_instruction": "The next stage should focus on retrieving the specified ISO sections and evidence to support the hypothesis of performance degradation during the PowerDelivery state, ensuring that the timing and sequencing aspects are thoroughly examined."
+}

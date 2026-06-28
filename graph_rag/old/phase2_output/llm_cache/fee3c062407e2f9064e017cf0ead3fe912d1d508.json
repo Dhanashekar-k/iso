@@ -1,0 +1,293 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:402:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "Table defining response codes for various messages based on specific requirements.",
+    "concepts": [
+      {
+        "name": "SessionSetupRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OK_OldSessionJoined",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDetailRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_ServiceIDInvalid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceSelectionRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_ServiceSelectionInvalid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_NoEnergyTransferServiceSelected",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CertificateInstallationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateExpired",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateNotYetValid",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateRevoked",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WARNING_CertificateValidationError",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SessionSetupRes",
+        "target": "OK_OldSessionJoined",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDetailRes",
+        "target": "FAILED_ServiceIDInvalid",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceSelectionRes",
+        "target": "FAILED_ServiceSelectionInvalid",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceSelectionRes",
+        "target": "FAILED_NoEnergyTransferServiceSelected",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_CertificateExpired",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_CertificateNotYetValid",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_CertificateRevoked",
+        "relation": "has_response",
+        "confidence": 0.0
+      },
+      {
+        "source": "CertificateInstallationRes",
+        "target": "WARNING_CertificateValidationError",
+        "relation": "has_response",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SessionSetupRes",
+      "ServiceDetailRes",
+      "ServiceSelectionRes",
+      "CertificateInstallationRes",
+      "ResponseCode",
+      "FAILED",
+      "WARNING",
+      "OK"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The table describes common response codes for various messages."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "OK_OldSessionJoined",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_ServiceIDInvalid",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_ServiceSelectionInvalid",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_NoEnergyTransferServiceSelected",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateExpired",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateNotYetValid",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateRevoked",
+        "confidence": 0.0
+      },
+      {
+        "tag": "response_code_candidate",
+        "value": "WARNING_CertificateValidationError",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "OK_OldSessionJoined",
+        "message": "SessionSetupRes",
+        "requirement_ids": [
+          "V2G20-463"
+        ],
+        "evidence_quote": "The message \"SessionSetupRes\" shall contain the specific ResponseCode \"OK_OldSessionJoined\" if processing of the SessionSetupReq message was successful and the same SessionID as used in the request message is contained in the response message.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "FAILED_ServiceIDInvalid",
+        "message": "ServiceDetailRes",
+        "requirement_ids": [
+          "V2G20-464"
+        ],
+        "evidence_quote": "The message \"ServiceDetailRes\" shall contain the ResponseCode \"FAILED_ServiceIDInvalid\" if the ServiceID contained in the ServiceDetailReq message was not part of the offered EnergyTransferServiceList or VASList during ServiceDiscovery.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "FAILED_ServiceSelectionInvalid",
+        "message": "ServiceSelectionRes",
+        "requirement_ids": [
+          "V2G20-467"
+        ],
+        "evidence_quote": "The message \"ServiceSelectionRes\" shall contain the ResponseCode \"FAILED_ServiceSelectionInvalid\" if the SelectedServiceList contained in the ServiceSelectionReq message contains a ServiceID which was not contained in the offered EnergyTransferServiceList or VASList of ServiceDiscoveryRes.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "FAILED_NoEnergyTransferServiceSelected",
+        "message": "ServiceSelectionRes",
+        "requirement_ids": [
+          "V2G20-1618"
+        ],
+        "evidence_quote": "The message \"ServiceSelectionRes\" shall contain the ResponseCode \"FAILED_NoEnergyTransferServiceSelected\" if the SelectedServiceList contained in the ServiceSelectionReq message does not contain a ServiceID value equal to one which was offered by the SECC with the parameter ChargeService or BPT service in the ServiceDiscoveryRes.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateExpired",
+        "message": "CertificateInstallationRes",
+        "requirement_ids": [
+          "V2G20-2203"
+        ],
+        "evidence_quote": "The message \"CertificateInstallationRes\" shall contain the ResponseCode \"WARNING_CertificateExpired\" if the SECC (or SA) deduces that one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message has expired.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateNotYetValid",
+        "message": "CertificateInstallationRes",
+        "requirement_ids": [
+          "V2G20-2204"
+        ],
+        "evidence_quote": "The message CertificateInstallationRes shall contain the ResponseCode \"WARNING_CertificateNotYetValid\" if the SECC (or SA) deduces that one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message is not yet valid.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateRevoked",
+        "message": "CertificateInstallationRes",
+        "requirement_ids": [
+          "V2G20-1412"
+        ],
+        "evidence_quote": "The message \"CertificateInstallationRes\" shall contain the ResponseCode \"WARNING_CertificateRevoked\" if the SECC (or SA) deduces (using OCSP responses or CRL) that one (or more) of the certificates in the OEMProvisioningCertificate chain it received in CertificateInstallationReq message is revoked.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "WARNING_CertificateValidationError",
+        "message": "CertificateInstallationRes",
+        "requirement_ids": [
+          "V2G20-2205"
+        ],
+        "evidence_quote": "The message \"CertificateInstallationRes\" shall contain the ResponseCode \"WARNING_CertificateValidationError\" if certificate validation of one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message fails due to any issue other than those identified by [V2G20-2203], [V2G20-1412] and [V2G20-2204].",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

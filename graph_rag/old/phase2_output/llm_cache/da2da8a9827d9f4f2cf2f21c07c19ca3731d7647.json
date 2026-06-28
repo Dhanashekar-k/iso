@@ -1,0 +1,254 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:79",
+  "parsed": {
+    "proxy_description": "Table 79 defines the semantics and type definitions for WPT_ChargeLoopRes message elements.",
+    "concepts": [
+      {
+        "name": "WPT_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPCPowerRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDPowerInput",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SPCMaxOutputPowerLimit",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SPCMinOutputPowerLimit",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SPCChargeDiagnostics",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SPCOperatingFrequency",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SPCPowerControlParameter",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ManufacturerSpecificDataContainer",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "EVPCPowerRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "SDPowerInput",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "SPCMaxOutputPowerLimit",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "SPCMinOutputPowerLimit",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "SPCChargeDiagnostics",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "SPCOperatingFrequency",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "SPCPowerControlParameter",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_ChargeLoopRes",
+        "target": "ManufacturerSpecificDataContainer",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-5028",
+        "target": "WPT_ChargeLoopRes",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_ChargeLoopRes",
+      "Header",
+      "EVPCPowerRequest",
+      "SDPowerInput",
+      "SPCMaxOutputPowerLimit",
+      "SPCMinOutputPowerLimit",
+      "SPCChargeDiagnostics",
+      "SPCOperatingFrequency",
+      "SPCPowerControlParameter",
+      "ManufacturerSpecificDataContainer"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Table describes WPT_ChargeLoopRes message elements."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "Header",
+        "type": "complexType:MessageHeaderType",
+        "value": "Contains general information, used for all messages.",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "EVPCPowerRequest",
+        "type": "complexTypeRationalNumberType",
+        "value": "Power value which was requested by the EVCC",
+        "evidence_quote": "Power value which was requested by the EVCC",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "SDPowerInput",
+        "type": "complexTypeRationalNumberType",
+        "value": "Optional:DC power consumed from the MF-WPT system input by the supply device in Watt.",
+        "evidence_quote": "Optional:DC power consumed from the MF-WPT system input by the supply device in Watt.",
+        "confidence": 0.0,
+        "row_id": "row_2"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "SPCMaxOutputPowerLimit",
+        "type": "complexTypeRationalNumberType",
+        "value": "Time varying maximum transmittable power of the supply power circuit given in Watt.",
+        "evidence_quote": "Time varying maximum transmittable power of the supply power circuit given in Watt.",
+        "confidence": 0.0,
+        "row_id": "row_3"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "SPCMinOutputPowerLimit",
+        "type": "complexTypeRationalNumberType",
+        "value": "Time varying minimum transmittable power of the supply power circuit given in Watt.",
+        "evidence_quote": "Time varying minimum transmittable power of the supply power circuit given in Watt.",
+        "confidence": 0.0,
+        "row_id": "row_4"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "SPCChargeDiagnostics",
+        "type": "simpleType:WPT_SPCChargeDiagnosticsType",
+        "value": "Diagnostics information, can have the following values: - NoIssue - FODDetected - LOPDetected - SPCTempOverheatDetected - SPCPowerTransferAnomalyDetected - SPCAnomalyDetected",
+        "evidence_quote": "Diagnostics information, can have the following values: - NoIssue - FODDetected - LOPDetected - SPCTempOverheatDetected - SPCPowerTransferAnomalyDetected - SPCAnomalyDetected",
+        "confidence": 0.0,
+        "row_id": "row_5"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "SPCOperatingFrequency",
+        "type": "complexTypeRationalNumberType",
+        "value": "Optional:SPC actual MF-WPT operating frequency in Hz",
+        "evidence_quote": "Optional:SPC actual MF-WPT operating frequency in Hz",
+        "confidence": 0.0,
+        "row_id": "row_6"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "SPCPowerControlParameter",
+        "type": "simpleType:WPT_SPCPowerControlParameterType",
+        "value": "Optional:Additional parameters for the applied wireless power transfer method:Primary device coil current information",
+        "evidence_quote": "Optional:Additional parameters for the applied wireless power transfer method:Primary device coil current information",
+        "confidence": 0.0,
+        "row_id": "row_7"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "ManufacturerSpecificDataContainer",
+        "type": "simpleType:WPT_DataContainerType",
+        "value": "Optional:Manufacturer specific parameters:additional field for proprietary manufacturer specific information during power transfer (vendor specific information)",
+        "evidence_quote": "Optional:Manufacturer specific parameters:additional field for proprietary manufacturer specific information during power transfer (vendor specific information)",
+        "confidence": 0.0,
+        "row_id": "row_8"
+      }
+    ]
+  }
+}

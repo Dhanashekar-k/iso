@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003513",
+  "parsed": {
+    "proxy_description": "WPT message flow where SECC sets EVSENotification based on ServiceDiscoveryRes parameter.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceDiscoveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceRenegotiationSupported",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSEStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSENotification",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceRenegotiation",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServiceDiscoveryRes",
+        "target": "SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryRes",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServiceDiscoveryRes",
+        "target": "ServiceRenegotiationSupported",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "ServiceRenegotiation",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "WPT_ChargeLoopRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEStatus",
+        "target": "EVSENotification",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "SECC",
+      "ServiceDiscoveryRes",
+      "ServiceRenegotiation",
+      "EVSENotification",
+      "EVSEStatus"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Directly references WPT message flow"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_sequence_step",
+        "value": "ServiceDiscoveryRes -> WPT_ChargeLoopRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "WPT",
+        "name": "ServiceDiscoveryRes to WPT_ChargeLoopRes",
+        "request": "ServiceDiscoveryRes",
+        "response": "WPT_ChargeLoopRes",
+        "guard": "ServiceRenegotiationSupported == True",
+        "evidence_quote": "If the first ServiceDiscoveryRes of the service session had the parameter ServiceRenegotiationSupported set to 'True' and the SECC decides to perform a ServiceRenegotiation for adapting its service offering, it shall set the parameter EVSENotification in EVSEStatus to 'ServiceRenegotiation' in WPT_ChargeLoopRes.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

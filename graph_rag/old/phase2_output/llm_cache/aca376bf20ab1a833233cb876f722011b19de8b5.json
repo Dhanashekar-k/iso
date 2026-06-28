@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:3:row_3",
+  "parsed": {
+    "proxy_description": "Firewall rule allowing TCP traffic from EVCC Port to SECC IP address on port 1080 between untrusted and trusted interfaces.",
+    "concepts": [
+      {
+        "name": "EVCC Port",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC IP address",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TCP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "untrusted interface",
+        "type": "interface",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "trusted interface",
+        "type": "interface",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "allow",
+        "type": "action",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "allow",
+        "target": "firewall",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "allow",
+        "target": "traffic",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "firewall",
+        "target": "TCP",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "firewall",
+        "target": "untrusted interface",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "firewall",
+        "target": "trusted interface",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "firewall",
+      "EVCC Port",
+      "SECC IP address",
+      "TCP",
+      "untrusted",
+      "trusted",
+      "allow"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General firewall rule"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "action_candidate",
+        "value": "allow traffic",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "action",
+        "mode": "common",
+        "name": "allow",
+        "message": "TCP traffic",
+        "request": "EVCC Port",
+        "response": "SECC IP address",
+        "state": "firewall state",
+        "source_state": "untrusted",
+        "target_state": "trusted",
+        "sender": "firewall",
+        "receiver": "traffic",
+        "guard": "Source is EVCC Port, Destination is SECC IP address and port 1080",
+        "action": "allow traffic",
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "evidence_quote": "Source: all | Source: EVCC Port (dynamic range) | Destination: SECC IP address | Destination: 1080 | Protocol: TCP | Interface: untrusted | Interface: trusted | Action: allow",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:88:row_11",
+  "parsed": {
+    "proxy_description": "ACDP_SystemStatusRes message field EVAssociationStatus semantics",
+    "concepts": [
+      {
+        "name": "ACDP_SystemStatusRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVAssociationStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_SystemStatusRes",
+        "target": "EVAssociationStatus",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVAssociationStatus",
+      "ACDP_SystemStatusRes",
+      "boolean",
+      "EV",
+      "EVSE",
+      "PPD"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "ACDP_SystemStatusRes message"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVAssociationStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVAssociationStatus",
+        "message": "ACDP_SystemStatusRes",
+        "field": "EVAssociationStatus",
+        "value": "simpleType:xs:boolean",
+        "row_id": "row_11",
+        "evidence_quote": "EVAssociationStatus | simpleType:xs:boolean | Option, only when PPD is available: Indicates whether EV and EVSE are associated correctly.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

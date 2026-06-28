@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001537",
+  "parsed": {
+    "proxy_description": "SECC checks hash values from V2G20-2633 and V2G20-2550 for consistency.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "hash value",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2550",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2554",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2633",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "hash value",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "checks"
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-2633",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "checks"
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-2550",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "checks"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "hash value",
+      "check",
+      "V2G20-2554",
+      "V2G20-2550",
+      "V2G20-2633"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Involves hash checking for security."
+      },
+      {
+        "tag": "common",
+        "confidence": 0.6,
+        "reason": "General V2G session security procedure."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "SECC checks hash values from V2G20-2633 and V2G20-2550",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Hash Value Check",
+        "evidence_quote": "[V2G20-2554] The SECC should check that the hash value calculated by [V2G20-2633] is the same as the hash value calculated by [V2G20-2550].",
+        "requirement_ids": [
+          "V2G20-2550",
+          "V2G20-2554",
+          "V2G20-2633"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

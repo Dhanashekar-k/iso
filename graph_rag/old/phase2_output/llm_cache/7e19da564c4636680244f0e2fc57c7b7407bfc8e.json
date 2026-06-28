@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000550",
+  "parsed": {
+    "proxy_description": "Public SECC provides certificate chain and OCSP response to EVCC for authentication.",
+    "concepts": [
+      {
+        "name": "public SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPO sub-CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP response",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "public SECC",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "sends"
+      },
+      {
+        "source": "public SECC",
+        "target": "SECC certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      },
+      {
+        "source": "public SECC",
+        "target": "CPO sub-CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "provides"
+      },
+      {
+        "source": "public SECC",
+        "target": "OCSP response",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "sends"
+      }
+    ],
+    "keywords": [
+      "public SECC",
+      "EVCC",
+      "SECC certificate",
+      "CPO sub-CA certificate",
+      "OCSP response",
+      "certificate chain"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "The scenario involves common security authentication mechanisms."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Public SECC provides certificate chain and OCSP response for authentication.",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Public SECC authentication",
+        "evidence_quote": "The public SECC provides a certificate chain comprising its own SECC certificate and CPO sub-CA certificate(s) whose corresponding root certificate is possessed by the EVCC. Together with this certificate chain, the public SECC also sends the OCSP response for each certificate in the SECC certificate chain it sends to the EVCC.",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

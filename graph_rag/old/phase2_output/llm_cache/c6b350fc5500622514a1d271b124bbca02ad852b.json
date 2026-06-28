@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000229",
+  "parsed": {
+    "proxy_description": "Note about V2G root CA selection discretion for eMSP.",
+    "concepts": [
+      {
+        "name": "V2G root CA",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "eMSP",
+        "target": "V2G root CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "V2G root CA",
+      "eMSP"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General certificate structure note."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "V2G root CA selection",
+        "evidence_quote": "NOTE 5 This document does not mandate usage of a particular V2G root CA. In case multiple V2G root CAs are available in a region, it is up to the eMSP’s discretion (while being aware of the applicable local/regional/state/federal/international rules/regulations/laws) to decide which V2G root CA they use (if any) as the trust anchor for their contract certificates.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

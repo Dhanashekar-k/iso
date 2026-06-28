@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:134",
+  "parsed": {
+    "proxy_description": "Table 134 defines the semantics and type for ChargingScheduleType, detailing its composition and elements.",
+    "concepts": [
+      {
+        "name": "ChargingScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerSchedule",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AbsolutePriceSchedule",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerSchedule",
+        "target": "ChargingScheduleType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "AbsolutePriceSchedule",
+        "target": "ChargingScheduleType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "Table 134",
+        "target": "V2G20-1879",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ChargingScheduleType",
+      "PowerSchedule",
+      "AbsolutePriceSchedule",
+      "complexType",
+      "semantics"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The table is part of the common charging schedule type definitions."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "PowerSchedule",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "AbsolutePriceSchedule",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PowerSchedule",
+        "type": "complexType:PowerScheduleType",
+        "evidence_quote": "Encapsulating element describing all relevant details for one PowerSchedule as defined by the secondary actor or the SECC.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "AbsolutePriceSchedule",
+        "type": "complexType:AbsolutePriceScheduleType",
+        "evidence_quote": "Optional:Absolute Price schedule for this session.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

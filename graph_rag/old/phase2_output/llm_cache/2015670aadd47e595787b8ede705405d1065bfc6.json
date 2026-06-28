@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000447",
+  "parsed": {
+    "proxy_description": "Description of AP forwarding connection request to AS via EAP with pass-through-authentication.",
+    "concepts": [
+      {
+        "name": "Access Point (AP)",
+        "type": "actor",
+        "aliases": [
+          "AP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Authorization Server (AS)",
+        "type": "actor",
+        "aliases": [
+          "AS"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IEEE 802.1X",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP pass-through-authentication",
+        "type": "protocol",
+        "aliases": [
+          "EAP"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RADIUS",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Access Point (AP)",
+        "target": "Authorization Server (AS)",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Authorization Server (AS)",
+        "target": "Access Point (AP)",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "Authorization Server (AS)",
+        "target": "Infrastructure",
+        "relation": "processed_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "IEEE 802.1X",
+      "RADIUS",
+      "EAP",
+      "pass-through-authentication",
+      "AP",
+      "AS",
+      "Infrastructure"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Mentioned in context"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Mentioned in context"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Authentication via RADIUS",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "Connection Request",
+        "message": "Connection Request",
+        "sender": "Access Point (AP)",
+        "receiver": "Authorization Server (AS)",
+        "evidence_quote": "The AP forwards the connection request to the authorization server (AS) of the infrastructure via EAP (IEEE 802.1X with EAP pass-through-authentication).",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

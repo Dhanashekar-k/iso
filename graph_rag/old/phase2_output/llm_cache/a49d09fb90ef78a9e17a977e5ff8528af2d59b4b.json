@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:114:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining Power element in PowerScheduleEntryType with type RationalNumberType and its semantics.",
+    "concepts": [
+      {
+        "name": "Power",
+        "type": "field",
+        "aliases": [
+          "complexType:RationalNumberType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerScheduleEntryType",
+        "target": "Power",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Power",
+        "target": "V2G20-xxxx",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Power",
+      "RationalNumberType",
+      "PowerScheduleEntryType"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Common element type definition"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Power",
+        "type": "RationalNumberType",
+        "complex_type": "PowerScheduleEntryType",
+        "evidence_quote": "Defines the amount of power (as defined in 8.3.5.3.8) for the given duration.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

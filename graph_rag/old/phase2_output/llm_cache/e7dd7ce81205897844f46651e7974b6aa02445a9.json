@@ -1,0 +1,207 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:159",
+  "parsed": {
+    "proxy_description": "Table 159 defines the semantics and type for AC_CPDReqEnergyTransferModeType, detailing various charge power parameters for AC charging sessions.",
+    "concepts": [
+      {
+        "name": "AC_CPDReqEnergyTransferModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower_L2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumChargePower_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumChargePower",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumChargePower_L2",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumChargePower_L3",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVMaximumChargePower",
+        "target": "AC_CPDReqEnergyTransferModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVMaximumChargePower_L2",
+        "target": "AC_CPDReqEnergyTransferModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVMaximumChargePower_L3",
+        "target": "AC_CPDReqEnergyTransferModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVMinimumChargePower",
+        "target": "AC_CPDReqEnergyTransferModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVMinimumChargePower_L2",
+        "target": "AC_CPDReqEnergyTransferModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVMinimumChargePower_L3",
+        "target": "AC_CPDReqEnergyTransferModeType",
+        "relation": "candidate_relation",
+        "confidence": 0.5,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "AC_CPDReqEnergyTransferModeType",
+      "EVMaximumChargePower",
+      "EVMaximumChargePower_L2",
+      "EVMaximumChargePower_L3",
+      "EVMinimumChargePower",
+      "EVMinimumChargePower_L2",
+      "EVMinimumChargePower_L3"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Table pertains to AC charging parameters"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumChargePower",
+        "confidence": 0.7
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumChargePower_L2",
+        "confidence": 0.7
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumChargePower_L3",
+        "confidence": 0.7
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumChargePower",
+        "confidence": 0.7
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumChargePower_L2",
+        "confidence": 0.7
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumChargePower_L3",
+        "confidence": 0.7
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMaximumChargePower",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Maximum power supported by the EV",
+        "confidence": 0.8,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMaximumChargePower_L2",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Optional: Maximum power supported by the EV on phase L2 (as defined in 8.3.5.2.2)",
+        "confidence": 0.8,
+        "row_id": "row_1"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMaximumChargePower_L3",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Optional: Maximum power supported by the EV on phase L3 (as defined in 8.3.5.2.2)",
+        "confidence": 0.8,
+        "row_id": "row_2"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMinimumChargePower",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Any target power between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "confidence": 0.8,
+        "row_id": "row_3"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMinimumChargePower_L2",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Optional: Any target power on phase L2 between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "confidence": 0.8,
+        "row_id": "row_4"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVMinimumChargePower_L3",
+        "type": "complexType:RationalNumberType",
+        "evidence_quote": "Optional: Any target power on phase L3 between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.",
+        "confidence": 0.8,
+        "row_id": "row_5"
+      }
+    ]
+  }
+}

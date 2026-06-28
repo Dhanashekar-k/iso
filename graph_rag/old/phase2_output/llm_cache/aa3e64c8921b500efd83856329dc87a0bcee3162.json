@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:003090__text-unit:003091",
+  "parsed": {
+    "proxy_description": "DC specific requirements regarding EVCC state transitions during standby period.",
+    "concepts": [
+      {
+        "name": "V2G20-912",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-913",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-914",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CP State",
+        "type": "state",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-914",
+        "target": "V2G20-912",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-914",
+        "target": "V2G20-913",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "CP State",
+      "standby period",
+      "V2G20-912",
+      "V2G20-913",
+      "V2G20-914"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "DC",
+        "confidence": 1.0,
+        "reason": "The section is specifically about DC charging requirements."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "DC",
+        "name": "CP State",
+        "state": "CP State B",
+        "guard": "V2G20-913 applies",
+        "confidence": 0.8,
+        "evidence_quote": "the EVCC shall not change the CP State until [V2G20-913] applies."
+      }
+    ]
+  }
+}

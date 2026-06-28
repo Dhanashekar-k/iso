@@ -1,0 +1,198 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:146",
+  "parsed": {
+    "proxy_description": "Schema diagram detailing AbsolutePriceScheduleType composition and hierarchy.",
+    "concepts": [
+      {
+        "name": "AbsolutePriceScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "id",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Currency",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Language",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceAlgorithm",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MinimumCost",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MaximumCost",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TaxRules",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceRuleStacks",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OverstayRules",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AdditionalSelectedServices",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "PriceScheduleType",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "extends"
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "id",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "Currency",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "Language",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "PriceAlgorithm",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "MinimumCost",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "MaximumCost",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "TaxRules",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "PriceRuleStacks",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "OverstayRules",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "AbsolutePriceScheduleType",
+        "target": "AdditionalSelectedServices",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AbsolutePriceScheduleType",
+      "PriceScheduleType",
+      "id",
+      "Currency",
+      "Language",
+      "PriceAlgorithm",
+      "MinimumCost",
+      "MaximumCost",
+      "TaxRules",
+      "PriceRuleStacks",
+      "OverstayRules",
+      "AdditionalSelectedServices"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Relevant to general EV charging communications"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "PowerRangeStart",
+        "value": "shall be unique within the same EVPriceRuleStack",
+        "requirement_ids": [
+          "V2G20-2154"
+        ],
+        "evidence_quote": "PowerRangeStart values shall be unique within the same EVPriceRuleStack.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

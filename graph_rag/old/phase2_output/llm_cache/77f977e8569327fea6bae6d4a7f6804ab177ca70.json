@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:133:row_1",
+  "parsed": {
+    "proxy_description": "Table row defining ECDHCurve parameter for session key generation in contract certificate encryption.",
+    "concepts": [
+      {
+        "name": "ECDHCurve",
+        "type": "identifier",
+        "aliases": [
+          "simpleType:ECDHCurveType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [
+          "Electric Mobility Service Provider"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SignedInstallationDataType",
+        "target": "ECDHCurve",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "eMSP",
+        "target": "ECDHCurve",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "used_by"
+      }
+    ],
+    "keywords": [
+      "ECDHCurve",
+      "session key",
+      "contract certificate",
+      "eMSP"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Parameter used across different charging modes"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "property_candidate",
+        "value": "ECDHCurve",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ECDHCurve",
+        "evidence_quote": "Parameter indicating which (elliptic curve) EC the eMSP wants to use for generating the session key (seed) used to encrypt the contract certificate private key.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

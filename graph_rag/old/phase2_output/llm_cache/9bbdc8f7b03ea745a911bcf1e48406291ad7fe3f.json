@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002555",
+  "parsed": {
+    "proxy_description": "PriceLevelScheduleType schema and its components in EV charging communication.",
+    "concepts": [
+      {
+        "name": "PriceLevelScheduleType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceLevelScheduleEntryListType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PriceLevelScheduleEntry",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleTuple",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2162",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PriceLevelScheduleType",
+        "target": "PriceLevelScheduleEntryListType",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "PriceLevelScheduleEntryListType",
+        "target": "PriceLevelScheduleEntry",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2162",
+        "target": "ScheduleTuple",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      }
+    ],
+    "keywords": [
+      "PriceLevelScheduleType",
+      "schema",
+      "EVCC",
+      "SECC",
+      "ScheduleTuple",
+      "V2G20-2162"
+    ],
+    "classification": "schema_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "EV charging communication"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PriceLevelScheduleType",
+        "message": "PriceLevelScheduleType",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": null,
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2162"
+        ],
+        "evidence_quote": "This figure visually represents the schema relationship between PriceLevelScheduleEntryListType and PriceLevelScheduleEntry within the context of ISO 15118-20.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

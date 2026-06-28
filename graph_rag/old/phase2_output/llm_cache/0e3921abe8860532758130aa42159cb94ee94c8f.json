@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001281",
+  "parsed": {
+    "proxy_description": "SECC discovery response message details and payload structure.",
+    "concepts": [
+      {
+        "name": "SECC discovery response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "payload",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Figure 31",
+        "type": "artifact",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-155",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP server",
+        "target": "SECC discovery response message",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC discovery response message",
+        "target": "payload",
+        "relation": "has_payload_type",
+        "confidence": 0.0
+      },
+      {
+        "source": "Figure 31",
+        "target": "payload",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-155",
+        "target": "SECC discovery response message",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC discovery response message",
+      "SDP server",
+      "payload",
+      "Figure 31",
+      "V2G20-155"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "SECC discovery response message is a common communication protocol element."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECC discovery response message",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "payload",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "SECC discovery response message",
+        "message": "SECC discovery response message",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SDP server",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "payload",
+        "value": "byte 1 to byte 20",
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-155"
+        ],
+        "evidence_quote": "The payload starts with byte 1 and ends with byte 20.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

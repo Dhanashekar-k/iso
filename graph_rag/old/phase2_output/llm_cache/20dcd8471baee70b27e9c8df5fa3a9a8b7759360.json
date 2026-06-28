@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000255",
+  "parsed": {
+    "proxy_description": "PE certificate chain cross-signing rule",
+    "concepts": [
+      {
+        "name": "PE certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CA",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PE certificate chain",
+        "target": "CA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "explanation": "cross-signed_by relation not in allowed list"
+      }
+    ],
+    "keywords": [
+      "PE certificate chain",
+      "CA",
+      "cross-signed"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Certificate cross-signing is a common security practice"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "PE certificate chain cross-signing",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "PE certificate chain cross-signing rule",
+        "evidence_quote": "NOTE 13 A PE certificate chain can, however, be cross-signed by a CA in another PE certificate chain.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

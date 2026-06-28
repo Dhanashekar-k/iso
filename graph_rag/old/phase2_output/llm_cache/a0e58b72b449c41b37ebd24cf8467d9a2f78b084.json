@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000660",
+  "parsed": {
+    "proxy_description": "EVCC validates certificate chain and checks revocation status via OCSP responses.",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP response",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 6960",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8954",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IETF RFC 8446",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "certificate chain",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "certificate chain",
+        "target": "V2G20-2409",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "OCSP response",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "V2G20-2410",
+        "target": "V2G20-2409",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "certificate chain",
+      "TLS handshake",
+      "OCSP response",
+      "revocation status",
+      "IETF RFC 6960",
+      "IETF RFC 8954",
+      "IETF RFC 8446"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for certificate validation."
+      },
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "Relates to secure communication protocols."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "EVCC must check revocation status via OCSP responses.",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate Revocation Check",
+        "evidence_quote": "the EVCC shall check the revocation status of the certificates it received in the certificate chain from the private SECC.",
+        "confidence": 1.0
+      }
+    ]
+  }
+}

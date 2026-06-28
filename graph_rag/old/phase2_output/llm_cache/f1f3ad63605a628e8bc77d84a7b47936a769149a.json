@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000740",
+  "parsed": {
+    "proxy_description": "SECC verifies CRL signature; invalid if mismatch.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CRL",
+        "type": "certificate",
+        "aliases": [
+          "Certificate Revocation List"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CRL issuer's certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "CRL",
+        "relation": "validates",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "CRL issuer's certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "CRL",
+      "signature verification",
+      "certificate validation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.0,
+        "reason": "CRL and certificate validation"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "CRL signature validation",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CRL Signature Validation Rule",
+        "evidence_quote": "the SECC will verify the signature on the received CRL. If the SECC is unable to successfully verify the signature on the CRL ... the SECC shall consider the received vehicle certificate chain to have failed validation.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

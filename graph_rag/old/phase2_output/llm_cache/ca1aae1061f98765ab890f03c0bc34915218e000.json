@@ -1,0 +1,144 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000698",
+  "parsed": {
+    "proxy_description": "TLS certificate chain requirements for EVCC",
+    "concepts": [
+      {
+        "name": "V2G20-2431",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2319",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Certificate",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-2431",
+        "target": "Certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "governs"
+      },
+      {
+        "source": "Certificate",
+        "target": "V2G20-2431",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "Certificate",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2431",
+        "target": "V2G20-2319",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2431",
+        "target": "V2G20-2320",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TLS",
+      "certificate chain",
+      "EVCC",
+      "V2G20-2431",
+      "V2G20-2319",
+      "V2G20-2320"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General security requirement"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.5,
+        "reason": "Applies to AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.5,
+        "reason": "Applies to DC charging"
+      },
+      {
+        "tag": "WPT",
+        "confidence": 0.5,
+        "reason": "Applies to Wireless charging"
+      },
+      {
+        "tag": "ACDP",
+        "confidence": 0.5,
+        "reason": "Applies to ACDP"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.5,
+        "reason": "Applies to multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "certificate chain validation",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "Certificate",
+        "message": "Certificate",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "vehicle certificate chain provided by the EVCC in the 'Certificate' message",
+        "confidence": 0.8
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2431",
+        "evidence_quote": "governed by V2G20-2431",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

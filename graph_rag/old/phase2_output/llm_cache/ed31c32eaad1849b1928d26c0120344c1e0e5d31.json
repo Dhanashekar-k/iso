@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:215",
+  "parsed": {
+    "proxy_description": "Table 215 defines common EVCC and SECC message sequence and session timing parameters, specifying timeouts for different message types.",
+    "concepts": [
+      {
+        "name": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SupportedAppProtocolReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SessionSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "VehicleCheckInReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SupportedAppProtocolReq",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SessionSetupReq",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "VehicleCheckInReq",
+        "target": "EVCC",
+        "relation": "processed_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "SupportedAppProtocolReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "SessionSetupReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "target": "VehicleCheckInReq",
+        "relation": "has_parameter",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G_EVCC_Msg_Timeout",
+      "SupportedAppProtocolReq",
+      "SessionSetupReq",
+      "VehicleCheckInReq",
+      "timeout",
+      "EVCC"
+    ],
+    "classification": "timing_rule",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "Applies to both EVCC and SECC"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "timer_candidate",
+        "value": "V2G_EVCC_Msg_Timeout(MessageType)",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "SupportedAppProtocolReq",
+        "value": "2",
+        "row_id": "row_1",
+        "requirement_ids": [
+          "V2G20-435"
+        ],
+        "evidence_quote": "V2G_EVCC_Msg_Timeout(MessageType) | SupportedAppProtocolReq | 2",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "SessionSetupReq",
+        "value": "2",
+        "row_id": "row_2",
+        "requirement_ids": [
+          "V2G20-435"
+        ],
+        "evidence_quote": "V2G_EVCC_Msg_Timeout(MessageType) | SessionSetupReq | 2",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "timer",
+        "mode": "common",
+        "name": "VehicleCheckInReq",
+        "value": "2",
+        "row_id": "row_3",
+        "requirement_ids": [
+          "V2G20-435"
+        ],
+        "evidence_quote": "V2G_EVCC_Msg_Timeout(MessageType) | VehicleCheckInReq | 2",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

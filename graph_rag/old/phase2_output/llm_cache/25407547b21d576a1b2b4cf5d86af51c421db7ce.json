@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001493",
+  "parsed": {
+    "proxy_description": "V2G session resumption with authorization reuse",
+    "concepts": [
+      {
+        "name": "V2G20-2540",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G communication session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DC",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "multi",
+        "type": "scenario",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "V2G communication session resumption",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G communication session resumption",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G communication session resumption",
+        "target": "V2G20-2540",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "authorization from previous V2G communication session",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "authorization from previous V2G communication session",
+        "target": "V2G20-2540",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G session",
+      "authorization",
+      "EVCC",
+      "SECC",
+      "energy transfer mode"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General V2G session handling"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "Mentioned as energy transfer mode"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.0,
+        "reason": "Mentioned as energy transfer mode"
+      },
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Mentioned as energy transfer mode"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Multiple energy transfer modes"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "V2G communication session resumption",
+        "message": "V2G communication session resumption",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "the V2G communication session has been resumed with the same SECC",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "authorization reuse",
+        "evidence_quote": "Authorization from previous V2G communication session is used",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

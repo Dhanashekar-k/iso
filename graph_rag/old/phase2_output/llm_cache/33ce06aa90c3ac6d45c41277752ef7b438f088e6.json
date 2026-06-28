@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001677",
+  "parsed": {
+    "proxy_description": "PowerDeliveryReq/Res message handling between EVSE and EV for power transfer initiation.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSE",
+        "target": "PowerDeliveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "EV",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "EV",
+        "target": "PowerDeliveryRes",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryRes",
+        "target": "EVSE",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryReq",
+      "PowerDeliveryRes",
+      "EVSE",
+      "EV",
+      "power transfer"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "PowerDeliveryReq/Res is a common message pair used across multiple scenarios."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "PowerDeliveryReq/Res",
+        "message": "PowerDeliveryReq",
+        "request": "PowerDeliveryReq",
+        "response": "PowerDeliveryRes",
+        "sender": "EVSE",
+        "receiver": "EV",
+        "evidence_quote": "The power delivery message exchange marks the point in time when the EVSE provides voltage to its output power outlet and the EV can start the power transfer.",
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "PowerDeliveryReq/Res",
+        "message": "PowerDeliveryRes",
+        "request": "PowerDeliveryReq",
+        "response": "PowerDeliveryRes",
+        "sender": "EV",
+        "receiver": "EVSE",
+        "evidence_quote": "The power delivery message exchange marks the point in time when the EVSE provides voltage to its output power outlet and the EV can start the power transfer.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

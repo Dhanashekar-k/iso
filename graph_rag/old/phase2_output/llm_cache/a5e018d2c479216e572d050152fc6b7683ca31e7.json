@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003502",
+  "parsed": {
+    "proxy_description": "SECC responds to WPT_PairingReq with WPT_PairingRes when EVProcessing is Finished, next requests are AuthorizationSetupReq or WPT_FinePositioningSetupReq.",
+    "concepts": [
+      {
+        "name": "WPT_PairingReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_PairingRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 215",
+        "type": "requirement_topic",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G_SECC_Msg_Performance_Time",
+        "type": "timer",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_FinePositioningSetupReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "WPT_PairingReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "WPT_PairingRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingRes",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-5089",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingRes",
+        "target": "AuthorizationSetupReq",
+        "relation": "precedes",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_PairingRes",
+        "target": "WPT_FinePositioningSetupReq",
+        "relation": "precedes",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_PairingReq",
+      "WPT_PairingRes",
+      "SECC",
+      "Table 215",
+      "V2G_SECC_Msg_Performance_Time",
+      "AuthorizationSetupReq",
+      "WPT_FinePositioningSetupReq"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Message flow specific to WPT."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_PairingReq and WPT_PairingRes",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "WPT",
+        "name": "WPT_PairingReq and WPT_PairingRes",
+        "request": "WPT_PairingReq",
+        "response": "WPT_PairingRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "After receiving the WPT_PairingReq with EVProcessing set to 'Finished', the SECC shall respond with a WPT_PairingRes with EVSEProcessing set to 'Finished' within V2G_SECC_Msg_Performance_Time according to Table 215.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

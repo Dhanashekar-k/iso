@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002171",
+  "parsed": {
+    "proxy_description": "Description of SignedCertificateChainType and its SubCertificates field",
+    "concepts": [
+      {
+        "name": "SignedCertificateChainType",
+        "type": "data_type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SubCertificates",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "leaf certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "root certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SignedCertificateChainType",
+        "target": "SubCertificates",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SignedCertificateChainType",
+      "SubCertificates",
+      "leaf certificate",
+      "root certificate",
+      "certificate chain"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "General certificate handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "SubCertificates",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "SubCertificates",
+        "value": "empty when leaf is directly signed by root",
+        "evidence_quote": "In the special (but unlikely) case, that a leaf certificate is directly signed by the root, the 'SubCertificates' field is empty.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-1312"
+        ]
+      }
+    ]
+  }
+}

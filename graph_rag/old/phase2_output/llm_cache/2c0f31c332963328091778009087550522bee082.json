@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:57:row_5",
+  "parsed": {
+    "proxy_description": "Table row defining the Receipt element in AC_ChargeLoopRes message",
+    "concepts": [
+      {
+        "name": "Receipt",
+        "type": "field",
+        "aliases": [
+          "complexType: ReceiptType",
+          "Refer to 8.3.5.3.59"
+        ],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "Receipt",
+        "target": "AC_ChargeLoopRes",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "part_of_message"
+      }
+    ],
+    "keywords": [
+      "Receipt",
+      "complexType",
+      "ReceiptType",
+      "8.3.5.3.59"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "Common element in charge loop response"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Receipt",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Receipt",
+        "message": "AC_ChargeLoopRes",
+        "field": "Receipt",
+        "value": "Optional: Receipt related information.",
+        "row_id": "row_5",
+        "evidence_quote": "Optional: Receipt related information.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001928",
+  "parsed": {
+    "proxy_description": "Constraint on EVResultCode in WPT_FinePositioningReq based on EVProcessing state",
+    "concepts": [
+      {
+        "name": "WPT_FinePositioningReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVResultCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_FinePositioningReq",
+        "target": "EVProcessing",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "WPT_FinePositioningReq",
+        "target": "EVResultCode",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT_FinePositioningReq",
+      "EVProcessing",
+      "EVResultCode",
+      "Finished",
+      "EVResultUnknown"
+    ],
+    "classification": "field_constraint",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.9,
+        "reason": "Message is specific to WPT fine positioning"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVResultCode != EVResultUnknown when EVProcessing is Finished",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "WPT",
+        "name": "EVResultCode constraint",
+        "field": "EVResultCode",
+        "value": "EVResultUnknown",
+        "condition": "EVProcessing == Finished",
+        "evidence_quote": "If the EVProcessing element in WPT_FinePositioningReq is set to \"Finished\" the EVResultCode shall not be set to \"EVResultUnknown\".",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

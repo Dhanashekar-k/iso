@@ -1,0 +1,188 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000990",
+  "parsed": {
+    "proxy_description": "XML signature mechanism using W3C XML and asymmetric algorithms like ECDSA and EdDSA.",
+    "concepts": [
+      {
+        "name": "XML signature mechanism",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "W3C XML",
+        "type": "acronym",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "digital signature",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "digest",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "asymmetric algorithm",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDSA",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EdDSA",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "detached XML signature",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "XML element",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ObjectID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "digital content",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "data objects",
+        "type": "other",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "W3C XML",
+        "target": "XML signature mechanism",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "asymmetric algorithm",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "ECDSA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "EdDSA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "digest",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "detached XML signature",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "is_a"
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "XML element",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "XML signature mechanism",
+        "target": "ObjectID",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "XML signature",
+      "W3C XML",
+      "digital signature",
+      "ECDSA",
+      "EdDSA",
+      "detached",
+      "digest",
+      "XML element",
+      "ObjectID"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General XML signature mechanism applicable across scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "XML signature mechanism",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "XML signature mechanism",
+        "evidence_quote": "XML signatures as defined in W3C XML can be applied to arbitrary digital content...",
+        "confidence": 0.8,
+        "parameters": {
+          "algorithm": "ECDSA, EdDSA",
+          "signature_type": "detached",
+          "process": "digesting"
+        }
+      }
+    ]
+  }
+}

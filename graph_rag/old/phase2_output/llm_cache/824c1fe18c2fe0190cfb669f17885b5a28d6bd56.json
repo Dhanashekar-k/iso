@@ -1,0 +1,279 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:107",
+  "parsed": {
+    "proxy_description": "Table 107 defines the semantics and type definitions for Dynamic_SEReqControlModeType, which is part of the ScheduleExchangeReq message in ISO 15118-20. It includes various parameters for dynamic control mode during energy transfer.",
+    "concepts": [
+      {
+        "name": "Dynamic_SEReqControlModeType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "DepartureTime",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MinimumSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TargetSOC",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVTargetEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMaximumV2XEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVMinimumV2XEnergyRequest",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleExchangeReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Dynamic_SEReqControlModeType",
+        "target": "ScheduleExchangeReq",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "DepartureTime",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "MinimumSOC",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "TargetSOC",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "EVTargetEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "EVMaximumEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "EVMinimumEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "EVMaximumV2XEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "ScheduleExchangeReq",
+        "target": "EVMinimumV2XEnergyRequest",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Dynamic_SEReqControlModeType",
+      "ScheduleExchangeReq",
+      "DepartureTime",
+      "MinimumSOC",
+      "TargetSOC",
+      "EVTargetEnergyRequest",
+      "EVMaximumEnergyRequest",
+      "EVMinimumEnergyRequest",
+      "EVMaximumV2XEnergyRequest",
+      "EVMinimumV2XEnergyRequest"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "The table is part of the common specification for ISO 15118-20."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "DepartureTime",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MinimumSOC",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TargetSOC",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVTargetEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMaximumV2XEnergyRequest",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVMinimumV2XEnergyRequest",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "DepartureTime",
+        "evidence_quote": "This element is used to indicate when the EV intends to finish the energy transfer process.",
+        "requirement_ids": [
+          "V2G20-2104"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "MinimumSOC",
+        "evidence_quote": "Optional:Minimum State of Charge EV needs to keep throughout the charging session.",
+        "requirement_ids": [
+          "V2G20-1755"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "TargetSOC",
+        "evidence_quote": "Optional:Target State of Charge of the EV Battery EV needs after charging.",
+        "requirement_ids": [
+          "V2G20-1755"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVTargetEnergyRequest",
+        "evidence_quote": "The energy request of the EV it needs to fulfil the target SOC as specified by the owner.",
+        "requirement_ids": [
+          "V2G20-1755"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMaximumEnergyRequest",
+        "evidence_quote": "Maximum acceptable energy level of the EV.",
+        "requirement_ids": [
+          "V2G20-1755"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumEnergyRequest",
+        "evidence_quote": "The energy request of the EV it needs to fulfil the minimum SOC as specified by the owner.",
+        "requirement_ids": [
+          "V2G20-1755"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMaximumV2XEnergyRequest",
+        "evidence_quote": "Optional:Energy which may be charged until the PresentSOC has left the range dedicated for cycling activity.",
+        "requirement_ids": [
+          "V2G20-1755"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVMinimumV2XEnergyRequest",
+        "evidence_quote": "Optional:Energy which needs to be charged until the PresentSOC enters the range dedicated for cycling activity.",
+        "requirement_ids": [
+          "V2G20-1755"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

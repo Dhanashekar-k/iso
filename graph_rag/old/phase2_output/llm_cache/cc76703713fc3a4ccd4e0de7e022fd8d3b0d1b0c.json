@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001319",
+  "parsed": {
+    "proxy_description": "SECC discovery response message for wireless communication sent by SDP server with payload order as per Tables 26 and 27.",
+    "concepts": [
+      {
+        "name": "SECC discovery response message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP server",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "payload",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SDP server",
+        "target": "SECC discovery response message",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC discovery response message",
+        "target": "payload",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC discovery response message",
+      "SDP server",
+      "payload",
+      "wireless communication",
+      "ISO 15118-8",
+      "Table 26",
+      "Table 27"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.8,
+        "reason": "Related to wireless communication as per evidence."
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "WPT",
+        "name": "SECC discovery response message",
+        "message": "SECC discovery response message",
+        "request": null,
+        "response": null,
+        "state": null,
+        "source_state": null,
+        "target_state": null,
+        "sender": "SDP server",
+        "receiver": null,
+        "guard": null,
+        "action": null,
+        "timer": null,
+        "response_code": null,
+        "field": "payload",
+        "value": null,
+        "row_id": null,
+        "requirement_ids": [
+          "V2G20-2294"
+        ],
+        "evidence_quote": "For wireless communication an SDP server shall send the payload in the order as shown in Table 26 and Table 27.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001991",
+  "parsed": {
+    "proxy_description": "WPT_ChargeLoopReq/Res messages for periodic process control data exchange in WPT charging sessions, extending common ChargeLoopReq/Res with WPT-specific parameters per IEC 61980-2.",
+    "concepts": [
+      {
+        "name": "WPT_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPT_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "WPT_ChargeLoopReq",
+        "target": "WPT_ChargeLoopRes",
+        "relation": "responds_with",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVCC",
+        "target": "WPT_ChargeLoopReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "WPT_ChargeLoopRes",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "WPT",
+      "ChargeLoopReq",
+      "ChargeLoopRes",
+      "periodic exchange",
+      "process control data",
+      "IEC 61980-2"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Specific to wireless power transfer charging sessions"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "WPT_ChargeLoopReq/Res",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "WPT",
+        "name": "WPT_ChargeLoopReq/Res",
+        "message": "WPT_ChargeLoopReq",
+        "request": "WPT_ChargeLoopReq",
+        "response": "WPT_ChargeLoopRes",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "evidence_quote": "For WPT periodic exchange of process control data is requested from EV side, see IEC 61980-2.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

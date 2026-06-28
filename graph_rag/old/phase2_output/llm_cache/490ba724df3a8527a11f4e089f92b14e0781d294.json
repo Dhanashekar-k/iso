@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001176",
+  "parsed": {
+    "proxy_description": "Security rule for erasing private keys after sending to CPS",
+    "concepts": [
+      {
+        "name": "contract certificate private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ECDHE private key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "session key",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "TPM",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SA",
+        "target": "contract certificate private key",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA",
+        "target": "ECDHE private key",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA",
+        "target": "session key",
+        "relation": "requires",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA",
+        "target": "contract certificate private key",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA",
+        "target": "ECDHE private key",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SA",
+        "target": "session key",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "contract certificate private key",
+      "ECDHE private key",
+      "session key",
+      "TPM",
+      "encryption",
+      "security"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security measure for key management"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Key erasure after CPS submission",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Key Erasure Rule",
+        "evidence_quote": "Once the sender sends the data to the certificate provisioning service (CPS) for verification and signature generation, the sender shall irretrievably erase/delete/destroy the contract certificate private keys (both the encrypted and unencrypted format), ECDHE private key and the session key as generated in 7.9.2.5.3.",
+        "requirement_ids": [
+          "V2G20-2522"
+        ],
+        "confidence": 0.0
+      }
+    ]
+  }
+}

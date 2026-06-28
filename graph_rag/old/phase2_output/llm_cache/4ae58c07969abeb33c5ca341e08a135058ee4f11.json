@@ -1,0 +1,129 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:37",
+  "parsed": {
+    "proxy_description": "Table 37 defines the AuthorizationRes message structure with Header, ResponseCode, and EVSEProcessing fields.",
+    "concepts": [
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "ResponseCode",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "EVSEProcessing",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationRes",
+        "target": "Header",
+        "relation": "contains_field",
+        "confidence": 1.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "ResponseCode",
+        "relation": "contains_field",
+        "confidence": 1.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "EVSEProcessing",
+        "relation": "contains_field",
+        "confidence": 1.0
+      },
+      {
+        "source": "EVCC",
+        "target": "AuthorizationRes",
+        "relation": "sent_by",
+        "confidence": 1.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "SECC",
+        "relation": "received_by",
+        "confidence": 1.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "V2G20-1257",
+        "relation": "governed_by_requirement",
+        "confidence": 1.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationRes",
+      "Header",
+      "ResponseCode",
+      "EVSEProcessing",
+      "V2G20-1257"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 1.0,
+        "reason": "General authorization response message"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationRes",
+        "confidence": 1.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "Header",
+        "message": "AuthorizationRes",
+        "semantics": "Contains general information, used for all messages.",
+        "evidence_quote": "Header | complexType:MessageHeaderTypeRefer to 8.3.3 | Contains general information, used for all messages.",
+        "confidence": 1.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ResponseCode",
+        "message": "AuthorizationRes",
+        "semantics": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "evidence_quote": "ResponseCode | simpleType:responseCodeTypeenumerationrefer to Annex A for the type definition | ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.",
+        "confidence": 1.0,
+        "row_id": "row_1"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "EVSEProcessing",
+        "message": "AuthorizationRes",
+        "semantics": "Parameter indicating that the EVSE has finished the processing that was initiated after the AuthorizationReq or if the EVSE is still processing at the time, the response message was sent.",
+        "evidence_quote": "EVSEProcessing | simpleType:processingTypeenumerationrefer to Annex A for the type definition | Parameter indicating that the EVSE has finished the processing that was initiated after the AuthorizationReq or if the EVSE is still processing at the time, the response message was sent.",
+        "confidence": 1.0,
+        "row_id": "row_2"
+      }
+    ]
+  }
+}

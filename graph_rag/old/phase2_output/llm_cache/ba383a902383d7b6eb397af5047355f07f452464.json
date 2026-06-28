@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001132",
+  "parsed": {
+    "proxy_description": "Root certificate handling and CPS security in EVCC without TPM 2.0",
+    "concepts": [
+      {
+        "name": "root certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CPS",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "signature of the CPS",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "eMSP",
+        "target": "contract certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "derives"
+      },
+      {
+        "source": "CPS",
+        "target": "root certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "handles"
+      },
+      {
+        "source": "signature of the CPS",
+        "target": "data authenticity",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "ensures"
+      },
+      {
+        "source": "CPS",
+        "target": "data authenticity",
+        "relation": "authenticates",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "root certificate",
+      "eMSP",
+      "contract certificate",
+      "CPS",
+      "EVCC",
+      "signature",
+      "authenticity"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to contract certificates and EVCC security"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "root_certificate_handling",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "cps_security",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "root_certificate_handling",
+        "evidence_quote": "CPS needs to handle it according to well established guidelines",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

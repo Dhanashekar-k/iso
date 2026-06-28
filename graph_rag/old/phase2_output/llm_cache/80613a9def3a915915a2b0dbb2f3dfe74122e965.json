@@ -1,0 +1,139 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000238",
+  "parsed": {
+    "proxy_description": "Vehicle certificate generation and cross-signing with root CAs for improved communication availability.",
+    "concepts": [
+      {
+        "name": "vehicle certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "cross-signing",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "improved communication availability",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "vehicle certificate",
+        "target": "OEM root CA certificate",
+        "relation": "trusts",
+        "confidence": 0.0
+      },
+      {
+        "source": "vehicle certificate",
+        "target": "V2G root CA certificate",
+        "relation": "trusts",
+        "confidence": 0.0
+      },
+      {
+        "source": "vehicle certificate",
+        "target": "certificate chain",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "cross-signing",
+        "target": "improved communication availability",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "improves"
+      },
+      {
+        "source": "EV",
+        "target": "EVSE",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "communicates_with"
+      },
+      {
+        "source": "EVSE",
+        "target": "V2G root CA certificate",
+        "relation": "trusts",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "vehicle certificate",
+      "OEM root CA",
+      "V2G root CA",
+      "EV",
+      "EVSE",
+      "cross-signing",
+      "communication availability"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "V2G",
+        "confidence": 0.9,
+        "reason": "The evidence discusses vehicle-to-grid communication certificates and cross-signing."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Vehicle certificate generation and cross-signing",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Vehicle certificate generation",
+        "evidence_quote": "NOTE 7 In case the vehicle certificate is generated using a certificate chain that uses an OEM root CA certificate as the trust anchor, the issuer can consider to cross-sign the vehicle certificate chain (one of the sub-CAs in the vehicle certificate chain or the OEM root CA) by a V2G root CA certificate.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

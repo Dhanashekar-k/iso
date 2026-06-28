@@ -1,0 +1,143 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000232",
+  "parsed": {
+    "proxy_description": "Certificate structure in ISO 15118-20 standard",
+    "concepts": [
+      {
+        "name": "V2G root CA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "eMSP RCA",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "sub-CAs",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OCSP signer certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G root CA",
+        "target": "eMSP RCA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "eMSP RCA",
+        "target": "sub-CAs",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "sub-CAs",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "issued_by"
+      },
+      {
+        "source": "OCSP signer certificates",
+        "target": "contract certificates",
+        "relation": "validates",
+        "confidence": 0.0
+      },
+      {
+        "source": "OCSP signer certificates",
+        "target": "certificate chain",
+        "relation": "protects",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "V2G root CA",
+      "eMSP RCA",
+      "sub-CAs",
+      "EVCC",
+      "OCSP signer certificates",
+      "contract certificates",
+      "ISO 15118-20"
+    ],
+    "classification": "certificate_structure",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "EVCC is involved in AC charging"
+      },
+      {
+        "tag": "DC",
+        "confidence": 0.8,
+        "reason": "EVCC is involved in DC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule",
+        "value": "certificate hierarchy and validation",
+        "confidence": 0.9
+      },
+      {
+        "tag": "certificate_rule",
+        "value": "OCSP signing process",
+        "confidence": 0.9
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Certificate structure",
+        "evidence_quote": "hierarchical structure of certificates and the Online Certificate Status Protocol (OCSP) signing process",
+        "confidence": 0.9
+      },
+      {
+        "fact_type": "protocol_object",
+        "mode": "common",
+        "name": "ISO 15118-20",
+        "evidence_quote": "within the ISO 15118-20 standard",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

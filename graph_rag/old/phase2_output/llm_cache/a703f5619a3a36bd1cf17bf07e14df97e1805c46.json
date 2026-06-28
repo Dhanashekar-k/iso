@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:107",
+  "parsed": {
+    "proxy_description": "Figure 107 describes the EVPowerProfileEntryListType containing 1-2048 EVPowerProfileEntry elements.",
+    "concepts": [
+      {
+        "name": "EVPowerProfileEntryListType",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfileEntry",
+        "type": "type",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVPowerProfileEntryListType",
+        "target": "EVPowerProfileEntry",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "EVPowerProfileEntryListType",
+        "target": "V2G20-1861",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVPowerProfileEntryListType",
+        "target": "V2G20-1559",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVPowerProfileEntryListType",
+      "EVPowerProfileEntry",
+      "cardinality",
+      "ISO 15118-20"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Describes a common structural aspect of the protocol"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "cardinality_constraint",
+        "mode": "common",
+        "name": "EVPowerProfileEntryListType",
+        "value": "1..2048",
+        "evidence_quote": "an EVPowerProfileEntryListType can contain between 1 and 2048 EVPowerProfileEntry elements",
+        "confidence": 0.9
+      },
+      {
+        "fact_type": "cardinality_constraint",
+        "mode": "common",
+        "name": "EVPowerProfileEntry",
+        "value": "1..2048",
+        "evidence_quote": "an EVPowerProfileEntryListType can contain between 1 and 2048 EVPowerProfileEntry elements",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:page:276:block:1:uncaptioned",
+  "parsed": {
+    "proxy_description": "Table describing EIM_AReqAuthorizationModeType with no specific elements defined.",
+    "concepts": [
+      {
+        "name": "EIM_AReqAuthorizationModeType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "AuthorizationReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "AuthorizationReq",
+        "relation": "received_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationReq",
+        "target": "PnC",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EIM_AReqAuthorizationModeType",
+      "AuthorizationReq",
+      "EVCC",
+      "SECC",
+      "PnC"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "PnC",
+        "confidence": 0.0,
+        "reason": "Table describes PnC authorization mode type."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "PnC",
+        "name": "AuthorizationReq",
+        "message": "AuthorizationReq",
+        "request": "AuthorizationReq",
+        "response": "n/a",
+        "sender": "EVCC",
+        "receiver": "SECC",
+        "guard": "n/a",
+        "action": "n/a",
+        "timer": "n/a",
+        "response_code": "n/a",
+        "field": "n/a",
+        "value": "n/a",
+        "row_id": "n/a",
+        "requirement_ids": [
+          "G20-1782"
+        ],
+        "evidence_quote": "The diagram depicts the schema structure of PnC_AReqAuthorizationModeType, which is part of the AuthorizationReq message under the Plug-and-Charge (PnC) authorization mode.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

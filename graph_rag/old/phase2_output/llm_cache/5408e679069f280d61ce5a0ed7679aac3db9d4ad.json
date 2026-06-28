@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:image_description:figure:124",
+  "parsed": {
+    "proxy_description": "Schema diagram for ListOfRootCertificateIDsType showing it contains RootCertificateID elements.",
+    "concepts": [
+      {
+        "name": "ListOfRootCertificateIDsType",
+        "type": "container",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      },
+      {
+        "name": "RootCertificateID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "source": "ListOfRootCertificateIDsType",
+        "target": "RootCertificateID",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "explanation": "Contains multiple RootCertificateID elements"
+      }
+    ],
+    "keywords": [
+      "ListOfRootCertificateIDsType",
+      "RootCertificateID",
+      "container",
+      "identifier",
+      "schema"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Related to EV charging communications"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "ListOfRootCertificateIDsType",
+        "confidence": 0.8
+      },
+      {
+        "tag": "container_candidate",
+        "value": "ListOfRootCertificateIDsType",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "RootCertificateID",
+        "value": "1 to 20",
+        "evidence_quote": "between 1 and 20 RootCertificateID elements",
+        "confidence": 0.9,
+        "requirement_ids": [
+          "V2G20-1339"
+        ]
+      }
+    ]
+  }
+}

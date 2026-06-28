@@ -1,0 +1,156 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000757",
+  "parsed": {
+    "proxy_description": "Named groups preference based on configurable mechanism and curves",
+    "concepts": [
+      {
+        "name": "secp521r1",
+        "type": "field",
+        "aliases": [
+          "secp521r1"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "x448",
+        "type": "field",
+        "aliases": [
+          "x448"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement_topic",
+        "aliases": [
+          "V2G20-2320"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2674",
+        "type": "requirement_topic",
+        "aliases": [
+          "V2G20-2674"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2319",
+        "type": "requirement_topic",
+        "aliases": [
+          "V2G20-2319"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "configurable mechanism",
+        "type": "other",
+        "aliases": [
+          "configurable mechanism"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "configurable mechanism",
+        "target": "V2G20-2320",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2320",
+        "target": "secp521r1",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2320",
+        "target": "x448",
+        "relation": "constrains",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2674",
+        "target": "secp521r1",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2319",
+        "target": "x448",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "secp521r1",
+      "x448",
+      "V2G20-2320",
+      "V2G20-2674",
+      "V2G20-2319",
+      "configurable mechanism",
+      "Transport layer security",
+      "cipher suites",
+      "named groups",
+      "preference",
+      "elliptic curves"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.3,
+        "reason": "No specific scenario indicated"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "secp521r1",
+        "confidence": 0.8
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "x448",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "secp521r1",
+        "request": "secp521r1",
+        "response": "secp521r1",
+        "evidence_quote": "named group \"secp521r1\" is given preference",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-2320",
+          "V2G20-2674"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "x448",
+        "request": "x448",
+        "response": "x448",
+        "evidence_quote": "named group \"x448\" is given preference",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-2320",
+          "V2G20-2319"
+        ]
+      }
+    ]
+  }
+}

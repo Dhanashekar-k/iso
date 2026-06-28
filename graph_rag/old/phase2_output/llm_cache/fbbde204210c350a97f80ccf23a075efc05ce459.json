@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:47:row_2",
+  "parsed": {
+    "proxy_description": "PowerDeliveryRes message's EVSEStatus field definition and semantics.",
+    "concepts": [
+      {
+        "name": "EVSEStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "complexType:EVSEStatusType",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSEStatus",
+        "target": "complexType:EVSEStatusType",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEStatus",
+        "target": "SECC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEStatus",
+        "target": "EVCC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "EVSEStatus",
+        "target": "This element is used by the SECC for indicating the EVSE status and for signaling an event the SECC expects the EVCC to react to.",
+        "relation": "describes_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEStatus",
+      "SECC",
+      "EVCC",
+      "PowerDeliveryRes"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "unknown",
+        "name": "EVSEStatus",
+        "message": "PowerDeliveryRes",
+        "field": "EVSEStatus",
+        "value": "complexType:EVSEStatusType",
+        "evidence_quote": "Optional: This element is used by the SECC for indicating the EVSE status and for signaling an event the SECC expects the EVCC to react to.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

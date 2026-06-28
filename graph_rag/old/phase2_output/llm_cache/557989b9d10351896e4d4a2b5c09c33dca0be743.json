@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000754__text-unit:000756",
+  "parsed": {
+    "proxy_description": "SECC selects named groups based on Table 7 and V2G20-2320 mechanism",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "supported_groups",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ClientHello",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 7",
+        "type": "table",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2320",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2460",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "V2G20-2460",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "V2G20-2320",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "ClientHello",
+        "target": "supported_groups",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2460",
+        "target": "SECC",
+        "relation": "constrains",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "supported_groups",
+      "ClientHello",
+      "Table 7",
+      "V2G20-2320",
+      "V2G20-2460"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "No specific scenario mentioned"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "SECC selecting named groups",
+        "confidence": 0.8
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "Named group selection",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "SECC named group selection",
+        "state": "selecting named groups",
+        "evidence_quote": "SECC shall give preference to the most preferred named group that the SECC supports",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

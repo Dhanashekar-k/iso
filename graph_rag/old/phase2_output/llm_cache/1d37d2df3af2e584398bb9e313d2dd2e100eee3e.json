@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003175",
+  "parsed": {
+    "proxy_description": "PowerDeliveryRes contains FAILED_PowerDeliveryNotApplied when EVSE can't deliver energy.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "FAILED_PowerDeliveryNotApplied",
+        "type": "response_code",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryRes",
+        "target": "FAILED_PowerDeliveryNotApplied",
+        "relation": "has_response_code",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "PowerDeliveryRes",
+      "FAILED_PowerDeliveryNotApplied",
+      "EVSE",
+      "energy delivery"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Applies to general V2G communication scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "response_code_candidate",
+        "value": "FAILED_PowerDeliveryNotApplied",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "response_code_rule",
+        "mode": "common",
+        "name": "FAILED_PowerDeliveryNotApplied",
+        "message": "PowerDeliveryRes",
+        "response_code": "FAILED_PowerDeliveryNotApplied",
+        "requirement_ids": [
+          "V2G20-1411"
+        ],
+        "evidence_quote": "The message PowerDeliveryRes shall contain the ResponseCode FAILED_PowerDeliveryNotApplied if the EVSE is not able to deliver energy.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

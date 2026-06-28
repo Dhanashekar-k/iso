@@ -1,0 +1,214 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:10",
+  "parsed": {
+    "proxy_description": "IEEE 802.1X example with backend authentication for WPT, involving EVs, EVSEs, and backend servers using various protocols.",
+    "concepts": [
+      {
+        "name": "EV1",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV2",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE1.1",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE1.2",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE2.1",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE2.2",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IEEE 802.1X",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EAP-TTLS",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RADIUS",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AAA",
+        "type": "server",
+        "aliases": [
+          "backend authentication server"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "server",
+        "aliases": [
+          "V2G app server"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SE discovery server",
+        "type": "server",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IP + UDP + SDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IP + TLS + V2GP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WPA2 Enterprise",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "RFC 2865",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ISO 15118-20",
+        "type": "standard",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "IEEE 802.1X",
+        "target": "EAP-TTLS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "RADIUS",
+        "target": "AAA",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "IEEE 802.1X",
+        "target": "RADIUS",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "IP + UDP + SDP",
+        "target": "IEEE 802.1X",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "IP + TLS + V2GP",
+        "target": "IEEE 802.1X",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "WPA2 Enterprise",
+        "target": "IEEE 802.1X",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      }
+    ],
+    "keywords": [
+      "IEEE 802.1X",
+      "EAP-TTLS",
+      "RADIUS",
+      "AAA",
+      "SECC",
+      "SE discovery server",
+      "IP + UDP + SDP",
+      "IP + TLS + V2GP",
+      "WPA2 Enterprise",
+      "RFC 2865",
+      "ISO 15118-20"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "WPT",
+        "confidence": 0.0,
+        "reason": "Figure is specific to WPT"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "authentication state",
+        "confidence": 0.0
+      },
+      {
+        "tag": "transition_candidate",
+        "value": "authentication process",
+        "confidence": 0.0
+      },
+      {
+        "tag": "message_candidate",
+        "value": "authentication messages",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

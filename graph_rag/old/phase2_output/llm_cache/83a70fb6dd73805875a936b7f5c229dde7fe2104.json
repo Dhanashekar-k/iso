@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003993",
+  "parsed": {
+    "proxy_description": "Figure H.9 describes certificate structure with cross signing.",
+    "concepts": [
+      {
+        "name": "vehicle sub-CA2 certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "OEM root CA certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificate chain",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "public/private key pair",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "vehicle sub-CA2 certificate",
+        "target": "OEM root CA certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "vehicle sub-CA2 certificate",
+        "target": "V2G root CA certificate chain",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "vehicle sub-CA2 certificate",
+        "target": "public/private key pair",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses_key_pair"
+      }
+    ],
+    "keywords": [
+      "vehicle sub-CA2 certificate",
+      "OEM root CA certificate",
+      "V2G root CA certificate chain",
+      "public/private key pair",
+      "cross signing"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "The description applies to general certificate handling."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "certificate_rule_candidate",
+        "value": "vehicle sub-CA2 certificates are signed by either OEM or V2G root CAs and share the same key pair.",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "certificate_rule",
+        "mode": "common",
+        "name": "vehicle sub-CA2 certificate signing",
+        "evidence_quote": "Example 5 in Figure H.9 shows two separate vehicle sub-CA2 certificates; one is signed by the OEM root CA certificate while the other is signed by the V2G root CA certificate chain. Both of them have the same exact public/private key pair.",
+        "requirement_ids": [
+          "V2G20-xxxx"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

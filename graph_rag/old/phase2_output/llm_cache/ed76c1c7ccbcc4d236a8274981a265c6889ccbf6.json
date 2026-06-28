@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003479",
+  "parsed": {
+    "proxy_description": "AC message flow describing transition from PowerDeliveryReq to AC_ChargeLoopReq based on ChargeProgress and ServiceName.",
+    "concepts": [
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServiceName",
+        "type": "field",
+        "aliases": [
+          "AC",
+          "AC_BPT"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "PowerDeliveryReq",
+        "target": "AC_ChargeLoopReq",
+        "relation": "transitions_to",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "AC message flow",
+      "PowerDeliveryReq",
+      "AC_ChargeLoopReq",
+      "ChargeProgress",
+      "ServiceName",
+      "V2G20-2009"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Evidence specifically discusses AC message flow and AC_BPT ServiceName."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "PowerDeliveryReq",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "AC_ChargeLoopReq",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "AC",
+        "request": "PowerDeliveryReq",
+        "response": "AC_ChargeLoopReq",
+        "guard": "ChargeProgress = \"Start\" and ServiceName = AC or AC_BPT in Table 204",
+        "evidence_quote": "If the PowerDeliveryReq received has ChargeProgress = \"Start\" and ServiceName = AC or AC_BPT in Table 204 was selected, the next allowed request shall be AC_ChargeLoopReq",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-2009"
+        ]
+      }
+    ]
+  }
+}

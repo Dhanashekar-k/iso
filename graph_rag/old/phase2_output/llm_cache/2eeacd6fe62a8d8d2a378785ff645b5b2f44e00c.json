@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:000418__text-unit:000419",
+  "parsed": {
+    "proxy_description": "OEM's EV must implement security for CSO's WLAN access",
+    "concepts": [
+      {
+        "name": "OEM",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CSO",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WLAN STA",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WLAN",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV-EVSE charging communications",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "security mechanisms",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "OEM",
+        "target": "security mechanisms",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "implements"
+      },
+      {
+        "source": "EV",
+        "target": "CSO's secure WLAN",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "accesses"
+      },
+      {
+        "source": "OEM",
+        "target": "security mechanisms",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "mentions"
+      }
+    ],
+    "keywords": [
+      "OEM",
+      "EV",
+      "CSO",
+      "WLAN",
+      "security",
+      "access"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General security requirement for access"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Related to automotive charging"
+      },
+      {
+        "tag": "multi",
+        "confidence": 0.4,
+        "reason": "Could apply to multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "V2G20-2238",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "V2G20-2238",
+        "evidence_quote": "If the OEM wants their EVs to access CSO's secure WLAN for EV-EVSE charging communications, the WLAN STA ... shall implement all specifications",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000042",
+  "parsed": {
+    "proxy_description": "Communication session between EVCC and SECC for managing EV battery charging/discharging.",
+    "concepts": [
+      {
+        "name": "communication session",
+        "type": "session",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "EVCC (3.21)"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "SECC (3.47)"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "communication session",
+        "target": "EVCC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "communication session",
+        "target": "SECC",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "communication session",
+        "target": "V2G20-0001",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "communication session",
+      "EVCC",
+      "SECC",
+      "energy transfer",
+      "pause",
+      "resume"
+    ],
+    "classification": "definition",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "General communication session applicable across multiple scenarios"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "communication session",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "state_candidate",
+        "mode": "common",
+        "name": "communication session",
+        "evidence_quote": "sequence of time where EVCC (3.21) and SECC (3.47) interactively exchange digital information in order to manage charging or discharging the EV battery",
+        "requirement_ids": [
+          "V2G20-0001"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

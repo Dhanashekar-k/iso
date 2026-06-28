@@ -1,0 +1,257 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:101",
+  "parsed": {
+    "proxy_description": "MeterInfoType defines several metering fields with their types and semantics as per ISO 15118-20 standard.",
+    "concepts": [
+      {
+        "name": "MeterInfoType",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterID",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargedEnergyReadingWh",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_DischargedEnergyReadingWh",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "CapacitiveEnergyReadingVARh",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "BPT_InductiveEnergyReadingVARh",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterSignature",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MeterTimeStamp",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "MeterInfoType",
+        "target": "MeterID",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfoType",
+        "target": "ChargedEnergyReadingWh",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfoType",
+        "target": "BPT_DischargedEnergyReadingWh",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfoType",
+        "target": "CapacitiveEnergyReadingVARh",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfoType",
+        "target": "BPT_InductiveEnergyReadingVARh",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfoType",
+        "target": "MeterSignature",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfoType",
+        "target": "MeterStatus",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "MeterInfoType",
+        "target": "MeterTimeStamp",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "MeterInfoType",
+      "MeterID",
+      "ChargedEnergyReadingWh",
+      "BPT_DischargedEnergyReadingWh",
+      "CapacitiveEnergyReadingVARh",
+      "BPT_InductiveEnergyReadingVARh",
+      "MeterSignature",
+      "MeterStatus",
+      "MeterTimeStamp"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "metering",
+        "confidence": 0.0,
+        "reason": "Table describes metering information for energy transfer."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MeterID",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "ChargedEnergyReadingWh",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "BPT_DischargedEnergyReadingWh",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "CapacitiveEnergyReadingVARh",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "BPT_InductiveEnergyReadingVARh",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MeterSignature",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MeterStatus",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "MeterTimeStamp",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "MeterID",
+        "type": "simpleType: meterIDType",
+        "evidence_quote": "Unique identifier of the EVSE meter.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "ChargedEnergyReadingWh",
+        "type": "simpleType: xs:unsignedLong",
+        "evidence_quote": "The meter reading in Watthours that counts the energy flow from the EVSE to the EV, which is related to the normal charging process.",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "BPT_DischargedEnergyReadingWh",
+        "type": "simpleType: xs:unsignedLong",
+        "evidence_quote": "Optional for BPT, not applicable for other energy transfer services: The meter reading in Watthours that counts the energy flow from the EV to the EVSE, which is related to the discharging process.",
+        "confidence": 0.0,
+        "row_id": "row_2"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "CapacitiveEnergyReadingVARh",
+        "type": "simpleType: xs:unsignedLong",
+        "evidence_quote": "Optional: The meter reading in volt-ampere-reactive-hour (varh) which reflects the amount of capacitive reactive energy exchanged with the grid.",
+        "confidence": 0.0,
+        "row_id": "row_3"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "BPT_InductiveEnergyReadingVARh",
+        "type": "simpleType: xs:unsignedLong",
+        "evidence_quote": "Optional for BPT, not applicable for other energy transfer services:The meter reading in volt-ampere-reactive-hour (varh) which reflects the amount of inductive reactive energy exchanged with the grid.",
+        "confidence": 0.0,
+        "row_id": "row_4"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "MeterSignature",
+        "type": "simpleType: meterSignatureType base64Binary (max length: 64)",
+        "evidence_quote": "Optional: Signature of the meter reading. This signature is generated by the EVSE meter.",
+        "confidence": 0.0,
+        "row_id": "row_5"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "MeterStatus",
+        "type": "simpleType: meterStatusType short",
+        "evidence_quote": "Optional: Present status of the meter.",
+        "confidence": 0.0,
+        "row_id": "row_6"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "MeterTimeStamp",
+        "type": "simpleType: xs:unsignedLong",
+        "evidence_quote": "Optional: Timestamp of the time when the last element of the provided meter readings has been registered.",
+        "confidence": 0.0,
+        "row_id": "row_7"
+      }
+    ]
+  }
+}

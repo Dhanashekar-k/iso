@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002847",
+  "parsed": {
+    "proxy_description": "Scheduled control mode description with SECC and EVCC negotiation",
+    "concepts": [
+      {
+        "name": "Scheduled control mode",
+        "type": "control_mode",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ScheduleList",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVPowerProfile",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "negotiates"
+      },
+      {
+        "source": "SECC",
+        "target": "ScheduleList",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "EVCC",
+        "target": "EVPowerProfile",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "computes"
+      }
+    ],
+    "keywords": [
+      "Scheduled control mode",
+      "SECC",
+      "EVCC",
+      "negotiate",
+      "power profile",
+      "ScheduleList",
+      "EVPowerProfile"
+    ],
+    "classification": "control_mode_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General control mode description without specific scenario"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "control_mode_candidate",
+        "value": "Scheduled control mode",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_sequence_step",
+        "mode": "common",
+        "name": "Scheduled control mode negotiation",
+        "message": "Power profile negotiation",
+        "request": "ScheduleList",
+        "response": "EVPowerProfile",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "evidence_quote": "In the scheduled control mode, the SECC and the EVCC negotiate a power profile based on the information exchanged in the ScheduleList element.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

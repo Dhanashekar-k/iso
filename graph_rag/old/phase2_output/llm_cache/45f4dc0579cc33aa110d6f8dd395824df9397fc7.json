@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001490",
+  "parsed": {
+    "proxy_description": "V2G session resumption does not require AuthorizationReq/Res messages due to valid previous authorization.",
+    "concepts": [
+      {
+        "name": "AuthorizationReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AuthorizationRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1844",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "AuthorizationReq",
+        "target": "V2G20-1844",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "AuthorizationRes",
+        "target": "V2G20-1844",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "AuthorizationReq",
+      "AuthorizationRes",
+      "V2G20-1844"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Applies to general V2G session handling"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationReq",
+        "confidence": 0.8
+      },
+      {
+        "tag": "message_candidate",
+        "value": "AuthorizationRes",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message_pair",
+        "mode": "common",
+        "name": "AuthorizationReq and AuthorizationRes are not required in resumed sessions",
+        "message": "AuthorizationReq",
+        "request": "AuthorizationReq",
+        "response": "AuthorizationRes",
+        "evidence_quote": "NOTE 9 In case of a resumed session, the AuthorizationReq/Res messages are not required as authorization details of the previous communication session are valid for the whole service session, see [V2G20-1844].",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table:table:85",
+  "parsed": {
+    "proxy_description": "Table 85 defines the ACDP_DisconnectReq message structure, including Header and EVElectricalChargingDeviceStatus fields, governed by V2G20-4008.",
+    "concepts": [
+      {
+        "name": "ACDP_DisconnectReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Header",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVElectricalChargingDeviceStatus",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP_DisconnectReq",
+        "target": "Header",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP_DisconnectReq",
+        "target": "EVElectricalChargingDeviceStatus",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "Header",
+        "target": "ACDP_DisconnectReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "EVElectricalChargingDeviceStatus",
+        "target": "ACDP_DisconnectReq",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of"
+      },
+      {
+        "source": "Table 85",
+        "target": "V2G20-4008",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP_DisconnectReq",
+      "Header",
+      "EVElectricalChargingDeviceStatus",
+      "V2G20-4008"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Table is part of ACDP section."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "ACDP_DisconnectReq",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Header",
+        "confidence": 0.0
+      },
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVElectricalChargingDeviceStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "Header",
+        "message": "ACDP_DisconnectReq",
+        "evidence_quote": "Contains general information, used for all messages.",
+        "confidence": 0.0,
+        "row_id": "row_0"
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "EVElectricalChargingDeviceStatus",
+        "message": "ACDP_DisconnectReq",
+        "evidence_quote": "This element provides the information if the conductive connection between the EV and EVSE is in state \"connected\" (CP State = B, C or D) or \"disconnected\" (CP State = A).",
+        "confidence": 0.0,
+        "row_id": "row_1"
+      }
+    ]
+  }
+}

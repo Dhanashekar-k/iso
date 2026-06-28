@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:003032",
+  "parsed": {
+    "proxy_description": "EV stops energy transfer before sending PowerDeliveryReq with ChargeProgress set to Stop.",
+    "concepts": [
+      {
+        "name": "EV",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PowerDeliveryReq",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ChargeProgress",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EV",
+        "target": "PowerDeliveryReq",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "PowerDeliveryReq",
+        "target": "ChargeProgress",
+        "relation": "contains_field",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EV",
+      "PowerDeliveryReq",
+      "ChargeProgress",
+      "Stop",
+      "energy transfer"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.9,
+        "reason": "Applies to both AC and DC"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "PowerDeliveryReq",
+        "message": "PowerDeliveryReq",
+        "sender": "EV",
+        "evidence_quote": "[V2G20-1310] The EV shall stop the energy transfer (no current drawn by EV) before sending the message PowerDeliveryReq with the parameter ChargeProgress set to \"Stop\".",
+        "confidence": 0.8,
+        "requirement_ids": [
+          "V2G20-1310"
+        ]
+      }
+    ]
+  }
+}

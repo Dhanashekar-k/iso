@@ -1,0 +1,143 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:figure:figure:29",
+  "parsed": {
+    "proxy_description": "Multi-SECC communication architecture in ISO 15118-20 context with AP, EVSE, EV, and EVCC interactions.",
+    "concepts": [
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Smart Energy Communication Controllers"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AP",
+        "type": "actor",
+        "aliases": [
+          "Access Point"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "device",
+        "aliases": [
+          "Electric Vehicle Supply Equipment"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EV",
+        "type": "device",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "EV Communication Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PPD",
+        "type": "device",
+        "aliases": [
+          "Physical Power Delivery"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "AP",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "connected_to"
+      },
+      {
+        "source": "SECC",
+        "target": "EVSE",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "paired_with"
+      },
+      {
+        "source": "EVSE",
+        "target": "EV",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "connected_to"
+      },
+      {
+        "source": "EVSE",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "interacts_with"
+      },
+      {
+        "source": "AP",
+        "target": "SECC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "coordinates_communications_with"
+      }
+    ],
+    "keywords": [
+      "SECC",
+      "AP",
+      "EVSE",
+      "EV",
+      "EVCC",
+      "PPD",
+      "SDP",
+      "UDP",
+      "ports",
+      "ISO 15118-20"
+    ],
+    "classification": "figure_description",
+    "scenario_tags": [
+      {
+        "tag": "multi",
+        "confidence": 0.0,
+        "reason": "Multi-SECC architecture"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "actor",
+        "value": "SECC",
+        "confidence": 0.0
+      },
+      {
+        "tag": "actor",
+        "value": "AP",
+        "confidence": 0.0
+      },
+      {
+        "tag": "actor",
+        "value": "EVCC",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": []
+  }
+}

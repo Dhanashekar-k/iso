@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:57:row_3",
+  "parsed": {
+    "proxy_description": "EVSEStatus field in AC_ChargeLoopRes message with type EVSEStatusType and its semantics.",
+    "concepts": [
+      {
+        "name": "EVSEStatus",
+        "type": "field",
+        "aliases": [
+          "complexType: EVSEStatusType refer to 8.3.5.3.26"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopRes",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVSEStatus",
+        "target": "AC_ChargeLoopRes",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "part_of_message"
+      },
+      {
+        "source": "EVSEStatus",
+        "target": "complexType: EVSEStatusType refer to 8.3.5.3.26",
+        "relation": "candidate_relation",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVSEStatus",
+      "AC_ChargeLoopRes",
+      "complexType",
+      "EVSEStatusType",
+      "SECC",
+      "EVCC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.0,
+        "reason": "AC_ChargeLoopRes is specific to AC charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "EVSEStatus",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "EVSEStatus",
+        "message": "AC_ChargeLoopRes",
+        "field": "EVSEStatus",
+        "value": "Optional: This element is used by the SECC for indicating the EVSE status and for signaling an event the SECC expects the EVCC to react to.",
+        "evidence_quote": "Optional: This element is used by the SECC for indicating the EVSE status and for signaling an event the SECC expects the EVCC to react to.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

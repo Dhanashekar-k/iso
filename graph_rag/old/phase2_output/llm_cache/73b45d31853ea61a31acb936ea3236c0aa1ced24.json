@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:107:row_2",
+  "parsed": {
+    "proxy_description": "Table row defining TargetSOC element in Dynamic_SEReqControlModeType",
+    "concepts": [
+      {
+        "name": "TargetSOC",
+        "type": "identifier",
+        "aliases": [
+          "simpleType:percentValueType"
+        ],
+        "is_definition": true,
+        "confidence": 0.0
+      },
+      {
+        "name": "Table 107",
+        "type": "table",
+        "aliases": [
+          "Dynamic_SEReqControlModeType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "MobilityNeedsMode",
+        "type": "parameter",
+        "aliases": [
+          "service parameter"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Table 107",
+        "target": "TargetSOC",
+        "relation": "defines_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "TargetSOC",
+        "target": "MobilityNeedsMode",
+        "relation": "depends_on_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "TargetSOC",
+      "percentValueType",
+      "MobilityNeedsMode",
+      "State of Charge",
+      "EV Battery",
+      "Annex A"
+    ],
+    "classification": "table_description",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General parameter for EV charging"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "TargetSOC",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "common",
+        "name": "TargetSOC",
+        "type": "percentValueType",
+        "evidence_quote": "Target State of Charge of the EV Battery EV needs after charging. Mandatory when service parameter MobilityNeedsMode was set to 2.",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:table_row:table:56:row_5",
+  "parsed": {
+    "proxy_description": "Table row defining Scheduled_AC_CLReqControlMode element in AC_ChargeLoopReq",
+    "concepts": [
+      {
+        "name": "Scheduled_AC_CLReqControlMode",
+        "type": "field",
+        "aliases": [
+          "complexType:Scheduled_AC_CLReqControlModeType"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AC_ChargeLoopReq",
+        "type": "message",
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "Scheduled_AC_CLReqControlMode",
+        "target": "AC_ChargeLoopReq",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "Scheduled_AC_CLReqControlMode",
+        "target": "V2G20-8344",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "Scheduled_AC_CLReqControlMode",
+      "AC_ChargeLoopReq",
+      "complexType",
+      "energy transfer",
+      "EVCC"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Element is part of AC_ChargeLoopReq"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "field_constraint_candidate",
+        "value": "Scheduled_AC_CLReqControlMode",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "field_constraint",
+        "mode": "AC",
+        "name": "Scheduled_AC_CLReqControlMode",
+        "message": "AC_ChargeLoopReq",
+        "evidence_quote": "This element is used by the EVCC for offering and setting parameters for scheduled control mode energy transfer.",
+        "requirement_ids": [
+          "V2G20-8344"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

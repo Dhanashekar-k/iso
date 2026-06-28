@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000739",
+  "parsed": {
+    "proxy_description": "Vehicle certificate revocation check via CRL process description",
+    "concepts": [
+      {
+        "name": "CRL",
+        "type": "security",
+        "aliases": [
+          "Certificate Revocation List"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [
+          "Smart Electric Charging Controller"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2456",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2457",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECC",
+        "target": "CRL",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "SECC",
+        "target": "CRL issuer certificate",
+        "relation": "mentions_entity",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2456",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "V2G20-2457",
+        "target": "SECC",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "CRL",
+      "SECC",
+      "certificate revocation",
+      "verification",
+      "validation"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "security",
+        "confidence": 0.8,
+        "reason": "Discusses certificate revocation and security checks"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "CRL verification",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "CRL Verification",
+        "request": "SECC verifies CRL issuer certificate and signature",
+        "response": "Vehicle certificate chain validation fails if verification fails",
+        "sender": "SECC",
+        "receiver": "Vehicle",
+        "guard": "CRL issuer certificate authentication failure or signature mismatch",
+        "action": "Consider vehicle certificate chain as failed validation",
+        "requirement_ids": [
+          "V2G20-2456",
+          "V2G20-2457"
+        ],
+        "evidence_quote": "SECC shall consider the received vehicle certificate chain to have failed validation",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

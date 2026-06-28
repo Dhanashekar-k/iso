@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:merged:text-unit:002003__text-unit:002007",
+  "parsed": {
+    "proxy_description": "ACDP communication architecture and requirements for infrastructure-mounted pantograph.",
+    "concepts": [
+      {
+        "name": "ACDP",
+        "type": "protocol",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "WLAN",
+        "type": "communication",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "SECC",
+        "type": "server",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "PPD",
+        "type": "device",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVID",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVSE",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ACDP",
+        "target": "WLAN",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "WLAN",
+        "target": "ISO 15118-8",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "ACDP",
+        "target": "SECC",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      },
+      {
+        "source": "PPD",
+        "target": "ACDP",
+        "relation": "part_of_sequence",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "ACDP",
+      "WLAN",
+      "SECC",
+      "PPD",
+      "EVID",
+      "EVCC",
+      "EVSE"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "The evidence specifically discusses ACDP for infrastructure-mounted pantograph."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "state_candidate",
+        "value": "communication architecture",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "EVCC-SECC association",
+        "message": "EVCC associates with SECC for ACDP communication setup",
+        "sender": "EVCC",
+        "receiver": "EVSE",
+        "evidence_quote": "early association of the EVCC with the associated SECC before the V2G communication can be started",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

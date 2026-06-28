@@ -1,0 +1,164 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000631",
+  "parsed": {
+    "proxy_description": "OCSP responses in ServerHello must be signed by V2G root CA certificates",
+    "concepts": [
+      {
+        "name": "OCSP responses",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "ServerHello message",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "certificate",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G root CA certificates",
+        "type": "certificate",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-1006",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "V2G20-2394",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "public SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "ServerHello message",
+        "target": "public SECC",
+        "relation": "sent_by",
+        "confidence": 0.0
+      },
+      {
+        "source": "ServerHello message",
+        "target": "OCSP responses",
+        "relation": "contains_field",
+        "confidence": 0.0
+      },
+      {
+        "source": "OCSP responses",
+        "target": "certificate",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "signed_by"
+      },
+      {
+        "source": "certificate",
+        "target": "V2G root CA certificates",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "derived_from"
+      },
+      {
+        "source": "V2G root CA certificates",
+        "target": "EVCC",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "supports"
+      },
+      {
+        "source": "OCSP responses",
+        "target": "V2G20-1006",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      },
+      {
+        "source": "OCSP responses",
+        "target": "V2G20-2394",
+        "relation": "governed_by_requirement",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "OCSP responses",
+      "ServerHello message",
+      "certificate",
+      "V2G root CA",
+      "EVCC",
+      "V2G20-1006",
+      "V2G20-2394"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.0,
+        "reason": "General security requirement for OCSP responses"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "OCSP responses must be signed by V2G root CA certificates",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "OCSP response signing",
+        "message": "ServerHello message",
+        "request": "ServerHello",
+        "response": "OCSP response",
+        "state": "secure communication",
+        "source_state": "initial",
+        "target_state": "secure",
+        "sender": "public SECC",
+        "receiver": "EVCC",
+        "guard": "OCSP response must be signed by V2G root CA certificate",
+        "action": "Sign OCSP response",
+        "timer": "none",
+        "response_code": "none",
+        "field": "OCSP response",
+        "value": "signed",
+        "row_id": "none",
+        "requirement_ids": [
+          "V2G20-1006",
+          "V2G20-2394"
+        ],
+        "evidence_quote": "Each of the OCSP responses provided by the public SECC in the ServerHello message shall be signed by a certificate derived from one of the V2G root CA certificates supported by the EVCC",
+        "confidence": 0.0
+      }
+    ]
+  }
+}

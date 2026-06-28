@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:002660",
+  "parsed": {
+    "proxy_description": "BPT_Scheduled_AC_CLReqControlModeType message definition and implementation requirement.",
+    "concepts": [
+      {
+        "name": "BPT_Scheduled_AC_CLReqControlModeType",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "SECC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      },
+      {
+        "name": "V2G20-1766",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 1.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "V2G20-1766",
+        "target": "BPT_Scheduled_AC_CLReqControlModeType",
+        "relation": "defines_entity",
+        "confidence": 1.0
+      },
+      {
+        "source": "SECC",
+        "target": "BPT_Scheduled_AC_CLReqControlModeType",
+        "relation": "sent_by",
+        "confidence": 1.0
+      },
+      {
+        "source": "BPT_Scheduled_AC_CLReqControlModeType",
+        "target": "EVCC",
+        "relation": "received_by",
+        "confidence": 1.0
+      }
+    ],
+    "keywords": [
+      "BPT_Scheduled_AC_CLReqControlModeType",
+      "SECC",
+      "EVCC",
+      "V2G20-1766",
+      "Figure 177",
+      "Table 168"
+    ],
+    "classification": "requirement",
+    "scenario_tags": [
+      {
+        "tag": "AC",
+        "confidence": 1.0,
+        "reason": "Related to AC charging control mode"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "common",
+        "name": "BPT_Scheduled_AC_CLReqControlModeType",
+        "message": "BPT_Scheduled_AC_CLReqControlModeType",
+        "sender": "SECC",
+        "receiver": "EVCC",
+        "requirement_ids": [
+          "V2G20-1766"
+        ],
+        "evidence_quote": "[V2G20-1766] The SECC and the EVCC shall implement this type as defined in Figure 177 and Table 168.",
+        "confidence": 1.0
+      }
+    ]
+  }
+}

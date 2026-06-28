@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000176",
+  "parsed": {
+    "proxy_description": "Certificate and key management note about Curve448 and X448 algorithms with references to requirements V2G20-2710 and V2G20-2711.",
+    "concepts": [
+      {
+        "name": "Curve448",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "X448",
+        "type": "identifier",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "RFC 7405",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "NIST Special Publication 800-56A",
+        "type": "definition",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-2710",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      },
+      {
+        "name": "V2G20-2711",
+        "type": "requirement",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "source": "Curve448",
+        "target": "X448",
+        "relation": "candidate_relation",
+        "confidence": 0.8,
+        "original_relation": "uses"
+      },
+      {
+        "source": "Curve448",
+        "target": "V2G20-2710",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      },
+      {
+        "source": "Curve448",
+        "target": "V2G20-2711",
+        "relation": "governed_by_requirement",
+        "confidence": 0.8
+      }
+    ],
+    "keywords": [
+      "Curve448",
+      "X448",
+      "RFC 7405",
+      "NIST Special Publication 800-56A",
+      "V2G20-2710",
+      "V2G20-2711"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.5,
+        "reason": "No specific scenario indicated in evidence."
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "security_rule_candidate",
+        "value": "Use of X448 DH algorithm with Curve448-based signatures",
+        "confidence": 0.8
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "Use of X448 DH algorithm with Curve448-based signatures",
+        "evidence_quote": "NOTE 4 In case V2G entity chooses to use Curve448-based signature algorithm, it also uses ECC-based DH algorithm X448 defined for this curve (see IETF RFC 7405), in addition to the algorithms specified by NIST Special Publication 800-56A.",
+        "requirement_ids": [
+          "V2G20-2710",
+          "V2G20-2711"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}

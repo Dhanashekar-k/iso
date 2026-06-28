@@ -1,0 +1,192 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:001110",
+  "parsed": {
+    "proxy_description": "Decryption process of SECP521_EncryptedPrivateKey using AES-GCM-256 for EVCC.",
+    "concepts": [
+      {
+        "name": "SECP521_EncryptedPrivateKey",
+        "type": "message",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AES-GCM-256",
+        "type": "security",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "IV",
+        "type": "field",
+        "aliases": [
+          "Initialization Vector"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Ciphertext",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "AAD",
+        "type": "field",
+        "aliases": [
+          "Additional Authenticated Data"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "Authentication Tag",
+        "type": "field",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      },
+      {
+        "name": "contract certificate private key",
+        "type": "protocol_object",
+        "aliases": [],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "SECP521_EncryptedPrivateKey",
+        "target": "AES-GCM-256",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "uses"
+      },
+      {
+        "source": "SECP521_EncryptedPrivateKey",
+        "target": "contract certificate private key",
+        "relation": "candidate_relation",
+        "confidence": 0.0,
+        "original_relation": "contains"
+      },
+      {
+        "source": "EVCC",
+        "target": "SECP521_EncryptedPrivateKey",
+        "relation": "received_by",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "SECP521_EncryptedPrivateKey",
+      "AES-GCM-256",
+      "IV",
+      "Ciphertext",
+      "AAD",
+      "Authentication Tag",
+      "EVCC",
+      "contract certificate private key"
+    ],
+    "classification": "message_semantics",
+    "scenario_tags": [
+      {
+        "tag": "ACDP",
+        "confidence": 0.0,
+        "reason": "Related to contract certificate decryption in ISO 15118-20"
+      }
+    ],
+    "formalization_tags": [
+      {
+        "tag": "message_candidate",
+        "value": "SECP521_EncryptedPrivateKey",
+        "confidence": 0.0
+      },
+      {
+        "tag": "security_rule_candidate",
+        "value": "AES-GCM-256",
+        "confidence": 0.0
+      }
+    ],
+    "formal_facts": [
+      {
+        "fact_type": "message",
+        "mode": "ACDP",
+        "name": "SECP521_EncryptedPrivateKey",
+        "message": "SECP521_EncryptedPrivateKey",
+        "evidence_quote": "This diagram illustrates the structure of the SECP521_EncryptedPrivateKey used in the decryption of a contract certificate private key within the ISO 15118-20 protocol.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2505"
+        ]
+      },
+      {
+        "fact_type": "security_rule",
+        "mode": "ACDP",
+        "name": "AES-GCM-256 encryption",
+        "evidence_quote": "The decryption process uses AES-GCM-256.",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2505"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "IV",
+        "field": "IV",
+        "value": "96 bits",
+        "evidence_quote": "96 bits for the IV",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2505"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "Ciphertext",
+        "field": "Ciphertext",
+        "value": "528 bits",
+        "evidence_quote": "528 bits for the Ciphertext",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2505"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "AAD",
+        "field": "AAD",
+        "value": "272 bits",
+        "evidence_quote": "272 bits for the AAD",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2505"
+        ]
+      },
+      {
+        "fact_type": "field_constraint",
+        "mode": "ACDP",
+        "name": "Authentication Tag",
+        "field": "Authentication Tag",
+        "value": "128 bits",
+        "evidence_quote": "128 bits for the Tag",
+        "confidence": 0.0,
+        "requirement_ids": [
+          "V2G20-2505"
+        ]
+      }
+    ]
+  }
+}

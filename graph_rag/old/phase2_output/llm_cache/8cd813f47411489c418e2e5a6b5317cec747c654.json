@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "evidence_id": "evidence:text:text-unit:000566",
+  "parsed": {
+    "proxy_description": "EVCC acts as TLS client component",
+    "concepts": [
+      {
+        "name": "EVCC",
+        "type": "actor",
+        "aliases": [
+          "Electric Vehicle Communication Controller (EVCC)"
+        ],
+        "is_definition": false,
+        "confidence": 0.0
+      }
+    ],
+    "relations": [
+      {
+        "source": "EVCC",
+        "target": "TLS client component",
+        "relation": "authenticates",
+        "confidence": 0.0
+      }
+    ],
+    "keywords": [
+      "EVCC",
+      "TLS",
+      "client",
+      "V2G20-2362"
+    ],
+    "classification": "security_note",
+    "scenario_tags": [
+      {
+        "tag": "common",
+        "confidence": 0.8,
+        "reason": "General TLS client requirement"
+      },
+      {
+        "tag": "AC",
+        "confidence": 0.8,
+        "reason": "Relevant to Automotive Charging"
+      }
+    ],
+    "formalization_tags": [],
+    "formal_facts": [
+      {
+        "fact_type": "security_rule",
+        "mode": "common",
+        "name": "EVCC acts as TLS client",
+        "evidence_quote": "[V2G20-2362] The EVCC shall always act as the TLS client component.",
+        "requirement_ids": [
+          "V2G20-2362"
+        ],
+        "confidence": 0.8
+      }
+    ]
+  }
+}
