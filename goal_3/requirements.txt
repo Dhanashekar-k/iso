@@ -1,0 +1,15 @@
+# Goal 3 — direct dependencies.
+# The pipeline itself is dependency-light (requests + pyyaml). The CVE adapter and
+# the Graph RAG retriever adapter REUSE existing subsystems; their heavier deps
+# (langchain/langgraph/tavily for the CVE tool; qdrant/networkx/embeddings for
+# graph_rag) are declared in those subsystems' own requirements files and are only
+# needed when that adapter is actually exercised.
+
+requests
+pyyaml
+python-dotenv
+
+# Needed only when the CVE adapter performs WEB retrieval (CVE ID path):
+#   see ../cve_threat_model/requirements.txt  (langgraph, langchain, langchain-openai, langchain-tavily)
+# Needed only when the Graph RAG retriever runs:
+#   see ../graph_rag/requirements.txt

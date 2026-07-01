@@ -1,0 +1,224 @@
+{
+  "user_query": "downgrade attack during authentication",
+  "cve_id": "",
+  "planner": {
+    "user_query": "downgrade attack during authentication",
+    "cve_seeded": false,
+    "query_interpretation": "Offline fallback plan for objective: 'downgrade attack during authentication'.",
+    "explicit_mode_found": false,
+    "modes_to_run": [
+      "AC",
+      "DC",
+      "WPT",
+      "ACDP"
+    ],
+    "candidates_by_mode": {
+      "AC": [
+        {
+          "candidate_id": "ac_cand_01",
+          "title": "downgrade attack during authentication (AC)",
+          "mode": "AC",
+          "security_property": "unclear",
+          "hypothesis": "Investigate whether 'downgrade attack during authentication' is expressible and supported in ISO 15118-20 AC mode.",
+          "candidate_queries": [
+            "downgrade attack during authentication in ISO 15118-20 AC mode",
+            "AC message sequencing and ordering rules relevant to: downgrade attack during authentication",
+            "AC authorization, TLS, certificate, and session-id rules relevant to: downgrade attack during authentication"
+          ],
+          "expected_evidence": [
+            "relevant requirements, message definitions, ordering rules, and guard conditions"
+          ],
+          "possible_blocking_guards": [
+            "message sequencing",
+            "TLS binding",
+            "certificate validation",
+            "authorization check"
+          ],
+          "reasoning": "Deterministic fallback (no LLM endpoint configured)."
+        }
+      ],
+      "DC": [
+        {
+          "candidate_id": "dc_cand_01",
+          "title": "downgrade attack during authentication (DC)",
+          "mode": "DC",
+          "security_property": "unclear",
+          "hypothesis": "Investigate whether 'downgrade attack during authentication' is expressible and supported in ISO 15118-20 DC mode.",
+          "candidate_queries": [
+            "downgrade attack during authentication in ISO 15118-20 DC mode",
+            "DC message sequencing and ordering rules relevant to: downgrade attack during authentication",
+            "DC authorization, TLS, certificate, and session-id rules relevant to: downgrade attack during authentication"
+          ],
+          "expected_evidence": [
+            "relevant requirements, message definitions, ordering rules, and guard conditions"
+          ],
+          "possible_blocking_guards": [
+            "message sequencing",
+            "TLS binding",
+            "certificate validation",
+            "authorization check"
+          ],
+          "reasoning": "Deterministic fallback (no LLM endpoint configured)."
+        }
+      ],
+      "WPT": [
+        {
+          "candidate_id": "wpt_cand_01",
+          "title": "downgrade attack during authentication (WPT)",
+          "mode": "WPT",
+          "security_property": "unclear",
+          "hypothesis": "Investigate whether 'downgrade attack during authentication' is expressible and supported in ISO 15118-20 WPT mode.",
+          "candidate_queries": [
+            "downgrade attack during authentication in ISO 15118-20 WPT mode",
+            "WPT message sequencing and ordering rules relevant to: downgrade attack during authentication",
+            "WPT authorization, TLS, certificate, and session-id rules relevant to: downgrade attack during authentication"
+          ],
+          "expected_evidence": [
+            "relevant requirements, message definitions, ordering rules, and guard conditions"
+          ],
+          "possible_blocking_guards": [
+            "message sequencing",
+            "TLS binding",
+            "certificate validation",
+            "authorization check"
+          ],
+          "reasoning": "Deterministic fallback (no LLM endpoint configured)."
+        }
+      ],
+      "ACDP": [
+        {
+          "candidate_id": "acdp_cand_01",
+          "title": "downgrade attack during authentication (ACDP)",
+          "mode": "ACDP",
+          "security_property": "unclear",
+          "hypothesis": "Investigate whether 'downgrade attack during authentication' is expressible and supported in ISO 15118-20 ACDP mode.",
+          "candidate_queries": [
+            "downgrade attack during authentication in ISO 15118-20 ACDP mode",
+            "ACDP message sequencing and ordering rules relevant to: downgrade attack during authentication",
+            "ACDP authorization, TLS, certificate, and session-id rules relevant to: downgrade attack during authentication"
+          ],
+          "expected_evidence": [
+            "relevant requirements, message definitions, ordering rules, and guard conditions"
+          ],
+          "possible_blocking_guards": [
+            "message sequencing",
+            "TLS binding",
+            "certificate validation",
+            "authorization check"
+          ],
+          "reasoning": "Deterministic fallback (no LLM endpoint configured)."
+        }
+      ]
+    }
+  },
+  "units": [
+    {
+      "mode": "AC",
+      "candidate_id": "ac_cand_01",
+      "title": "downgrade attack during authentication (AC)",
+      "rounds": 1,
+      "final_verdict": "inconclusive",
+      "hypothesis": null,
+      "evaluation": null,
+      "retrieval_trace": [
+        {
+          "round": 1,
+          "queries": [
+            "downgrade attack during authentication in ISO 15118-20 AC mode",
+            "AC message sequencing and ordering rules relevant to: downgrade attack during authentication",
+            "AC authorization, TLS, certificate, and session-id rules relevant to: downgrade attack during authentication"
+          ],
+          "available": false,
+          "used_llm": false,
+          "sufficient": null,
+          "n_evidence": 0,
+          "n_new_evidence": 0,
+          "coverage_gaps": [],
+          "note": "graph_rag run_pipeline failed: No module named 'qdrant_client'"
+        }
+      ],
+      "stop_reason": "no LLM endpoint — plan + retrieval only (set LLM_BASE_URL/LLM_MODEL to generate and evaluate hypotheses)"
+    },
+    {
+      "mode": "DC",
+      "candidate_id": "dc_cand_01",
+      "title": "downgrade attack during authentication (DC)",
+      "rounds": 1,
+      "final_verdict": "inconclusive",
+      "hypothesis": null,
+      "evaluation": null,
+      "retrieval_trace": [
+        {
+          "round": 1,
+          "queries": [
+            "downgrade attack during authentication in ISO 15118-20 DC mode",
+            "DC message sequencing and ordering rules relevant to: downgrade attack during authentication",
+            "DC authorization, TLS, certificate, and session-id rules relevant to: downgrade attack during authentication"
+          ],
+          "available": false,
+          "used_llm": false,
+          "sufficient": null,
+          "n_evidence": 0,
+          "n_new_evidence": 0,
+          "coverage_gaps": [],
+          "note": "graph_rag run_pipeline failed: No module named 'qdrant_client'"
+        }
+      ],
+      "stop_reason": "no LLM endpoint — plan + retrieval only (set LLM_BASE_URL/LLM_MODEL to generate and evaluate hypotheses)"
+    },
+    {
+      "mode": "WPT",
+      "candidate_id": "wpt_cand_01",
+      "title": "downgrade attack during authentication (WPT)",
+      "rounds": 1,
+      "final_verdict": "inconclusive",
+      "hypothesis": null,
+      "evaluation": null,
+      "retrieval_trace": [
+        {
+          "round": 1,
+          "queries": [
+            "downgrade attack during authentication in ISO 15118-20 WPT mode",
+            "WPT message sequencing and ordering rules relevant to: downgrade attack during authentication",
+            "WPT authorization, TLS, certificate, and session-id rules relevant to: downgrade attack during authentication"
+          ],
+          "available": false,
+          "used_llm": false,
+          "sufficient": null,
+          "n_evidence": 0,
+          "n_new_evidence": 0,
+          "coverage_gaps": [],
+          "note": "graph_rag run_pipeline failed: No module named 'qdrant_client'"
+        }
+      ],
+      "stop_reason": "no LLM endpoint — plan + retrieval only (set LLM_BASE_URL/LLM_MODEL to generate and evaluate hypotheses)"
+    },
+    {
+      "mode": "ACDP",
+      "candidate_id": "acdp_cand_01",
+      "title": "downgrade attack during authentication (ACDP)",
+      "rounds": 1,
+      "final_verdict": "inconclusive",
+      "hypothesis": null,
+      "evaluation": null,
+      "retrieval_trace": [
+        {
+          "round": 1,
+          "queries": [
+            "downgrade attack during authentication in ISO 15118-20 ACDP mode",
+            "ACDP message sequencing and ordering rules relevant to: downgrade attack during authentication",
+            "ACDP authorization, TLS, certificate, and session-id rules relevant to: downgrade attack during authentication"
+          ],
+          "available": false,
+          "used_llm": false,
+          "sufficient": null,
+          "n_evidence": 0,
+          "n_new_evidence": 0,
+          "coverage_gaps": [],
+          "note": "graph_rag run_pipeline failed: No module named 'qdrant_client'"
+        }
+      ],
+      "stop_reason": "no LLM endpoint — plan + retrieval only (set LLM_BASE_URL/LLM_MODEL to generate and evaluate hypotheses)"
+    }
+  ]
+}

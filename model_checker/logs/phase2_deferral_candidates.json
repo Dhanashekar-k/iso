@@ -1,0 +1,1096 @@
+{
+  "note": "Review these. Move ONLY genuinely absent/ambiguous units into phase2.deferrals in config.yaml (with the reason). Do NOT defer a unit whose evidence the pipeline could supply (cross-ref/retrieval).",
+  "count": 218,
+  "candidates": [
+    {
+      "unit_id": "V2G20-2581",
+      "unit_type": "requirement",
+      "reason": "referenced tables B.3, B.5, B.7, B.9 not provided in context, profile set incomplete"
+    },
+    {
+      "unit_id": "V2G20-2344",
+      "unit_type": "requirement",
+      "reason": "Ambiguous: contradicts V2G20-2347 which requires private SECC to possess PE private root CA certificate"
+    },
+    {
+      "unit_id": "V2G20-2346",
+      "unit_type": "requirement",
+      "reason": "Ambiguous: private SECC must not contain SECC certificate but requires its own certificate for TLS"
+    },
+    {
+      "unit_id": "V2G20-2371",
+      "unit_type": "requirement",
+      "reason": "Requirement states EVCC shall include oid_filters in CertificateRequest message it sends, but EVCC does not send CertificateRequest (SECC does); ambiguity in requirement"
+    },
+    {
+      "unit_id": "V2G20-2056",
+      "unit_type": "requirement",
+      "reason": "concrete certificate profiles not defined in shown unit; referenced to ISO 15118-2 which is not provided"
+    },
+    {
+      "unit_id": "V2G20-2057",
+      "unit_type": "requirement",
+      "reason": "concrete certificate profiles not defined in shown unit; referenced to ISO 15118-2 which is not provided"
+    },
+    {
+      "unit_id": "V2G20-119",
+      "unit_type": "requirement",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'EXI encoding detail for signed data')"
+    },
+    {
+      "unit_id": "V2G20-764",
+      "unit_type": "requirement",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'EXI canonicalization method detail')"
+    },
+    {
+      "unit_id": "V2G20-765",
+      "unit_type": "requirement",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'XML canonicalization method URI detail')"
+    },
+    {
+      "unit_id": "V2G20-766",
+      "unit_type": "requirement",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'XML transform element URI detail')"
+    },
+    {
+      "unit_id": "V2G20-2510",
+      "unit_type": "requirement",
+      "reason": "requirement describes 448-bit key verification but section is about 521-bit, causing ambiguity on applicability"
+    },
+    {
+      "unit_id": "V2G20-2520",
+      "unit_type": "requirement",
+      "reason": "structure deferred to [V2G20-2489] not provided"
+    },
+    {
+      "unit_id": "V2G20-2294",
+      "unit_type": "requirement",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'specifies byte order (encoding detail)')"
+    },
+    {
+      "unit_id": "V2G20-4000",
+      "unit_type": "requirement",
+      "reason": "defines DC_ACDP mode exception rule | fact rejected (mode_rule_unknown_mode)"
+    },
+    {
+      "unit_id": "V2G20-4001",
+      "unit_type": "requirement",
+      "reason": "defines DC_ACDP pausing sequence | fact rejected (mode_rule_unknown_mode)"
+    },
+    {
+      "unit_id": "V2G20-1265",
+      "unit_type": "requirement",
+      "reason": "references Table 48 and Figure 52 not provided; structure missing"
+    },
+    {
+      "unit_id": "V2G20-1080",
+      "unit_type": "requirement",
+      "reason": "defines state transition: discard session state after SessionStopRes OK for Terminate | fact rejected (field_missing_name)"
+    },
+    {
+      "unit_id": "V2G20-1284",
+      "unit_type": "requirement",
+      "reason": "referenced Table 65 shows only two fields but Figure 69 shows more, creating ambiguity in message structure"
+    },
+    {
+      "unit_id": "V2G20-1868",
+      "unit_type": "requirement",
+      "reason": "References table:109 which has missing domain definitions for fields in shown context"
+    },
+    {
+      "unit_id": "V2G20-1640",
+      "unit_type": "requirement",
+      "reason": "Depends on fields MinimumSOC and TargetSOC whose domains are not specified in shown context (percentValueType refers to Annex A not shown)"
+    },
+    {
+      "unit_id": "V2G20-2660",
+      "unit_type": "requirement",
+      "reason": "Depends on fields DepartureTime, TargetSOC, MinimumSOC; domains not fully specified for modeling"
+    },
+    {
+      "unit_id": "V2G20-1648",
+      "unit_type": "requirement",
+      "reason": "Depends on fields DepartureTime, TargetSOC, MinimumSOC; domains not fully specified"
+    },
+    {
+      "unit_id": "V2G20-1649",
+      "unit_type": "requirement",
+      "reason": "Depends on fields DepartureTime, TargetSOC, MinimumSOC; domains not fully specified"
+    },
+    {
+      "unit_id": "V2G20-773",
+      "unit_type": "requirement",
+      "reason": "ScheduleTupleID domain 1-255 is a range not enumerable as finite list for fact"
+    },
+    {
+      "unit_id": "V2G20-1564",
+      "unit_type": "requirement",
+      "reason": "defines protocol transition for schedule renegotiation based on coverage and target energy | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1913",
+      "unit_type": "requirement",
+      "reason": "OverstayListID not present in referenced Table 149 or Figure 158 structure"
+    },
+    {
+      "unit_id": "V2G20-1457",
+      "unit_type": "requirement",
+      "reason": "Referenced Figure 175 truncated in context; full field list for BPT_AC_CPDResEnergyTransferModeType ambiguous"
+    },
+    {
+      "unit_id": "V2G20-1768",
+      "unit_type": "requirement",
+      "reason": "Referenced Figure 176 truncated in context; full field list for BPT_Dynamic_AC_CLReqControlModeType ambiguous"
+    },
+    {
+      "unit_id": "V2G20-1762",
+      "unit_type": "requirement",
+      "reason": "references Figure 182 and Table 173 which define Dynamic_DC_CLReqControlModeType, not DC_CPDResEnergyTransferModeType"
+    },
+    {
+      "unit_id": "V2G20-2671",
+      "unit_type": "requirement",
+      "reason": "defines EVCC transition condition for sending DC_ChargeLoopReq on SOC acceptance | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1771",
+      "unit_type": "requirement",
+      "reason": "refers to Table 182/Figure 191 for 'this type' but section describes BPT_DC_CPDResEnergyTransferModeType while referenced context shows BPT_Scheduled_DC_CLResControlModeType"
+    },
+    {
+      "unit_id": "V2G20-1499",
+      "unit_type": "requirement",
+      "reason": "requirement states 'AC specific' but labeled COMMON mode causing ambiguity"
+    },
+    {
+      "unit_id": "V2G20-1500",
+      "unit_type": "requirement",
+      "reason": "requirement states 'AC specific' but labeled COMMON mode causing ambiguity"
+    },
+    {
+      "unit_id": "V2G20-2300",
+      "unit_type": "requirement",
+      "reason": "ambiguous condition: SECC cannot receive SessionSetupRes message per protocol flow"
+    },
+    {
+      "unit_id": "V2G20-462",
+      "unit_type": "requirement",
+      "reason": "condition text incomplete: 'if the processing of the SessionSetupReq message was' (truncated)"
+    },
+    {
+      "unit_id": "V2G20-5074",
+      "unit_type": "requirement",
+      "reason": "defines ResponseCode value and anomaly condition for PowerDeliveryRes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-5075",
+      "unit_type": "requirement",
+      "reason": "defines ResponseCode value and anomaly condition for WPT_ChargeLoopRes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-5076",
+      "unit_type": "requirement",
+      "reason": "defines ResponseCode value and error condition for WPT_ChargeLoopRes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-5077",
+      "unit_type": "requirement",
+      "reason": "defines ResponseCode value and alignment error condition for WPT_AlignmentCheckRes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-4044",
+      "unit_type": "requirement",
+      "reason": "defines transition to SessionStopReq on non-OK ACDP_DisconnectRes response | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1436",
+      "unit_type": "requirement",
+      "reason": "domain of EVProcessing field not defined; schema for PowerDeliveryReq missing"
+    },
+    {
+      "unit_id": "V2G20-1594",
+      "unit_type": "requirement",
+      "reason": "defines message ordering rule with field conditions for DC mode | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1431",
+      "unit_type": "requirement",
+      "reason": "defines message ordering rule with field conditions for DC and ACDP modes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1432",
+      "unit_type": "requirement",
+      "reason": "defines message ordering rule with field conditions for DC and ACDP modes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1433",
+      "unit_type": "requirement",
+      "reason": "defines message ordering rule with field and internal state conditions for DC and ACDP modes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1434",
+      "unit_type": "requirement",
+      "reason": "defines message ordering rule with field and internal state conditions for DC and ACDP modes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1435",
+      "unit_type": "requirement",
+      "reason": "defines message ordering rule with field condition for DC and ACDP modes | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-5027",
+      "unit_type": "requirement",
+      "reason": "defines a mode-scoped guard condition for WPT_PairingReq message timing and response code | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-2005",
+      "unit_type": "requirement",
+      "reason": "defines next request rule for DC_PreChargeReq during ongoing precharge | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-2006",
+      "unit_type": "requirement",
+      "reason": "defines next request rule for PowerDeliveryReq after precharge finish | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "V2G20-1599",
+      "unit_type": "requirement",
+      "reason": "refers to DC_ChargeLoopRes in AC mode requirement, inconsistent with AC message flow"
+    },
+    {
+      "unit_id": "V2G20-5086",
+      "unit_type": "requirement",
+      "reason": "field EVProcessing structure not defined in shown units; schema unit missing"
+    },
+    {
+      "unit_id": "V2G20-5087",
+      "unit_type": "requirement",
+      "reason": "field EVProcessing structure not defined in shown units; schema unit missing"
+    },
+    {
+      "unit_id": "V2G20-5088",
+      "unit_type": "requirement",
+      "reason": "uses WPT messages in AC mode requirement, inconsistent, and field structure missing"
+    },
+    {
+      "unit_id": "V2G20-2594",
+      "unit_type": "requirement",
+      "reason": "SubjectInfoAccess extension field order not specified and referenced IETF RFC 5280 not provided in context"
+    },
+    {
+      "unit_id": "V2G20-2597",
+      "unit_type": "requirement",
+      "reason": "EVCCID structure not specified; depends on referenced appendix C.5 not provided"
+    },
+    {
+      "unit_id": "V2G20-2598",
+      "unit_type": "requirement",
+      "reason": "order of CN and O fields in subject DN not specified"
+    },
+    {
+      "unit_id": "table:5",
+      "unit_type": "table",
+      "reason": "defines TLS version to application protocol mapping critical for protocol selection | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:27",
+      "unit_type": "table",
+      "reason": "Defines finite domains for DiagStatus/CouplingType fields driving state transitions and mode behavior | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:33",
+      "unit_type": "table",
+      "reason": "Table structure incomplete (no rows provided); requires referenced context but evidence must be from unit"
+    },
+    {
+      "unit_id": "table:block:02145",
+      "unit_type": "table",
+      "reason": "ResponseCode enumeration domain missing (referenced Annex A not provided)"
+    },
+    {
+      "unit_id": "table:34",
+      "unit_type": "table",
+      "reason": "Referenced MessageHeaderType structure in 8.3.3 not provided in context"
+    },
+    {
+      "unit_id": "table:35",
+      "unit_type": "table",
+      "reason": "Referenced enumeration types (responseCodeType, authorizationType) in Annex A not provided"
+    },
+    {
+      "unit_id": "table:36",
+      "unit_type": "table",
+      "reason": "domain for SelectedAuthorizationService enumeration not provided in shown text or referenced context (Annex A missing)"
+    },
+    {
+      "unit_id": "table:37",
+      "unit_type": "table",
+      "reason": "domain for ResponseCode and EVSEProcessing enumerations not provided in shown unit or referenced context"
+    },
+    {
+      "unit_id": "table:45",
+      "unit_type": "table",
+      "reason": "domain for ResponseCode and EVSEProcessing enumerations not provided (refer to Annex A, not shown)"
+    },
+    {
+      "unit_id": "table:47",
+      "unit_type": "table",
+      "reason": "ResponseCode enumeration values not provided in unit or referenced context (Annex A not shown)"
+    },
+    {
+      "unit_id": "table:49",
+      "unit_type": "table",
+      "reason": "domain of enumeration types (ResponseCode, EVSEProcessing) and structure of complex types (CPSCertificateChain, SignedInstallationData) not provided in shown unit or referenced context"
+    },
+    {
+      "unit_id": "table:50",
+      "unit_type": "table",
+      "reason": "defines SessionStopReq structure, ChargingSession field used in guard | fact rejected (field_missing_name)"
+    },
+    {
+      "unit_id": "table:52",
+      "unit_type": "table",
+      "reason": "structure of MessageHeaderType not defined in this unit; defined in section 8.3.3 which is not provided"
+    },
+    {
+      "unit_id": "table:block:02443",
+      "unit_type": "table",
+      "reason": "structure of SignedMeteringData complex type not defined in this unit; defined in section 8.3.5.3.36 which is not provided"
+    },
+    {
+      "unit_id": "table:53",
+      "unit_type": "table",
+      "reason": "structure of MessageHeaderType and responseCodeType enumeration not defined; responseCodeType defined in Annex A not provided"
+    },
+    {
+      "unit_id": "table:56",
+      "unit_type": "table",
+      "reason": "Header structure (MessageHeaderType) definition in 8.3.3 not provided; field details incomplete"
+    },
+    {
+      "unit_id": "table:block:02494",
+      "unit_type": "table",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:56')"
+    },
+    {
+      "unit_id": "table:57",
+      "unit_type": "table",
+      "reason": "Header structure (8.3.3) and ResponseCode enumeration (Annex A) definitions missing"
+    },
+    {
+      "unit_id": "table:block:02508",
+      "unit_type": "table",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:57')"
+    },
+    {
+      "unit_id": "table:59",
+      "unit_type": "table",
+      "reason": "ResponseCode enumeration domain defined in Annex A not provided; structure ambiguous without it."
+    },
+    {
+      "unit_id": "table:61",
+      "unit_type": "table",
+      "reason": "ResponseCode enumeration domain not provided (referenced to Annex A, not shown)"
+    },
+    {
+      "unit_id": "table:block:02583",
+      "unit_type": "table",
+      "reason": "ResponseCode enum values defined in Annex A, not provided in referenced context"
+    },
+    {
+      "unit_id": "table:67",
+      "unit_type": "table",
+      "reason": "Structure of Header field (MessageHeaderType) is not defined in shown unit or referenced context"
+    },
+    {
+      "unit_id": "table:block:02686",
+      "unit_type": "table",
+      "reason": "Completes structure definition of WPT_FinePositioningSetupRes control-plane message | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:71",
+      "unit_type": "table",
+      "reason": "enumeration domains for ResponseCode and EVSEProcessing defined in Annex A not provided in referenced context"
+    },
+    {
+      "unit_id": "table:75",
+      "unit_type": "table",
+      "reason": "ResponseCode domain missing; referenced Annex A not provided"
+    },
+    {
+      "unit_id": "table:block:02817",
+      "unit_type": "table",
+      "reason": "ambiguous structure for SPCPowerControlParameter (Annex A not provided)"
+    },
+    {
+      "unit_id": "table:82",
+      "unit_type": "table",
+      "reason": "domain for ResponseCode, EVSEProcessing, and EVSEPositioningSupport not provided in given context (requires Annex A)"
+    },
+    {
+      "unit_id": "table:84",
+      "unit_type": "table",
+      "reason": "domain for ResponseCode and EVSEProcessing not defined in shown unit or referenced context"
+    },
+    {
+      "unit_id": "table:91",
+      "unit_type": "table",
+      "reason": "ResponseCode enumeration values not specified in provided context"
+    },
+    {
+      "unit_id": "table:block:03103",
+      "unit_type": "table",
+      "reason": "defines the SubCertificates element of SignedCertificateChainType, critical for chain validation | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:100",
+      "unit_type": "table",
+      "reason": "Structure defines a sequence of certificates but distinct field names for sequence positions are not provided, making ordered_elements ambiguous for fact representation."
+    },
+    {
+      "unit_id": "table:103",
+      "unit_type": "table",
+      "reason": "Defines structure of EVPowerProfileType (TimeAnchor field). | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:106",
+      "unit_type": "table",
+      "reason": "domain for numericIDType not specified in shown unit or referenced context"
+    },
+    {
+      "unit_id": "table:block:03176",
+      "unit_type": "table",
+      "reason": "field name 'EVMinimumV2XenergyRequest' (lowercase 'e') conflicts with figure:110's 'EVMinimumV2XEnergyRequest' (uppercase 'E'); ambiguity in field spelling"
+    },
+    {
+      "unit_id": "table:109",
+      "unit_type": "table",
+      "reason": "Field types defined but domains not finite or not specified in shown context; e.g., percentValueType refers to Annex A not shown, and unsignedInt is unbounded"
+    },
+    {
+      "unit_id": "table:111",
+      "unit_type": "table",
+      "reason": "Defines structure of ScheduleTupleType message including field names, order, and optionality of DischargingSchedule | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:124",
+      "unit_type": "table",
+      "reason": "domain of identifierType not specified in shown text or referenced context"
+    },
+    {
+      "unit_id": "table:125",
+      "unit_type": "table",
+      "reason": "table content entirely 'n/a', no structure defined"
+    },
+    {
+      "unit_id": "table:127",
+      "unit_type": "table",
+      "reason": "schema for type 'eimasresauthorizationmodetype' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "table:130",
+      "unit_type": "table",
+      "reason": "SessionID field requires finite domain for identity_enum but specification does not provide one"
+    },
+    {
+      "unit_id": "table:131",
+      "unit_type": "table",
+      "reason": "table row shows 'n/a' for all columns, structure of Dynamic_SMDTControlMode is ambiguous"
+    },
+    {
+      "unit_id": "table:block:03417",
+      "unit_type": "table",
+      "reason": "field domain not specified for abstraction; required for membership_enum but dynamic set not defined in shown text or referenced context"
+    },
+    {
+      "unit_id": "table:block:03425",
+      "unit_type": "table",
+      "reason": "element name 'SECP521_EncryptedPrivate Key' contains space causing XML name ambiguity; domain values inconsistent"
+    },
+    {
+      "unit_id": "table:135",
+      "unit_type": "table",
+      "reason": "data-plane payload type; only presence of optional field matters for control | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:159",
+      "unit_type": "table",
+      "reason": "Table incomplete: only shows EVMaximumChargePower field, but Figure 168 shows six fields; structure ambiguous"
+    },
+    {
+      "unit_id": "table:160",
+      "unit_type": "table",
+      "reason": "Schema for data-plane payload type AC_CPDResEnergyTransferModeType; field presence matters but quantitative values do not | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:03735",
+      "unit_type": "table",
+      "reason": "Schema for data-plane payload type AC_CPDResEnergyTransferModeType; field presence matters but quantitative values do not | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:03753",
+      "unit_type": "table",
+      "reason": "defines data-plane fields; presence flags for multiple optional fields | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:03772",
+      "unit_type": "table",
+      "reason": "defines additional fields for Dynamic_AC_CLResControlModeType; presence required in metering (V2G20-1210) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:164",
+      "unit_type": "table",
+      "reason": "Defines data-plane power fields for AC charging loop response; abstracted to presence flags as no security guard reads quantitative values. | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:03787",
+      "unit_type": "table",
+      "reason": "Defines additional data-plane power fields for three-phase AC; abstracted to presence flags. | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:166",
+      "unit_type": "table",
+      "reason": "message type structure spans multiple tables; incomplete in this unit"
+    },
+    {
+      "unit_id": "table:block:03811",
+      "unit_type": "table",
+      "reason": "message type structure spans multiple tables; incomplete in this unit"
+    },
+    {
+      "unit_id": "table:block:03812",
+      "unit_type": "table",
+      "reason": "message type structure spans multiple tables; incomplete in this unit"
+    },
+    {
+      "unit_id": "table:167",
+      "unit_type": "table",
+      "reason": "message type structure spans multiple tables; incomplete in this unit"
+    },
+    {
+      "unit_id": "table:block:03819",
+      "unit_type": "table",
+      "reason": "message type structure spans multiple tables; incomplete in this unit"
+    },
+    {
+      "unit_id": "table:block:03820",
+      "unit_type": "table",
+      "reason": "message type structure spans multiple tables; incomplete in this unit"
+    },
+    {
+      "unit_id": "table:block:03831",
+      "unit_type": "table",
+      "reason": "structure of BPT_Scheduled_AC_CLReqControlModeType split across tables without combination rule"
+    },
+    {
+      "unit_id": "table:block:03839",
+      "unit_type": "table",
+      "reason": "structure of BPT_Dynamic_AC_CLResControlModeType split across tables without combination rule"
+    },
+    {
+      "unit_id": "table:173",
+      "unit_type": "table",
+      "reason": "data-plane payload fields; abstracted to presence flags | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:175",
+      "unit_type": "table",
+      "reason": "Table omits AckMaxDelay and DC-specific fields visible in Figure 184, structure incomplete"
+    },
+    {
+      "unit_id": "table:block:03934",
+      "unit_type": "table",
+      "reason": "data-plane payload type for charging process; quantitative values abstracted to presence flags for optional fields | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:180",
+      "unit_type": "table",
+      "reason": "data-plane payload type for charging process; quantitative values abstracted to presence flags for optional fields | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:03943",
+      "unit_type": "table",
+      "reason": "data-plane payload type for charging process; quantitative values abstracted to presence flags for optional fields | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:183",
+      "unit_type": "table",
+      "reason": "inner structure of AlternativeSECCType referenced in section 8.3.5.6.2 not provided; cannot determine field names for list items"
+    },
+    {
+      "unit_id": "table:block:04004",
+      "unit_type": "table",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with figure:197')"
+    },
+    {
+      "unit_id": "table:block:04035",
+      "unit_type": "table",
+      "reason": "field name 'TxIdentifier' conflicts with Figure 202's 'TxRxIdentifier' for the same element within WPT_TxRxPulseOrderType"
+    },
+    {
+      "unit_id": "table:207",
+      "unit_type": "table",
+      "reason": "defines structure and validation rules for DC_ChargingParameters message fields read by guards | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded) | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:211",
+      "unit_type": "table",
+      "reason": "Defines data-plane ServiceParameterList structure and validation rule for DC_ACDP_BPT service | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:225",
+      "unit_type": "table",
+      "reason": "response code values truncated (e.g., WARNING_EVPowerProfileViola) causing ambiguity with requirement full strings"
+    },
+    {
+      "unit_id": "table:227",
+      "unit_type": "table",
+      "reason": "ResponseCode value 'WARNING_EVPowerProfileViola' is truncated and ambiguous; does not match requirement V2G20-5078"
+    },
+    {
+      "unit_id": "table:B.1",
+      "unit_type": "table",
+      "reason": "defines finite domain of certificate profile requirement symbols used in validation guards | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:05088",
+      "unit_type": "table",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:B.2')"
+    },
+    {
+      "unit_id": "table:block:05089",
+      "unit_type": "table",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:B.2')"
+    },
+    {
+      "unit_id": "table:block:05090",
+      "unit_type": "table",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:B.2')"
+    },
+    {
+      "unit_id": "table:B.10",
+      "unit_type": "table",
+      "reason": "defines ordered X.509 certificate fields for eMSP Ed448 certificates required for chain validation | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:05188",
+      "unit_type": "table",
+      "reason": "defines Subject, PublicKeyInfo, and critical Extensions fields for eMSP Ed448 certificates | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:05189",
+      "unit_type": "table",
+      "reason": "defines BasicConstraints, CRL, OCSP, and SubjectInfoAccess extensions for eMSP Ed448 certificates | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:B.12",
+      "unit_type": "table",
+      "reason": "defines the structure of OEM provisioning certificate fields for TbsCertificate, Signature, Issuer, Validity | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "table:block:05231",
+      "unit_type": "table",
+      "reason": "defines the structure of OEM provisioning certificate fields for Subject, SubjectPublicKeyInfo, and extensions | fact rejected (evidence_quote_not_grounded)"
+    },
+    {
+      "unit_id": "figure:32",
+      "unit_type": "figure",
+      "reason": "structure defined but domains for ProtocolNamespace, VersionNumberMajor, VersionNumberMinor, and SchemaID are not specified"
+    },
+    {
+      "unit_id": "figure:33",
+      "unit_type": "figure",
+      "reason": "structure defined but domain for SchemaID is not specified"
+    },
+    {
+      "unit_id": "figure:35",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:31')"
+    },
+    {
+      "unit_id": "figure:37",
+      "unit_type": "figure",
+      "reason": "ResponseCode enumeration domain missing (referenced Annex A not provided)"
+    },
+    {
+      "unit_id": "figure:38",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:34')"
+    },
+    {
+      "unit_id": "figure:41",
+      "unit_type": "figure",
+      "reason": "domain for ResponseCode and EVSEProcessing enumerations not provided, same as table:37"
+    },
+    {
+      "unit_id": "figure:42",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:38')"
+    },
+    {
+      "unit_id": "figure:43",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:39')"
+    },
+    {
+      "unit_id": "figure:44",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:40')"
+    },
+    {
+      "unit_id": "figure:47",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:43')"
+    },
+    {
+      "unit_id": "figure:49",
+      "unit_type": "figure",
+      "reason": "domain for ResponseCode and EVSEProcessing enumerations not provided (refer to Annex A, not shown)"
+    },
+    {
+      "unit_id": "figure:51",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:47')"
+    },
+    {
+      "unit_id": "figure:53",
+      "unit_type": "figure",
+      "reason": "same message structure as table:49 but with insufficient type detail; structure ambiguous without enumeration domains and complex type definitions"
+    },
+    {
+      "unit_id": "figure:54",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:50')"
+    },
+    {
+      "unit_id": "figure:55",
+      "unit_type": "figure",
+      "reason": "ResponseCode domain defined in Table 51 not provided in context"
+    },
+    {
+      "unit_id": "figure:57",
+      "unit_type": "figure",
+      "reason": "domain of ResponseCode not specified in shown unit or provided referenced context"
+    },
+    {
+      "unit_id": "figure:58",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:54')"
+    },
+    {
+      "unit_id": "figure:59",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:55')"
+    },
+    {
+      "unit_id": "figure:63",
+      "unit_type": "figure",
+      "reason": "schema for type 'dcchargeparameterdiscoveryres' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:65",
+      "unit_type": "figure",
+      "reason": "ResponseCode and EVSEProcessing enum values not defined; critical for response handling"
+    },
+    {
+      "unit_id": "figure:71",
+      "unit_type": "figure",
+      "reason": "Structure of Header field is not defined in shown unit or referenced context"
+    },
+    {
+      "unit_id": "figure:75",
+      "unit_type": "figure",
+      "reason": "enumeration domains for ResponseCode and EVSEProcessing not provided; cardinality for VendorSpecificDataContainer (0..16) conflicts with table's 'Optional' semantics"
+    },
+    {
+      "unit_id": "figure:79",
+      "unit_type": "figure",
+      "reason": "schema for type 'wptchargeparameterdiscoveryres' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:84",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:81')"
+    },
+    {
+      "unit_id": "figure:85",
+      "unit_type": "figure",
+      "reason": "field domains missing; referenced Table 82 not in context"
+    },
+    {
+      "unit_id": "figure:86",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:83')"
+    },
+    {
+      "unit_id": "figure:87",
+      "unit_type": "figure",
+      "reason": "Truncated field name 'EVSEMechanicalChargingDeviceSt...' in figure without full definition in provided context; requires Table 84 for resolution"
+    },
+    {
+      "unit_id": "figure:89",
+      "unit_type": "figure",
+      "reason": "Truncated figure; full field list requires Table 86 not provided in context"
+    },
+    {
+      "unit_id": "figure:91",
+      "unit_type": "figure",
+      "reason": "field name 'EVSEMechanicalChargingDeviceSt...' truncated and ambiguous"
+    },
+    {
+      "unit_id": "figure:98",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:95')"
+    },
+    {
+      "unit_id": "figure:99",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:96')"
+    },
+    {
+      "unit_id": "figure:100",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:97')"
+    },
+    {
+      "unit_id": "figure:102",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:99')"
+    },
+    {
+      "unit_id": "figure:103",
+      "unit_type": "figure",
+      "reason": "Same structure ambiguity as table:100; figure does not provide distinct field names for sequence positions required for ordered_tuple abstraction."
+    },
+    {
+      "unit_id": "figure:105",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:102')"
+    },
+    {
+      "unit_id": "figure:108",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:105')"
+    },
+    {
+      "unit_id": "figure:109",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:106')"
+    },
+    {
+      "unit_id": "figure:111",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:108')"
+    },
+    {
+      "unit_id": "figure:112",
+      "unit_type": "figure",
+      "reason": "figure does not specify field name for choice group between TargetSOC and schedule alternatives; cannot determine if AbsolutePriceSchedule/PriceLevelSchedule are direct field names or nested under a common field without Table 109"
+    },
+    {
+      "unit_id": "figure:113",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:110')"
+    },
+    {
+      "unit_id": "figure:114",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:111')"
+    },
+    {
+      "unit_id": "figure:117",
+      "unit_type": "figure",
+      "reason": "schema for type 'powerscheduleentrytype' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:119",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:116')"
+    },
+    {
+      "unit_id": "figure:122",
+      "unit_type": "figure",
+      "reason": "field types not specified; domain information missing for structure completeness"
+    },
+    {
+      "unit_id": "figure:123",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:120')"
+    },
+    {
+      "unit_id": "figure:128",
+      "unit_type": "figure",
+      "reason": "figure description does not list any fields, structure ambiguous"
+    },
+    {
+      "unit_id": "figure:129",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:126')"
+    },
+    {
+      "unit_id": "figure:130",
+      "unit_type": "figure",
+      "reason": "schema for type 'eimasresauthorizationmodetype' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:131",
+      "unit_type": "figure",
+      "reason": "structure defines field names but finite domain for identity_enum of SupportedProviders not specified in spec or referenced context"
+    },
+    {
+      "unit_id": "figure:132",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:129')"
+    },
+    {
+      "unit_id": "figure:133",
+      "unit_type": "figure",
+      "reason": "schema for type 'signedmeteringdatatype' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:134",
+      "unit_type": "figure",
+      "reason": "figure states only type box shown but table for same type is ambiguous, structure unclear"
+    },
+    {
+      "unit_id": "figure:135",
+      "unit_type": "figure",
+      "reason": "schema diagram shows field structure but lacks type/domain details; insufficient for fact extraction without value domain"
+    },
+    {
+      "unit_id": "figure:137",
+      "unit_type": "figure",
+      "reason": "schema for type 'chargingscheduletype' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:138",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:135')"
+    },
+    {
+      "unit_id": "figure:139",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:136')"
+    },
+    {
+      "unit_id": "figure:141",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:138')"
+    },
+    {
+      "unit_id": "figure:157",
+      "unit_type": "figure",
+      "reason": "schema for type 'priceruletype' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:162",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:153')"
+    },
+    {
+      "unit_id": "figure:165",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:156')"
+    },
+    {
+      "unit_id": "figure:169",
+      "unit_type": "figure",
+      "reason": "schema for type 'accpdresenergytransfermodetype' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:173",
+      "unit_type": "figure",
+      "reason": "schema for type 'scheduledacclrescontrolmodetype' was OUT_OF_SCOPE but no same-type unit is MODELED/ABSTRACTED — message/type structure captured nowhere; re-classify MODELED (control-plane) or ABSTRACTED (data-plane)"
+    },
+    {
+      "unit_id": "figure:180",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:171')"
+    },
+    {
+      "unit_id": "figure:182",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:173')"
+    },
+    {
+      "unit_id": "figure:185",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:176')"
+    },
+    {
+      "unit_id": "figure:188",
+      "unit_type": "figure",
+      "reason": "fields used in guards (V2G20-2679, V2G20-2680) but domain missing"
+    },
+    {
+      "unit_id": "figure:190",
+      "unit_type": "figure",
+      "reason": "fields used in guard (V2G20-2662) but domain missing"
+    },
+    {
+      "unit_id": "figure:192",
+      "unit_type": "figure",
+      "reason": "inner structure of AlternativeSECCType not shown; figure only provides cardinality without inner fields"
+    },
+    {
+      "unit_id": "figure:194",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:185')"
+    },
+    {
+      "unit_id": "figure:195",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:186')"
+    },
+    {
+      "unit_id": "figure:196",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:187')"
+    },
+    {
+      "unit_id": "figure:199",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:190')"
+    },
+    {
+      "unit_id": "figure:200",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:191')"
+    },
+    {
+      "unit_id": "figure:201",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:192')"
+    },
+    {
+      "unit_id": "figure:202",
+      "unit_type": "figure",
+      "reason": "field name 'TxRxIdentifier' conflicts with table:block:04035's 'TxIdentifier' for the same element within WPT_TxRxPulseOrderType"
+    },
+    {
+      "unit_id": "figure:203",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:194')"
+    },
+    {
+      "unit_id": "figure:204",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:195')"
+    },
+    {
+      "unit_id": "figure:208",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:199')"
+    },
+    {
+      "unit_id": "figure:209",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:200')"
+    },
+    {
+      "unit_id": "figure:210",
+      "unit_type": "figure",
+      "reason": "OUT_OF_SCOPE on a high-relevance unit without extended justification (reason too short/generic: 'redundant with table:201')"
+    }
+  ]
+}

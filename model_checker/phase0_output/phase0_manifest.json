@@ -1,0 +1,324 @@
+{
+  "phase": 0,
+  "generated_at": "2026-06-28T22:43:57.180735+00:00",
+  "project_root": "/home/kandaswamy.6/thesis",
+  "config_path": "/home/kandaswamy.6/thesis/model_checker/config.yaml",
+  "corrections": {
+    "requirement_id_remap": {
+      "V20G0-2645": "V2G20-2645"
+    },
+    "fsm_refs_rewritten": 1,
+    "phantom_requirements_dropped": [
+      {
+        "id": "V20G0-2645",
+        "remapped_to": "V2G20-2645",
+        "had_normative": false,
+        "reason": "OCR id corruption; real id carries the text"
+      }
+    ],
+    "known_absent_requirements_dropped": {
+      "V2G20-1589": "Verified not present in spec (2026-06-27); cited by acdp/T13.",
+      "V2G20-2016": "Verified not present in spec (2026-06-27); cited by acdp/T26.",
+      "V2G20-4029": "Verified not present in spec (2026-06-27); cited by acdp/T37.",
+      "V2G20-2194": "Verified not present in spec (2026-06-27); cited by dc/T24,T25."
+    },
+    "remap_target_missing": [],
+    "requirements_before": 1615,
+    "requirements_after": 1610
+  },
+  "integrity_checks": {
+    "summary": {
+      "errors": 0,
+      "warnings": 5,
+      "by_type": {
+        "fsm_ref_to_absent_requirement": 5
+      },
+      "passed": true,
+      "counts_loaded": {
+        "requirements": 1610,
+        "sections": 561,
+        "tables": 366,
+        "figures": 231,
+        "fsm_edges": 187
+      },
+      "empty_normative_blocks_count": 0,
+      "empty_normative_requirement_ids": [],
+      "fsm_referenced_requirement_count": 190
+    },
+    "issues": [
+      {
+        "type": "fsm_ref_to_absent_requirement",
+        "severity": "warning",
+        "fsm_edge_id": "DC:24",
+        "mode": "DC",
+        "ref": "V2G20-2194",
+        "ref_kind": "secc_ref",
+        "note": "requirement verified not present in spec; guard ungroundable"
+      },
+      {
+        "type": "fsm_ref_to_absent_requirement",
+        "severity": "warning",
+        "fsm_edge_id": "DC:25",
+        "mode": "DC",
+        "ref": "V2G20-2194",
+        "ref_kind": "secc_ref",
+        "note": "requirement verified not present in spec; guard ungroundable"
+      },
+      {
+        "type": "fsm_ref_to_absent_requirement",
+        "severity": "warning",
+        "fsm_edge_id": "ACDP:13",
+        "mode": "ACDP",
+        "ref": "V2G20-1589",
+        "ref_kind": "evcc_ref",
+        "note": "requirement verified not present in spec; guard ungroundable"
+      },
+      {
+        "type": "fsm_ref_to_absent_requirement",
+        "severity": "warning",
+        "fsm_edge_id": "ACDP:26",
+        "mode": "ACDP",
+        "ref": "V2G20-2016",
+        "ref_kind": "secc_ref",
+        "note": "requirement verified not present in spec; guard ungroundable"
+      },
+      {
+        "type": "fsm_ref_to_absent_requirement",
+        "severity": "warning",
+        "fsm_edge_id": "ACDP:37",
+        "mode": "ACDP",
+        "ref": "V2G20-4029",
+        "ref_kind": "evcc_ref",
+        "note": "requirement verified not present in spec; guard ungroundable"
+      }
+    ]
+  },
+  "status": "OK",
+  "outputs": {
+    "requirements": {
+      "path": "/home/kandaswamy.6/thesis/model_checker/phase0_output/requirements.jsonl",
+      "rows": 1610,
+      "stats": {
+        "count": 1615,
+        "with_empty_normative_blocks": 5,
+        "source": "/home/kandaswamy.6/thesis/graph_rag/phase2_full/requirements.jsonl"
+      }
+    },
+    "sections": {
+      "path": "/home/kandaswamy.6/thesis/model_checker/phase0_output/sections.jsonl",
+      "rows": 561,
+      "stats": {
+        "count": 561,
+        "has_subsection_edges": 509,
+        "dangling_child_refs": 0,
+        "source": "/home/kandaswamy.6/thesis/graph_rag/phase1_output/sections.jsonl",
+        "edges_source": "/home/kandaswamy.6/thesis/graph_rag/phase1_output/edges.jsonl"
+      }
+    },
+    "tables": {
+      "path": "/home/kandaswamy.6/thesis/model_checker/phase0_output/tables.jsonl",
+      "rows": 366,
+      "stats": {
+        "count": 366,
+        "with_no_rows": 7,
+        "source": "/home/kandaswamy.6/thesis/graph_rag/phase1_output/tables.jsonl"
+      }
+    },
+    "figures": {
+      "path": "/home/kandaswamy.6/thesis/model_checker/phase0_output/figures.jsonl",
+      "rows": 231,
+      "stats": {
+        "count": 231,
+        "with_empty_description": 0,
+        "source": "/home/kandaswamy.6/thesis/graph_rag/phase1_output/figures.jsonl"
+      }
+    },
+    "fsm_edges": {
+      "path": "/home/kandaswamy.6/thesis/model_checker/phase0_output/fsm_edges.jsonl",
+      "rows": 187,
+      "stats": {
+        "total_edges": 187,
+        "per_mode": {
+          "AC": {
+            "states": 13,
+            "transitions": 32,
+            "parallel_features": 1,
+            "source": "/home/kandaswamy.6/thesis/message_sequence_diagram/ac_sequence.json"
+          },
+          "DC": {
+            "states": 16,
+            "transitions": 41,
+            "parallel_features": 1,
+            "source": "/home/kandaswamy.6/thesis/message_sequence_diagram/dc_sequence.json"
+          },
+          "WPT": {
+            "states": 17,
+            "transitions": 46,
+            "parallel_features": 0,
+            "source": "/home/kandaswamy.6/thesis/message_sequence_diagram/wpt_sequence.json"
+          },
+          "ACDP": {
+            "states": 18,
+            "transitions": 58,
+            "parallel_features": 0,
+            "source": "/home/kandaswamy.6/thesis/message_sequence_diagram/acdp_sequence.json"
+          }
+        },
+        "fsm_states": {
+          "AC": {
+            "state_ids": [
+              "ST1",
+              "ST2",
+              "ST3",
+              "ST4",
+              "ST5",
+              "ST6",
+              "ST7",
+              "ST8",
+              "ST9",
+              "ST10",
+              "ST11",
+              "ST12",
+              "ST13"
+            ],
+            "state_labels": [
+              "SupportedAppProtocol",
+              "SessionSetup",
+              "AuthorizationSetup",
+              "Authorization",
+              "CertificateInstallation",
+              "ServiceDiscovery",
+              "ServiceDetail",
+              "ServiceSelection",
+              "AC_ChargeParameterDiscovery",
+              "ScheduleExchange",
+              "PowerDelivery",
+              "AC_ChargeLoop",
+              "SessionStop"
+            ]
+          },
+          "DC": {
+            "state_ids": [
+              "ST1",
+              "ST2",
+              "ST3",
+              "ST4",
+              "ST5",
+              "ST6",
+              "ST7",
+              "ST8",
+              "ST9",
+              "ST10",
+              "ST11",
+              "ST12",
+              "ST13",
+              "ST14",
+              "ST15",
+              "ST16"
+            ],
+            "state_labels": [
+              "SupportedAppProtocol",
+              "SessionSetup",
+              "AuthorizationSetup",
+              "Authorization",
+              "CertificateInstallation",
+              "ServiceDiscovery",
+              "ServiceDetail",
+              "ServiceSelection",
+              "DC_ChargeParameterDiscovery",
+              "ScheduleExchange",
+              "DC_CableCheck",
+              "DC_PreCharge",
+              "PowerDelivery",
+              "DC_ChargeLoop",
+              "DC_WeldingDetection",
+              "SessionStop"
+            ]
+          },
+          "WPT": {
+            "state_ids": [
+              "ST1",
+              "ST2",
+              "ST3",
+              "ST4",
+              "ST5",
+              "ST6",
+              "ST7",
+              "ST8",
+              "ST9",
+              "ST10",
+              "ST11",
+              "ST12",
+              "ST13",
+              "ST14",
+              "ST15",
+              "ST16",
+              "ST17"
+            ],
+            "state_labels": [
+              "SupportedAppProtocol",
+              "SessionSetup",
+              "WPT_Pairing",
+              "WPT_FinePositioning",
+              "WPT_FinePositioningSetup",
+              "AuthorizationSetup",
+              "Authorization",
+              "CertificateInstallation",
+              "ServiceDiscovery",
+              "ServiceDetail",
+              "ServiceSelection",
+              "WPT_ChargeParameterDiscovery",
+              "ScheduleExchange",
+              "WPT_AlignmentCheck",
+              "PowerDelivery",
+              "WPT_ChargeLoop",
+              "SessionStop"
+            ]
+          },
+          "ACDP": {
+            "state_ids": [
+              "ST1",
+              "ST2",
+              "ST3",
+              "ST4",
+              "ST5",
+              "ST6",
+              "ST7",
+              "ST8",
+              "ST9",
+              "ST10",
+              "ST11",
+              "ST12",
+              "ST13",
+              "ST14",
+              "ST15",
+              "ST16",
+              "ST17",
+              "ST18"
+            ],
+            "state_labels": [
+              "SupportedAppProtocol",
+              "SessionSetup",
+              "ACDP_VehiclePositioning",
+              "AuthorizationSetup",
+              "CertificateInstallation",
+              "Authorization",
+              "ServiceDiscovery",
+              "ServiceDetail",
+              "ServiceSelection",
+              "ScheduleExchange",
+              "DC_ChargeParameterDiscovery",
+              "ACDP_Connect",
+              "DC_CableCheck",
+              "DC_PreCharge",
+              "PowerDelivery",
+              "DC_ChargeLoop",
+              "ACDP_Disconnect",
+              "SessionStop"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

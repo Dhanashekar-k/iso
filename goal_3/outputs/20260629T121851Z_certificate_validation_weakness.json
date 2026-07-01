@@ -1,0 +1,68 @@
+{
+  "user_query": "certificate validation weakness",
+  "cve_id": "",
+  "planner": {
+    "user_query": "certificate validation weakness",
+    "cve_seeded": false,
+    "query_interpretation": "Offline fallback plan for objective: 'certificate validation weakness'.",
+    "explicit_mode_found": true,
+    "modes_to_run": [
+      "DC"
+    ],
+    "candidates_by_mode": {
+      "DC": [
+        {
+          "candidate_id": "dc_cand_01",
+          "title": "certificate validation weakness (DC)",
+          "mode": "DC",
+          "security_property": "unclear",
+          "hypothesis": "Investigate whether 'certificate validation weakness' is expressible and supported in ISO 15118-20 DC mode.",
+          "candidate_queries": [
+            "certificate validation weakness in ISO 15118-20 DC mode",
+            "DC message sequencing and ordering rules relevant to: certificate validation weakness",
+            "DC authorization, TLS, certificate, and session-id rules relevant to: certificate validation weakness"
+          ],
+          "expected_evidence": [
+            "relevant requirements, message definitions, ordering rules, and guard conditions"
+          ],
+          "possible_blocking_guards": [
+            "message sequencing",
+            "TLS binding",
+            "certificate validation",
+            "authorization check"
+          ],
+          "reasoning": "Deterministic fallback (no LLM endpoint configured)."
+        }
+      ]
+    }
+  },
+  "units": [
+    {
+      "mode": "DC",
+      "candidate_id": "dc_cand_01",
+      "title": "certificate validation weakness (DC)",
+      "rounds": 1,
+      "final_verdict": "inconclusive",
+      "hypothesis": null,
+      "evaluation": null,
+      "retrieval_trace": [
+        {
+          "round": 1,
+          "queries": [
+            "certificate validation weakness in ISO 15118-20 DC mode",
+            "DC message sequencing and ordering rules relevant to: certificate validation weakness",
+            "DC authorization, TLS, certificate, and session-id rules relevant to: certificate validation weakness"
+          ],
+          "available": false,
+          "used_llm": false,
+          "sufficient": null,
+          "n_evidence": 0,
+          "n_new_evidence": 0,
+          "coverage_gaps": [],
+          "note": "graph_rag run_pipeline failed: No module named 'networkx'"
+        }
+      ],
+      "stop_reason": "no LLM endpoint — plan + retrieval only (set LLM_BASE_URL/LLM_MODEL to generate and evaluate hypotheses)"
+    }
+  ]
+}

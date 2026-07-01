@@ -1,0 +1,62 @@
+# ISO 15118-20 — Goal 3: Agentic Security Attack / Candidate-Vulnerability Generation
+# -----------------------------------------------------------------------------
+# This file holds the STABLE, non-secret settings. Secrets (API keys, the served
+# endpoint URL) live in environment variables / .env and are NEVER written here.
+#
+# LLM endpoint resolution (precedence: env > this file > default). The endpoint is
+# provided LATER (you deploy vLLM separately and expose an OpenAI-compatible API):
+#     LLM_BASE_URL   e.g. http://gpu-node:8000/v1
+#     LLM_API_KEY    "EMPTY" is fine for an open vLLM server
+#     LLM_MODEL      the served model id, e.g. Qwen/Qwen3-235B-A22B-Thinking
+#
+# This stage produces a TEXTUAL, evidence-grounded Dolev-Yao-style candidate
+# attack analysis. There is NO NuSMV node here (that is a later stage).
+
+project:
+  name: "ISO 15118-20 Goal 3 — Candidate Attack Generator (textual)"
+
+# Locations of the existing tools Goal 3 ADAPTS (it does not duplicate them).
+# Paths are resolved relative to this config.yaml's directory.
+paths:
+  graph_rag_dir: "../graph_rag"            # Goal 1 retriever (phase_4.pipeline.run_pipeline)
+  cve_tool_dir: "../cve_threat_model"      # CVE -> ThreatIR extractor (cve_to_nusmv)
+  output_dir: "outputs"
+
+llm:
+  # Used by Goal 3's own nodes (planner/generator/evaluator). The retriever and
+  # CVE adapters reuse the SAME endpoint by mapping these onto the env vars those
+  # subsystems already expect (OPENAI_* for graph_rag, VLLM_* for the CVE tool).
+  base_url_env: "LLM_BASE_URL"             # falls back to OPENAI_API_BASE if unset
+  api_key_env: "LLM_API_KEY"               # falls back to OPENAI_API_KEY if unset
+  model_env: "LLM_MODEL"                   # falls back to OPENAI_MODEL if unset
+  base_url: ""                             # optional hardcode (leave empty -> use env)
+  model: ""                                # optional hardcode (leave empty -> use env)
+  temperature: 0.3                         # reasoning nodes; long-context, not batch
+  max_tokens: 8192
+  timeout: 600                             # long-context reasoning can be slow
+  max_retries: 3
+  use_response_format: true                # set false if your server rejects json_object
+  # Client-side concurrency. This pipeline favors REASONING QUALITY over throughput.
+  # Keep low. Only used to fan out independent (mode, candidate) units, never to
+  # shard a single reasoning step.
+  concurrency: 1                           # recommended 1..4
+
+planner:
+  supported_modes: ["AC", "DC", "WPT", "ACDP"]
+  max_candidates_per_mode: 3               # independent investigation directions per mode
+  queries_per_candidate: 3                 # initial retrieval queries the planner emits
+
+loop:
+  # Inner loop (retrieve -> generate -> evaluate -> maybe retrieve again) budget,
+  # PER (mode, candidate) unit.
+  max_inner_rounds: 3
+  # Per-round retrieval budget handed to the Graph RAG self-reflection loop.
+  retriever_max_rounds: 4
+  # Stop the unit early once the evaluator reaches one of these terminal verdicts.
+  terminal_verdicts: ["supported", "rejected", "implementation_dependent", "inconclusive"]
+
+retriever:
+  # When no LLM endpoint is configured, the retriever degrades to graph_rag's
+  # deterministic graph-only pass (use_llm=False) so the pipeline still runs.
+  # Set to false to force the full self-reflection loop (will require an endpoint).
+  degrade_without_endpoint: true

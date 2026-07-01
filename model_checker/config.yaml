@@ -1,0 +1,505 @@
+# =============================================================================
+# config.yaml — Goal 2A Model Checker: SINGLE SOURCE OF TRUTH for all phases
+# =============================================================================
+# This file is the hub. Every phase (0..5) reads paths, settings, and policy
+# from here via common/config.py. No phase hard-codes a path. If Goal 1 moves a
+# file, change it ONCE here.
+#
+# Path convention:
+#   - All paths are relative to `project_root`.
+#   - `project_root` is auto-detected by config.py as the parent of model_checker/
+#     (i.e. the ISO repo root). Override with the env var ISO_PROJECT_ROOT.
+# =============================================================================
+
+meta:
+  goal: "2A"                       # honest bounded NuSMV model only (no attacker/channel/SPIN)
+  engine: "NuSMV"                  # NuSMV / .smv only — do not introduce other tools
+  description: "Honest ISO 15118-20 NuSMV model: 2 EVCC + public/private SECC across AC/DC/WPT/ACDP."
+
+# -----------------------------------------------------------------------------
+# Modeling world (fixed for Goal 2A)
+# -----------------------------------------------------------------------------
+world:
+  modes: ["AC", "DC", "WPT", "ACDP"]
+  first_mode: "AC"                 # AC is built and verified first, then the rest
+  actors:
+    evcc: ["EVCC1", "EVCC2"]
+    secc: ["public_secc", "private_secc"]
+
+# -----------------------------------------------------------------------------
+# Goal-1 INPUT sources (read-only; the MC pipeline never writes here)
+# -----------------------------------------------------------------------------
+goal1_inputs:
+  phase1_output_dir: "graph_rag/phase1_output"
+  phase2_full_dir:   "graph_rag/phase2_full"
+  fsm_dir:           "message_sequence_diagram"
+
+  files:
+    # Structure is anchored on Phase 1; requirement TEXT comes from Phase 2.
+    sections:     "graph_rag/phase1_output/sections.jsonl"     # clause tree
+    edges:        "graph_rag/phase1_output/edges.jsonl"        # has_subsection (+ others, filtered)
+    tables:       "graph_rag/phase1_output/tables.jsonl"       # ordered cert-field tables
+    figures:      "graph_rag/phase1_output/figures.jsonl"      # image-as-text detailed_description
+    requirements: "graph_rag/phase2_full/requirements.jsonl"   # cleaned per-req normative text
+    # The four per-mode message-sequence FSMs (legal order, V2G20 refs per edge)
+    fsm:
+      AC:   "message_sequence_diagram/ac_sequence.json"
+      DC:   "message_sequence_diagram/dc_sequence.json"
+      WPT:  "message_sequence_diagram/wpt_sequence.json"
+      ACDP: "message_sequence_diagram/acdp_sequence.json"
+
+# -----------------------------------------------------------------------------
+# Pipeline layout (FIXED CONVENTION): every phase has TWO folders —
+#   model_checker/phaseN/          = the CODE for phase N
+#   model_checker/phaseN_output/   = the OUTPUT artifacts of phase N
+# Shared infrastructure (config loader, integrity, io helpers) lives in
+# model_checker/common/. Each phase consumes only the PREVIOUS phase's *_output.
+# -----------------------------------------------------------------------------
+outputs:
+  root: "model_checker"
+  # per-phase output directories (phaseN_output)
+  phase0_dir: "model_checker/phase0_output"   # Phase 0 normalized contract
+  phase1_dir: "model_checker/phase1_output"   # Phase 1 inventory + conceptual units
+  phase2_dir: "model_checker/phase2_output"   # Phase 2 disposition ledger + facts
+  phase3_dir: "model_checker/phase3_output"   # Phase 3 model_ir + properties
+  phase4_dir: "model_checker/phase4_output"   # Phase 4 generated .smv
+  phase5_dir: "model_checker/phase5_output"   # Phase 5 reports
+  logs_dir:   "model_checker/logs"            # cross-phase diagnostics (not a contract output)
+
+  # alias used by Phase 0 writer
+  input_dir: "model_checker/phase0_output"
+
+  # Phase 0 normalized contract files (the stable seam Goal 1 changes can't break)
+  phase0:
+    requirements: "model_checker/phase0_output/requirements.jsonl"
+    sections:     "model_checker/phase0_output/sections.jsonl"
+    tables:       "model_checker/phase0_output/tables.jsonl"
+    figures:      "model_checker/phase0_output/figures.jsonl"
+    fsm_edges:    "model_checker/phase0_output/fsm_edges.jsonl"
+    manifest:     "model_checker/phase0_output/phase0_manifest.json"
+
+  # Phase 1 outputs: canonical inventory (the coverage denominator) + the
+  # structure-aware conceptual-unit VIEW + manifest. Consumed only by Phase 2.
+  phase1:
+    unit_inventory:   "model_checker/phase1_output/unit_inventory.jsonl"
+    conceptual_units: "model_checker/phase1_output/conceptual_units.jsonl"
+    manifest:         "model_checker/phase1_output/phase1_manifest.json"
+
+  # Phase 2 outputs: the disposition ledger (one row per inventory id, EXACTLY
+  # once) + typed grounded facts (one file per fact type) + audit artifacts +
+  # manifest. Consumed only by Phase 3. The ledger is the gate: a high-relevance
+  # NEEDS_REVIEW on a content unit makes status FAILED_DISPOSITION (fail-closed).
+  phase2:
+    disposition_ledger: "model_checker/phase2_output/disposition_ledger.jsonl"
+    manifest:           "model_checker/phase2_output/phase2_manifest.json"
+    # raw LLM responses (per task) kept verbatim for audit; never consumed downstream
+    llm_raw:            "model_checker/phase2_output/llm_raw.jsonl"
+    # typed facts (the only model-bearing content the LLM produces)
+    facts_dir:          "model_checker/phase2_output/facts"
+    facts:
+      entities:             "model_checker/phase2_output/facts/entities.jsonl"
+      certificate_profiles: "model_checker/phase2_output/facts/certificate_profiles.jsonl"
+      guards:               "model_checker/phase2_output/facts/guards.jsonl"
+      mode_rules:           "model_checker/phase2_output/facts/mode_rules.jsonl"
+      fields:               "model_checker/phase2_output/facts/fields.jsonl"
+      quarantined:          "model_checker/phase2_output/facts/quarantined.jsonl"
+
+# -----------------------------------------------------------------------------
+# Expected-count sanity floors (fail-closed: refuse to run if inputs shrank).
+# Verified against the actual files on 2026-06-27. These are LOWER BOUNDS.
+# -----------------------------------------------------------------------------
+expected_counts:
+  requirements_min: 1600     # actual 1615
+  sections_min:     550      # actual 561
+  tables_min:       360      # actual 366
+  figures_min:      225      # actual 230
+  fsm_modes:        4
+  fsm_edges_min:    150      # AC33 + DC42 + WPT46 + ACDP58 transitions + entry/exit markers
+
+# -----------------------------------------------------------------------------
+# FSM normalization policy (Phase 0)
+# -----------------------------------------------------------------------------
+fsm:
+  # Transitions whose `type` is in this set have no from/to; they are kept but
+  # flagged (a guard later decides if they enter the model). Never silently dropped.
+  non_sequential_types: ["optional_parallel_feature"]
+  emit_entry_exit_markers: true     # synthesize __start__ -> first state, SessionStop -> __end__
+  start_node: "__start__"
+  end_node:   "__end__"
+
+# -----------------------------------------------------------------------------
+# Fail-closed policy (applies from Phase 2 onward; defined here as the hub)
+# -----------------------------------------------------------------------------
+fail_closed:
+  abort_on_missing_input: true
+  abort_on_empty_output: true
+  abort_on_schema_violation: true
+  # A NEEDS_REVIEW on a unit containing any of these terms BLOCKS smv generation.
+  high_relevance_keywords:
+    - "shall"
+    - "certificate"
+    - "TLS"
+    - "authorization"
+    - "authoriz"
+    - "session"
+    - "mode"
+    - "response code"
+    - "responseCode"
+    - "timer"
+    - "timeout"
+    - "EVCC"
+    - "SECC"
+    - "sequence"
+    - "ordering"
+
+# -----------------------------------------------------------------------------
+# Referential-integrity validation (Phase 0, after normalization, before write).
+# Phase 0 = path check + schema normalization + referential-integrity + manifest.
+# The pipeline fails closed on any ERROR-severity issue and writes NO partial
+# contract outputs (only a diagnostics report). WARNING-severity issues are
+# recorded in the manifest and do not block.
+# -----------------------------------------------------------------------------
+integrity:
+  enabled: true
+  fail_on_error: true
+
+  # A requirement is "critical" (its missing figure ref / empty normative blocks
+  # are promoted to ERROR) if it is referenced by an FSM edge OR its normative
+  # text contains any of these terms. Keep focused on model-relevant concepts.
+  security_keywords:
+    - "certificate"
+    - "TLS"
+    - "authoriz"
+    - "session"
+    - "trust"
+    - "signature"
+    - "key"
+    - "response code"
+    - "responseCode"
+    - "timer"
+    - "timeout"
+    - "sequence"
+    - "message element"
+
+  # WAIVERS — the ONLY sanctioned way to downgrade an ERROR to a logged exception.
+  # Key format "REQID:REF"; VALUE must be a NON-EMPTY human reason. An entry with
+  # an empty reason does NOT waive (it stays an error) — it only flags a candidate.
+  #
+  # Known candidate (decide explicitly): V2G20-5010 references Figure 73, the only
+  # missing figure in OCR range 1..214. Add a reason below to waive it, e.g.:
+  #   "V2G20-5010:73": "Known OCR gap (fig 73 absent); normative text retained; route to Phase 2 NEEDS_REVIEW."
+  table_ref_waivers: {}
+  figure_ref_waivers: {}
+    # (was) "V2G20-5010:73": Figure 73 was the only missing figure in OCR range 1..214.
+    # RESOLVED 2026-06-28: figure:73 (WPT_FinePositioningSetupRes schema) was added to the
+    # figures data (graph_rag/phase1_output/figures.jsonl + phase0_output/figures.jsonl) from
+    # the user-verified spec source, so the V2G20-5010 -> Figure 73 ref now resolves directly.
+    # Waiver removed — no longer needed.
+  fsm_ref_waivers: {}
+
+# -----------------------------------------------------------------------------
+# Verified data-ground-truth corrections (user-confirmed 2026-06-27).
+# Applied by Phase 0 AFTER normalization, BEFORE integrity validation, and logged
+# in the manifest under "corrections". These encode manual spec verification, not
+# guesses — each entry carries provenance.
+# -----------------------------------------------------------------------------
+corrections:
+  # OCR id corruption: "V20G0-2645" is a mis-OCR of "V2G20-2645", which EXISTS in
+  # requirements.jsonl with full normative text (the "SessionStop from any state"
+  # rule). Phase 0 drops the empty phantom V20G0-2645 entry and rewrites the single
+  # FSM edge (ac/T11) that cites it to the correct id, so its guard is grounded.
+  requirement_id_remap:
+    "V20G0-2645": "V2G20-2645"
+
+  # Requirement numbers cited by FSM edges that the user MANUALLY VERIFIED do not
+  # exist in the actual ISO 15118-20 spec (2026-06-27). They appear as empty phantom
+  # requirement nodes. Phase 0 drops the phantom nodes; the citing FSM edges are kept
+  # but their dangling citation is surfaced as a WARNING (not a blocking error),
+  # because absence is expected, not a pipeline defect. Phase 3 must not ground a
+  # guard on these refs.
+  known_absent_requirements:
+    "V2G20-2194": "Verified not present in spec (2026-06-27); cited by dc/T24,T25."
+    "V2G20-2016": "Verified not present in spec (2026-06-27); cited by acdp/T26."
+    "V2G20-4029": "Verified not present in spec (2026-06-27); cited by acdp/T37."
+    "V2G20-1589": "Verified not present in spec (2026-06-27); cited by acdp/T13."
+
+# -----------------------------------------------------------------------------
+# Phase 1 — structural accounting & conceptual grouping policy.
+# Deterministic core (inventory + grouping) ALWAYS runs. The LLM step is light,
+# optional, and NOT load-bearing for correctness (topic labels + merge proposals).
+# -----------------------------------------------------------------------------
+phase1:
+  # Inventory unit types (the canonical coverage universe). Every artifact of
+  # these types becomes exactly one inventory row; this is the denominator.
+  inventory_unit_types: ["requirement", "section", "table", "table_row", "figure"]
+
+  # Conceptual-unit grouping (a VIEW over the inventory; inventory stays canonical).
+  grouping:
+    # Each section that directly owns >=1 requirement/table/figure becomes a unit.
+    # Artifacts whose section_id resolves to no section are NOT dropped — they go
+    # into the orphan catch-all unit so coverage stays 100%.
+    orphan_unit_id: "cu:__orphans__"
+    # A conceptual unit is "high-relevance" if any member text/caption contains a
+    # high_relevance_keyword (reuses fail_closed.high_relevance_keywords).
+    relevance_from_keywords: true
+
+  # LLM light enrichment (topic label + cross-section merge proposals).
+  llm:
+    enabled: false                 # independent switch; also gated by top-level llm.enabled
+    require: false                 # if false, unreachable/disabled endpoint DEGRADES (warn),
+                                   # does NOT block Phase 1 (LLM here is not load-bearing).
+    label_concurrently: true       # topic labels are independent per unit -> concurrent map
+    max_label_chars: 80            # validator: reject labels longer than this
+    # deterministic fallback label = the unit's section title (always available)
+    fallback_label_from: "section_title"
+
+  # Merge-proposal validators (a proposal is recorded only if it passes ALL).
+  merges:
+    enabled: false                 # propose cross-section merges only when LLM is on
+    max_units_per_merge: 4         # split if a proposal groups more than this many units
+    max_members_per_merge: 60      # split if combined owned-member count exceeds this
+    require_cross_ref_evidence: true  # a merge MUST cite a shared table/figure id or a
+                                      # requirement that references the other section
+    # A merge that drops any source id, or cites no cross-ref evidence, is REJECTED
+    # and logged; the inventory and per-section units are unaffected.
+
+# -----------------------------------------------------------------------------
+# Disposition rubric (Phase 2 vocabulary; listed here as the single definition)
+# -----------------------------------------------------------------------------
+dispositions:
+  classes: ["MODELED", "ABSTRACTED", "DEFERRED", "OUT_OF_SCOPE", "NEEDS_REVIEW"]
+  blocking: ["NEEDS_REVIEW"]        # blocks only when on a high-relevance unit
+
+# -----------------------------------------------------------------------------
+# Phase 2 — disposition & grounded fact extraction (the ONE heavy LLM step).
+# The LLM PROPOSES; deterministic validators in phase2/schemas.py GATE.
+# The ledger is built by iterating unit_inventory, so 100% coverage (each id
+# exactly once) is guaranteed by construction — an LLM omission becomes a
+# NEEDS_REVIEW row, never a missing row. Edit the prompt TEXT in phase2/prompts.py.
+# -----------------------------------------------------------------------------
+phase2:
+  # LLM switch (independent; also gated by the top-level llm.enabled master switch).
+  llm:
+    enabled: true        # endpoint is being deployed (see README §2)
+    require: true        # Phase 2 is LOAD-BEARING: if true, an unusable endpoint ABORTS
+                         # (unlike Phase 1). Honest models need real dispositions.
+
+  # Per-conceptual-unit work is split into member BATCHES that each fit the prompt
+  # token budget, then run CONCURRENTLY (bounded by llm.max_concurrency). A task =
+  # (conceptual_unit, member-batch); tasks are independent.
+  batching:
+    system_prompt_token_reserve: 2500  # tokens held back from llm.prompt_token_budget for the system prompt
+                                       # (ISO-15118/NuSMV system prompt + FACT DISCIPLINE + quoting/xref rules +
+                                       # few-shot ~2360 tok). member-batch budget = 7000 - 2500 = 4500 tokens.
+    max_members_per_batch: 6           # hard cap on members per batch regardless of token room.
+                                       # LOWERED 14 -> 6: a clean-finishing (finish_reason=stop) thinking
+                                       # model silently DROPS members from a wide batch even with token
+                                       # room — the 2026-06-28 run lost ~1083 members this way. Smaller
+                                       # batches make the model enumerate every member; ~357 tasks already
+                                       # >> 32 concurrency so the queue stays full regardless.
+    # member-batch token budget = llm.prompt_token_budget - system_prompt_token_reserve
+
+    # REPAIR PASS: after the first pass, members the model omitted or whose task
+    # failed (parse/length) are re-asked in tiny batches instead of being dumped to
+    # NEEDS_REVIEW. Bounded; whatever is still unanswered after the last round stays
+    # NEEDS_REVIEW (fail-closed). Members rejected by a fact VALIDATOR are NOT re-asked.
+    reask_rounds: 2                    # max follow-up rounds over still-unanswered members
+    reask_max_members_per_batch: 3     # tiny batches on the re-ask so nothing is dropped again
+
+  # Context assembly (Phase-2 cross-reference resolution; consumed by _xrefs_for_batch).
+  # In addition to Phase-0 table/figure refs, Phase 2 now parses requirement->requirement
+  # refs and Annex-by-name refs from each requirement body. `enum_groups` declares
+  # COMPLEMENTARY requirements whose values are split across siblings (often across
+  # different sections/CUs, so prose refs alone do not link them): when any member of a
+  # group is in a batch, the others are attached as read-only context so the model can
+  # assemble the full finite domain instead of marking it NEEDS_REVIEW ("evidence partial:
+  # complete allowed set not defined in single requirement"). Deterministic + declared,
+  # never inferred. Add a group only after manually verifying the members truly co-define
+  # one set. Each entry is a list of requirement ids.
+  context:
+    enum_groups:
+      # Per-mode ProtocolNamespace allowed values (supportedAppProtocol negotiation):
+      # the membership domain is split one value per mode + the field definition.
+      - ["V2G20-167", "V2G20-1039", "V2G20-2132", "V2G20-4107", "V2G20-5126"]
+
+  # Heavy step: the reasoning trace AND the JSON answer share this completion budget.
+  # A thinking model can spend thousands of tokens on the trace before the JSON, so this
+  # must be large or the JSON truncates -> parse fails -> NEEDS_REVIEW -> pipeline blocks.
+  # 8xH100 profile: give the trace plenty of room (this is the real quality lever). With a
+  # 32k window and ~7k prompts, ~20k of completion is safe headroom for long reasoning.
+  max_tokens: 20480                    # completion cap for Phase-2 responses (overrides llm.max_tokens)
+
+  # Disposition gating (fail-closed).
+  gating:
+    # A content unit (requirement/table/figure) the LLM marks OUT_OF_SCOPE while it
+    # carries a high_relevance term needs an EXTENDED justification; a reason shorter
+    # than this many chars is rejected -> forced to NEEDS_REVIEW (blocks).
+    out_of_scope_min_reason_chars: 40
+    # Generic, content-free reasons that never satisfy the OUT_OF_SCOPE guard.
+    generic_reasons: ["n/a", "none", "not relevant", "irrelevant", "not applicable", "no", "skip"]
+    # Only these inventory unit types are judged by the LLM; section + table_row are
+    # STRUCTURAL and inherit/derive deterministically (a section never blocks; the
+    # offending member does). A table_row inherits its parent table's disposition.
+    llm_judged_unit_types: ["requirement", "table", "figure"]
+    # SCHEMA-IN-SCOPE rule (deterministic, fail-closed). A message/type schema (figure
+    # "Schema diagram - X" / table "Semantics and type definition for X") is STRUCTURE — the
+    # model's variables + domains — and may NEVER be silently OUT_OF_SCOPE. The ledger build
+    # flips any OOS schema to NEEDS_REVIEW UNLESS a same-type sibling (figure<->table for the
+    # same type X) is already MODELED/ABSTRACTED (then the structure is captured and the
+    # duplicate is correctly dropped). Removes LLM discretion to drop a schema; closes the
+    # figure<->partner-table coverage holes. Control-plane schema -> MODELED, data-plane
+    # schema -> ABSTRACTED is the LLM's remaining call (see prompts.py).
+    schema_must_be_in_scope: true
+
+  # Evidence grounding (the core anti-hallucination gate).
+  evidence:
+    # Every fact's evidence_quote MUST be a substring of its source unit's text
+    # (requirement normative_blocks / table cells+caption / figure detailed_description)
+    # after whitespace normalization. Ungrounded quote -> fact quarantined AND the
+    # source unit downgraded to NEEDS_REVIEW.
+    require_substring_grounding: true
+    normalize_whitespace: true         # collapse runs of whitespace on both sides before matching
+    min_quote_chars: 12                # reject trivially short quotes that match by accident
+    # Element-wise grounding for LIST-bearing facts (certificate_profile.ordered_fields,
+    # guard/field ordered_elements, identity/membership domain). Such values legitimately
+    # span several table cells/rows, so the model cannot fit them in one contiguous quote
+    # and was stitching cells -> evidence_quote_not_grounded (the dominant 2026-06-29
+    # blocker: 77/126 grounding failures were stitched table cells). When true, a list
+    # fact also grounds if EVERY element is an individually-grounded verbatim token-
+    # substring of the source (stricter per value; paraphrase still fails; raw-value and
+    # finiteness checks still apply afterward, so hex domains stay rejected). The single
+    # evidence_quote is still required as >= min_quote_chars of provenance text.
+    element_wise_grounding: true
+    element_min_grounding_chars: 3     # an element shorter than this can't ground via this
+                                       # path (spurious-match guard) -> falls back to the quote rule
+
+  # OFFLINE STUB — lets you exercise Phases 2..5 plumbing BEFORE reserving the LLM.
+  # When true, Phase 2 fabricates DETERMINISTIC, clearly-marked, NON-AUTHORITATIVE
+  # dispositions/facts (heuristic from real spec substrings so grounding passes) so
+  # the full pipeline runs end-to-end. Manifest is stamped authoritative:false and
+  # status OK_STUB_NONAUTHORITATIVE. NEVER use a stub run for thesis claims.
+  offline_stub:
+    enabled: false
+    # heuristic: a content unit whose text contains any of these -> MODELED, else OUT_OF_SCOPE
+    model_if_terms: ["certificate", "tls", "authoriz", "session", "trust", "signature",
+                     "response code", "responsecode", "mode", "sequence", "timer", "timeout"]
+
+  # ---------------------------------------------------------------------------
+  # DEFERRALS — sanctioned, auditable milestone scoping (the "human judgment baked
+  # once" the automation contract allows). A unit listed here that would otherwise
+  # BLOCK as a high-relevance NEEDS_REVIEW is recorded as DEFERRED (non-blocking)
+  # with the given reason instead. Use ONLY for units whose evidence is genuinely
+  # absent/ambiguous/contradictory in the spec (reviewed once) — NEVER to hide a
+  # harness bug or a missing cross-reference the pipeline could have supplied.
+  # Every applied deferral is logged in phase2_manifest.json under "deferrals".
+  # Key = unit_id (e.g. "V2G20-2606" or "table:14"); value = NON-EMPTY human reason.
+  # A blocked run writes logs/phase2_deferral_candidates.json — a ready-to-review
+  # list of the current blockers + reasons you can triage and paste in here.
+  # ---------------------------------------------------------------------------
+  deferrals: {}
+
+# -----------------------------------------------------------------------------
+# Property catalog (Phase 3 synthesizes only from this fixed set).
+# Each property MUST read a guard/decision state variable, never a DEFINE constant.
+# -----------------------------------------------------------------------------
+property_catalog:
+  - "PROFILE_SEPARATION"
+  - "IDENTITY_BINDING"
+  - "CHAIN_BEFORE_AUTHZ"
+  - "SESSION_CONSISTENCY"
+  - "MODE_LOCK"
+  - "TLS_PRECONDITION"
+
+# SECC decision must be decomposed into these named subpredicates (no opaque auth_valid).
+secc_subpredicates:
+  - "chain_valid"
+  - "trust_root_allowed"
+  - "subject_bound"
+  - "profile_ok"
+  - "tls_established"
+  - "session_consistent"
+  - "mode_locked"
+
+# -----------------------------------------------------------------------------
+# LLM resource — the SINGLE place to point the pipeline at the served model.
+# Used only in Phase 2 heavy step + Phase 1 light topic labels/merge proposals.
+#
+# DEPLOYMENT-AGNOSTIC: the pipeline assumes only an OpenAI-compatible chat API
+# (as exposed by `vllm serve`, the example given). The exact model, host, and
+# token caps are NOT fixed here — set the fields below to match whatever you
+# actually launch. The example deploy used:
+#     vllm serve <MODEL> --host 0.0.0.0 --port 8000   -> base URL .../v1
+#     --max-model-len <N>   (TOTAL prompt+completion tokens; HARD cap)
+#     --max-num-seqs  <K>   (server runs <=K sequences concurrently)
+# So when you deploy a different model, update: `model`, `context_window`
+# (= your --max-model-len), and `max_concurrency` (<= your --max-num-seqs).
+#
+# ENDPOINT is typically a compute node whose hostname changes per job
+# ($(hostname)). Do NOT hard-code it. Resolution order (first non-empty wins):
+#     1. env var  ISO_LLM_ENDPOINT
+#     2. this `endpoint:` field
+# Typical use: SSH-tunnel the node's :8000 to localhost, then
+#     export ISO_LLM_ENDPOINT="http://localhost:8000/v1"
+# -----------------------------------------------------------------------------
+llm:
+  enabled: true                    # endpoint is being deployed; Phase-2 fails closed if it's unreachable
+  # EXACT model string the server was launched with (must equal the served model id;
+  # queried list at /v1/models). This is the self-hosted Qwen3-235B Thinking FP8 deploy.
+  model: "Qwen/Qwen3-235B-A22B-Thinking-2507-FP8"
+  endpoint: ""                     # e.g. "http://localhost:8000/v1"; overridden by $ISO_LLM_ENDPOINT (set per SLURM job)
+  endpoint_env: "ISO_LLM_ENDPOINT" # env var checked first (dynamic compute-node host)
+  api_key_env: "ISO_LLM_API_KEY"   # optional; vLLM default needs none, sent only if set
+
+  # --- sampling: Qwen3-Thinking is NOT meant to be run greedy (see README §2) ---
+  # Qwen's own guidance for the Thinking variant: temperature 0.6, top_p 0.95, top_k 20.
+  # Greedy (temp 0.0) on a reasoning model induces repetition loops / degenerate traces.
+  # Determinism is NOT required for correctness here: phase2/schemas.py re-checks every
+  # quote and field deterministically, so sampling only affects the PROPOSAL, never the gate.
+  temperature: 0.6
+  top_p: 0.95                      # nucleus sampling; sent only if > 0
+  top_k: 20                        # top-k sampling; sent only if > 0 (vLLM extension)
+  structured_json_only: true       # phases parse strict JSON; non-JSON replies are rejected
+  # Send response_format={"type":"json_object"} (grammar-constrained decoding) to vLLM?
+  #   true  : ONLY safe when vLLM runs with a reasoning parser (--reasoning-parser qwen3
+  #           or deepseek_r1) so the JSON grammar applies to the post-<think> answer only.
+  #   false : REQUIRED if you serve this Thinking model WITHOUT a reasoning parser —
+  #           otherwise the grammar applies from token 0 and suppresses/breaks the trace.
+  #           Replies are still parsed as JSON (strip_think_tags + extraction handle it).
+  send_response_format: true
+
+  # --- reasoning model handling ---
+  # Qwen3-Thinking emits a <think>...</think> trace BEFORE its answer. Serve vLLM with
+  # `--reasoning-parser qwen3` so the trace is routed to message.reasoning_content and
+  # message.content holds clean JSON (see README §2). strip_think_tags is a client-side
+  # safety net: if any <think> block still appears in content, it is removed before JSON parse.
+  strip_think_tags: true
+
+  # --- token budget: set context_window = your server's --max-model-len ---
+  # 8xH100 profile: open the window so the THINKING model has real room to reason on hard
+  # sections (the genuine quality lever for a reasoning model). MUST equal --max-model-len.
+  context_window: 32768            # server hard cap (prompt + completion) = --max-model-len 32768.
+  max_tokens: 1024                 # completion cap for the LIGHT Phase-1 labels/merges (short JSON).
+                                   # Phase-2 (heavy, reasoning trace + JSON) overrides via phase2.max_tokens.
+  prompt_token_budget: 7000        # units are shown IN FULL and the worst prompt is ~6.8k; no need to
+                                   # raise this. keep prompt_budget + completion < context_window:
+                                   # 7000 + 20480 (phase2.max_tokens) = 27480 < 32768.
+
+  # --- concurrency (independent requests only; bounded by server --max-num-seqs) ---
+  max_concurrency: 72             # = server --max-num-seqs 32. Finishes the 358 tasks faster.
+                                   # NOTE: vLLM prints "Maximum concurrency for N tokens per request: X.XXx"
+                                   # at startup — if that X is < 32 at a 32k window, KV cache is the limit;
+                                   # lower --max-num-seqs (and this) to X, or shrink the window.
+  request_timeout_s: 600           # a 235B reasoning model can spend minutes on a long trace under
+                                   # 16-way load; 120s would time out + retry and waste compute.
+  max_retries: 3                   # transient-error retries (exponential backoff)
+  retry_backoff_s: 2.0             # base backoff; attempt N waits backoff * 2^(N-1)
+
+  # --- health / fail-closed posture ---
+  health_check: true               # ping /v1/models before a batch; abort batch if unreachable
+  # The LLM NEVER authors .smv and never asserts a fact without a verbatim quote.
+
+# -----------------------------------------------------------------------------
+# Tooling
+# -----------------------------------------------------------------------------
+tools:
+  nusmv_bin: "NuSMV"               # resolved from PATH; override with absolute path if needed
