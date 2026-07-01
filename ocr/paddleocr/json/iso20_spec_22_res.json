@@ -1,0 +1,593 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 22,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        68,
+        1119,
+        97
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          865.0,
+          68.0
+        ],
+        [
+          1119.0,
+          68.0
+        ],
+        [
+          1119.0,
+          97.0
+        ],
+        [
+          865.0,
+          97.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This diagram represents the layered architecture of the ISO 15118-20 V2G communication protocol, mapping it onto the OSI model. It shows the relationship between ISO 15118-20 and other ISO 15118 parts, detailing the application layer messages, EXI encoding, V2GTP transport protocol, and underlying TCP/UDP and IP networking layers. The V2G standardized service primitive interface acts as a boundary between ISO 15118-20 and lower-level protocols defined in ISO 15118-3 and -8.",
+      "diagram_type": "protocol_stack",
+      "summary_short": "A layered protocol stack illustrating the ISO 15118-20 V2G communication architecture, showing how different layers interact within the OSI model.",
+      "caption": "Figure 2 — Vehicle to grid communication document overview",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_144_166_1114_1201.jpg",
+      "entities": [
+        "ISO 15118-1",
+        "ISO 15118-20",
+        "ISO 15118-3",
+        "ISO 15118-8",
+        "V2G standardized service primitive interface"
+      ],
+      "relations": [
+        "ISO 15118-20 interacts with OSI layers 3-7",
+        "ISO 15118-3 and -8 handle OSI layers 1-2",
+        "V2GTP uses TLS for secure transport",
+        "TCP and UDP provide transport services for V2GTP"
+      ],
+      "protocol_elements": [
+        "OSI layer 7 application",
+        "OSI layer 6 presentation",
+        "OSI layer 5 session",
+        "OSI layer 4 transport",
+        "OSI layer 3 network",
+        "OSI layer 2 data link",
+        "OSI layer 1 physical",
+        "application layer messages",
+        "SDP",
+        "EXI",
+        "V2GTP",
+        "TLS",
+        "TCP",
+        "UDP",
+        "IP",
+        "ICMP",
+        "SLAAC"
+      ],
+      "security_observations": [
+        "TLS at OSI layer 4 ensures secure transport for V2GTP",
+        "EXI encoding at OSI layer 6 may impact data integrity and confidentiality"
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities in TCP/UDP could affect V2GTP",
+        "EXI encoding and SDP at higher layers may introduce parsing attacks"
+      ],
+      "protocol_relevance": [
+        "This figure is crucial for understanding the layered approach of ISO 15118-20 in V2G communications.",
+        "It clarifies the role of each protocol element in ensuring secure and efficient EV charging communication."
+      ],
+      "visible_text": [
+        "ISO 15118-1",
+        "application layer messages (8)",
+        "SDP (7.10.1)",
+        "EXI (7.9.1)",
+        "V2GTP (7.8)",
+        "TLS (7.7.3)",
+        "TCP (7.7.1)",
+        "UDP (7.7.2)",
+        "IP, ICMP, SLAAC (7.6)",
+        "V2G standardized service primitive interface",
+        "ISO 1518-3",
+        "ISO 15118-8",
+        "OSI layer 7 application",
+        "OSI layer 6 presentation",
+        "OSI layer 5 session",
+        "OSI layer 4 transport",
+        "OSI layer 3 network",
+        "OSI layer 2 data link",
+        "OSI layer 1 physical"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          144,
+          166,
+          1114,
+          1201
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 2 — Vehicle to grid communication document overview",
+      "block_bbox": [
+        308,
+        1230,
+        950,
+        1260
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          308.0,
+          1230.0
+        ],
+        [
+          950.0,
+          1230.0
+        ],
+        [
+          950.0,
+          1260.0
+        ],
+        [
+          308.0,
+          1260.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7 Basic requirements for V2G communication",
+      "block_bbox": [
+        136,
+        1281,
+        708,
+        1312
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          1281.0
+        ],
+        [
+          708.0,
+          1281.0
+        ],
+        [
+          708.0,
+          1312.0
+        ],
+        [
+          136.0,
+          1312.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.1 General information",
+      "block_bbox": [
+        137,
+        1333,
+        390,
+        1361
+      ],
+      "block_id": 4,
+      "block_order": 2,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          137.0,
+          1333.0
+        ],
+        [
+          390.0,
+          1333.0
+        ],
+        [
+          390.0,
+          1361.0
+        ],
+        [
+          137.0,
+          1361.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This document describes the realization of the V2G use case elements defined in ISO 15118-1.",
+      "block_bbox": [
+        136,
+        1382,
+        1023,
+        1411
+      ],
+      "block_id": 5,
+      "block_order": 3,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          136.0,
+          1382.0
+        ],
+        [
+          1023.0,
+          1382.0
+        ],
+        [
+          1023.0,
+          1411.0
+        ],
+        [
+          136.0,
+          1411.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "17",
+      "block_bbox": [
+        1093,
+        1624,
+        1119,
+        1646
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          1093.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1645.0
+        ],
+        [
+          1093.0,
+          1645.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1684
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1683
+        ],
+        [
+          1065,
+          1683
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1639
+        ],
+        [
+          1095,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8721368312835693,
+        "coordinate": [
+          865,
+          68,
+          1119,
+          97
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            68.0
+          ],
+          [
+            1119.0,
+            68.0
+          ],
+          [
+            1119.0,
+            97.0
+          ],
+          [
+            865.0,
+            97.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9839377999305725,
+        "coordinate": [
+          144,
+          166,
+          1114,
+          1201
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            144.0,
+            166.0
+          ],
+          [
+            1114.0,
+            166.0
+          ],
+          [
+            1114.0,
+            1201.0
+          ],
+          [
+            144.0,
+            1201.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8614179491996765,
+        "coordinate": [
+          308,
+          1230,
+          950,
+          1260
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            308.0,
+            1230.0
+          ],
+          [
+            950.0,
+            1230.0
+          ],
+          [
+            950.0,
+            1260.0
+          ],
+          [
+            308.0,
+            1260.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8633229732513428,
+        "coordinate": [
+          136,
+          1281,
+          708,
+          1312
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            136.0,
+            1281.0
+          ],
+          [
+            708.0,
+            1281.0
+          ],
+          [
+            708.0,
+            1312.0
+          ],
+          [
+            136.0,
+            1312.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8573724031448364,
+        "coordinate": [
+          137,
+          1333,
+          390,
+          1361
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            1333.0
+          ],
+          [
+            390.0,
+            1333.0
+          ],
+          [
+            390.0,
+            1361.0
+          ],
+          [
+            137.0,
+            1361.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8557285666465759,
+        "coordinate": [
+          136,
+          1382,
+          1023,
+          1411
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            1382.0
+          ],
+          [
+            1023.0,
+            1382.0
+          ],
+          [
+            1023.0,
+            1411.0
+          ],
+          [
+            136.0,
+            1411.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7244740128517151,
+        "coordinate": [
+          1093,
+          1624,
+          1119,
+          1646
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            1093.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1645.0
+          ],
+          [
+            1093.0,
+            1645.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8738001585006714,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1684
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1683
+          ],
+          [
+            1065,
+            1683
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1639
+          ],
+          [
+            1095,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

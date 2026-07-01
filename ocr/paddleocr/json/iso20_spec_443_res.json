@@ -1,0 +1,679 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 443,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This sequence diagram details the AC charging process under ISO 15118-20, starting with the SupportedAppProtocol exchange followed by SessionSetup. It then proceeds through AuthorizationSetup, CertificateInstallation, ServiceDiscovery, ServiceDetail, ServiceSelection, AC_ChargeParameterDiscovery, ScheduleExchange, PowerDelivery, AC_ChargeLoop, and concludes with SessionStop. Each step includes specific message exchanges and references to relevant clauses in the standard, highlighting the structured flow of messages and state transitions required for secure and compliant AC charging sessions.",
+      "diagram_type": "sequence_diagram",
+      "summary_short": "AC message sequence diagram illustrating the ISO 15118-20 protocol flow between EVCC and SECC during an AC charging session.",
+      "caption": "Figure 215 — AC message sequence diagram",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_114_149_1013_1427.jpg",
+      "entities": [
+        "EVCC",
+        "SECC",
+        "SupportedAppProtocol",
+        "SessionSetup",
+        "Authorization",
+        "AuthorizationSetup",
+        "CertificateInstallation",
+        "ServiceDiscovery",
+        "ServiceDetail",
+        "ServiceSelection",
+        "AC_ChargeParameterDiscovery",
+        "ScheduleExchange",
+        "PowerDelivery",
+        "AC_ChargeLoop",
+        "SessionStop"
+      ],
+      "relations": [
+        "SupportedAppProtocol → SessionSetup",
+        "SessionSetup → AuthorizationSetup",
+        "AuthorizationSetup → CertificateInstallation",
+        "CertificateInstallation → ServiceDiscovery",
+        "ServiceDiscovery → ServiceDetail",
+        "ServiceDetail → ServiceSelection",
+        "ServiceSelection → AC_ChargeParameterDiscovery",
+        "AC_ChargeParameterDiscovery → ScheduleExchange",
+        "ScheduleExchange → PowerDelivery",
+        "PowerDelivery → AC_ChargeLoop",
+        "AC_ChargeLoop → SessionStop"
+      ],
+      "protocol_elements": [
+        "V2GTP",
+        "TLS",
+        "Certificates",
+        "Message Flow",
+        "State Transitions",
+        "Multiplexed Communication",
+        "VAS",
+        "Internet",
+        "SystemStatus",
+        "ParkingStatus",
+        "Requirements"
+      ],
+      "security_observations": [
+        "CertificateInstallation ensures secure key exchange.",
+        "Authorization and AuthorizationSetup steps verify identities and permissions.",
+        "TLS is likely used for securing communications between EVCC and SECC."
+      ],
+      "attack_surface_hints": [
+        "Potential interception points at each message exchange.",
+        "CertificateInstallation could be targeted for man-in-the-middle attacks.",
+        "Authorization checks may be bypassed if not properly implemented."
+      ],
+      "protocol_relevance": [
+        "This diagram is crucial for understanding the AC charging session's initialization and termination phases.",
+        "It highlights the importance of secure certificate installation and authorization processes.",
+        "The sequence ensures compliance with ISO 15118-20 for interoperable and secure AC charging."
+      ],
+      "visible_text": [
+        "Figure 215 — AC message sequence diagram",
+        "SupportedAppProtocol",
+        "SessionSetup",
+        "AuthorizationSetup",
+        "CertificateInstallation",
+        "ServiceDiscovery",
+        "ServiceDetail",
+        "ServiceSelection",
+        "AC_ChargeParameterDiscovery",
+        "ScheduleExchange",
+        "PowerDelivery",
+        "AC_ChargeLoop",
+        "SessionStop",
+        "Multiplexed Communication may be started for: - VAS - Internet - SystemStatus - ParkingStatus Requirements:"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          114,
+          149,
+          1013,
+          1427
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "text",
+      "block_content": "key",
+      "block_bbox": [
+        70,
+        1427,
+        109,
+        1450
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          70,
+          1427
+        ],
+        [
+          70,
+          1449
+        ],
+        [
+          108,
+          1449
+        ],
+        [
+          108,
+          1435
+        ],
+        [
+          77,
+          1435
+        ],
+        [
+          76,
+          1434
+        ],
+        [
+          76,
+          1427
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Text EVCC",
+      "block_bbox": [
+        70,
+        1457,
+        159,
+        1481
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          70.0,
+          1457.0
+        ],
+        [
+          158.0,
+          1457.0
+        ],
+        [
+          158.0,
+          1480.0
+        ],
+        [
+          70.0,
+          1480.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Text SECC",
+      "block_bbox": [
+        70,
+        1489,
+        158,
+        1512
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          69.99999237060547,
+          1488.9998779296875
+        ],
+        [
+          156.99996948242188,
+          1488.9998779296875
+        ],
+        [
+          156.99996948242188,
+          1510.9998779296875
+        ],
+        [
+          69.99999237060547,
+          1510.9998779296875
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 215 — AC message sequence diagram",
+      "block_bbox": [
+        332,
+        1528,
+        790,
+        1556
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          332.0,
+          1528.0
+        ],
+        [
+          790.0,
+          1528.0
+        ],
+        [
+          790.0,
+          1556.0
+        ],
+        [
+          332.0,
+          1556.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "438",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 6,
+      "block_order": 4,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1054,
+        1637
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1635,
+        1120,
+        1683
+      ],
+      "block_id": 8,
+      "block_order": 5,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          60,
+          1643
+        ],
+        [
+          60,
+          1682
+        ],
+        [
+          1084,
+          1682
+        ],
+        [
+          1119,
+          1666
+        ],
+        [
+          1119,
+          1635
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8639910221099854,
+        "coordinate": [
+          70,
+          68,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9647263288497925,
+        "coordinate": [
+          114,
+          149,
+          1013,
+          1427
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            114.0,
+            149.0
+          ],
+          [
+            1013.0,
+            149.0
+          ],
+          [
+            1013.0,
+            1427.0
+          ],
+          [
+            114.0,
+            1427.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6081740260124207,
+        "coordinate": [
+          70,
+          1427,
+          109,
+          1450
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            70,
+            1427
+          ],
+          [
+            70,
+            1449
+          ],
+          [
+            108,
+            1449
+          ],
+          [
+            108,
+            1435
+          ],
+          [
+            77,
+            1435
+          ],
+          [
+            76,
+            1434
+          ],
+          [
+            76,
+            1427
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7318769097328186,
+        "coordinate": [
+          70,
+          1457,
+          159,
+          1481
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            70.0,
+            1457.0
+          ],
+          [
+            158.0,
+            1457.0
+          ],
+          [
+            158.0,
+            1480.0
+          ],
+          [
+            70.0,
+            1480.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7419098019599915,
+        "coordinate": [
+          70,
+          1489,
+          158,
+          1512
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            69.99999237060547,
+            1488.9998779296875
+          ],
+          [
+            156.99996948242188,
+            1488.9998779296875
+          ],
+          [
+            156.99996948242188,
+            1510.9998779296875
+          ],
+          [
+            69.99999237060547,
+            1510.9998779296875
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8443896174430847,
+        "coordinate": [
+          332,
+          1528,
+          790,
+          1556
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            332.0,
+            1528.0
+          ],
+          [
+            790.0,
+            1528.0
+          ],
+          [
+            790.0,
+            1556.0
+          ],
+          [
+            332.0,
+            1556.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.3363860845565796,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.35513293743133545,
+        "coordinate": [
+          797,
+          1616,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5266631245613098,
+        "coordinate": [
+          60,
+          1635,
+          1120,
+          1683
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            60,
+            1643
+          ],
+          [
+            60,
+            1682
+          ],
+          [
+            1084,
+            1682
+          ],
+          [
+            1119,
+            1666
+          ],
+          [
+            1119,
+            1635
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,687 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 321,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        67,
+        324,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          67.0
+        ],
+        [
+          324.0,
+          67.0
+        ],
+        [
+          324.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1457]\nThe EVCC and the SECC shall implement this type as defined in Figure 175 and Table 166.",
+      "block_bbox": [
+        70,
+        167,
+        220,
+        195
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          70.0,
+          167.0
+        ],
+        [
+          220.0,
+          167.0
+        ],
+        [
+          220.0,
+          195.0
+        ],
+        [
+          70.0,
+          195.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        247,
+        167,
+        1045,
+        220
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          247.0,
+          167.0
+        ],
+        [
+          1045.0,
+          167.0
+        ],
+        [
+          1045.0,
+          220.0
+        ],
+        [
+          247.0,
+          220.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram represents the structure of BPT_AC_CPDResEnergyTransferModeType, which extends AC_CPDResEnergyTransferModeType. It includes detailed parameters related to charge and discharge power capabilities of the EVSE. The diagram shows a hierarchical relationship where BPT_AC_CPDResEnergyTransferModeType inherits properties from AC_CPDResEnergyTransferModeType and adds specific attributes for maximum and minimum charge/discharge powers across different phases (L2, L3). This structure is crucial for defining the energy transfer modes in ISO 15118-20, particularly for bidirectional power transfer (BPT) scenarios.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema diagram illustrating the structure of BPT_AC_CPDResEnergyTransferModeType, detailing its relationship with AC_CPDResEnergyTransferModeType and specifying various power parameters.",
+      "caption": "Figure 175 — Schema diagram - BPT_AC_CPDResEnergyTransferModeType\nThe elements of this message are used according to Table 166. | Table 166 — Semantics and type definition for BPT_AC_CPDResEnergyTransferModeType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_157_248_947_1196.jpg",
+      "entities": [
+        "BPT_AC_CPDResEnergyTransferModeType",
+        "AC_CPDResEnergyTransferModeType",
+        "EVSEMaximumChargePower",
+        "EVSEMinimumChargePower",
+        "EVSEMaximumDischargePower",
+        "EVSEMinimumDischargePower"
+      ],
+      "relations": [
+        "BPT_AC_CPDResEnergyTransferModeType extends AC_CPDResEnergyTransferModeType",
+        "AC_CPDResEnergyTransferModeType contains multiple power-related attributes"
+      ],
+      "protocol_elements": [
+        "BPT_AC_CPDResEnergyTransferModeType",
+        "AC_CPDResEnergyTransferModeType",
+        "EVSEMaximumChargePower_L2",
+        "EVSEMinimumChargePower_L3",
+        "EVSEPresentActivePower",
+        "EVSEMaximumDischargePower_L2",
+        "EVSEMinimumDischargePower_L3"
+      ],
+      "security_observations": [
+        "The schema does not directly address security but defines data structures that could impact secure data exchange between EVCC and SECC."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities may arise if the defined power parameters are manipulated during message exchanges between EVCC and SECC."
+      ],
+      "protocol_relevance": [
+        "This figure is essential for understanding how BPT AC CPD response messages are structured in ISO 15118-20.",
+        "It provides a clear view of the power parameters that need to be negotiated and agreed upon between EVCC and SECC for successful energy transfer."
+      ],
+      "visible_text": [
+        "BPT_AC_CPDResEnergyTransferM...",
+        "AC_CPDResEnergyTransferModeType (extension)",
+        "EVSEMaximumChargePower",
+        "EVSEMaximumChargePower_L2",
+        "EVSEMaximumChargePower_L3",
+        "EVSEMinimumChargePower",
+        "EVSEMinimumChargePower_L2",
+        "EVSEMinimumChargePower_L3",
+        "EVSENominalFrequency",
+        "MaximumPowerAsymmetry",
+        "EVSEPowerRampLimitation",
+        "EVSEPresentActivePower",
+        "EVSEPresentActivePower_L2",
+        "EVSEPresentActivePower_L3",
+        "EVSEMaximumDischargePower",
+        "EVSEMaximumDischargePower_L2",
+        "EVSEMaximumDischargePower_L3",
+        "EVSEMinimumDischargePower",
+        "EVSEMinimumDischargePower_L2",
+        "EVSEMinimumDischargePower_L3"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 3,
+        "block_bbox": [
+          157,
+          248,
+          947,
+          1196
+        ],
+        "group_id": 3,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 175 — Schema diagram - BPT_AC_CPDResEnergyTransferModeType\nThe elements of this message are used according to Table 166.",
+      "block_bbox": [
+        67,
+        1230,
+        945,
+        1297
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          67.0,
+          1230.0
+        ],
+        [
+          945.0,
+          1230.0
+        ],
+        [
+          945.0,
+          1297.0
+        ],
+        [
+          67.0,
+          1297.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 166 — Semantics and type definition for BPT_AC_CPDResEnergyTransferModeType",
+      "block_bbox": [
+        106,
+        1315,
+        1016,
+        1344
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          106.0,
+          1315.0
+        ],
+        [
+          1016.0,
+          1315.0
+        ],
+        [
+          1016.0,
+          1344.0
+        ],
+        [
+          106.0,
+          1344.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>EVSEMaximumChargePower</td><td>complexTypeRationalNumberTyperefer to 8.3.5.3.8</td><td>Maximum power allowed by the EVSE</td></tr></table>",
+      "block_bbox": [
+        66,
+        1350,
+        1052,
+        1492
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          66.0,
+          1350.0
+        ],
+        [
+          1052.0,
+          1350.0
+        ],
+        [
+          1052.0,
+          1492.0
+        ],
+        [
+          66.0,
+          1492.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "316",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1120,
+        1683
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          59.713043212890625,
+          1644.002197265625
+        ],
+        [
+          1119.0001220703125,
+          1636.000244140625
+        ],
+        [
+          1119.3431396484375,
+          1681.416015625
+        ],
+        [
+          60.0560302734375,
+          1689.41796875
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8707364797592163,
+        "coordinate": [
+          70,
+          67,
+          324,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            67.0
+          ],
+          [
+            324.0,
+            67.0
+          ],
+          [
+            324.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.3017317056655884,
+        "coordinate": [
+          70,
+          167,
+          220,
+          195
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            70.0,
+            167.0
+          ],
+          [
+            220.0,
+            167.0
+          ],
+          [
+            220.0,
+            195.0
+          ],
+          [
+            70.0,
+            195.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7186909914016724,
+        "coordinate": [
+          247,
+          167,
+          1045,
+          220
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            247.0,
+            167.0
+          ],
+          [
+            1045.0,
+            167.0
+          ],
+          [
+            1045.0,
+            220.0
+          ],
+          [
+            247.0,
+            220.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9640272259712219,
+        "coordinate": [
+          157,
+          248,
+          947,
+          1196
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            157.0,
+            248.0
+          ],
+          [
+            947.0,
+            248.0
+          ],
+          [
+            947.0,
+            1196.0
+          ],
+          [
+            157.0,
+            1196.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.6878011226654053,
+        "coordinate": [
+          67,
+          1230,
+          945,
+          1297
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            67.0,
+            1230.0
+          ],
+          [
+            945.0,
+            1230.0
+          ],
+          [
+            945.0,
+            1297.0
+          ],
+          [
+            67.0,
+            1297.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8320518136024475,
+        "coordinate": [
+          106,
+          1315,
+          1016,
+          1344
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            106.0,
+            1315.0
+          ],
+          [
+            1016.0,
+            1315.0
+          ],
+          [
+            1016.0,
+            1344.0
+          ],
+          [
+            106.0,
+            1344.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9481701254844666,
+        "coordinate": [
+          66,
+          1350,
+          1052,
+          1492
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            66.0,
+            1350.0
+          ],
+          [
+            1052.0,
+            1350.0
+          ],
+          [
+            1052.0,
+            1492.0
+          ],
+          [
+            66.0,
+            1492.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.711086094379425,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6218299269676208,
+        "coordinate": [
+          797,
+          1616,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6377673149108887,
+        "coordinate": [
+          60,
+          1636,
+          1120,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.713043212890625,
+            1644.002197265625
+          ],
+          [
+            1119.0001220703125,
+            1636.000244140625
+          ],
+          [
+            1119.3431396484375,
+            1681.416015625
+          ],
+          [
+            60.0560302734375,
+            1689.41796875
+          ]
+        ]
+      }
+    ]
+  }
+}

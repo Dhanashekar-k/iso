@@ -1,0 +1,491 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 226,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          865.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          865.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "A recommended, basic RFID PPD system with sufficient positional accuracy for Partitioning is defined in E.2.1.3.",
+      "block_bbox": [
+        136,
+        168,
+        1121,
+        221
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          136.0,
+          168.0
+        ],
+        [
+          1121.0,
+          168.0
+        ],
+        [
+          1121.0,
+          221.0
+        ],
+        [
+          136.0,
+          221.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.7.3 ACDP message overview",
+      "block_bbox": [
+        136,
+        241,
+        500,
+        268
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          136.0,
+          241.0
+        ],
+        [
+          500.0,
+          241.0
+        ],
+        [
+          500.0,
+          268.0
+        ],
+        [
+          136.0,
+          268.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "ACDP with infrastructure mounted pantograph will use the common message set, the DC V2G message set and will have ACDP specific messages to handle the status information, the EV positioning process and the ACDP control. Table 80 provides an overview of the ACDP communication messages.",
+      "block_bbox": [
+        134,
+        291,
+        1123,
+        371
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          134.0,
+          291.0
+        ],
+        [
+          1123.0,
+          291.0
+        ],
+        [
+          1123.0,
+          371.0
+        ],
+        [
+          134.0,
+          371.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 80 — ACDP message communication overview",
+      "block_bbox": [
+        359,
+        392,
+        898,
+        419
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          359.0,
+          392.0
+        ],
+        [
+          898.0,
+          392.0
+        ],
+        [
+          898.0,
+          419.0
+        ],
+        [
+          359.0,
+          419.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Message/Action</td><td>Abbr</td><td>Com</td><td>DC</td><td>ACDP</td><td>Msg Looped</td><td>Next message(s) on success</td><td>Exception handling on app level failure</td><td>Exception handling on msg timeout</td></tr><tr><td>SupportedAppProtocol</td><td>SAP</td><td>x</td><td></td><td></td><td>N</td><td>SSU</td><td>SDP-Restart</td><td>SDP-Restart</td></tr><tr><td>SessionSetup</td><td>SSU</td><td>x</td><td></td><td></td><td>N</td><td>APOS</td><td>SDP-Sestart</td><td>SDP-Restart</td></tr><tr><td>ACDP_VehiclePositioning</td><td>APOS</td><td></td><td></td><td>x</td><td>Y</td><td>APOS, ASUP</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>AuthorizationSetup</td><td>ASUP</td><td>x</td><td></td><td></td><td>N</td><td>AUTH, CINS</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>Authorization</td><td>AUTH</td><td>x</td><td></td><td></td><td>Y</td><td>AUTH, SDI</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>CertificateInstallation</td><td>CINS</td><td>x</td><td></td><td></td><td>Y</td><td>CINS, AUTH</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>ServiceDiscovery</td><td>SDI</td><td>x</td><td></td><td></td><td>N</td><td>SDE</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>ServiceDetail</td><td>SDE</td><td>x</td><td></td><td></td><td>N</td><td>SSEL</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>ServiceSelection</td><td>SSEL</td><td>x</td><td></td><td></td><td>N</td><td>CPDA</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>DC_ChargeParameter Discovery</td><td>CPDA</td><td></td><td>x</td><td></td><td>N</td><td>SE</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>ScheduleExchange</td><td>SE</td><td>x</td><td></td><td></td><td>Y</td><td>SE, CONA</td><td>SSP</td><td>SDP-Restart</td></tr><tr><td>ACDP_Connect</td><td>CONA</td><td></td><td></td><td>x</td><td>Y</td><td>CONA, CC</td><td>DISA</td><td>ESDW</td></tr><tr><td>DC_CableCheck</td><td>CC</td><td></td><td>x</td><td></td><td>Y</td><td>CC, PC</td><td>DISA</td><td>ESDW</td></tr><tr><td>DC_PreCharge</td><td>PC</td><td></td><td>x</td><td></td><td>N</td><td>PD(Start)</td><td>DISA</td><td>ESDW</td></tr><tr><td>PowerDelivery(Start)</td><td>PD(Start)</td><td></td><td>x</td><td></td><td>N</td><td>DCCL</td><td>DISA</td><td>ESDW</td></tr><tr><td>DC_ChargeLoop</td><td>DCCL</td><td></td><td>x</td><td></td><td>Y</td><td>DCCL, MCON, PD(Stop)</td><td>PD(Stop)</td><td>ESDW</td></tr><tr><td>PowerDelivery(Stop)</td><td>PD(Stop)</td><td></td><td>x</td><td></td><td>N</td><td>DISA</td><td>DISA</td><td>ESDW</td></tr><tr><td>ACDP_Disconnect</td><td>DISA</td><td></td><td></td><td>x</td><td>Y</td><td>DISA, SSP</td><td>ESDW</td><td>ESDW</td></tr></table>",
+      "block_bbox": [
+        103,
+        424,
+        1154,
+        1547
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          103.0,
+          424.0
+        ],
+        [
+          1154.0,
+          424.0
+        ],
+        [
+          1154.0,
+          1547.0
+        ],
+        [
+          103.0,
+          1547.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1630,
+        1120,
+        1683
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          60.0,
+          1630.0
+        ],
+        [
+          1120.0,
+          1630.0
+        ],
+        [
+          1120.0,
+          1683.0
+        ],
+        [
+          60.0,
+          1683.0
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8717390298843384,
+        "coordinate": [
+          865,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            865.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9001052379608154,
+        "coordinate": [
+          136,
+          168,
+          1121,
+          221
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            136.0,
+            168.0
+          ],
+          [
+            1121.0,
+            168.0
+          ],
+          [
+            1121.0,
+            221.0
+          ],
+          [
+            136.0,
+            221.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8481111526489258,
+        "coordinate": [
+          136,
+          241,
+          500,
+          268
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            136.0,
+            241.0
+          ],
+          [
+            500.0,
+            241.0
+          ],
+          [
+            500.0,
+            268.0
+          ],
+          [
+            136.0,
+            268.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9163183569908142,
+        "coordinate": [
+          134,
+          291,
+          1123,
+          371
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            134.0,
+            291.0
+          ],
+          [
+            1123.0,
+            291.0
+          ],
+          [
+            1123.0,
+            371.0
+          ],
+          [
+            134.0,
+            371.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8598747849464417,
+        "coordinate": [
+          359,
+          392,
+          898,
+          419
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            359.0,
+            392.0
+          ],
+          [
+            898.0,
+            392.0
+          ],
+          [
+            898.0,
+            419.0
+          ],
+          [
+            359.0,
+            419.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9842851758003235,
+        "coordinate": [
+          103,
+          424,
+          1154,
+          1547
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            103.0,
+            424.0
+          ],
+          [
+            1154.0,
+            424.0
+          ],
+          [
+            1154.0,
+            1547.0
+          ],
+          [
+            103.0,
+            1547.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5245417952537537,
+        "coordinate": [
+          60,
+          1630,
+          1120,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60.0,
+            1630.0
+          ],
+          [
+            1120.0,
+            1630.0
+          ],
+          [
+            1120.0,
+            1683.0
+          ],
+          [
+            60.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.711280882358551,
+        "coordinate": [
+          1076,
+          1624,
+          1118,
+          1645
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            1076,
+            1624
+          ],
+          [
+            1076,
+            1644
+          ],
+          [
+            1117,
+            1644
+          ],
+          [
+            1117,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

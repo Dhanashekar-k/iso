@@ -1,0 +1,729 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 306,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>EVMaximumChargePower_L2</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Optional: Maximum power supported by the EV on phase L2 (as defined in 8.3.5.2.2)</td></tr><tr><td>EVMaximumChargePower_L3</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Optional: Maximum power supported by the EV on phase L3 (as defined in 8.3.5.2.2)</td></tr><tr><td>EVMinimumChargePower</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Any target power between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.</td></tr><tr><td>EVMinimumChargePower_L2</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Optional: Any target power on phase L2 between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.</td></tr><tr><td>EVMinimumChargePower_L3</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Optional: Any target power on phase L3 between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.</td></tr></table>",
+      "block_bbox": [
+        139,
+        163,
+        1118,
+        858
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          139.0,
+          163.0
+        ],
+        [
+          1118.0,
+          163.0
+        ],
+        [
+          1118.0,
+          858.0
+        ],
+        [
+          139.0,
+          858.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1820] In the context of ThreePhase energy transfer, if an EV is only capable of symmetric energy transfer, it shall during the ChargeParameterDiscoveryReq only communicate an EVMaximumChargePower and EVMimimumChargePower, which represent the sum of all three phases in accordance to requirement [V2G20-1814].",
+      "block_bbox": [
+        138,
+        862,
+        1119,
+        970
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          138.0,
+          862.0
+        ],
+        [
+          1119.0,
+          862.0
+        ],
+        [
+          1119.0,
+          970.0
+        ],
+        [
+          138.0,
+          970.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1821] In the context of ThreePhase energy transfer, if an EV is capable of asymmetric energy transfer, it shall during the ChargeParameterDiscoveryReq communicate an EVMaximumChargePower and EVMinimumChargePower with phase specific power values (see 8.3.5.2.2).",
+      "block_bbox": [
+        137,
+        989,
+        1121,
+        1096
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          137.0,
+          989.0
+        ],
+        [
+          1121.0,
+          989.0
+        ],
+        [
+          1121.0,
+          1096.0
+        ],
+        [
+          137.0,
+          1096.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE If the EVCC only sent the base elements in case of ThreePhase energy transfer in the ChargeParameterDiscoveryReq, it implicitly states that it is only capable of symmetric energy transfer. In case it sends the phase specific elements with the suffixes L2 and L3, it implicitly states, that it is capable of asymmetric energy transfer.",
+      "block_bbox": [
+        136,
+        1117,
+        1122,
+        1215
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          136.0,
+          1117.0
+        ],
+        [
+          1122.0,
+          1117.0
+        ],
+        [
+          1122.0,
+          1215.0
+        ],
+        [
+          136.0,
+          1215.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1209] SECC shall not send _L2, _L3 values in any messages (ChargeParameterDiscoveryRes, AC_ChargeLoopRes) if it neither received _L2 nor _L3 values in ChargeParameterDiscoveryReq.",
+      "block_bbox": [
+        137,
+        1235,
+        1121,
+        1316
+      ],
+      "block_id": 5,
+      "block_order": 4,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          137.0,
+          1235.0
+        ],
+        [
+          1121.0,
+          1235.0
+        ],
+        [
+          1121.0,
+          1316.0
+        ],
+        [
+          137.0,
+          1316.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1822] In the context of ThreePhase energy transfer, if an EV is only capable of 2 phase energy transfer, it shall during the ChargeParameterDiscoveryReq communicate its capabilities in accordance to requirement [V2G20-1821] and mark the unused phase by using the value zero.",
+      "block_bbox": [
+        137,
+        1336,
+        1122,
+        1441
+      ],
+      "block_id": 6,
+      "block_order": 5,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          137.0,
+          1336.0
+        ],
+        [
+          1122.0,
+          1336.0
+        ],
+        [
+          1122.0,
+          1441.0
+        ],
+        [
+          137.0,
+          1441.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.5.4.2 AC_CPDResEnergyTransferModeType",
+      "block_bbox": [
+        138,
+        1461,
+        633,
+        1490
+      ],
+      "block_id": 7,
+      "block_order": 6,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          138.0,
+          1461.0
+        ],
+        [
+          633.0,
+          1461.0
+        ],
+        [
+          633.0,
+          1490.0
+        ],
+        [
+          138.0,
+          1490.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1345] The EVCC and the SECC shall implement this type as defined in Table 160 and Figure 169.",
+      "block_bbox": [
+        138,
+        1510,
+        1119,
+        1565
+      ],
+      "block_id": 8,
+      "block_order": 7,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          138.0,
+          1510.0
+        ],
+        [
+          1119.0,
+          1510.0
+        ],
+        [
+          1119.0,
+          1565.0
+        ],
+        [
+          138.0,
+          1565.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "301",
+      "block_bbox": [
+        1077,
+        1623,
+        1118,
+        1645
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          1077.0,
+          1623.0
+        ],
+        [
+          1117.0,
+          1623.0
+        ],
+        [
+          1117.0,
+          1644.0
+        ],
+        [
+          1077.0,
+          1644.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          60,
+          1630
+        ],
+        [
+          60,
+          1682
+        ],
+        [
+          1101,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1639
+        ],
+        [
+          1083,
+          1630
+        ],
+        [
+          1071,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8758478760719299,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.973290741443634,
+        "coordinate": [
+          139,
+          163,
+          1118,
+          858
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            163.0
+          ],
+          [
+            1118.0,
+            163.0
+          ],
+          [
+            1118.0,
+            858.0
+          ],
+          [
+            139.0,
+            858.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.705146074295044,
+        "coordinate": [
+          138,
+          862,
+          1119,
+          970
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            138.0,
+            862.0
+          ],
+          [
+            1119.0,
+            862.0
+          ],
+          [
+            1119.0,
+            970.0
+          ],
+          [
+            138.0,
+            970.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9338263869285583,
+        "coordinate": [
+          137,
+          989,
+          1121,
+          1096
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            989.0
+          ],
+          [
+            1121.0,
+            989.0
+          ],
+          [
+            1121.0,
+            1096.0
+          ],
+          [
+            137.0,
+            1096.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.941041111946106,
+        "coordinate": [
+          136,
+          1117,
+          1122,
+          1215
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            1117.0
+          ],
+          [
+            1122.0,
+            1117.0
+          ],
+          [
+            1122.0,
+            1215.0
+          ],
+          [
+            136.0,
+            1215.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9245437383651733,
+        "coordinate": [
+          137,
+          1235,
+          1121,
+          1316
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            137.0,
+            1235.0
+          ],
+          [
+            1121.0,
+            1235.0
+          ],
+          [
+            1121.0,
+            1316.0
+          ],
+          [
+            137.0,
+            1316.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9438294768333435,
+        "coordinate": [
+          137,
+          1336,
+          1122,
+          1441
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            137.0,
+            1336.0
+          ],
+          [
+            1122.0,
+            1336.0
+          ],
+          [
+            1122.0,
+            1441.0
+          ],
+          [
+            137.0,
+            1441.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.7535840272903442,
+        "coordinate": [
+          138,
+          1461,
+          633,
+          1490
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            138.0,
+            1461.0
+          ],
+          [
+            633.0,
+            1461.0
+          ],
+          [
+            633.0,
+            1490.0
+          ],
+          [
+            138.0,
+            1490.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8844417333602905,
+        "coordinate": [
+          138,
+          1510,
+          1119,
+          1565
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            138.0,
+            1510.0
+          ],
+          [
+            1119.0,
+            1510.0
+          ],
+          [
+            1119.0,
+            1565.0
+          ],
+          [
+            138.0,
+            1565.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.767956018447876,
+        "coordinate": [
+          1077,
+          1623,
+          1118,
+          1645
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            1077.0,
+            1623.0
+          ],
+          [
+            1117.0,
+            1623.0
+          ],
+          [
+            1117.0,
+            1644.0
+          ],
+          [
+            1077.0,
+            1644.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8636434078216553,
+        "coordinate": [
+          60,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60,
+            1630
+          ],
+          [
+            60,
+            1682
+          ],
+          [
+            1101,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1639
+          ],
+          [
+            1083,
+            1630
+          ],
+          [
+            1071,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,668 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 428,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1971] After receiving the AuthorizationSetupReq, the SECC shall send an AuthorizationSetupRes within V2G_SECC_Msg_Performance_Time according to Table 215. If the AuthorizationSetupRes is sent with CertificateInstallationService set to \"False\", the next allowed request shall be AuthorizationReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        137,
+        167,
+        1122,
+        300
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          137.0,
+          167.0
+        ],
+        [
+          1122.0,
+          167.0
+        ],
+        [
+          1122.0,
+          300.0
+        ],
+        [
+          137.0,
+          300.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1972] After receiving the CertificateInstallationReq, if the data required for the CertificateInstallationRes is not yet available, the SECC shall respond with a CertificateInstallationRes with EVSEProcessing set to \"Ongoing\" within V2G_SECC_Msg_Performance_Time according to Table 215. The next allowed request shall be CertificateInstallationReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        136,
+        320,
+        1123,
+        478
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          136.0,
+          320.0
+        ],
+        [
+          1123.0,
+          320.0
+        ],
+        [
+          1123.0,
+          478.0
+        ],
+        [
+          136.0,
+          478.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1973] After receiving the CertificateInstallationReq, if the data required for the CertificateInstallationRes is available and additional contract certificate chains are available, the SECC shall respond with a CertificateInstallationRes with RemainingContractCertificateChains set to the number of remaining contract certificate chains and EVSEProcessing set to \"Finished\" within V2G_SECC_Msg_Performance_Time according to Table 215. The next allowed request shall be CertificateInstallationReq or AuthorizationReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        136,
+        499,
+        1123,
+        710
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          499.0
+        ],
+        [
+          1123.0,
+          499.0
+        ],
+        [
+          1123.0,
+          710.0
+        ],
+        [
+          136.0,
+          710.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1974] The SECC shall not provide more contract certificate chains than supported by the EVCC, which was communicated by the EVCC in the CertificateInstallationReq through the parameter MaximumContractCertificateChains.",
+      "block_bbox": [
+        136,
+        729,
+        1122,
+        810
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          136.0,
+          729.0
+        ],
+        [
+          1122.0,
+          729.0
+        ],
+        [
+          1122.0,
+          810.0
+        ],
+        [
+          136.0,
+          810.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1975] After receiving the CertificateInstallationReq, if the data required for the CertificateInstallationRes is available and no additional contract certificate chains are available, the SECC shall respond with a CertificateInstallationRes with EVSEProcessing set to \"Finished\" and RemainingContractCertificateChains set to \"0\" within V2G_SECC_Msg_Performance_Time according to Table 215. The next allowed request shall be AuthorizationReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        135,
+        830,
+        1123,
+        1014
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          135.0,
+          830.0
+        ],
+        [
+          1123.0,
+          830.0
+        ],
+        [
+          1123.0,
+          1014.0
+        ],
+        [
+          135.0,
+          1014.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2223] After receiving the CertificateInstallationReq, if an issue was detected with the provided OEM provisioning certificate chain, the SECC shall respond with a CertificateInstallationRes with EVSEProcessing set to \"Finished\" and ResponseCode starting with \"WARNING\", specifying the detected issue with the provided OEMProvisioningCertificate chain (refer to [V2G20-2203], [V2G20-1412], [V2G20-2204] and [V2G20-2205] for further details of the ResponseCode to be provided) within V2G_SECC_Msg_Performance_Time according to Table 215. All mandatory parameters shall be filled in with arbitrary XSD conform values. All values shall be chosen in a way that results in a minimal size of the response message. The next allowed request shall be AuthorizationReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        136,
+        1035,
+        1123,
+        1321
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          136.0,
+          1035.0
+        ],
+        [
+          1123.0,
+          1035.0
+        ],
+        [
+          1123.0,
+          1321.0
+        ],
+        [
+          136.0,
+          1321.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "V2G20-2224] After receiving the CertificateInstallationReq, if the SECC does not recognize any one (or more) of the eMSPs indicated by the EMAID included in the PrioritizedEMAIDs list the SECC shall respond with a CertificateInstallationRes with EVSEProcessing set to \"Finished\" and ResponseCode per [V2G20-2208] within V2G_SECC_Msg_Performance_Time according to Table 215. All mandatory parameters shall be filled in with arbitrary XSD conform values. All values shall be chosen in a way that results in a minimal size of the response message. The next",
+      "block_bbox": [
+        149,
+        1344,
+        1118,
+        1528
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          149.0,
+          1344.0
+        ],
+        [
+          1118.0,
+          1344.0
+        ],
+        [
+          1118.0,
+          1528.0
+        ],
+        [
+          149.0,
+          1528.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "423",
+      "block_bbox": [
+        1078,
+        1624,
+        1119,
+        1644
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          1078.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1643.0
+        ],
+        [
+          1078.0,
+          1643.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1120,
+        1683
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1090,
+          1682
+        ],
+        [
+          1119,
+          1665
+        ],
+        [
+          1119,
+          1639
+        ],
+        [
+          1084,
+          1630
+        ],
+        [
+          1072,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8614462614059448,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9208862781524658,
+        "coordinate": [
+          137,
+          167,
+          1122,
+          300
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            167.0
+          ],
+          [
+            1122.0,
+            167.0
+          ],
+          [
+            1122.0,
+            300.0
+          ],
+          [
+            137.0,
+            300.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.937311589717865,
+        "coordinate": [
+          136,
+          320,
+          1123,
+          478
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            136.0,
+            320.0
+          ],
+          [
+            1123.0,
+            320.0
+          ],
+          [
+            1123.0,
+            478.0
+          ],
+          [
+            136.0,
+            478.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9404386878013611,
+        "coordinate": [
+          136,
+          499,
+          1123,
+          710
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            499.0
+          ],
+          [
+            1123.0,
+            499.0
+          ],
+          [
+            1123.0,
+            710.0
+          ],
+          [
+            136.0,
+            710.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9181833863258362,
+        "coordinate": [
+          136,
+          729,
+          1122,
+          810
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            136.0,
+            729.0
+          ],
+          [
+            1122.0,
+            729.0
+          ],
+          [
+            1122.0,
+            810.0
+          ],
+          [
+            136.0,
+            810.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9443060755729675,
+        "coordinate": [
+          135,
+          830,
+          1123,
+          1014
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            135.0,
+            830.0
+          ],
+          [
+            1123.0,
+            830.0
+          ],
+          [
+            1123.0,
+            1014.0
+          ],
+          [
+            135.0,
+            1014.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9521124958992004,
+        "coordinate": [
+          136,
+          1035,
+          1123,
+          1321
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            136.0,
+            1035.0
+          ],
+          [
+            1123.0,
+            1035.0
+          ],
+          [
+            1123.0,
+            1321.0
+          ],
+          [
+            136.0,
+            1321.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9154697060585022,
+        "coordinate": [
+          149,
+          1344,
+          1118,
+          1528
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            149.0,
+            1344.0
+          ],
+          [
+            1118.0,
+            1344.0
+          ],
+          [
+            1118.0,
+            1528.0
+          ],
+          [
+            149.0,
+            1528.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.715100109577179,
+        "coordinate": [
+          1078,
+          1624,
+          1119,
+          1644
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            1078.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1643.0
+          ],
+          [
+            1078.0,
+            1643.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8700482249259949,
+        "coordinate": [
+          61,
+          1630,
+          1120,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1090,
+            1682
+          ],
+          [
+            1119,
+            1665
+          ],
+          [
+            1119,
+            1639
+          ],
+          [
+            1084,
+            1630
+          ],
+          [
+            1072,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

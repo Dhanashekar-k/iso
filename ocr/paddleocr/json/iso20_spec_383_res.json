@@ -1,0 +1,703 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 383,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        67,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          67.0
+        ],
+        [
+          323.0,
+          67.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This sequence diagram illustrates the timing and message flow between the EVCC Application Layer and the SECC Application Layer during request-response message pairs in ISO 15118-20. It shows the interaction involving timers, performance times, and transmission delays for both request and response messages. The diagram highlights the V2G_EVCC_Msg_Timer and V2G_SECC_Msg_Timer, which monitor timeouts, and the V2G_EVCC_Sequence_Performance_Time and V2G_SECC_Sequence_Performance_Time, which measure performance criteria. The A-Data.request, A-Data.indication, A-Data.response, and A-Data.confirmation messages are exchanged between the two layers, with delays and thresholds indicated for error and performance criteria.",
+      "diagram_type": "sequence_diagram",
+      "summary_short": "Message timing and sequence flow between EVCC and SECC Application Layers in ISO 15118-20.",
+      "caption": "Figure 212 — Message sequence and session timing",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_74_159_1045_1311.jpg",
+      "entities": [
+        "EVCC Application Layer",
+        "SECC Application Layer",
+        "V2G_EVCC_Msg_Timer",
+        "V2G_SECC_Msg_Timer",
+        "V2G_EVCC_Sequence_Performance_Time",
+        "V2G_SECC_Sequence_Performance_Time"
+      ],
+      "relations": [
+        "A-Data.request from EVCC to SECC",
+        "A-Data.indication from SECC to EVCC",
+        "A-Data.response from SECC to EVCC",
+        "A-Data.confirmation from EVCC to SECC",
+        "V2G_EVCC_Msg_Timer and V2G_SECC_Msg_Timer monitoring timeouts",
+        "V2G_EVCC_Sequence_Performance_Time and V2G_SECC_Sequence_Performance_Time measuring performance"
+      ],
+      "protocol_elements": [
+        "A-Data.request",
+        "A-Data.indication",
+        "A-Data.response",
+        "A-Data.confirmation",
+        "V2G_EVCC_Msg_Timer",
+        "V2G_SECC_Msg_Timer",
+        "V2G_EVCC_Sequence_Performance_Time",
+        "V2G_SECC_Sequence_Performance_Time",
+        "Request-Response Message Pair n-1, n, n+1",
+        "Req-Message transmission delay",
+        "Res-Message transmission delay"
+      ],
+      "security_observations": [
+        "Timers (V2G_EVCC_Msg_Timer, V2G_SECC_Msg_Timer) provide a mechanism to detect and handle timeouts, which could indicate potential network issues or malicious delays.",
+        "Performance times (V2G_EVCC_Sequence_Performance_Time, V2G_SECC_Sequence_Performance_Time) help ensure timely message processing, which is crucial for maintaining secure and reliable communication."
+      ],
+      "attack_surface_hints": [
+        "Potential for denial-of-service attacks through deliberate message delays affecting the Req-Message and Res-Message transmission delays.",
+        "External factors impacting the V2G_EVCC_Msg_Timer and V2G_SECC_Msg_Timer could lead to incorrect state transitions or protocol failures."
+      ],
+      "protocol_relevance": [
+        "This diagram is essential for understanding the timing and sequence of message exchanges in ISO 15118-20, ensuring reliable and secure communication between EVCC and SECC.",
+        "It provides insight into how timeouts and performance times are managed, which is critical for the robustness of the EV charging protocol."
+      ],
+      "visible_text": [
+        "EVCC Application Layer",
+        "SECC Application Layer",
+        "A-Data.request",
+        "A-Data.indication",
+        "A-Data.response",
+        "A-Data.confirmation",
+        "V2G_EVCC_Msg_Timer",
+        "V2G_SECC_Msg_Timer",
+        "V2G_EVCC_Sequence_Performance_Time",
+        "V2G_SECC_Sequence_Performance_Time",
+        "Req-Message transmission delay",
+        "Res-Message transmission delay",
+        "Threshold: Timeout (Error Criteria)",
+        "Threshold: Performance Time (Performance Criteria)",
+        "Timer",
+        "Request-Response Message Pair n-1",
+        "Request-Response Message Pair n",
+        "Request-Response Message Pair n+1"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          74,
+          159,
+          1045,
+          1311
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 212 — Message sequence and session timing",
+      "block_bbox": [
+        295,
+        1339,
+        827,
+        1367
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          295.0,
+          1339.0
+        ],
+        [
+          827.0,
+          1339.0
+        ],
+        [
+          827.0,
+          1367.0
+        ],
+        [
+          295.0,
+          1367.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.5.4.1.1 EVCC timing for request-response message pairs",
+      "block_bbox": [
+        69,
+        1385,
+        675,
+        1413
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          69.0,
+          1385.0
+        ],
+        [
+          675.0,
+          1385.0
+        ],
+        [
+          675.0,
+          1413.0
+        ],
+        [
+          69.0,
+          1413.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-436]\nThe EVCC shall set the timeout V2G_EVCC_Msg_Timeout depending on the value MessageType as defined in Table 215, reset the V2G_EVCC_Msg_Timer and start monitoring the V2G_EVCC_Msg_Timer when it sends a request message.",
+      "block_bbox": [
+        71,
+        1434,
+        207,
+        1463
+      ],
+      "block_id": 4,
+      "block_order": 2,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          71.0,
+          1434.0
+        ],
+        [
+          207.0,
+          1434.0
+        ],
+        [
+          207.0,
+          1463.0
+        ],
+        [
+          71.0,
+          1463.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        250,
+        1434,
+        1055,
+        1515
+      ],
+      "block_id": 5,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          250.0,
+          1434.0
+        ],
+        [
+          1055.0,
+          1434.0
+        ],
+        [
+          1055.0,
+          1515.0
+        ],
+        [
+          250.0,
+          1515.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 1 In this document sending a request message is described by A-Data.request.",
+      "block_bbox": [
+        68,
+        1535,
+        820,
+        1561
+      ],
+      "block_id": 6,
+      "block_order": 4,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          68.0,
+          1535.0
+        ],
+        [
+          820.0,
+          1535.0
+        ],
+        [
+          820.0,
+          1561.0
+        ],
+        [
+          68.0,
+          1561.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "378",
+      "block_bbox": [
+        69,
+        1613,
+        116,
+        1636
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          69.0,
+          1613.0
+        ],
+        [
+          115.0,
+          1613.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          69.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        798,
+        1616,
+        1055,
+        1638
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          798.0,
+          1616.0
+        ],
+        [
+          1055.0,
+          1616.0
+        ],
+        [
+          1055.0,
+          1638.0
+        ],
+        [
+          798.0,
+          1638.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1634,
+        1119,
+        1682
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          61,
+          1642
+        ],
+        [
+          61,
+          1681
+        ],
+        [
+          1053,
+          1681
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1634
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8693773150444031,
+        "coordinate": [
+          70,
+          67,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            67.0
+          ],
+          [
+            323.0,
+            67.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9737935066223145,
+        "coordinate": [
+          74,
+          159,
+          1045,
+          1311
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            74.0,
+            159.0
+          ],
+          [
+            1045.0,
+            159.0
+          ],
+          [
+            1045.0,
+            1311.0
+          ],
+          [
+            74.0,
+            1311.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8665205836296082,
+        "coordinate": [
+          295,
+          1339,
+          827,
+          1367
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            295.0,
+            1339.0
+          ],
+          [
+            827.0,
+            1339.0
+          ],
+          [
+            827.0,
+            1367.0
+          ],
+          [
+            295.0,
+            1367.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.811509907245636,
+        "coordinate": [
+          69,
+          1385,
+          675,
+          1413
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            69.0,
+            1385.0
+          ],
+          [
+            675.0,
+            1385.0
+          ],
+          [
+            675.0,
+            1413.0
+          ],
+          [
+            69.0,
+            1413.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5096405744552612,
+        "coordinate": [
+          71,
+          1434,
+          207,
+          1463
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            71.0,
+            1434.0
+          ],
+          [
+            207.0,
+            1434.0
+          ],
+          [
+            207.0,
+            1463.0
+          ],
+          [
+            71.0,
+            1463.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9186298251152039,
+        "coordinate": [
+          250,
+          1434,
+          1055,
+          1515
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            250.0,
+            1434.0
+          ],
+          [
+            1055.0,
+            1434.0
+          ],
+          [
+            1055.0,
+            1515.0
+          ],
+          [
+            250.0,
+            1515.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8112524151802063,
+        "coordinate": [
+          68,
+          1535,
+          820,
+          1561
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            68.0,
+            1535.0
+          ],
+          [
+            820.0,
+            1535.0
+          ],
+          [
+            820.0,
+            1561.0
+          ],
+          [
+            68.0,
+            1561.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.44765716791152954,
+        "coordinate": [
+          69,
+          1613,
+          116,
+          1636
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            69.0,
+            1613.0
+          ],
+          [
+            115.0,
+            1613.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            69.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.35713595151901245,
+        "coordinate": [
+          798,
+          1616,
+          1055,
+          1638
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            798.0,
+            1616.0
+          ],
+          [
+            1055.0,
+            1616.0
+          ],
+          [
+            1055.0,
+            1638.0
+          ],
+          [
+            798.0,
+            1638.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.3131215274333954,
+        "coordinate": [
+          61,
+          1634,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1642
+          ],
+          [
+            61,
+            1681
+          ],
+          [
+            1053,
+            1681
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1634
+          ]
+        ]
+      }
+    ]
+  }
+}

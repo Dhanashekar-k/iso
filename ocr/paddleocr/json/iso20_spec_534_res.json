@@ -1,0 +1,1010 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 534,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          865.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          865.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "Key\n1 direct certification\n2 cross certification\n3 OCSP response\n4 certificate",
+      "block_bbox": [
+        143,
+        172,
+        359,
+        315
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          143.0,
+          172.0
+        ],
+        [
+          359.0,
+          172.0
+        ],
+        [
+          359.0,
+          315.0
+        ],
+        [
+          143.0,
+          315.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "SalesTariff is not a certificate. The black arrow does not depict a certificate signing or certificate derivation/origination. SalesTariff is data that is signed by the eMSP using the private key of the eMSP sub-CA2. This is unusual. Mostly data is signed using keys from a leaf certificate, not a CA certificate. To reduced the need for another leaf certificate in the vehicle, SalesTariff is signed by the eMSP using the private key of the eMSP sub-CA2 certificate. Since, in a PnC use case, the EVCC always contains the eMSP sub-CA2 as part of its contract certificate chain, the EVCC always has the associated public key for eMSP sub-CA2 that it can use to verify the signatures on SalesTariff that were applied by the said eMSP. SalesTariff is not signed in EIM.",
+      "block_bbox": [
+        169,
+        321,
+        1123,
+        484
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          169.0,
+          321.0
+        ],
+        [
+          1123.0,
+          321.0
+        ],
+        [
+          1123.0,
+          484.0
+        ],
+        [
+          169.0,
+          484.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "Figure H.10 — Example of an alternative (simplified) certificate structure",
+      "block_bbox": [
+        252,
+        503,
+        1005,
+        531
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          252.0,
+          503.0
+        ],
+        [
+          1005.0,
+          503.0
+        ],
+        [
+          1005.0,
+          531.0
+        ],
+        [
+          252.0,
+          531.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "In the example of cross signing shown in Figure H.10, there are 2 separate vehicle sub-CA2 certificates; one is signed by the OEM root CA certificate while the other is signed by the V2G root CA certificate. Both of them have the same exact public/private key pair.",
+      "block_bbox": [
+        135,
+        551,
+        1121,
+        631
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          135.0,
+          551.0
+        ],
+        [
+          1121.0,
+          551.0
+        ],
+        [
+          1121.0,
+          631.0
+        ],
+        [
+          135.0,
+          631.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "When a SECC requests the EVCC to send its vehicle certificate for TLS session setup, the SECC provides the lists of root CA certificate that it supports. The EVCC provides the appropriate vehicle certificate chain that the SECC can validate using the root CA certificates available to it.",
+      "block_bbox": [
+        135,
+        652,
+        1123,
+        733
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          135.0,
+          652.0
+        ],
+        [
+          1123.0,
+          652.0
+        ],
+        [
+          1123.0,
+          733.0
+        ],
+        [
+          135.0,
+          733.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "In some cases that would mean EVCC providing the vehicle sub-CA2 certificate signed by OEM root CA certificate while in others it would provide the vehicle sub-CA2 certificate signed by V2G root CA certificate.",
+      "block_bbox": [
+        136,
+        753,
+        1123,
+        833
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          135.35906982421875,
+          753.0051879882812
+        ],
+        [
+          1121.3590087890625,
+          745.0051879882812
+        ],
+        [
+          1122.0,
+          823.9999389648438
+        ],
+        [
+          136.0,
+          831.9999389648438
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "As mentioned earlier, the certificate structures depicted here are simply examples. All entities are allowed to choose any structure that works for their implementations. Any certificate structure chosen by the various entities should abide by the constraints set up by this document. For example, a CPS certificate is not allowed to be signed by the OEM root CA certificate.",
+      "block_bbox": [
+        134,
+        855,
+        1123,
+        960
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          134.0,
+          855.0
+        ],
+        [
+          1123.0,
+          855.0
+        ],
+        [
+          1123.0,
+          960.0
+        ],
+        [
+          134.0,
+          960.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "H.2.1 provides an example of simplified certificate management in private environments.",
+      "block_bbox": [
+        136,
+        980,
+        979,
+        1008
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          136.0,
+          980.0
+        ],
+        [
+          979.0,
+          980.0
+        ],
+        [
+          979.0,
+          1008.0
+        ],
+        [
+          136.0,
+          1008.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.2 Simplified certificate management in private environment",
+      "block_bbox": [
+        137,
+        1032,
+        838,
+        1061
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          137.0,
+          1032.0
+        ],
+        [
+          838.0,
+          1032.0
+        ],
+        [
+          838.0,
+          1061.0
+        ],
+        [
+          137.0,
+          1061.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.2.1 Overview",
+      "block_bbox": [
+        137,
+        1083,
+        306,
+        1109
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          137.0,
+          1083.0
+        ],
+        [
+          306.0,
+          1083.0
+        ],
+        [
+          306.0,
+          1109.0
+        ],
+        [
+          137.0,
+          1109.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The main use cases of this document imply that the EVSE is public. However, the EVSE can also be private (PE EVSE).",
+      "block_bbox": [
+        136,
+        1133,
+        1120,
+        1186
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          136.0,
+          1133.0
+        ],
+        [
+          1120.0,
+          1133.0
+        ],
+        [
+          1120.0,
+          1186.0
+        ],
+        [
+          136.0,
+          1186.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Decentralizing the charging infrastructure and operating it in a PE is an essential element of this document. Whether the implementation of this document is also worthwhile in a PE depends on whether the production and operating costs are lower than those for public are.",
+      "block_bbox": [
+        135,
+        1208,
+        1122,
+        1289
+      ],
+      "block_id": 12,
+      "block_order": 12,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          135.0,
+          1208.0
+        ],
+        [
+          1122.0,
+          1208.0
+        ],
+        [
+          1122.0,
+          1289.0
+        ],
+        [
+          135.0,
+          1289.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "In contrast to public infrastructure, it is assumed that the charging infrastructure is operated in a location that is not freely accessible and is therefore private. A PE could include a private plot of land, a private garage, a private parking space or a privately operated multi-story car park. A PE EVSE owner can be a natural person or a smaller company that does not act publicly. As a rule, the PE EVSE is not freely accessible in a PE, so that access to the private infrastructure is only granted to a restricted group of users who have been authorized by the PE EVSE owner. Authorized in this context means that the PE EVSE owner grants the EVs the right to charge by giving access to the PE EVSE and, if necessary, giving the user the option of preparing their EV for charging at this PE EVSE.",
+      "block_bbox": [
+        134,
+        1310,
+        1123,
+        1520
+      ],
+      "block_id": 13,
+      "block_order": 13,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          134.0,
+          1310.0
+        ],
+        [
+          1123.0,
+          1310.0
+        ],
+        [
+          1123.0,
+          1520.0
+        ],
+        [
+          134.0,
+          1520.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1118,
+        1683
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1118.0,
+          1630.0
+        ],
+        [
+          1118.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "529",
+      "block_bbox": [
+        1078,
+        1624,
+        1119,
+        1644
+      ],
+      "block_id": 15,
+      "block_order": null,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          1078,
+          1624
+        ],
+        [
+          1078,
+          1643
+        ],
+        [
+          1118,
+          1643
+        ],
+        [
+          1118,
+          1624
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8666437268257141,
+        "coordinate": [
+          865,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            865.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.35714787244796753,
+        "coordinate": [
+          143,
+          172,
+          359,
+          315
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            143.0,
+            172.0
+          ],
+          [
+            359.0,
+            172.0
+          ],
+          [
+            359.0,
+            315.0
+          ],
+          [
+            143.0,
+            315.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8877606987953186,
+        "coordinate": [
+          169,
+          321,
+          1123,
+          484
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            169.0,
+            321.0
+          ],
+          [
+            1123.0,
+            321.0
+          ],
+          [
+            1123.0,
+            484.0
+          ],
+          [
+            169.0,
+            484.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8201066851615906,
+        "coordinate": [
+          252,
+          503,
+          1005,
+          531
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            252.0,
+            503.0
+          ],
+          [
+            1005.0,
+            503.0
+          ],
+          [
+            1005.0,
+            531.0
+          ],
+          [
+            252.0,
+            531.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9280161261558533,
+        "coordinate": [
+          135,
+          551,
+          1121,
+          631
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            135.0,
+            551.0
+          ],
+          [
+            1121.0,
+            551.0
+          ],
+          [
+            1121.0,
+            631.0
+          ],
+          [
+            135.0,
+            631.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9373220801353455,
+        "coordinate": [
+          135,
+          652,
+          1123,
+          733
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            135.0,
+            652.0
+          ],
+          [
+            1123.0,
+            652.0
+          ],
+          [
+            1123.0,
+            733.0
+          ],
+          [
+            135.0,
+            733.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9248936772346497,
+        "coordinate": [
+          136,
+          753,
+          1123,
+          833
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            135.35906982421875,
+            753.0051879882812
+          ],
+          [
+            1121.3590087890625,
+            745.0051879882812
+          ],
+          [
+            1122.0,
+            823.9999389648438
+          ],
+          [
+            136.0,
+            831.9999389648438
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9400506615638733,
+        "coordinate": [
+          134,
+          855,
+          1123,
+          960
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            134.0,
+            855.0
+          ],
+          [
+            1123.0,
+            855.0
+          ],
+          [
+            1123.0,
+            960.0
+          ],
+          [
+            134.0,
+            960.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8348415493965149,
+        "coordinate": [
+          136,
+          980,
+          979,
+          1008
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            136.0,
+            980.0
+          ],
+          [
+            979.0,
+            980.0
+          ],
+          [
+            979.0,
+            1008.0
+          ],
+          [
+            136.0,
+            1008.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8370991945266724,
+        "coordinate": [
+          137,
+          1032,
+          838,
+          1061
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            137.0,
+            1032.0
+          ],
+          [
+            838.0,
+            1032.0
+          ],
+          [
+            838.0,
+            1061.0
+          ],
+          [
+            137.0,
+            1061.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8197054862976074,
+        "coordinate": [
+          137,
+          1083,
+          306,
+          1109
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            137.0,
+            1083.0
+          ],
+          [
+            306.0,
+            1083.0
+          ],
+          [
+            306.0,
+            1109.0
+          ],
+          [
+            137.0,
+            1109.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.905994176864624,
+        "coordinate": [
+          136,
+          1133,
+          1120,
+          1186
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            136.0,
+            1133.0
+          ],
+          [
+            1120.0,
+            1133.0
+          ],
+          [
+            1120.0,
+            1186.0
+          ],
+          [
+            136.0,
+            1186.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9360877275466919,
+        "coordinate": [
+          135,
+          1208,
+          1122,
+          1289
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            135.0,
+            1208.0
+          ],
+          [
+            1122.0,
+            1208.0
+          ],
+          [
+            1122.0,
+            1289.0
+          ],
+          [
+            135.0,
+            1289.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9638785719871521,
+        "coordinate": [
+          134,
+          1310,
+          1123,
+          1520
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            134.0,
+            1310.0
+          ],
+          [
+            1123.0,
+            1310.0
+          ],
+          [
+            1123.0,
+            1520.0
+          ],
+          [
+            134.0,
+            1520.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8045243620872498,
+        "coordinate": [
+          61,
+          1630,
+          1118,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1118.0,
+            1630.0
+          ],
+          [
+            1118.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7257338166236877,
+        "coordinate": [
+          1078,
+          1624,
+          1119,
+          1644
+        ],
+        "order": 14,
+        "polygon_points": [
+          [
+            1078,
+            1624
+          ],
+          [
+            1078,
+            1643
+          ],
+          [
+            1118,
+            1643
+          ],
+          [
+            1118,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1193 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 378,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "way as EV lead. This case requires communication session exchange measured position in form of difference from target.",
+      "block_bbox": [
+        136,
+        168,
+        1122,
+        222
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          136.0,
+          168.0
+        ],
+        [
+          1122.0,
+          168.0
+        ],
+        [
+          1122.0,
+          222.0
+        ],
+        [
+          136.0,
+          222.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Also locating control within an EV has two varieties, one is manual driving by customer with indication of difference information from target position, and another is auto parking function. Target position consists of device position within a parking lot and install offset within vehicle frame. Vehicle frame is defined as enveloping square to vehicle outline. These values are exchanged as ones of service parameter lists. Usually these requires calibration with registration to EVSEs in advance.",
+      "block_bbox": [
+        135,
+        243,
+        1124,
+        376
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          135.0,
+          243.0
+        ],
+        [
+          1124.0,
+          243.0
+        ],
+        [
+          1124.0,
+          376.0
+        ],
+        [
+          135.0,
+          376.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "As for vehicle check out, main object is to inform EVSE of EV departure and vacant parking lot. It seems to be considered necessary for the EVSE detect vacation of EV without dedicated devices for it. Recently such devices have become more popular, so that this service is confirmed by them in some cases.",
+      "block_bbox": [
+        134,
+        396,
+        1123,
+        476
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          134.0,
+          396.0
+        ],
+        [
+          1123.0,
+          396.0
+        ],
+        [
+          1123.0,
+          476.0
+        ],
+        [
+          134.0,
+          476.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1365]\nThe EVCC and the SECC shall implement the ServiceParameterList for parking status as defined in Table 213.",
+      "block_bbox": [
+        139,
+        498,
+        287,
+        525
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          139.0,
+          498.0
+        ],
+        [
+          287.0,
+          498.0
+        ],
+        [
+          287.0,
+          525.0
+        ],
+        [
+          139.0,
+          525.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        320,
+        498,
+        1121,
+        551
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          320.0,
+          498.0
+        ],
+        [
+          1121.0,
+          498.0
+        ],
+        [
+          1121.0,
+          551.0
+        ],
+        [
+          320.0,
+          551.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 213 — Configuration parameters for parking status",
+      "block_bbox": [
+        334,
+        571,
+        924,
+        598
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          334.0,
+          571.0
+        ],
+        [
+          924.0,
+          571.0
+        ],
+        [
+          924.0,
+          598.0
+        ],
+        [
+          334.0,
+          598.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>ParameterName</td><td>ParameterType</td><td>Values</td><td>Description</td></tr><tr><td>IntendedService</td><td>intValue</td><td>1: VehicleCheckIn2: VehicleCheckOut</td><td>intended service during parking status session</td></tr><tr><td>ParkingStatusType</td><td>intValue</td><td>1: Auto/Internal2: Auto/External3: Manual/Internal4: Manual/External</td><td>Type parking status;Auto: auto parkingManual: manual parkingInternal: information exchange inside ISO 15118External: information exchange outside ISO 15118</td></tr></table>",
+      "block_bbox": [
+        164,
+        604,
+        1092,
+        940
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          164.0,
+          604.0
+        ],
+        [
+          1092.0,
+          604.0
+        ],
+        [
+          1092.0,
+          940.0
+        ],
+        [
+          164.0,
+          940.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2136] If the EVCC and the SECC agree to select \"VehicleCheckIn\" with setting value of 1 to \"IntendedService\", \"VehicleCheckIn\" request and response shall apply to selected \"ParkingStatusService\" as unique type of message exchange set.",
+      "block_bbox": [
+        137,
+        944,
+        1119,
+        1025
+      ],
+      "block_id": 8,
+      "block_order": 6,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          137.0,
+          944.0
+        ],
+        [
+          1119.0,
+          944.0
+        ],
+        [
+          1119.0,
+          1025.0
+        ],
+        [
+          137.0,
+          1025.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2137] If the EVCC and the SECC agree to select \"VehicleCheckOut\" with setting value of 2 to \"IntendedService\", \"VehicleCheckOut\" request and response shall apply to selected \"ParkingStatusService\" as unique type of message exchange set.",
+      "block_bbox": [
+        136,
+        1045,
+        1120,
+        1125
+      ],
+      "block_id": 9,
+      "block_order": 7,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          136.0,
+          1045.0
+        ],
+        [
+          1120.0,
+          1045.0
+        ],
+        [
+          1120.0,
+          1125.0
+        ],
+        [
+          136.0,
+          1125.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.5 V2G communication timing",
+      "block_bbox": [
+        137,
+        1147,
+        458,
+        1175
+      ],
+      "block_id": 10,
+      "block_order": 8,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          137.0,
+          1147.0
+        ],
+        [
+          458.0,
+          1147.0
+        ],
+        [
+          458.0,
+          1175.0
+        ],
+        [
+          137.0,
+          1175.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.5.1 Overview",
+      "block_bbox": [
+        208,
+        1193,
+        385,
+        1220
+      ],
+      "block_id": 11,
+      "block_order": 9,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          208.0,
+          1193.0
+        ],
+        [
+          385.0,
+          1193.0
+        ],
+        [
+          385.0,
+          1220.0
+        ],
+        [
+          208.0,
+          1220.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This subclause describes the timing and error handling for the V2G communication session with EXI encoded messages of V2GTP payload type in the range of 0x8001 up to 0x81FF. The error handling is based on timers enabling the EVCC and the SECC to monitor the V2G message exchange. For the detection of missing or delayed messages the EVCC and the SECC use predefined timeout values as error criteria. Whenever a timer is equal or larger than the related timeout the related error handling is processed.",
+      "block_bbox": [
+        135,
+        1244,
+        1122,
+        1376
+      ],
+      "block_id": 12,
+      "block_order": 10,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          135.0,
+          1244.0
+        ],
+        [
+          1122.0,
+          1244.0
+        ],
+        [
+          1122.0,
+          1376.0
+        ],
+        [
+          135.0,
+          1376.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The monitoring of a V2G communication message exchange is based on two timer categories:",
+      "block_bbox": [
+        136,
+        1396,
+        1019,
+        1424
+      ],
+      "block_id": 13,
+      "block_order": 11,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          136.0,
+          1396.0
+        ],
+        [
+          1019.0,
+          1396.0
+        ],
+        [
+          1019.0,
+          1424.0
+        ],
+        [
+          136.0,
+          1424.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "– message timer: monitors the exchange of a request message and the corresponding response message (request-response-pair);",
+      "block_bbox": [
+        171,
+        1430,
+        1120,
+        1481
+      ],
+      "block_id": 14,
+      "block_order": 12,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          171.0,
+          1430.0
+        ],
+        [
+          1120.0,
+          1430.0
+        ],
+        [
+          1120.0,
+          1481.0
+        ],
+        [
+          171.0,
+          1481.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "– sequence timer: monitors the exchange of multiple request-response-pairs.",
+      "block_bbox": [
+        171,
+        1488,
+        924,
+        1515
+      ],
+      "block_id": 15,
+      "block_order": 13,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          171.0,
+          1488.0
+        ],
+        [
+          924.0,
+          1488.0
+        ],
+        [
+          924.0,
+          1515.0
+        ],
+        [
+          171.0,
+          1515.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.5.2 Common",
+      "block_bbox": [
+        208,
+        1534,
+        379,
+        1559
+      ],
+      "block_id": 16,
+      "block_order": 14,
+      "group_id": 16,
+      "block_polygon_points": [
+        [
+          208.0,
+          1534.0
+        ],
+        [
+          379.0,
+          1534.0
+        ],
+        [
+          379.0,
+          1559.0
+        ],
+        [
+          208.0,
+          1559.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 17,
+      "block_order": null,
+      "group_id": 17,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "373",
+      "block_bbox": [
+        1077,
+        1624,
+        1119,
+        1644
+      ],
+      "block_id": 18,
+      "block_order": null,
+      "group_id": 18,
+      "block_polygon_points": [
+        [
+          1077,
+          1624
+        ],
+        [
+          1077,
+          1643
+        ],
+        [
+          1118,
+          1643
+        ],
+        [
+          1118,
+          1624
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8841832280158997,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9162531495094299,
+        "coordinate": [
+          136,
+          168,
+          1122,
+          222
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            136.0,
+            168.0
+          ],
+          [
+            1122.0,
+            168.0
+          ],
+          [
+            1122.0,
+            222.0
+          ],
+          [
+            136.0,
+            222.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9542304873466492,
+        "coordinate": [
+          135,
+          243,
+          1124,
+          376
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            135.0,
+            243.0
+          ],
+          [
+            1124.0,
+            243.0
+          ],
+          [
+            1124.0,
+            376.0
+          ],
+          [
+            135.0,
+            376.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9370652437210083,
+        "coordinate": [
+          134,
+          396,
+          1123,
+          476
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            134.0,
+            396.0
+          ],
+          [
+            1123.0,
+            396.0
+          ],
+          [
+            1123.0,
+            476.0
+          ],
+          [
+            134.0,
+            476.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6078764200210571,
+        "coordinate": [
+          139,
+          498,
+          287,
+          525
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            139.0,
+            498.0
+          ],
+          [
+            287.0,
+            498.0
+          ],
+          [
+            287.0,
+            525.0
+          ],
+          [
+            139.0,
+            525.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8384563326835632,
+        "coordinate": [
+          320,
+          498,
+          1121,
+          551
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            320.0,
+            498.0
+          ],
+          [
+            1121.0,
+            498.0
+          ],
+          [
+            1121.0,
+            551.0
+          ],
+          [
+            320.0,
+            551.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8754391670227051,
+        "coordinate": [
+          334,
+          571,
+          924,
+          598
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            334.0,
+            571.0
+          ],
+          [
+            924.0,
+            571.0
+          ],
+          [
+            924.0,
+            598.0
+          ],
+          [
+            334.0,
+            598.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9481618404388428,
+        "coordinate": [
+          164,
+          604,
+          1092,
+          940
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            164.0,
+            604.0
+          ],
+          [
+            1092.0,
+            604.0
+          ],
+          [
+            1092.0,
+            940.0
+          ],
+          [
+            164.0,
+            940.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6016288995742798,
+        "coordinate": [
+          137,
+          944,
+          1119,
+          1025
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            137.0,
+            944.0
+          ],
+          [
+            1119.0,
+            944.0
+          ],
+          [
+            1119.0,
+            1025.0
+          ],
+          [
+            137.0,
+            1025.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8934010863304138,
+        "coordinate": [
+          136,
+          1045,
+          1120,
+          1125
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            136.0,
+            1045.0
+          ],
+          [
+            1120.0,
+            1045.0
+          ],
+          [
+            1120.0,
+            1125.0
+          ],
+          [
+            136.0,
+            1125.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8328888416290283,
+        "coordinate": [
+          137,
+          1147,
+          458,
+          1175
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            137.0,
+            1147.0
+          ],
+          [
+            458.0,
+            1147.0
+          ],
+          [
+            458.0,
+            1175.0
+          ],
+          [
+            137.0,
+            1175.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8410847187042236,
+        "coordinate": [
+          208,
+          1193,
+          385,
+          1220
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            208.0,
+            1193.0
+          ],
+          [
+            385.0,
+            1193.0
+          ],
+          [
+            385.0,
+            1220.0
+          ],
+          [
+            208.0,
+            1220.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9544111490249634,
+        "coordinate": [
+          135,
+          1244,
+          1122,
+          1376
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            135.0,
+            1244.0
+          ],
+          [
+            1122.0,
+            1244.0
+          ],
+          [
+            1122.0,
+            1376.0
+          ],
+          [
+            135.0,
+            1376.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8758013844490051,
+        "coordinate": [
+          136,
+          1396,
+          1019,
+          1424
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            136.0,
+            1396.0
+          ],
+          [
+            1019.0,
+            1396.0
+          ],
+          [
+            1019.0,
+            1424.0
+          ],
+          [
+            136.0,
+            1424.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9163968563079834,
+        "coordinate": [
+          171,
+          1430,
+          1120,
+          1481
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            171.0,
+            1430.0
+          ],
+          [
+            1120.0,
+            1430.0
+          ],
+          [
+            1120.0,
+            1481.0
+          ],
+          [
+            171.0,
+            1481.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8398048877716064,
+        "coordinate": [
+          171,
+          1488,
+          924,
+          1515
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            171.0,
+            1488.0
+          ],
+          [
+            924.0,
+            1488.0
+          ],
+          [
+            924.0,
+            1515.0
+          ],
+          [
+            171.0,
+            1515.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.6988270282745361,
+        "coordinate": [
+          208,
+          1534,
+          379,
+          1559
+        ],
+        "order": 14,
+        "polygon_points": [
+          [
+            208.0,
+            1534.0
+          ],
+          [
+            379.0,
+            1534.0
+          ],
+          [
+            379.0,
+            1559.0
+          ],
+          [
+            208.0,
+            1559.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.7664603590965271,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7668325304985046,
+        "coordinate": [
+          1077,
+          1624,
+          1119,
+          1644
+        ],
+        "order": 15,
+        "polygon_points": [
+          [
+            1077,
+            1624
+          ],
+          [
+            1077,
+            1643
+          ],
+          [
+            1118,
+            1643
+          ],
+          [
+            1118,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

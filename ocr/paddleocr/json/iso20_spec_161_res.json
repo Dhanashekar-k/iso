@@ -1,0 +1,862 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 161,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        67,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          67.0
+        ],
+        [
+          323.0,
+          67.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>Header</td><td>complexType: MessageHeaderType Refer to 8.3.3</td><td>Contains general information, used for all messages.</td></tr><tr><td>ResponseCode</td><td>simpleType: responseCodeType enumeration refer to Annex A for the type definition</td><td>ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.</td></tr><tr><td>ServiceRenegotiationSupported</td><td>simpleType: xs:boolean</td><td>If set to &quot;True&quot; the SECC is capable of ServiceRenegotiation as specified in this document. If set to &quot;FALSE&quot; the SECC is not capable of ServiceRenegotiation. The value of this parameter is valid throughout the service session.</td></tr><tr><td>EnergyTransferServiceList</td><td>complexType: ServiceListType refer to 8.3.5.3.2</td><td>Available energy transfer and BPT services supported by the EVSE.</td></tr><tr><td>VASList</td><td>complexType: ServiceListType refer to 8.3.5.3.2</td><td>Optional: A list containing information on all other services than energy transfer services offered by the EVSE. The returned service list is a filtered list based on the SupportedServiceIDs indicated in the ServiceDiscoveryReq message. The number of service elements is limited to eight.</td></tr></table>",
+      "block_bbox": [
+        67,
+        164,
+        1057,
+        976
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          67.0,
+          164.0
+        ],
+        [
+          1057.0,
+          164.0
+        ],
+        [
+          1057.0,
+          976.0
+        ],
+        [
+          67.0,
+          976.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.3.5 ServiceDetailReq/Res",
+      "block_bbox": [
+        69,
+        999,
+        408,
+        1026
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          69.0,
+          999.0
+        ],
+        [
+          408.0,
+          999.0
+        ],
+        [
+          408.0,
+          1026.0
+        ],
+        [
+          69.0,
+          1026.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.3.5.1 ServiceDetailReq",
+      "block_bbox": [
+        126,
+        1046,
+        453,
+        1073
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          126.0,
+          1046.0
+        ],
+        [
+          453.0,
+          1046.0
+        ],
+        [
+          453.0,
+          1073.0
+        ],
+        [
+          126.0,
+          1073.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "By sending the ServiceDetailReq message the EVCC requests the SECC to send specific additional information about services offered by the EVSE.",
+      "block_bbox": [
+        68,
+        1095,
+        1053,
+        1149
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          68.0,
+          1095.0
+        ],
+        [
+          1053.0,
+          1095.0
+        ],
+        [
+          1053.0,
+          1149.0
+        ],
+        [
+          68.0,
+          1149.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "V2G20-1250] The EVCC and the SECC shall implement the message elements as defined in Table 40 and Figure 44.",
+      "block_bbox": [
+        91,
+        1171,
+        1053,
+        1221
+      ],
+      "block_id": 5,
+      "block_order": 4,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          91.0,
+          1171.0
+        ],
+        [
+          1053.0,
+          1171.0
+        ],
+        [
+          1053.0,
+          1221.0
+        ],
+        [
+          91.0,
+          1221.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram illustrates the schema structure of the ServiceDetailReqType message within the ISO 15118-20 standard. It shows that ServiceDetailReqType extends v2gci_ct:V2GRequestType, indicating it inherits properties from the base request type. The ServiceDetailReqType includes a Header component and a ServiceID component, which are essential for specifying the service details requested by the EVCC from the SECC during the EV charging process. This schema helps define the message format required for requesting specific service information from the EVSE.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of the ServiceDetailReqType message in ISO 15118-20, showing its relationship with V2GRequestType and its components.",
+      "caption": "Figure 44 — Schema diagram - ServiceDetailReq",
+      "clause_context": "8.3.4.3.5.1 ServiceDetailReq",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_270_1250_799_1411.jpg",
+      "entities": [
+        "ServiceDetailReqType",
+        "v2gci_ct:V2GRequestType",
+        "Header",
+        "ServiceID"
+      ],
+      "relations": [
+        "ServiceDetailReqType extends v2gci_ct:V2GRequestType",
+        "ServiceDetailReqType contains Header",
+        "ServiceDetailReqType contains ServiceID"
+      ],
+      "protocol_elements": [
+        "ServiceDetailReqType",
+        "V2GRequestType",
+        "Header",
+        "ServiceID",
+        "message inheritance",
+        "message components"
+      ],
+      "security_observations": [
+        "The extension of V2GRequestType ensures consistent message formatting and security practices across different request types.",
+        "The inclusion of a Header component likely supports necessary metadata for secure message exchange."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities may arise if the ServiceID is not properly validated, allowing for unauthorized service requests.",
+        "Inheritance from V2GRequestType implies reliance on its security mechanisms, which should be scrutinized."
+      ],
+      "protocol_relevance": [
+        "This schema is crucial for defining the correct format of the ServiceDetailReq message, ensuring interoperability between EVCC and SECC.",
+        "Understanding this structure aids in implementing the message correctly as per ISO 15118-20 requirements."
+      ],
+      "visible_text": [
+        "ServiceDetailReqType",
+        "v2gci_ct:V2GRequestType (extension)",
+        "Header",
+        "ServiceID"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 6,
+        "block_bbox": [
+          270,
+          1250,
+          799,
+          1411
+        ],
+        "group_id": 6,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 44 — Schema diagram - ServiceDetailReq",
+      "block_bbox": [
+        311,
+        1442,
+        810,
+        1470
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          311.0,
+          1442.0
+        ],
+        [
+          810.0,
+          1442.0
+        ],
+        [
+          810.0,
+          1470.0
+        ],
+        [
+          311.0,
+          1470.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The element of this message is used according to Table 40.",
+      "block_bbox": [
+        70,
+        1490,
+        625,
+        1517
+      ],
+      "block_id": 8,
+      "block_order": 5,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          70.0,
+          1490.0
+        ],
+        [
+          625.0,
+          1490.0
+        ],
+        [
+          625.0,
+          1517.0
+        ],
+        [
+          70.0,
+          1517.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "Table 40 — Semantics and type definition for ServiceDetailReq",
+      "block_bbox": [
+        240,
+        1537,
+        883,
+        1565
+      ],
+      "block_id": 9,
+      "block_order": 6,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          240.0,
+          1537.0
+        ],
+        [
+          883.0,
+          1537.0
+        ],
+        [
+          883.0,
+          1565.0
+        ],
+        [
+          240.0,
+          1565.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "156",
+      "block_bbox": [
+        71,
+        1615,
+        116,
+        1636
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          71.0,
+          1615.0
+        ],
+        [
+          115.0,
+          1615.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          71.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1055,
+        1638
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1055.0,
+          1616.0
+        ],
+        [
+          1055.0,
+          1638.0
+        ],
+        [
+          797.0,
+          1638.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1636,
+        1119,
+        1683
+      ],
+      "block_id": 12,
+      "block_order": 7,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          61,
+          1644
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1029,
+          1682
+        ],
+        [
+          1118,
+          1667
+        ],
+        [
+          1118,
+          1636
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8716408610343933,
+        "coordinate": [
+          70,
+          67,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            67.0
+          ],
+          [
+            323.0,
+            67.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9773243069648743,
+        "coordinate": [
+          67,
+          164,
+          1057,
+          976
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            67.0,
+            164.0
+          ],
+          [
+            1057.0,
+            164.0
+          ],
+          [
+            1057.0,
+            976.0
+          ],
+          [
+            67.0,
+            976.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.5674232244491577,
+        "coordinate": [
+          69,
+          999,
+          408,
+          1026
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            69.0,
+            999.0
+          ],
+          [
+            408.0,
+            999.0
+          ],
+          [
+            408.0,
+            1026.0
+          ],
+          [
+            69.0,
+            1026.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.7837096452713013,
+        "coordinate": [
+          126,
+          1046,
+          453,
+          1073
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            126.0,
+            1046.0
+          ],
+          [
+            453.0,
+            1046.0
+          ],
+          [
+            453.0,
+            1073.0
+          ],
+          [
+            126.0,
+            1073.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9008152484893799,
+        "coordinate": [
+          68,
+          1095,
+          1053,
+          1149
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            1095.0
+          ],
+          [
+            1053.0,
+            1095.0
+          ],
+          [
+            1053.0,
+            1149.0
+          ],
+          [
+            68.0,
+            1149.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7969233393669128,
+        "coordinate": [
+          91,
+          1171,
+          1053,
+          1221
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            91.0,
+            1171.0
+          ],
+          [
+            1053.0,
+            1171.0
+          ],
+          [
+            1053.0,
+            1221.0
+          ],
+          [
+            91.0,
+            1221.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9500735402107239,
+        "coordinate": [
+          270,
+          1250,
+          799,
+          1411
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            270.0,
+            1250.0
+          ],
+          [
+            799.0,
+            1250.0
+          ],
+          [
+            799.0,
+            1411.0
+          ],
+          [
+            270.0,
+            1411.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8226590156555176,
+        "coordinate": [
+          311,
+          1442,
+          810,
+          1470
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            311.0,
+            1442.0
+          ],
+          [
+            810.0,
+            1442.0
+          ],
+          [
+            810.0,
+            1470.0
+          ],
+          [
+            311.0,
+            1470.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7720550894737244,
+        "coordinate": [
+          70,
+          1490,
+          625,
+          1517
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            70.0,
+            1490.0
+          ],
+          [
+            625.0,
+            1490.0
+          ],
+          [
+            625.0,
+            1517.0
+          ],
+          [
+            70.0,
+            1517.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.6327401995658875,
+        "coordinate": [
+          240,
+          1537,
+          883,
+          1565
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            240.0,
+            1537.0
+          ],
+          [
+            883.0,
+            1537.0
+          ],
+          [
+            883.0,
+            1565.0
+          ],
+          [
+            240.0,
+            1565.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.5456470251083374,
+        "coordinate": [
+          71,
+          1615,
+          116,
+          1636
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            71.0,
+            1615.0
+          ],
+          [
+            115.0,
+            1615.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            71.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.40019693970680237,
+        "coordinate": [
+          797,
+          1616,
+          1055,
+          1638
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1055.0,
+            1616.0
+          ],
+          [
+            1055.0,
+            1638.0
+          ],
+          [
+            797.0,
+            1638.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.39355361461639404,
+        "coordinate": [
+          61,
+          1636,
+          1119,
+          1683
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            61,
+            1644
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1029,
+            1682
+          ],
+          [
+            1118,
+            1667
+          ],
+          [
+            1118,
+            1636
+          ]
+        ]
+      }
+    ]
+  }
+}

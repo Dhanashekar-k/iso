@@ -1,0 +1,834 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 239,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        67,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          67.0
+        ],
+        [
+          323.0,
+          67.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "by releasing the hand brake. In that way the ACDP_SystemStatus will provide concrete information about the root cause of a normal shut down process.",
+      "block_bbox": [
+        68,
+        167,
+        1053,
+        222
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          68.0,
+          167.0
+        ],
+        [
+          1053.0,
+          167.0
+        ],
+        [
+          1053.0,
+          222.0
+        ],
+        [
+          68.0,
+          222.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This sequence diagram details the ACDP exception handling process triggered by an EVCC error, specifically focusing on the interaction between the EVCC and SECC. It begins with the Charging loop phase where DC_ChargeLoopReq and DC_ChargeLoopRes messages are exchanged. Upon detecting an EV Error, the system initiates the Current ramp down phase, followed by a normal power shutdown procedure. This involves sending PowerDeliveryReq with ChargeProgress=Stop, receiving PowerDeliveryRes with ResponseCode=Ok, then proceeding with ACDP_DisconnectReq and Res, and finally SessionStopReq and Res. On the right side, SystemStatus Payloadtype Messages are shown, indicating various states of EV_Status_ReadyToCharge and corresponding ResponseCodes, culminating in the End of SystemStatus.",
+      "diagram_type": "sequence_diagram",
+      "summary_short": "Sequence diagram illustrating ACDP exception handling during an EVCC error, showing message exchanges between EVCC and SECC.",
+      "caption": "Figure 92 — ACDP exception handling example on EVCC error",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_80_248_1059_939.jpg",
+      "entities": [
+        "EVCC",
+        "SECC"
+      ],
+      "relations": [
+        "EVCC sends DC_ChargeLoopReq to SECC",
+        "SECC responds with DC_ChargeLoopRes to EVCC",
+        "EVCC sends PowerDeliveryReq to SECC",
+        "SECC responds with PowerDeliveryRes to EVCC",
+        "EVCC sends ACDP_DisconnectReq to SECC",
+        "SECC responds with ACDP_DisconnectRes to EVCC",
+        "EVCC sends SessionStopReq to SECC",
+        "SECC responds with SessionStopRes to EVCC",
+        "EVCC sends SystemStatusReq to SECC",
+        "SECC responds with SystemStatusRes to EVCC"
+      ],
+      "protocol_elements": [
+        "V2G Payloadtype Messages",
+        "DC_ChargeLoopReq",
+        "DC_ChargeLoopRes",
+        "PowerDeliveryReq",
+        "PowerDeliveryRes",
+        "ACDP_DisconnectReq",
+        "ACDP_DisconnectRes",
+        "SessionStopReq",
+        "SessionStopRes",
+        "SystemStatusReq",
+        "SystemStatusRes",
+        "EV_Status_ReadyToCharge",
+        "ResponseCode"
+      ],
+      "security_observations": [
+        "Message exchanges are part of a secure session established via TLS, ensuring confidentiality and integrity.",
+        "The sequence ensures proper state transitions and error handling, reducing the risk of unexpected behavior."
+      ],
+      "attack_surface_hints": [
+        "Potential interception or manipulation of V2G Payloadtype Messages could disrupt the charging process.",
+        "Improper handling of EV Errors might lead to vulnerabilities if not securely managed."
+      ],
+      "protocol_relevance": [
+        "This diagram is crucial for understanding how the EVCC and SECC handle exceptions during the charging process according to ISO 15118-20.",
+        "It highlights the importance of proper error handling and state management in maintaining a secure and reliable EV charging session."
+      ],
+      "visible_text": [
+        "EVCC",
+        "SECC",
+        "Charging loop",
+        "EV Error",
+        "Start exception handling with normal power shutdown",
+        "Current ramp down phase",
+        "DC_ChargeLoopReq",
+        "DC_ChargeLoopRes",
+        "PowerDeliveryReq(ChargeProgress=Stop)",
+        "PowerDeliveryRes(ResponseCode=Ok)",
+        "ACDP_DisconnectReq()",
+        "ACDP_DisconnectRes()",
+        "SessionStopReq()",
+        "SessionStopRes()",
+        "SystemStatus Payloadtype Messages",
+        "SystemStatusReq",
+        "EV_Status_ReadyToCharge= True",
+        "SystemStatusRes",
+        "ResponseCode= OK",
+        "EV_Status_ReadyToCharge= FALSE",
+        "End of SystemStatus"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 2,
+        "block_bbox": [
+          80,
+          248,
+          1059,
+          939
+        ],
+        "group_id": 2,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 92 — ACDP exception handling example on EVCC error",
+      "block_bbox": [
+        230,
+        970,
+        891,
+        1000
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          230.0,
+          970.0
+        ],
+        [
+          891.0,
+          970.0
+        ],
+        [
+          891.0,
+          1000.0
+        ],
+        [
+          230.0,
+          1000.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "In this sample EV initiated error case is due to RESS overtemperature therefore the",
+      "block_bbox": [
+        69,
+        1021,
+        857,
+        1049
+      ],
+      "block_id": 4,
+      "block_order": 2,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          69.0,
+          1021.0
+        ],
+        [
+          857.0,
+          1021.0
+        ],
+        [
+          857.0,
+          1049.0
+        ],
+        [
+          69.0,
+          1049.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "EVTechnicalStatus of the ACDP\\_SystemStatusReq will show the following contents:",
+      "block_bbox": [
+        68,
+        1070,
+        855,
+        1098
+      ],
+      "block_id": 5,
+      "block_order": 3,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          68.0,
+          1070.0
+        ],
+        [
+          855.0,
+          1070.0
+        ],
+        [
+          855.0,
+          1098.0
+        ],
+        [
+          68.0,
+          1098.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "EVTechnicalStatus of the ACDP\\_SystemStatusReq will show the following co.\n\n- EVReadyToCharge\n  = False;\n  - EVImmobilizationRequest\n  = True;\n  - EVWLANStrength\n  = -66 dBm;\n  - EVCPStatus\n  = C;\n  - EVSOC\n  = 74 %;\n  - EVErrorCode\n  = 4 (RESS overtemperature);\n  - EVTimeout\n  = False.",
+      "block_bbox": [
+        74,
+        1078,
+        795,
+        1322
+      ],
+      "block_id": 6,
+      "block_order": 4,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          74,
+          1078
+        ],
+        [
+          92,
+          1321
+        ],
+        [
+          783,
+          1321
+        ],
+        [
+          789,
+          1313
+        ],
+        [
+          794,
+          1095
+        ],
+        [
+          783,
+          1087
+        ],
+        [
+          747,
+          1078
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "- ResponseCode = OK;\n- EVSEMechanicalChargingDeviceStatus = EndPosition;\n- EVSEReadyToCharge = True;\n- EVSEIsolationStatus = Valid;\n- EVSEDisabled = False;\n- EVSEUtilityInterruptEvent = False;",
+      "block_bbox": [
+        90,
+        1349,
+        672,
+        1565
+      ],
+      "block_id": 7,
+      "block_order": 5,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          90,
+          1349
+        ],
+        [
+          90,
+          1366
+        ],
+        [
+          102,
+          1391
+        ],
+        [
+          102,
+          1564
+        ],
+        [
+          120,
+          1564
+        ],
+        [
+          132,
+          1564
+        ],
+        [
+          144,
+          1564
+        ],
+        [
+          162,
+          1564
+        ],
+        [
+          660,
+          1564
+        ],
+        [
+          666,
+          1556
+        ],
+        [
+          671,
+          1515
+        ],
+        [
+          671,
+          1466
+        ],
+        [
+          671,
+          1432
+        ],
+        [
+          671,
+          1349
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "234",
+      "block_bbox": [
+        69,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          69.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          69.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1635,
+        1119,
+        1682
+      ],
+      "block_id": 9,
+      "block_order": 6,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          60.71237564086914,
+          1643.0020751953125
+        ],
+        [
+          1117.9998779296875,
+          1634.9998779296875
+        ],
+        [
+          1118.3443603515625,
+          1680.5052490234375
+        ],
+        [
+          61.056884765625,
+          1688.5074462890625
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8882524371147156,
+        "coordinate": [
+          70,
+          67,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            67.0
+          ],
+          [
+            323.0,
+            67.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.90725177526474,
+        "coordinate": [
+          68,
+          167,
+          1053,
+          222
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            68.0,
+            167.0
+          ],
+          [
+            1053.0,
+            167.0
+          ],
+          [
+            1053.0,
+            222.0
+          ],
+          [
+            68.0,
+            222.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9511137008666992,
+        "coordinate": [
+          80,
+          248,
+          1059,
+          939
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            80.0,
+            248.0
+          ],
+          [
+            1059.0,
+            248.0
+          ],
+          [
+            1059.0,
+            939.0
+          ],
+          [
+            80.0,
+            939.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.6215980052947998,
+        "coordinate": [
+          230,
+          970,
+          891,
+          1000
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            230.0,
+            970.0
+          ],
+          [
+            891.0,
+            970.0
+          ],
+          [
+            891.0,
+            1000.0
+          ],
+          [
+            230.0,
+            1000.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8233197927474976,
+        "coordinate": [
+          69,
+          1021,
+          857,
+          1049
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            69.0,
+            1021.0
+          ],
+          [
+            857.0,
+            1021.0
+          ],
+          [
+            857.0,
+            1049.0
+          ],
+          [
+            69.0,
+            1049.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.35344570875167847,
+        "coordinate": [
+          68,
+          1070,
+          855,
+          1098
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            1070.0
+          ],
+          [
+            855.0,
+            1070.0
+          ],
+          [
+            855.0,
+            1098.0
+          ],
+          [
+            68.0,
+            1098.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.6771321892738342,
+        "coordinate": [
+          74,
+          1078,
+          795,
+          1322
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            74,
+            1078
+          ],
+          [
+            92,
+            1321
+          ],
+          [
+            783,
+            1321
+          ],
+          [
+            789,
+            1313
+          ],
+          [
+            794,
+            1095
+          ],
+          [
+            783,
+            1087
+          ],
+          [
+            747,
+            1078
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.3267717957496643,
+        "coordinate": [
+          68,
+          1342,
+          678,
+          1371
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            1342.0
+          ],
+          [
+            678.0,
+            1342.0
+          ],
+          [
+            678.0,
+            1371.0
+          ],
+          [
+            68.0,
+            1371.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.5602610111236572,
+        "coordinate": [
+          90,
+          1349,
+          672,
+          1565
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            90,
+            1349
+          ],
+          [
+            90,
+            1366
+          ],
+          [
+            102,
+            1391
+          ],
+          [
+            102,
+            1564
+          ],
+          [
+            120,
+            1564
+          ],
+          [
+            132,
+            1564
+          ],
+          [
+            144,
+            1564
+          ],
+          [
+            162,
+            1564
+          ],
+          [
+            660,
+            1564
+          ],
+          [
+            666,
+            1556
+          ],
+          [
+            671,
+            1515
+          ],
+          [
+            671,
+            1466
+          ],
+          [
+            671,
+            1432
+          ],
+          [
+            671,
+            1349
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.5085400342941284,
+        "coordinate": [
+          69,
+          1614,
+          116,
+          1636
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            69.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            69.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.3159927427768707,
+        "coordinate": [
+          61,
+          1635,
+          1119,
+          1682
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            60.71237564086914,
+            1643.0020751953125
+          ],
+          [
+            1117.9998779296875,
+            1634.9998779296875
+          ],
+          [
+            1118.3443603515625,
+            1680.5052490234375
+          ],
+          [
+            61.056884765625,
+            1688.5074462890625
+          ]
+        ]
+      }
+    ]
+  }
+}

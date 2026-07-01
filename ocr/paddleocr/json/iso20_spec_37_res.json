@@ -1,0 +1,698 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 37,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        67,
+        322,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          67.0
+        ],
+        [
+          322.0,
+          67.0
+        ],
+        [
+          322.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This diagram depicts the certificate infrastructure for EV charging communications under ISO 15118-20, showing the hierarchical relationship between various Certificate Authorities (CAs) and their roles in issuing and signing Online Certificate Status Protocol (OCSP) responses. It illustrates the trust chain starting from the V2G root CA down to the Vehicle Sub CAs and OEM Sub CAs, which ultimately issue certificates to the EVCC and SECC. The OCSP signer certificates play a crucial role in validating the status of issued certificates.",
+      "diagram_type": "certificate_structure",
+      "summary_short": "Illustration of the certificate hierarchy and OCSP signing process within the ISO 15118-20 framework.",
+      "caption": "",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_130_153_987_1384.jpg",
+      "entities": [
+        "V2G root CA",
+        "OEM root CA",
+        "Vehicle Sub CA1",
+        "Vehicle Sub CA2",
+        "OEM sub CA1",
+        "OEM sub CA2",
+        "EVCC",
+        "SECC",
+        "OCSP signer certificate",
+        "Vehicle certificate",
+        "OEM prov. certificate"
+      ],
+      "relations": [
+        "V2G root CA issues certificates to Vehicle Sub CA1 and Vehicle Sub CA2",
+        "OEM root CA issues certificates to OEM sub CA1 and OEM sub CA2",
+        "Vehicle Sub CA1 and Vehicle Sub CA2 issue certificates to EVCC",
+        "OEM sub CA1 and OEM sub CA2 issue certificates to SECC",
+        "OCSP signer certificates sign OCSP responses for respective subordinate CAs and end-entity certificates"
+      ],
+      "protocol_elements": [
+        "V2G root CA",
+        "OEM root CA",
+        "Vehicle Sub CA",
+        "OEM sub CA",
+        "EVCC",
+        "SECC",
+        "OCSP signer certificate",
+        "Certificate issuance",
+        "OCSP response signing"
+      ],
+      "security_observations": [
+        "The V2G root CA acts as the top-level trust anchor for all certificates in the EV charging ecosystem",
+        "OCSP signer certificates provide a mechanism for real-time certificate revocation checking",
+        "The hierarchical structure ensures a clear chain of trust from the root CA to end-entity certificates"
+      ],
+      "attack_surface_hints": [
+        "Potential compromise of any CA could lead to unauthorized certificate issuance",
+        "Interception or tampering of OCSP responses could result in invalid certificate validation",
+        "Trust boundaries exist between different levels of CAs and between CAs and end entities"
+      ],
+      "protocol_relevance": [
+        "Understanding the certificate hierarchy is essential for implementing secure EV charging communications",
+        "The OCSP signing process ensures up-to-date certificate status information during sessions",
+        "The trust relationships depicted are fundamental to establishing secure connections between EVs and charging stations"
+      ],
+      "visible_text": [
+        "V2G RCA w/ pvt. key",
+        "V2G root CA",
+        "OEM RCA w/ pvt. key",
+        "OEM root CA",
+        "Vehicle Sub CA1",
+        "signs OCSP response for",
+        "OCSP signer certificate",
+        "Vehicle sub CA2",
+        "Vehicle certificate",
+        "EVCC",
+        "OEM sub CA1",
+        "OEM sub CA2",
+        "OEM prov. certificate",
+        "vehicle manufacturer",
+        "SECC",
+        "CPS"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          130,
+          153,
+          987,
+          1384
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "Key",
+      "block_bbox": [
+        71,
+        1408,
+        109,
+        1429
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          71.0,
+          1408.0
+        ],
+        [
+          108.0,
+          1408.0
+        ],
+        [
+          108.0,
+          1428.0
+        ],
+        [
+          71.0,
+          1428.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "1 certificate",
+      "block_bbox": [
+        71,
+        1439,
+        195,
+        1462
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          71.0,
+          1439.0
+        ],
+        [
+          194.0,
+          1439.0
+        ],
+        [
+          194.0,
+          1461.0
+        ],
+        [
+          71.0,
+          1461.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "a Optional certificate — If the sub-CA1 is not present, the sub-CA2 is signed by the V2G root CA.",
+      "block_bbox": [
+        68,
+        1469,
+        834,
+        1494
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          68.0,
+          1469.0
+        ],
+        [
+          834.0,
+          1469.0
+        ],
+        [
+          834.0,
+          1494.0
+        ],
+        [
+          68.0,
+          1494.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "b Direct certification — The use of sub-CA1 is optional.",
+      "block_bbox": [
+        69,
+        1499,
+        525,
+        1525
+      ],
+      "block_id": 5,
+      "block_order": 4,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          69.0,
+          1499.0
+        ],
+        [
+          525.0,
+          1499.0
+        ],
+        [
+          525.0,
+          1525.0
+        ],
+        [
+          69.0,
+          1525.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Optional direct certification — If the sub-CA1 is present, it signs the sub-CA2 certificates.",
+      "block_bbox": [
+        68,
+        1533,
+        798,
+        1558
+      ],
+      "block_id": 6,
+      "block_order": 5,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          68.0,
+          1533.0
+        ],
+        [
+          798.0,
+          1533.0
+        ],
+        [
+          798.0,
+          1558.0
+        ],
+        [
+          68.0,
+          1558.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "32",
+      "block_bbox": [
+        70,
+        1614,
+        102,
+        1636
+      ],
+      "block_id": 7,
+      "block_order": 6,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          101.0,
+          1614.0
+        ],
+        [
+          101.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        798,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          798.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          798.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1637,
+        1119,
+        1682
+      ],
+      "block_id": 9,
+      "block_order": 7,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          60.72755813598633,
+          1645.001708984375
+        ],
+        [
+          1118.0,
+          1636.999755859375
+        ],
+        [
+          1118.3306884765625,
+          1680.68701171875
+        ],
+        [
+          61.0582275390625,
+          1688.68896484375
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8716076016426086,
+        "coordinate": [
+          70,
+          67,
+          322,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            67.0
+          ],
+          [
+            322.0,
+            67.0
+          ],
+          [
+            322.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9719884991645813,
+        "coordinate": [
+          130,
+          153,
+          987,
+          1384
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            130.0,
+            153.0
+          ],
+          [
+            987.0,
+            153.0
+          ],
+          [
+            987.0,
+            1384.0
+          ],
+          [
+            130.0,
+            1384.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.5731343030929565,
+        "coordinate": [
+          71,
+          1408,
+          109,
+          1429
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            71.0,
+            1408.0
+          ],
+          [
+            108.0,
+            1408.0
+          ],
+          [
+            108.0,
+            1428.0
+          ],
+          [
+            71.0,
+            1428.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6675407290458679,
+        "coordinate": [
+          71,
+          1439,
+          195,
+          1462
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            71.0,
+            1439.0
+          ],
+          [
+            194.0,
+            1439.0
+          ],
+          [
+            194.0,
+            1461.0
+          ],
+          [
+            71.0,
+            1461.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8414740562438965,
+        "coordinate": [
+          68,
+          1469,
+          834,
+          1494
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            1469.0
+          ],
+          [
+            834.0,
+            1469.0
+          ],
+          [
+            834.0,
+            1494.0
+          ],
+          [
+            68.0,
+            1494.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8402856588363647,
+        "coordinate": [
+          69,
+          1499,
+          525,
+          1525
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            69.0,
+            1499.0
+          ],
+          [
+            525.0,
+            1499.0
+          ],
+          [
+            525.0,
+            1525.0
+          ],
+          [
+            69.0,
+            1525.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8208976984024048,
+        "coordinate": [
+          68,
+          1533,
+          798,
+          1558
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            1533.0
+          ],
+          [
+            798.0,
+            1533.0
+          ],
+          [
+            798.0,
+            1558.0
+          ],
+          [
+            68.0,
+            1558.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.6135085225105286,
+        "coordinate": [
+          70,
+          1614,
+          102,
+          1636
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            101.0,
+            1614.0
+          ],
+          [
+            101.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.4020049273967743,
+        "coordinate": [
+          798,
+          1616,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            798.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            798.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7636119723320007,
+        "coordinate": [
+          61,
+          1637,
+          1119,
+          1682
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            60.72755813598633,
+            1645.001708984375
+          ],
+          [
+            1118.0,
+            1636.999755859375
+          ],
+          [
+            1118.3306884765625,
+            1680.68701171875
+          ],
+          [
+            61.0582275390625,
+            1688.68896484375
+          ]
+        ]
+      }
+    ]
+  }
+}

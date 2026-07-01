@@ -1,0 +1,522 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 558,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "<PriceScheduleDescription>power_levels_plus_reverse</PriceScheduleDescription>\n<Currency>EUR</Currency>\n<Language>DEU</Language>\n<PriceAlgorithm>urn:iso:std:iso:15118:-20:PriceAlgorithm:1-Power</PriceAlgorithm>\n<PriceRuleStacks>\n<PriceRuleStack>\n<Duration>86400</Duration>\n<PriceRule>\n<EnergyFee>\n<v2gci_ct:Exponent>-2</v2gci_ct:Exponent>\n<v2gci_ct:Value>20</v2gci_ct:Value>\n</EnergyFee>\n<PowerRangeStart>\n<v2gci_ct:Exponent>0</v2gci_ct:Exponent>\n<v2gci_ct:Value>0</v2gci_ct:Value>\n</PowerRangeStart>\n</PriceRule>\n<PriceRule>\n<EnergyFee>\n<v2gci_ct:Exponent>-2</v2gci_ct:Exponent>\n<v2gci_ct:Value>10</v2gci_ct:Value>\n</EnergyFee>\n<PowerRangeStart>\n<v2gci_ct:Exponent>4</v2gci_ct:Exponent>\n<v2gci_ct:Value>1</v2gci_ct:Value>\n</PowerRangeStart>\n</PriceRule>\n<PriceRule>\n<EnergyFee>\n<v2gci_ct:Exponent>-2</v2gci_ct:Exponent>\n<v2gci_ct:Value>-15</v2gci_ct:Value>\n</EnergyFee>\n<PowerRangeStart>\n<v2gci_ct:Exponent>0</v2gci_ct:Exponent>\n<v2gci_ct:Value>-1</v2gci_ct:Value>\n</PowerRangeStart>\n</PriceRule>\n</PriceRuleStack>\n</PriceRuleStacks>\n</AbsolutePriceSchedule>",
+      "block_bbox": [
+        146,
+        165,
+        961,
+        894
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          146.0,
+          165.0
+        ],
+        [
+          961.0,
+          165.0
+        ],
+        [
+          961.0,
+          894.0
+        ],
+        [
+          146.0,
+          894.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "J.3.4 Overstay after charging finished",
+      "block_bbox": [
+        137,
+        916,
+        558,
+        944
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          137.0,
+          916.0
+        ],
+        [
+          558.0,
+          916.0
+        ],
+        [
+          558.0,
+          944.0
+        ],
+        [
+          137.0,
+          944.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This example is about how to discourage overstays.",
+      "block_bbox": [
+        137,
+        967,
+        666,
+        994
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          137.0,
+          967.0
+        ],
+        [
+          666.0,
+          967.0
+        ],
+        [
+          666.0,
+          994.0
+        ],
+        [
+          137.0,
+          994.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This example charges overstay rates after charging is finished. Initial parking fee is $4,00 with energy rate at $0,20/kWh. After charging is finished (power goes below 200 W), the overstay starts in an hour later with an additional $4,00/h. Three hours after charging is finished, the overstay changes to $8,00/h (overriding the rule \"first\"). Four hours after charging is finished, the overstay changes to $16/h.",
+      "block_bbox": [
+        136,
+        1012,
+        1120,
+        1143
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          136.0,
+          1012.0
+        ],
+        [
+          1120.0,
+          1012.0
+        ],
+        [
+          1120.0,
+          1143.0
+        ],
+        [
+          136.0,
+          1143.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "The overstay fee is added to the normal parking and energy fees.\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<AbsolutePriceSchedule xmlns=\"urn:iso:std:iso:15118-20:CommonMessages\"\n                   xmlns:v2gci_ct=\"urn:iso:std:iso:15118-20:CommonTypes\"\n                   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n                   xsi:schemaLocation=\"urn:iso:std:iso:15118-20:CommonMessages./V2G_CI_Common_Messages.xsd\">\n    <TimeAnchor>1582842864000000</TimeAnchor>\n    <PriceScheduleID>1</PriceScheduleID>\n    <PriceScheduleDescription>parking_plus_overstay</PriceScheduleDescription>\n    <Currency>USD</Currency>\n    <Language>ENG</Language>\n    <PriceAlgorithm>urn:iso:std:iso:15118-20:PriceAlgorithm:2-PeakPower</PriceAlgorithm>\n    <PriceRuleStacks>\n        <PriceRuleStack>\n            <Duration>86400</Duration>\n            <PriceRule>\n                <EnergyFee>\n                    <v2gci_ct:Exponent>-2</v2gci_ct:Exponent>\n                    <v2gci_ct:Value>20</v2gci_ct:Value>\n                </EnergyFee>\n                <ParkingFee>\n                    <v2gci_ct:Exponent>0</v2gci_ct:Exponent>\n                </EnergyFee>\n                    <v2gci_ct:Exponent>0</v2gci_ct:Exponent>\n                </EnergyFee>\n            </EnergyFee>\n        </EnergyFee>\n    </EnergyFee>\n    </EnergyFee>\n</PriceScheduleID>",
+      "block_bbox": [
+        135,
+        1161,
+        1116,
+        1565
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          135.0,
+          1161.0
+        ],
+        [
+          1116.0,
+          1161.0
+        ],
+        [
+          1116.0,
+          1565.0
+        ],
+        [
+          135.0,
+          1565.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "© ISO 2022 – All rights reserved\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1120,
+        1682
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1120.0,
+          1630.0
+        ],
+        [
+          1120.0,
+          1682.0
+        ],
+        [
+          61.0,
+          1682.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "553",
+      "block_bbox": [
+        1078,
+        1624,
+        1119,
+        1644
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          1078,
+          1624
+        ],
+        [
+          1078,
+          1643
+        ],
+        [
+          1118,
+          1643
+        ],
+        [
+          1118,
+          1624
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8894779682159424,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.9772387742996216,
+        "coordinate": [
+          146,
+          165,
+          961,
+          894
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            146.0,
+            165.0
+          ],
+          [
+            961.0,
+            165.0
+          ],
+          [
+            961.0,
+            894.0
+          ],
+          [
+            146.0,
+            894.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8612491488456726,
+        "coordinate": [
+          137,
+          916,
+          558,
+          944
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            916.0
+          ],
+          [
+            558.0,
+            916.0
+          ],
+          [
+            558.0,
+            944.0
+          ],
+          [
+            137.0,
+            944.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8484141826629639,
+        "coordinate": [
+          137,
+          967,
+          666,
+          994
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            137.0,
+            967.0
+          ],
+          [
+            666.0,
+            967.0
+          ],
+          [
+            666.0,
+            994.0
+          ],
+          [
+            137.0,
+            994.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9515681266784668,
+        "coordinate": [
+          136,
+          1012,
+          1120,
+          1143
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            136.0,
+            1012.0
+          ],
+          [
+            1120.0,
+            1012.0
+          ],
+          [
+            1120.0,
+            1143.0
+          ],
+          [
+            136.0,
+            1143.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.9615716934204102,
+        "coordinate": [
+          135,
+          1161,
+          1116,
+          1565
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            135.0,
+            1161.0
+          ],
+          [
+            1116.0,
+            1161.0
+          ],
+          [
+            1116.0,
+            1565.0
+          ],
+          [
+            135.0,
+            1565.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6484038233757019,
+        "coordinate": [
+          61,
+          1630,
+          1120,
+          1682
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1120.0,
+            1630.0
+          ],
+          [
+            1120.0,
+            1682.0
+          ],
+          [
+            61.0,
+            1682.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7422944903373718,
+        "coordinate": [
+          1078,
+          1624,
+          1119,
+          1644
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            1078,
+            1624
+          ],
+          [
+            1078,
+            1643
+          ],
+          [
+            1118,
+            1643
+          ],
+          [
+            1118,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

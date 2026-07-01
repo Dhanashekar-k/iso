@@ -1,0 +1,339 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 492,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          865.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          865.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table B.15 — Cross certificate and OCSP signer certificate based on curves as defined by [V2G20-2674]",
+      "block_bbox": [
+        137,
+        163,
+        1119,
+        215
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          137.0,
+          163.0
+        ],
+        [
+          1119.0,
+          163.0
+        ],
+        [
+          1119.0,
+          215.0
+        ],
+        [
+          137.0,
+          215.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td colspan=\"3\">ISO 15118-20 certificate profiles</td><td>Cross cross certificate</td><td>OCSP OCSP signer certificate</td></tr><tr><td rowspan=\"37\">TbsCertificate</td><td colspan=\"2\">Version</td><td>2 (&quot;2&quot; indicates X.509v3)</td><td>2 (&quot;2&quot; indicates X.509v3)</td></tr><tr><td colspan=\"2\">SerialNumber</td><td>(Positive integer)</td><td>(Positive integer)</td></tr><tr><td rowspan=\"3\">Signature</td><td>AlgorithmIdentifier</td><td>x</td><td>x</td></tr><tr><td>algorithm</td><td>x ecdsa-with-SHA512</td><td>x ecdsa-with-SHA512</td></tr><tr><td>parameters</td><td>-</td><td>-</td></tr><tr><td rowspan=\"5\">Issuer</td><td>Country</td><td>[x]</td><td>[x]</td></tr><tr><td>Organization</td><td>x</td><td>x</td></tr><tr><td>Organization unit</td><td>[x]</td><td>[x]</td></tr><tr><td>Common name</td><td>x</td><td>x</td></tr><tr><td>Domain component</td><td>[x]</td><td>[x]</td></tr><tr><td rowspan=\"5\">Validity</td><td>Validity</td><td>x [up to issuer]</td><td>x [up to 1 year]</td></tr><tr><td>notBefore</td><td>x</td><td>x</td></tr><tr><td>time</td><td>(GeneralizedTime expressed in Greenwich Mean Time (Zulu) with format YYYYMMDDHHMMSSZ) [Actual time is CA discretionary]</td><td>(GeneralizedTime expressed in Greenwich Mean Time (Zulu) with format YYYYMMDDHHMMSSZ) [Actual time is CA discretionary]</td></tr><tr><td>notAfter</td><td>x</td><td>x</td></tr><tr><td>time</td><td>(GeneralizedTime expressed in Greenwich Mean Time (Zulu) with format YYYYMMDDHHMMSSZ) [Actual time is CA discretionary]</td><td>(GeneralizedTime expressed in Greenwich Mean Time (Zulu) with format YYYYMMDDHHMMSSZ) [Actual time is CA discretionary]</td></tr><tr><td rowspan=\"5\">Subject</td><td>Country</td><td>[x]</td><td>-</td></tr><tr><td>Organization</td><td>x</td><td>x</td></tr><tr><td>Organization unit</td><td>[x]</td><td>[x]</td></tr><tr><td>Common name</td><td>x</td><td>x</td></tr><tr><td>Domain component</td><td>[x]</td><td>[x]</td></tr><tr><td rowspan=\"4\">SubjectPublicKey Info</td><td>Algorithm</td><td>x id-ecPublicKey</td><td>x id-ecPublicKey</td></tr><tr><td>parameters</td><td>x ECPParameters</td><td>x ECPParameters</td></tr><tr><td>namedCurve</td><td>x secp521r1</td><td>x secp521r1</td></tr><tr><td>SubjectPublicKey</td><td>x (BIT STRING)</td><td>x (BIT STRING)</td></tr><tr><td colspan=\"2\">IssuerUniqueID</td><td>-</td><td>-</td></tr><tr><td colspan=\"2\">SubjectUniqueID</td><td>-</td><td>-</td></tr><tr><td rowspan=\"11\">Extensions</td><td>AuthorityKeyIdentifier</td><td>x / nc id-ce-authorityKeyIdentifier</td><td>x / nc id-ce-authorityKeyIdentifier</td></tr><tr><td>keyIdentifier</td><td>x (see [V2G20-1851])</td><td>x (see [V2G20-1851])</td></tr><tr><td>authorityCertIssuer</td><td>[x]</td><td>[x]</td></tr><tr><td>authorityCertSerialNumber</td><td>[x] (Positive integer)</td><td>[x] (Positive integer)</td></tr><tr><td>SubjectKeyIdentifier</td><td>x / nc id-ce-subjectKeyIdentifier</td><td>x / nc id-ce-subjectKeyIdentifier</td></tr><tr><td>keyIdentifier</td><td>x (see [V2G20-1852])</td><td>x (see [V2G20-1852])</td></tr><tr><td>KeyUsage</td><td>x / c id-ce-keyUsage</td><td>x / c id-ce-keyUsage</td></tr><tr><td>digitalSignature</td><td>0/1</td><td>0/1</td></tr><tr><td>nonRepudiation (contentCommitment)</td><td>0/1</td><td>0/1</td></tr><tr><td>keyEncipherment</td><td>0/1</td><td>0/1</td></tr><tr><td>dataEncipherment</td><td>0</td><td>0</td></tr></table>",
+      "block_bbox": [
+        118,
+        219,
+        1136,
+        1559
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          118.0,
+          219.0
+        ],
+        [
+          1136.0,
+          219.0
+        ],
+        [
+          1136.0,
+          1559.0
+        ],
+        [
+          118.0,
+          1559.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1629,
+        1119,
+        1683
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          60.0,
+          1637.0
+        ],
+        [
+          1118.0,
+          1637.0
+        ],
+        [
+          1118.0,
+          1682.0
+        ],
+        [
+          60.0,
+          1682.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "487",
+      "block_bbox": [
+        1078,
+        1624,
+        1119,
+        1646
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          1078,
+          1624
+        ],
+        [
+          1078,
+          1645
+        ],
+        [
+          1118,
+          1645
+        ],
+        [
+          1118,
+          1624
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8647313117980957,
+        "coordinate": [
+          865,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            865.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8924610018730164,
+        "coordinate": [
+          137,
+          163,
+          1119,
+          215
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            137.0,
+            163.0
+          ],
+          [
+            1119.0,
+            163.0
+          ],
+          [
+            1119.0,
+            215.0
+          ],
+          [
+            137.0,
+            215.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.980939507484436,
+        "coordinate": [
+          118,
+          219,
+          1136,
+          1559
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            118.0,
+            219.0
+          ],
+          [
+            1136.0,
+            219.0
+          ],
+          [
+            1136.0,
+            1559.0
+          ],
+          [
+            118.0,
+            1559.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8338287472724915,
+        "coordinate": [
+          60,
+          1629,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60.0,
+            1637.0
+          ],
+          [
+            1118.0,
+            1637.0
+          ],
+          [
+            1118.0,
+            1682.0
+          ],
+          [
+            60.0,
+            1682.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.6502251625061035,
+        "coordinate": [
+          1078,
+          1624,
+          1119,
+          1646
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            1078,
+            1624
+          ],
+          [
+            1078,
+            1645
+          ],
+          [
+            1118,
+            1645
+          ],
+          [
+            1118,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

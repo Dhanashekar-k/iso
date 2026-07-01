@@ -1,0 +1,1302 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 286,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          865.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          865.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The schema diagram illustrates the structure of EVPriceRuleStackType within the ISO 15118-20 standard. It shows that EVPriceRuleStackType contains a Duration element and up to eight instances of EVPriceRule. This structure is crucial for defining pricing rules applicable during a charging session, impacting how energy costs are communicated between the EVCC and SECC.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of EVPriceRuleStackType showing its relationship with Duration and EVPriceRule.",
+      "caption": "Figure 144 — Schema diagram - EVPriceRuleStackType | Table 141 — Semantics and type definition for EVPriceRuleStackType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_396_168_858_283.jpg",
+      "entities": [
+        "EVPriceRuleStackType",
+        "Duration",
+        "EVPriceRule"
+      ],
+      "relations": [
+        "EVPriceRuleStackType contains Duration",
+        "EVPriceRuleStackType contains 1..8 instances of EVPriceRule"
+      ],
+      "protocol_elements": [
+        "EVPriceRuleStackType",
+        "EVPriceRule",
+        "Duration"
+      ],
+      "security_observations": [
+        "No direct security elements are depicted, but the integrity of EVPriceRuleStackType is critical for accurate billing and could be a target for tampering."
+      ],
+      "attack_surface_hints": [
+        "Potential manipulation of Duration or EVPriceRule values could lead to incorrect billing.",
+        "External validation mechanisms may be necessary to ensure the authenticity of pricing rules."
+      ],
+      "protocol_relevance": [
+        "Understanding EVPriceRuleStackType is essential for implementing correct pricing logic in EV charging sessions.",
+        "The relationship between EVPriceRuleStackType and its components affects the overall cost calculation process."
+      ],
+      "visible_text": [
+        "EVPriceRuleStackType",
+        "Duration",
+        "EVPriceRule",
+        "1..8"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          396,
+          168,
+          858,
+          283
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 144 — Schema diagram - EVPriceRuleStackType",
+      "block_bbox": [
+        343,
+        315,
+        912,
+        342
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          343.0,
+          315.0
+        ],
+        [
+          912.0,
+          315.0
+        ],
+        [
+          912.0,
+          342.0
+        ],
+        [
+          343.0,
+          342.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 141.",
+      "block_bbox": [
+        136,
+        353,
+        730,
+        380
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          353.0
+        ],
+        [
+          730.0,
+          353.0
+        ],
+        [
+          730.0,
+          380.0
+        ],
+        [
+          136.0,
+          380.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 141 — Semantics and type definition for EVPriceRuleStackType",
+      "block_bbox": [
+        271,
+        404,
+        985,
+        430
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          271.0,
+          404.0
+        ],
+        [
+          985.0,
+          404.0
+        ],
+        [
+          985.0,
+          430.0
+        ],
+        [
+          271.0,
+          430.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>Duration</td><td>simpleType:xs:unsignedInt</td><td>Duration of the stack of price rules. The amount of seconds that define the duration of the given EVPriceRuleStack.</td></tr><tr><td>EVPriceRule</td><td>complexType:EVPriceRuleTyperefer to 8.3.5.3.48</td><td>A set of pricing rules for energy costs.</td></tr></table>",
+      "block_bbox": [
+        137,
+        436,
+        1118,
+        654
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          137.0,
+          436.0
+        ],
+        [
+          1118.0,
+          436.0
+        ],
+        [
+          1118.0,
+          654.0
+        ],
+        [
+          137.0,
+          654.0
+        ]
+      ]
+    },
+    {
+      "block_label": "vision_footnote",
+      "block_content": "[V2G20-2148] Overlapping (stacked) EVPriceRules shall all start at the same time.",
+      "block_bbox": [
+        139,
+        658,
+        964,
+        685
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          139.0,
+          658.0
+        ],
+        [
+          964.0,
+          658.0
+        ],
+        [
+          964.0,
+          685.0
+        ],
+        [
+          139.0,
+          685.0
+        ]
+      ]
+    },
+    {
+      "block_label": "vision_footnote",
+      "block_content": "NOTE EVPriceRulesStack allows for EVPriceRules with different PowerRangeStart values.",
+      "block_bbox": [
+        136,
+        707,
+        951,
+        733
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          136.0,
+          707.0
+        ],
+        [
+          951.0,
+          707.0
+        ],
+        [
+          951.0,
+          733.0
+        ],
+        [
+          136.0,
+          733.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.5.3.48 EVPriceRuleType",
+      "block_bbox": [
+        137,
+        753,
+        431,
+        780
+      ],
+      "block_id": 8,
+      "block_order": 2,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          137.0,
+          753.0
+        ],
+        [
+          431.0,
+          753.0
+        ],
+        [
+          431.0,
+          780.0
+        ],
+        [
+          137.0,
+          780.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2149] The SECC and the EVCC shall implement this type as defined in Figure 145 and Table 142.",
+      "block_bbox": [
+        137,
+        802,
+        1119,
+        854
+      ],
+      "block_id": 9,
+      "block_order": 3,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          137.0,
+          802.0
+        ],
+        [
+          1119.0,
+          802.0
+        ],
+        [
+          1119.0,
+          854.0
+        ],
+        [
+          137.0,
+          854.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram illustrates the schema structure of EVPriceRuleType within the ISO 15118-20 standard. It shows that EVPriceRuleType contains two key components: EnergyFee and PowerRangeStart. This structure is crucial for defining pricing rules in EV charging sessions, where EnergyFee likely represents the cost per unit of energy, and PowerRangeStart indicates the starting point of a power range for which the price rule applies.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of EVPriceRuleType showing its relationship with EnergyFee and PowerRangeStart.",
+      "caption": "Figure 145 — Schema diagram - EVPriceRuleType | Table 142 — Semantics and type definition for EVPriceRuleType",
+      "clause_context": "8.3.5.3.48 EVPriceRuleType",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_397_878_861_971.jpg",
+      "entities": [
+        "EVPriceRuleType",
+        "EnergyFee",
+        "PowerRangeStart"
+      ],
+      "relations": [
+        "EVPriceRuleType contains EnergyFee",
+        "EVPriceRuleType contains PowerRangeStart"
+      ],
+      "protocol_elements": [
+        "EVPriceRuleType",
+        "EnergyFee",
+        "PowerRangeStart"
+      ],
+      "security_observations": [
+        "No direct security elements are depicted, but the integrity of EVPriceRuleType is critical for accurate billing and cybersecurity in EV charging sessions."
+      ],
+      "attack_surface_hints": [
+        "Potential tampering with EVPriceRuleType could lead to incorrect billing or manipulation of charging costs."
+      ],
+      "protocol_relevance": [
+        "Understanding the structure of EVPriceRuleType is essential for implementing correct pricing logic in EV charging protocols.",
+        "The relationship between EVPriceRuleType and its components ensures proper activation of pricing rules based on power levels."
+      ],
+      "visible_text": [
+        "EVPriceRuleType",
+        "EnergyFee",
+        "PowerRangeStart"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 10,
+        "block_bbox": [
+          397,
+          878,
+          861,
+          971
+        ],
+        "group_id": 10,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 145 — Schema diagram - EVPriceRuleType",
+      "block_bbox": [
+        370,
+        1004,
+        887,
+        1032
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          370.0,
+          1004.0
+        ],
+        [
+          887.0,
+          1004.0
+        ],
+        [
+          887.0,
+          1032.0
+        ],
+        [
+          370.0,
+          1032.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 142.",
+      "block_bbox": [
+        137,
+        1042,
+        731,
+        1070
+      ],
+      "block_id": 12,
+      "block_order": 4,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          137.0,
+          1042.0
+        ],
+        [
+          731.0,
+          1042.0
+        ],
+        [
+          731.0,
+          1070.0
+        ],
+        [
+          137.0,
+          1070.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 142 — Semantics and type definition for EVPriceRuleType",
+      "block_bbox": [
+        299,
+        1092,
+        958,
+        1118
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          299.0,
+          1092.0
+        ],
+        [
+          958.0,
+          1092.0
+        ],
+        [
+          958.0,
+          1118.0
+        ],
+        [
+          299.0,
+          1118.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td rowspan=\"3\">EnergyFee</td><td>complexType:</td><td>Cost per kWh</td></tr><tr><td>RationalNumberType</td><td rowspan=\"2\">NOTE If the energy is free, then this value is zero.</td></tr><tr><td>refer to 8.3.5.3.8</td></tr><tr><td rowspan=\"2\">PowerRangeStart</td><td>complexType:</td><td rowspan=\"2\">The EnergyFee applies between this value and the value of the PowerRangeStart of the subsequent EVPriceRule. If the power is below this value, the EnergyFee of the previous EVPriceRule applies.</td></tr><tr><td>RationalNumberType refer to 8.3.5.3.8</td></tr></table>",
+      "block_bbox": [
+        137,
+        1126,
+        1117,
+        1389
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          137.0,
+          1126.0
+        ],
+        [
+          1117.0,
+          1126.0
+        ],
+        [
+          1117.0,
+          1389.0
+        ],
+        [
+          137.0,
+          1389.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2150] An EVPriceRule shall become active when the current power is at or below the PowerRangeStart value.",
+      "block_bbox": [
+        138,
+        1394,
+        1120,
+        1446
+      ],
+      "block_id": 15,
+      "block_order": 5,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          138.0,
+          1394.0
+        ],
+        [
+          1120.0,
+          1394.0
+        ],
+        [
+          1120.0,
+          1446.0
+        ],
+        [
+          138.0,
+          1446.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2152] At least one active EVPriceRule shall have a PowerRangeStart with a value of zero.",
+      "block_bbox": [
+        138,
+        1469,
+        1102,
+        1496
+      ],
+      "block_id": 16,
+      "block_order": 6,
+      "group_id": 16,
+      "block_polygon_points": [
+        [
+          138.0,
+          1469.0
+        ],
+        [
+          1102.0,
+          1469.0
+        ],
+        [
+          1102.0,
+          1496.0
+        ],
+        [
+          138.0,
+          1496.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2153] PowerRangeStart shall be less than or equal to zero.",
+      "block_bbox": [
+        137,
+        1519,
+        821,
+        1546
+      ],
+      "block_id": 17,
+      "block_order": 7,
+      "group_id": 17,
+      "block_polygon_points": [
+        [
+          137.0,
+          1519.0
+        ],
+        [
+          821.0,
+          1519.0
+        ],
+        [
+          821.0,
+          1546.0
+        ],
+        [
+          137.0,
+          1546.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "281",
+      "block_bbox": [
+        1077,
+        1624,
+        1118,
+        1645
+      ],
+      "block_id": 18,
+      "block_order": null,
+      "group_id": 18,
+      "block_polygon_points": [
+        [
+          1077.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1644.0
+        ],
+        [
+          1077.0,
+          1644.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1631,
+        1118,
+        1683
+      ],
+      "block_id": 19,
+      "block_order": null,
+      "group_id": 19,
+      "block_polygon_points": [
+        [
+          61,
+          1631
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1117,
+          1674
+        ],
+        [
+          1117,
+          1640
+        ],
+        [
+          1070,
+          1631
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8830702900886536,
+        "coordinate": [
+          865,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            865.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9386748671531677,
+        "coordinate": [
+          396,
+          168,
+          858,
+          283
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            396.0,
+            168.0
+          ],
+          [
+            858.0,
+            168.0
+          ],
+          [
+            858.0,
+            283.0
+          ],
+          [
+            396.0,
+            283.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.841691255569458,
+        "coordinate": [
+          343,
+          315,
+          912,
+          342
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            343.0,
+            315.0
+          ],
+          [
+            912.0,
+            315.0
+          ],
+          [
+            912.0,
+            342.0
+          ],
+          [
+            343.0,
+            342.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7643068432807922,
+        "coordinate": [
+          136,
+          353,
+          730,
+          380
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            136.0,
+            353.0
+          ],
+          [
+            730.0,
+            353.0
+          ],
+          [
+            730.0,
+            380.0
+          ],
+          [
+            136.0,
+            380.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8705248236656189,
+        "coordinate": [
+          271,
+          404,
+          985,
+          430
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            271.0,
+            404.0
+          ],
+          [
+            985.0,
+            404.0
+          ],
+          [
+            985.0,
+            430.0
+          ],
+          [
+            271.0,
+            430.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9606907963752747,
+        "coordinate": [
+          137,
+          436,
+          1118,
+          654
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            137.0,
+            436.0
+          ],
+          [
+            1118.0,
+            436.0
+          ],
+          [
+            1118.0,
+            654.0
+          ],
+          [
+            137.0,
+            654.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 24,
+        "label": "vision_footnote",
+        "score": 0.789763331413269,
+        "coordinate": [
+          139,
+          658,
+          964,
+          685
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            658.0
+          ],
+          [
+            964.0,
+            658.0
+          ],
+          [
+            964.0,
+            685.0
+          ],
+          [
+            139.0,
+            685.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 24,
+        "label": "vision_footnote",
+        "score": 0.6644209623336792,
+        "coordinate": [
+          136,
+          707,
+          951,
+          733
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            136.0,
+            707.0
+          ],
+          [
+            951.0,
+            707.0
+          ],
+          [
+            951.0,
+            733.0
+          ],
+          [
+            136.0,
+            733.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8418372869491577,
+        "coordinate": [
+          137,
+          753,
+          431,
+          780
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            753.0
+          ],
+          [
+            431.0,
+            753.0
+          ],
+          [
+            431.0,
+            780.0
+          ],
+          [
+            137.0,
+            780.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8840636014938354,
+        "coordinate": [
+          137,
+          802,
+          1119,
+          854
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            137.0,
+            802.0
+          ],
+          [
+            1119.0,
+            802.0
+          ],
+          [
+            1119.0,
+            854.0
+          ],
+          [
+            137.0,
+            854.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9338790774345398,
+        "coordinate": [
+          397,
+          878,
+          861,
+          971
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            397.0,
+            878.0
+          ],
+          [
+            861.0,
+            878.0
+          ],
+          [
+            861.0,
+            971.0
+          ],
+          [
+            397.0,
+            971.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8477609157562256,
+        "coordinate": [
+          370,
+          1004,
+          887,
+          1032
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            370.0,
+            1004.0
+          ],
+          [
+            887.0,
+            1004.0
+          ],
+          [
+            887.0,
+            1032.0
+          ],
+          [
+            370.0,
+            1032.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7992056608200073,
+        "coordinate": [
+          137,
+          1042,
+          731,
+          1070
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            137.0,
+            1042.0
+          ],
+          [
+            731.0,
+            1042.0
+          ],
+          [
+            731.0,
+            1070.0
+          ],
+          [
+            137.0,
+            1070.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.868051290512085,
+        "coordinate": [
+          299,
+          1092,
+          958,
+          1118
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            299.0,
+            1092.0
+          ],
+          [
+            958.0,
+            1092.0
+          ],
+          [
+            958.0,
+            1118.0
+          ],
+          [
+            299.0,
+            1118.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9638807773590088,
+        "coordinate": [
+          137,
+          1126,
+          1117,
+          1389
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            137.0,
+            1126.0
+          ],
+          [
+            1117.0,
+            1126.0
+          ],
+          [
+            1117.0,
+            1389.0
+          ],
+          [
+            137.0,
+            1389.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7643071413040161,
+        "coordinate": [
+          138,
+          1394,
+          1120,
+          1446
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            138.0,
+            1394.0
+          ],
+          [
+            1120.0,
+            1394.0
+          ],
+          [
+            1120.0,
+            1446.0
+          ],
+          [
+            138.0,
+            1446.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8298753499984741,
+        "coordinate": [
+          138,
+          1469,
+          1102,
+          1496
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            138.0,
+            1469.0
+          ],
+          [
+            1102.0,
+            1469.0
+          ],
+          [
+            1102.0,
+            1496.0
+          ],
+          [
+            138.0,
+            1496.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8192610740661621,
+        "coordinate": [
+          137,
+          1519,
+          821,
+          1546
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            137.0,
+            1519.0
+          ],
+          [
+            821.0,
+            1519.0
+          ],
+          [
+            821.0,
+            1546.0
+          ],
+          [
+            137.0,
+            1546.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7574960589408875,
+        "coordinate": [
+          1077,
+          1624,
+          1118,
+          1645
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            1077.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1644.0
+          ],
+          [
+            1077.0,
+            1644.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8615002632141113,
+        "coordinate": [
+          61,
+          1631,
+          1118,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1631
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1117,
+            1674
+          ],
+          [
+            1117,
+            1640
+          ],
+          [
+            1070,
+            1631
+          ]
+        ]
+      }
+    ]
+  }
+}

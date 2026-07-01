@@ -1,0 +1,888 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 521,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "D8 Validity period of SECC certificates: Mechanisms to revoke SECC certificates are not specified but instead, SECC certificates are short term certificates.",
+      "block_bbox": [
+        69,
+        168,
+        1053,
+        221
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          69.0,
+          168.0
+        ],
+        [
+          1053.0,
+          168.0
+        ],
+        [
+          1053.0,
+          221.0
+        ],
+        [
+          69.0,
+          221.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.1.5 Cross certification",
+      "block_bbox": [
+        69,
+        242,
+        326,
+        269
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          69.0,
+          242.0
+        ],
+        [
+          326.0,
+          242.0
+        ],
+        [
+          326.0,
+          269.0
+        ],
+        [
+          69.0,
+          269.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Cross certification is a technical solution for organizations to extend the trust relationship of their members to another organization. For example, without cross-certification, the organization A's member Alice cannot trust another organization B's member Bob because Bob's certificate is issued by a CA of organization B but Alice can only trust the CA of the organization A. If the CA of A and CA of B cross-certify each other, Alice's trust relationship can be extended such that Alice can now trust any member of organization B, and vice versa. Here Alice trusting Bob means that Alice can validate Bob's certificate such that Alice finds Bob's certificate directly or indirectly signed by a CA that Alice already trusts.",
+      "block_bbox": [
+        67,
+        294,
+        1055,
+        476
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          67.0,
+          294.0
+        ],
+        [
+          1055.0,
+          294.0
+        ],
+        [
+          1055.0,
+          476.0
+        ],
+        [
+          67.0,
+          476.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Cross certification can be a valuable mechanism in V2G systems. For a V2G session to be established, EV should be able to validate the SECC's certificate, which is issued under a particular V2G root CA. If the EV does not hold the corresponding V2G root CA certificate, a secure channel cannot be established. However, the EV manufacturer cannot anticipate all the charging operators their clients will visit, and even so, EV may not be able to store all the necessary V2G root CA certificates. In this context, cross-certification between the certificate chains issued through the multiple V2G root CAs can open the door for cross-V2G charging services. For example, if a German V2G root CA and a French V2G root CA cross-certify each other, any EV that holds only German V2G root CA certificate in its storage can charge from an EVSE that has an SECC certificate issued under the French V2G root CA certificate.",
+      "block_bbox": [
+        68,
+        498,
+        1057,
+        733
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          68.0,
+          498.0
+        ],
+        [
+          1057.0,
+          498.0
+        ],
+        [
+          1057.0,
+          733.0
+        ],
+        [
+          68.0,
+          733.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Examples provided here (and in various subclauses) are only one way of cross-certification and many variants can be chosen by implementers. For example, cross-certification can happen at sub-CA level to limit the scope of the trust extension. Cross certification is not necessarily mutual; one V2G root CA may cross certify another, but not vice versa. Cross certification is also not limited to V2G certificates. Applying cross certification to other types of certificates, such as OEM-issued certificates, and eMSP-issued certificates is up to the business decisions by relevant organizations. Provided below are examples of the different kinds of cross-certifications. In addition, the advantages and disadvantages of cross-certification are provided.",
+      "block_bbox": [
+        67,
+        754,
+        1054,
+        963
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          67.0,
+          754.0
+        ],
+        [
+          1054.0,
+          754.0
+        ],
+        [
+          1054.0,
+          963.0
+        ],
+        [
+          67.0,
+          963.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This document neither mandates cross-certification nor prevents it at any level. Cross certification is possible at root CA or at sub-CA levels. This document simply opens the door for the possibility of cross-certification in case the industry chooses to do so. To that end, this document allows a certificate chain to contain up to 4 certificates (one leaf, two sub-CAs, and one cross-certificate) when a cross certificate is used (refer to requirement IETF RFC 6712) provides details of a protocol that can be used to generate cross-certificates.",
+      "block_bbox": [
+        67,
+        984,
+        1054,
+        1140
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          67.0,
+          984.0
+        ],
+        [
+          1054.0,
+          984.0
+        ],
+        [
+          1054.0,
+          1140.0
+        ],
+        [
+          67.0,
+          1140.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.1.5.1 Mutual cross certification",
+      "block_bbox": [
+        69,
+        1160,
+        423,
+        1187
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          69.0,
+          1160.0
+        ],
+        [
+          423.0,
+          1160.0
+        ],
+        [
+          423.0,
+          1187.0
+        ],
+        [
+          69.0,
+          1187.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "If V2G root CA1 and V2G root CA2 want to cross-certify each other, V2G root CA1 issues a cross-certificate for V2G root CA2's public key according to the certificate profile defined in Annex B, and V2G root CA2 does the same for V2G root CA1. When an EV that trusts only V2G root CA1 visits an EVSE whose certificate is issued by V2G root CA2, EV first indicates that it trusts V2G root CA1 in its TLS ClientHello message (see [V2G20-1006]). Then SECC provides its own certificate chain along with the cross-certificate issued by the V2G root CA1 in its TLS ServerHello message. Now EV can validate the SECC's certificate chain without having to trust the V2G root CA2's certificate. Since two V2G Roots are cross-certifying in both direction, this is an example of a mutual cross-certification.",
+      "block_bbox": [
+        67,
+        1210,
+        1054,
+        1420
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          67.0,
+          1210.0
+        ],
+        [
+          1054.0,
+          1210.0
+        ],
+        [
+          1054.0,
+          1420.0
+        ],
+        [
+          67.0,
+          1420.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "When business model requires, V2G root CA1 can instead cross-certify a set of sub-CAs under V2G root CA2 and vice versa, limiting the scope of extended trust.",
+      "block_bbox": [
+        67,
+        1440,
+        1054,
+        1494
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          67.0,
+          1440.0
+        ],
+        [
+          1054.0,
+          1440.0
+        ],
+        [
+          1054.0,
+          1494.0
+        ],
+        [
+          67.0,
+          1494.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Figure H.1 and Figure H.2 show examples of root CA level and sub-CA level mutual cross-certification.",
+      "block_bbox": [
+        68,
+        1515,
+        1032,
+        1543
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          68.0,
+          1515.0
+        ],
+        [
+          1032.0,
+          1515.0
+        ],
+        [
+          1032.0,
+          1543.0
+        ],
+        [
+          68.0,
+          1543.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "516",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        796,
+        1616,
+        1054,
+        1637
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          796.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1636.0
+        ],
+        [
+          796.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1119,
+        1681
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          59.72803497314453,
+          1644.00244140625
+        ],
+        [
+          1118.000244140625,
+          1636.000244140625
+        ],
+        [
+          1118.327392578125,
+          1679.279541015625
+        ],
+        [
+          60.05517578125,
+          1687.28173828125
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8724375367164612,
+        "coordinate": [
+          70,
+          68,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9109676480293274,
+        "coordinate": [
+          69,
+          168,
+          1053,
+          221
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            69.0,
+            168.0
+          ],
+          [
+            1053.0,
+            168.0
+          ],
+          [
+            1053.0,
+            221.0
+          ],
+          [
+            69.0,
+            221.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8501662015914917,
+        "coordinate": [
+          69,
+          242,
+          326,
+          269
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            69.0,
+            242.0
+          ],
+          [
+            326.0,
+            242.0
+          ],
+          [
+            326.0,
+            269.0
+          ],
+          [
+            69.0,
+            269.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9548342823982239,
+        "coordinate": [
+          67,
+          294,
+          1055,
+          476
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            67.0,
+            294.0
+          ],
+          [
+            1055.0,
+            294.0
+          ],
+          [
+            1055.0,
+            476.0
+          ],
+          [
+            67.0,
+            476.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9612950086593628,
+        "coordinate": [
+          68,
+          498,
+          1057,
+          733
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            68.0,
+            498.0
+          ],
+          [
+            1057.0,
+            498.0
+          ],
+          [
+            1057.0,
+            733.0
+          ],
+          [
+            68.0,
+            733.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9592612385749817,
+        "coordinate": [
+          67,
+          754,
+          1054,
+          963
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            67.0,
+            754.0
+          ],
+          [
+            1054.0,
+            754.0
+          ],
+          [
+            1054.0,
+            963.0
+          ],
+          [
+            67.0,
+            963.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9513471126556396,
+        "coordinate": [
+          67,
+          984,
+          1054,
+          1140
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            67.0,
+            984.0
+          ],
+          [
+            1054.0,
+            984.0
+          ],
+          [
+            1054.0,
+            1140.0
+          ],
+          [
+            67.0,
+            1140.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8431092500686646,
+        "coordinate": [
+          69,
+          1160,
+          423,
+          1187
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            69.0,
+            1160.0
+          ],
+          [
+            423.0,
+            1160.0
+          ],
+          [
+            423.0,
+            1187.0
+          ],
+          [
+            69.0,
+            1187.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9645860195159912,
+        "coordinate": [
+          67,
+          1210,
+          1054,
+          1420
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            67.0,
+            1210.0
+          ],
+          [
+            1054.0,
+            1210.0
+          ],
+          [
+            1054.0,
+            1420.0
+          ],
+          [
+            67.0,
+            1420.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9221323132514954,
+        "coordinate": [
+          67,
+          1440,
+          1054,
+          1494
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            67.0,
+            1440.0
+          ],
+          [
+            1054.0,
+            1440.0
+          ],
+          [
+            1054.0,
+            1494.0
+          ],
+          [
+            67.0,
+            1494.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8440437912940979,
+        "coordinate": [
+          68,
+          1515,
+          1032,
+          1543
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            68.0,
+            1515.0
+          ],
+          [
+            1032.0,
+            1515.0
+          ],
+          [
+            1032.0,
+            1543.0
+          ],
+          [
+            68.0,
+            1543.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.5467392206192017,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5172224640846252,
+        "coordinate": [
+          796,
+          1616,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            796.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1636.0
+          ],
+          [
+            796.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6161184310913086,
+        "coordinate": [
+          60,
+          1636,
+          1119,
+          1681
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.72803497314453,
+            1644.00244140625
+          ],
+          [
+            1118.000244140625,
+            1636.000244140625
+          ],
+          [
+            1118.327392578125,
+            1679.279541015625
+          ],
+          [
+            60.05517578125,
+            1687.28173828125
+          ]
+        ]
+      }
+    ]
+  }
+}

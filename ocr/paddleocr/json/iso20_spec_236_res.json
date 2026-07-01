@@ -1,0 +1,744 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 236,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This diagram illustrates the structure of the ACDP_SystemStatusReq message in the context of ISO 15118-20. It shows that ACDP_SystemStatusReq is composed of two main parts: Header and EVTechnicalStatus, both encapsulated under the ACDP_SystemStatusReqType schema. This representation highlights how the message is organized for communication between EVCC and SECC during system status exchanges, emphasizing the importance of the header information and technical status details of the electric vehicle.",
+      "diagram_type": "message_flow",
+      "summary_short": "Illustration of the ACDP_SystemStatusReq message structure within ISO 15118-20, showing its composition and relationship to the ACDP_SystemStatusReqType.",
+      "caption": "Figure 90 — Schema diagram - ACDP_SystemStatusReq | Table 87 — Semantics and type definition for ACDP_SystemStatusReq",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_345_173_909_323.jpg",
+      "entities": [
+        "ACDP_SystemStatusReq",
+        "Header",
+        "EVTechnicalStatus",
+        "ACDP_SystemStatusReqType"
+      ],
+      "relations": [
+        "ACDP_SystemStatusReq contains Header and EVTechnicalStatus",
+        "Header and EVTechnicalStatus are components of ACDP_SystemStatusReqType"
+      ],
+      "protocol_elements": [
+        "ACDP_SystemStatusReq",
+        "ACDP_SystemStatusReqType",
+        "Header",
+        "EVTechnicalStatus",
+        "message structure"
+      ],
+      "security_observations": [
+        "The diagram does not explicitly show security mechanisms but implies that the Header may contain security-related fields necessary for message integrity and authentication."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities could arise if the Header or EVTechnicalStatus fields are not properly validated, leading to risks such as data tampering or unauthorized access."
+      ],
+      "protocol_relevance": [
+        "This figure is crucial for understanding the composition of the ACDP_SystemStatusReq message, which plays a key role in exchanging system status information between EVCC and SECC.",
+        "It helps in defining the message format required for interoperability and secure communication in EV charging scenarios."
+      ],
+      "visible_text": [
+        "ACDP_SystemStatusReq",
+        "ACDP_SystemStatusReqType",
+        "Header",
+        "EVTechnicalStatus"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          345,
+          173,
+          909,
+          323
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 90 — Schema diagram - ACDP_SystemStatusReq",
+      "block_bbox": [
+        347,
+        358,
+        911,
+        385
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          347.0,
+          358.0
+        ],
+        [
+          911.0,
+          358.0
+        ],
+        [
+          911.0,
+          385.0
+        ],
+        [
+          347.0,
+          385.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 87.",
+      "block_bbox": [
+        137,
+        407,
+        718,
+        435
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          137.0,
+          407.0
+        ],
+        [
+          718.0,
+          407.0
+        ],
+        [
+          718.0,
+          435.0
+        ],
+        [
+          137.0,
+          435.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 87 — Semantics and type definition for ACDP_SystemStatusReq",
+      "block_bbox": [
+        275,
+        457,
+        982,
+        483
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          275.0,
+          457.0
+        ],
+        [
+          982.0,
+          457.0
+        ],
+        [
+          982.0,
+          483.0
+        ],
+        [
+          275.0,
+          483.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>Header</td><td>complexType:MessageHeaderTyperefer to 8.3.3</td><td>Contains general information, used for all messages.</td></tr><tr><td>EVTechnicalStatus</td><td>complexType:EVTechnicalStatusTyperefer to 8.3.5.7.1</td><td>This element provides detailed EV technical status</td></tr></table>",
+      "block_bbox": [
+        167,
+        490,
+        1088,
+        729
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          167.0,
+          490.0
+        ],
+        [
+          1088.0,
+          490.0
+        ],
+        [
+          1088.0,
+          729.0
+        ],
+        [
+          167.0,
+          729.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.7.8.3 ACDP\\_SystemStatusRes",
+      "block_bbox": [
+        193,
+        753,
+        582,
+        778
+      ],
+      "block_id": 6,
+      "block_order": 2,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          193.0,
+          753.0
+        ],
+        [
+          582.0,
+          753.0
+        ],
+        [
+          582.0,
+          778.0
+        ],
+        [
+          193.0,
+          778.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-4012] The EVCC and the SECC shall implement the message elements as defined in Figure 91 and Table 88.",
+      "block_bbox": [
+        138,
+        802,
+        1091,
+        855
+      ],
+      "block_id": 7,
+      "block_order": 3,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          138.0,
+          802.0
+        ],
+        [
+          1091.0,
+          802.0
+        ],
+        [
+          1091.0,
+          855.0
+        ],
+        [
+          138.0,
+          855.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "For ACDP charging method the EV positions itself correctly relative to the position of the ACDP. Before the ACDP can be activated the EV becomes immobilized. At the end of the charging process the EV is kept immobilized as long as the ACDP is not at its home position. The driver can control the immobilization request by the EV hand brake or any other technical means. On the other hand, the driver can end the charging process at any time by releasing the hand brake. In this case the mobilization of the EV waits until the ACDP is in home position.",
+      "block_bbox": [
+        135,
+        878,
+        1123,
+        1035
+      ],
+      "block_id": 8,
+      "block_order": 4,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          135.0,
+          878.0
+        ],
+        [
+          1123.0,
+          878.0
+        ],
+        [
+          1123.0,
+          1035.0
+        ],
+        [
+          135.0,
+          1035.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "231",
+      "block_bbox": [
+        1077,
+        1624,
+        1118,
+        1645
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          1077.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1644.0
+        ],
+        [
+          1077.0,
+          1644.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1631,
+        1119,
+        1683
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          61,
+          1631
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1071,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1640
+        ],
+        [
+          1071,
+          1631
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8713181018829346,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9274650812149048,
+        "coordinate": [
+          345,
+          173,
+          909,
+          323
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            345.0,
+            173.0
+          ],
+          [
+            909.0,
+            173.0
+          ],
+          [
+            909.0,
+            323.0
+          ],
+          [
+            345.0,
+            323.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8597702383995056,
+        "coordinate": [
+          347,
+          358,
+          911,
+          385
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            347.0,
+            358.0
+          ],
+          [
+            911.0,
+            358.0
+          ],
+          [
+            911.0,
+            385.0
+          ],
+          [
+            347.0,
+            385.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8170462250709534,
+        "coordinate": [
+          137,
+          407,
+          718,
+          435
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            407.0
+          ],
+          [
+            718.0,
+            407.0
+          ],
+          [
+            718.0,
+            435.0
+          ],
+          [
+            137.0,
+            435.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.866593599319458,
+        "coordinate": [
+          275,
+          457,
+          982,
+          483
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            275.0,
+            457.0
+          ],
+          [
+            982.0,
+            457.0
+          ],
+          [
+            982.0,
+            483.0
+          ],
+          [
+            275.0,
+            483.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9651796817779541,
+        "coordinate": [
+          167,
+          490,
+          1088,
+          729
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            167.0,
+            490.0
+          ],
+          [
+            1088.0,
+            490.0
+          ],
+          [
+            1088.0,
+            729.0
+          ],
+          [
+            167.0,
+            729.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.44299840927124023,
+        "coordinate": [
+          193,
+          753,
+          582,
+          778
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            193.0,
+            753.0
+          ],
+          [
+            582.0,
+            753.0
+          ],
+          [
+            582.0,
+            778.0
+          ],
+          [
+            193.0,
+            778.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8796040415763855,
+        "coordinate": [
+          138,
+          802,
+          1091,
+          855
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            138.0,
+            802.0
+          ],
+          [
+            1091.0,
+            802.0
+          ],
+          [
+            1091.0,
+            855.0
+          ],
+          [
+            138.0,
+            855.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9586914777755737,
+        "coordinate": [
+          135,
+          878,
+          1123,
+          1035
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            135.0,
+            878.0
+          ],
+          [
+            1123.0,
+            878.0
+          ],
+          [
+            1123.0,
+            1035.0
+          ],
+          [
+            135.0,
+            1035.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7644091248512268,
+        "coordinate": [
+          1077,
+          1624,
+          1118,
+          1645
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            1077.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1644.0
+          ],
+          [
+            1077.0,
+            1644.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8618714809417725,
+        "coordinate": [
+          61,
+          1631,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1631
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1071,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1640
+          ],
+          [
+            1071,
+            1631
+          ]
+        ]
+      }
+    ]
+  }
+}

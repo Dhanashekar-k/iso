@@ -1,0 +1,485 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 352,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>AckMaxDelay</td><td>simpleType: xs:unsignedShort</td><td>Optional: This value indicates the maximum delay in seconds that SECC expects the EVCC to apply new mobility needs (DepartureTime or TargetSOC or MinimumSOC) and send updated values in a Charge Loop message since the reception of the message stating the AckMaxDelay.</td></tr><tr><td>EVSEMaximumChargePower</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Maximum power the EVSE can deliver.</td></tr><tr><td>EVSEMinimumChargePower</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Minimum power the EVSE can deliver.</td></tr><tr><td>EVSEMaximumChargeCurrent</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Maximum current the EVSE can deliver.</td></tr><tr><td>EVSEMaximumVoltage</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Maximum voltage the EVSE can deliver.</td></tr><tr><td>EVSEMaximumDischargePower</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Maximum discharge power the EVSE can deliver.</td></tr><tr><td>EVSEMinimumDischargePower</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Any target power between this level and zero may, for technical reasons, result in a drop of the actual power to zero watts.</td></tr><tr><td>EVSEMaximumDischargeCurrent</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Maximum discharge current the EVSE can deliver.</td></tr><tr><td>EVSEMinimumVoltage</td><td>complexType: RationalNumberType refer to 8.3.5.3.8</td><td>Minimum voltage the EVSE can deliver.</td></tr></table>",
+      "block_bbox": [
+        139,
+        164,
+        1118,
+        1177
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          139.0,
+          164.0
+        ],
+        [
+          1118.0,
+          164.0
+        ],
+        [
+          1118.0,
+          1177.0
+        ],
+        [
+          139.0,
+          1177.0
+        ]
+      ]
+    },
+    {
+      "block_label": "vision_footnote",
+      "block_content": "[V2G20-2662] The SECC shall only send a MinimumSOC that is less than or equal to TargetSOC.",
+      "block_bbox": [
+        139,
+        1181,
+        1082,
+        1209
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          139.0,
+          1181.0
+        ],
+        [
+          1082.0,
+          1181.0
+        ],
+        [
+          1082.0,
+          1209.0
+        ],
+        [
+          139.0,
+          1209.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2670] If the EVCC selected the service parameter \"MobilityNeedsMode\" set to 2 and the SECC received new values for departure time, target SOC or minimum SOC from a secondary actor, the SECC shall include those updated values in DepartureTime, TargetSOC or MinimumSOC, respectively. If TargetSOC or MinimumSOC are included, then the SECC shall also include AckMaxDelay.",
+      "block_bbox": [
+        136,
+        1229,
+        1120,
+        1363
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          1229.0
+        ],
+        [
+          1120.0,
+          1229.0
+        ],
+        [
+          1120.0,
+          1363.0
+        ],
+        [
+          136.0,
+          1363.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2671] If the EVCC selected the service parameter MobilityNeedsMode set to 2 and receives a DC_ChargeLoopRes message with DepartureTime, TargetSOC or MinimumSOC, and if the EVCC accepts this DepartureTime, TargetSOC or MinimumSOC, then the EVCC shall send updated values in a DC_ChargeLoopReq within the number of seconds stated in AckMaxDelay of DC_ChargeLoopRes.",
+      "block_bbox": [
+        135,
+        1383,
+        1122,
+        1515
+      ],
+      "block_id": 4,
+      "block_order": 2,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          135.0,
+          1383.0
+        ],
+        [
+          1122.0,
+          1383.0
+        ],
+        [
+          1122.0,
+          1515.0
+        ],
+        [
+          135.0,
+          1515.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "347",
+      "block_bbox": [
+        1077,
+        1624,
+        1119,
+        1646
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          1076.9998779296875,
+          1624.0
+        ],
+        [
+          1117.9998779296875,
+          1624.0
+        ],
+        [
+          1117.9998779296875,
+          1645.0
+        ],
+        [
+          1076.9998779296875,
+          1645.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1089,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1639
+        ],
+        [
+          1083,
+          1630
+        ],
+        [
+          1071,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8733927607536316,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9804446697235107,
+        "coordinate": [
+          139,
+          164,
+          1118,
+          1177
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            164.0
+          ],
+          [
+            1118.0,
+            164.0
+          ],
+          [
+            1118.0,
+            1177.0
+          ],
+          [
+            139.0,
+            1177.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 24,
+        "label": "vision_footnote",
+        "score": 0.7581835389137268,
+        "coordinate": [
+          139,
+          1181,
+          1082,
+          1209
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            1181.0
+          ],
+          [
+            1082.0,
+            1181.0
+          ],
+          [
+            1082.0,
+            1209.0
+          ],
+          [
+            139.0,
+            1209.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9308035373687744,
+        "coordinate": [
+          136,
+          1229,
+          1120,
+          1363
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            136.0,
+            1229.0
+          ],
+          [
+            1120.0,
+            1229.0
+          ],
+          [
+            1120.0,
+            1363.0
+          ],
+          [
+            136.0,
+            1363.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9346821904182434,
+        "coordinate": [
+          135,
+          1383,
+          1122,
+          1515
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            135.0,
+            1383.0
+          ],
+          [
+            1122.0,
+            1383.0
+          ],
+          [
+            1122.0,
+            1515.0
+          ],
+          [
+            135.0,
+            1515.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7501126527786255,
+        "coordinate": [
+          1077,
+          1624,
+          1119,
+          1646
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            1076.9998779296875,
+            1624.0
+          ],
+          [
+            1117.9998779296875,
+            1624.0
+          ],
+          [
+            1117.9998779296875,
+            1645.0
+          ],
+          [
+            1076.9998779296875,
+            1645.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8669718503952026,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1089,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1639
+          ],
+          [
+            1083,
+            1630
+          ],
+          [
+            1071,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

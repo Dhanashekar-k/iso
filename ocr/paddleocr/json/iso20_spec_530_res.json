@@ -1,0 +1,682 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 530,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "In some cases that would mean EVCC providing the vehicle sub-CA2 certificate signed by OEM root CA certificate chain while in others it would provide the vehicle sub-CA2 certificate signed by V2G root CA certificate chain.",
+      "block_bbox": [
+        135,
+        168,
+        1122,
+        248
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          135.0,
+          168.0
+        ],
+        [
+          1122.0,
+          168.0
+        ],
+        [
+          1122.0,
+          248.0
+        ],
+        [
+          135.0,
+          248.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Similarly, each of those vehicle sub-CA2 certificate may refer to the same exact OCSP server though the OCSP server certificate used in each case will be signed by the appropriate root CA certificate.",
+      "block_bbox": [
+        134,
+        269,
+        1121,
+        324
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          134.0,
+          269.0
+        ],
+        [
+          1121.0,
+          269.0
+        ],
+        [
+          1121.0,
+          324.0
+        ],
+        [
+          134.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "It should be noted that there are other examples and methodologies for cross signing. Refer to H.1.5 and its subclauses for further details and examples of cross signing.",
+      "block_bbox": [
+        136,
+        345,
+        1119,
+        400
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          344.9999694824219
+        ],
+        [
+          1117.9998779296875,
+          344.9999694824219
+        ],
+        [
+          1117.9998779296875,
+          391.9999694824219
+        ],
+        [
+          136.0,
+          391.9999694824219
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram depicts a detailed certificate structure within the ISO 15118-20 framework, showing various Certificate Authorities (CAs) and their roles in issuing and cross-signing certificates. It illustrates the relationship between different entities such as the V2G Root CA, eMSP Root CA, OEM Root CA, and PE Root CA, along with their respective sub-CAs. The diagram emphasizes the unique scenario where SalesTariff is signed by the eMSP sub-CA2, which is unusual as it typically involves a leaf certificate. The structure also highlights the OCSP signer certificates and their roles in signing OCSP responses for various certificates. The cross-signing example demonstrates how vehicle sub-CA2 certificates can be signed by both the OEM root CA and V2G root CA chains, sharing the same public/private key pair.",
+      "diagram_type": "certificate_structure",
+      "summary_short": "Illustration of a complex certificate structure involving multiple CAs and cross-signing in the context of ISO 15118-20, highlighting the unique signing of SalesTariff by the eMSP sub-CA2.",
+      "caption": "SalesTariff is not a certificate. The black arrow does not depict a certificate signing or certificate derivation/origination. SalesTariff is data that is signed by the eMSP using the private key of the eMSP sub-CA2. This is unusual. Mostly data is signed using keys from a leaf certificate, not a CA certificate. To reduced the need for another leaf certificate in the vehicle, SalesTariff is signed by the eMSP using the private key of the eMSP sub-CA2 certificate. Since, in a PnC use case, the EVCC always contains the eMSP sub-CA2 as part of its contract certificate chain, the EVCC always has the associated public key for eMSP sub-CA2 that it can use to verify the signatures on SalesTariff that were applied by the said eMSP. SalesTariff is not signed in EIM. | Figure H.8 — Example 4 of a certificate structure with cross signing",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_150_418_1107_968.jpg",
+      "entities": [
+        "V2G Root CA",
+        "eMSP Root CA",
+        "OEM Root CA",
+        "PE Root CA",
+        "OCSP signer cert",
+        "Prov Sub CA1",
+        "Prov Sub CA2",
+        "vehicle Sub CA1",
+        "vehicle Sub CA2",
+        "eMSP Sub CA1",
+        "eMSP Sub CA2",
+        "OEM Sub CA1",
+        "OEM Sub CA2",
+        "PE Sub CA1",
+        "PE Sub CA2",
+        "SECC certificate",
+        "CPS certificate",
+        "vehicle certificate",
+        "contract certificate",
+        "OEM prov. certificate",
+        "PE certificate",
+        "SalesTariff"
+      ],
+      "relations": [
+        "V2G Root CA signs Prov Sub CA1 and vehicle Sub CA1",
+        "eMSP Root CA signs eMSP Sub CA1 and eMSP Sub CA2",
+        "OEM Root CA signs OEM Sub CA1 and OEM Sub CA2",
+        "PE Root CA signs PE Sub CA1 and PE Sub CA2",
+        "Cross-signing between vehicle Sub CA2 and eMSP Sub CA2",
+        "SalesTariff is signed by eMSP sub-CA2"
+      ],
+      "protocol_elements": [
+        "V2G Root CA",
+        "eMSP Root CA",
+        "OEM Root CA",
+        "PE Root CA",
+        "OCSP",
+        "sub-CA",
+        "leaf certificate",
+        "SalesTariff",
+        "private key",
+        "public key",
+        "certificate chain",
+        "cross-signing"
+      ],
+      "security_observations": [
+        "SalesTariff is signed by the eMSP sub-CA2, which is atypical and requires the EVCC to have the eMSP sub-CA2's public key for verification",
+        "Cross-signing allows for flexibility in certificate validation paths but increases complexity",
+        "OCSP signer certificates play a crucial role in providing real-time certificate status information"
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities in the OCSP infrastructure could impact certificate revocation checks",
+        "The unique signing of SalesTariff by eMSP sub-CA2 introduces a specific trust boundary that needs careful management",
+        "Cross-signed certificates may present additional attack vectors if not properly managed"
+      ],
+      "protocol_relevance": [
+        "Understanding the certificate structure is essential for secure EV charging communications as per ISO 15118-20",
+        "The unique signing of SalesTariff by eMSP sub-CA2 is critical for PnC use cases and impacts the certificate validation process",
+        "Cross-signing examples provide insights into flexible certificate management strategies within the EV ecosystem"
+      ],
+      "visible_text": [
+        "V2G RCA w/ EVCC pvt_key",
+        "eMSP RCA w/ pvt_key",
+        "SECC CPS W pvt_key",
+        "OEM RCA w/ pvt_key",
+        "PE private Root",
+        "SalesTariff",
+        "signs OCSP response for",
+        "OCSP signer cert",
+        "vehicle certificate",
+        "provisioning service",
+        "EVCC",
+        "charge station/point operator",
+        "OE/vehicle manufacturer",
+        "eMSP",
+        "private environment",
+        "wallbox"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 4,
+        "block_bbox": [
+          150,
+          418,
+          1107,
+          968
+        ],
+        "group_id": 4,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "SalesTariff is not a certificate. The black arrow does not depict a certificate signing or certificate derivation/origination. SalesTariff is data that is signed by the eMSP using the private key of the eMSP sub-CA2. This is unusual. Mostly data is signed using keys from a leaf certificate, not a CA certificate. To reduced the need for another leaf certificate in the vehicle, SalesTariff is signed by the eMSP using the private key of the eMSP sub-CA2 certificate. Since, in a PnC use case, the EVCC always contains the eMSP sub-CA2 as part of its contract certificate chain, the EVCC always has the associated public key for eMSP sub-CA2 that it can use to verify the signatures on SalesTariff that were applied by the said eMSP. SalesTariff is not signed in EIM.",
+      "block_bbox": [
+        174,
+        1195,
+        1121,
+        1356
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          174.0,
+          1195.0
+        ],
+        [
+          1121.0,
+          1195.0
+        ],
+        [
+          1121.0,
+          1356.0
+        ],
+        [
+          174.0,
+          1356.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure H.8 — Example 4 of a certificate structure with cross signing",
+      "block_bbox": [
+        285,
+        1378,
+        974,
+        1405
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          285.0,
+          1378.0
+        ],
+        [
+          974.0,
+          1378.0
+        ],
+        [
+          974.0,
+          1405.0
+        ],
+        [
+          285.0,
+          1405.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Example 4 in Figure H.8 shows two separate vehicle sub-CA2 certificates; one is signed by the OEM root CA certificate chain while the other is signed by the V2G root CA certificate chain. Both of them have the same exact public/private key pair.",
+      "block_bbox": [
+        137,
+        1425,
+        1123,
+        1505
+      ],
+      "block_id": 7,
+      "block_order": 4,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          137.0,
+          1425.0
+        ],
+        [
+          1123.0,
+          1425.0
+        ],
+        [
+          1123.0,
+          1505.0
+        ],
+        [
+          137.0,
+          1505.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8799858093261719,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.935326337814331,
+        "coordinate": [
+          135,
+          168,
+          1122,
+          248
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            135.0,
+            168.0
+          ],
+          [
+            1122.0,
+            168.0
+          ],
+          [
+            1122.0,
+            248.0
+          ],
+          [
+            135.0,
+            248.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9181740283966064,
+        "coordinate": [
+          134,
+          269,
+          1121,
+          324
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            134.0,
+            269.0
+          ],
+          [
+            1121.0,
+            269.0
+          ],
+          [
+            1121.0,
+            324.0
+          ],
+          [
+            134.0,
+            324.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.912943422794342,
+        "coordinate": [
+          136,
+          345,
+          1119,
+          400
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            344.9999694824219
+          ],
+          [
+            1117.9998779296875,
+            344.9999694824219
+          ],
+          [
+            1117.9998779296875,
+            391.9999694824219
+          ],
+          [
+            136.0,
+            391.9999694824219
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.8860442638397217,
+        "coordinate": [
+          150,
+          418,
+          1107,
+          968
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            150.0,
+            418.0
+          ],
+          [
+            1107.0,
+            418.0
+          ],
+          [
+            1107.0,
+            968.0
+          ],
+          [
+            150.0,
+            968.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.7372365593910217,
+        "coordinate": [
+          174,
+          1195,
+          1121,
+          1356
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            174.0,
+            1195.0
+          ],
+          [
+            1121.0,
+            1195.0
+          ],
+          [
+            1121.0,
+            1356.0
+          ],
+          [
+            174.0,
+            1356.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.6482822895050049,
+        "coordinate": [
+          285,
+          1378,
+          974,
+          1405
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            285.0,
+            1378.0
+          ],
+          [
+            974.0,
+            1378.0
+          ],
+          [
+            974.0,
+            1405.0
+          ],
+          [
+            285.0,
+            1405.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9360834360122681,
+        "coordinate": [
+          137,
+          1425,
+          1123,
+          1505
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            137.0,
+            1425.0
+          ],
+          [
+            1123.0,
+            1425.0
+          ],
+          [
+            1123.0,
+            1505.0
+          ],
+          [
+            137.0,
+            1505.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.838718831539154,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.6882595419883728,
+        "coordinate": [
+          1078,
+          1624,
+          1119,
+          1645
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            1078,
+            1624
+          ],
+          [
+            1078,
+            1644
+          ],
+          [
+            1118,
+            1644
+          ],
+          [
+            1118,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

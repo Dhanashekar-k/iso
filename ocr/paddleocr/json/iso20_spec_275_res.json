@@ -1,0 +1,1479 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 275,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        69,
+        68,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          69.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          69.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram depicts the ServiceIDListType data structure, which contains a list of up to 16 ServiceID elements. This structure is part of the ISO 15118-20 standard and is used to define a collection of service identifiers within messages exchanged between the EVCC and SECC during EV charging sessions. Each ServiceID represents a unique identifier for a particular service offered or requested in the charging process.",
+      "diagram_type": "data_structure",
+      "summary_short": "Illustration of the ServiceIDListType data structure in ISO 15118-20, showing its relationship with multiple ServiceID elements.",
+      "caption": "Figure 126 — Schema diagram - ServiceIDListType | Table 123 — Semantics and type definition for ServiceIDListType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_370_166_747_234.jpg",
+      "entities": [
+        "ServiceIDListType",
+        "ServiceID"
+      ],
+      "relations": [
+        "ServiceIDListType contains 1..16 ServiceID elements"
+      ],
+      "protocol_elements": [
+        "ServiceIDListType",
+        "ServiceID",
+        "message elements"
+      ],
+      "security_observations": [
+        "The structure does not directly imply any security mechanisms but is part of the data integrity required for secure message exchanges."
+      ],
+      "attack_surface_hints": [
+        "Potential tampering with the ServiceID elements could disrupt service identification, though this is mitigated by higher-level security protocols in ISO 15118-20."
+      ],
+      "protocol_relevance": [
+        "Understanding the ServiceIDListType is crucial for interpreting messages related to service offerings and requests in ISO 15118-20.",
+        "The structure supports the flexibility of defining multiple services within a single message, enhancing the protocol's adaptability."
+      ],
+      "visible_text": [
+        "ServiceIDListType",
+        "ServiceID",
+        "1..16"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          370,
+          166,
+          747,
+          234
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 126 — Schema diagram - ServiceIDListType",
+      "block_bbox": [
+        298,
+        265,
+        823,
+        293
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          298.0,
+          265.0
+        ],
+        [
+          823.0,
+          265.0
+        ],
+        [
+          823.0,
+          293.0
+        ],
+        [
+          298.0,
+          293.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 123.",
+      "block_bbox": [
+        69,
+        313,
+        663,
+        340
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          69.0,
+          313.0
+        ],
+        [
+          663.0,
+          313.0
+        ],
+        [
+          663.0,
+          340.0
+        ],
+        [
+          69.0,
+          340.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 123 — Semantics and type definition for ServiceIDListType",
+      "block_bbox": [
+        224,
+        360,
+        896,
+        388
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          224.0,
+          360.0
+        ],
+        [
+          896.0,
+          360.0
+        ],
+        [
+          896.0,
+          388.0
+        ],
+        [
+          224.0,
+          388.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>ServiceID</td><td>simpleType:serviceIDTyperefer to Annex A for the type definition</td><td>This element identifies a service which has been offered by the SECC in the ServiceDiscoveryRes message.</td></tr></table>",
+      "block_bbox": [
+        78,
+        395,
+        1041,
+        560
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          78.0,
+          395.0
+        ],
+        [
+          1041.0,
+          395.0
+        ],
+        [
+          1041.0,
+          560.0
+        ],
+        [
+          78.0,
+          560.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.5.3.30 EMAIDListType",
+      "block_bbox": [
+        69,
+        584,
+        343,
+        611
+      ],
+      "block_id": 6,
+      "block_order": 2,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          69.0,
+          584.0
+        ],
+        [
+          343.0,
+          584.0
+        ],
+        [
+          343.0,
+          611.0
+        ],
+        [
+          69.0,
+          611.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1588] The SECC and the EVCC shall implement this type as defined in Figure 127 and Table 124.",
+      "block_bbox": [
+        69,
+        632,
+        1053,
+        685
+      ],
+      "block_id": 7,
+      "block_order": 3,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          69.0,
+          632.0
+        ],
+        [
+          1053.0,
+          632.0
+        ],
+        [
+          1053.0,
+          685.0
+        ],
+        [
+          69.0,
+          685.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram illustrates the schema structure of EMAIDListType, which is a container for up to eight EMAID elements. This structure is crucial for defining how multiple EMAIDs can be grouped together within the ISO 15118-20 protocol, particularly for authorization and identification purposes during EV charging sessions. The relationship between EMAIDListType and EMAID is depicted through a multiplicity notation indicating that each EMAIDListType can contain between one and eight EMAID instances.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of EMAIDListType showing its relationship with multiple EMAID elements.",
+      "caption": "Table 123 — Semantics and type definition for ServiceIDListType | Figure 127 — Schema diagram - EMAIDListType | Table 124 — Semantics and type definition for EMAIDListType",
+      "clause_context": "8.3.5.3.30 EMAIDListType",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_388_758_730_825.jpg",
+      "entities": [
+        "EMAIDListType",
+        "EMAID"
+      ],
+      "relations": [
+        "EMAIDListType contains 1..8 EMAID elements"
+      ],
+      "protocol_elements": [
+        "EMAIDListType",
+        "EMAID",
+        "multiplicity notation (1..8)"
+      ],
+      "security_observations": [
+        "The grouping of multiple EMAIDs under EMAIDListType may enhance flexibility in managing different authorization credentials but also increases complexity in validating each EMAID securely."
+      ],
+      "attack_surface_hints": [
+        "Potential risk if an attacker can manipulate the number or content of EMAIDs within EMAIDListType, leading to unauthorized access."
+      ],
+      "protocol_relevance": [
+        "Understanding the EMAIDListType structure is essential for implementing correct authorization mechanisms in EV charging systems.",
+        "The ability to handle multiple EMAIDs within a single list supports more complex use cases in EVSE-EVCC interactions."
+      ],
+      "visible_text": [
+        "EMAIDListType",
+        "EMAID",
+        "1..8"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 8,
+        "block_bbox": [
+          388,
+          758,
+          730,
+          825
+        ],
+        "group_id": 8,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 127 — Schema diagram - EMAIDListType",
+      "block_bbox": [
+        312,
+        856,
+        810,
+        883
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          312.0,
+          856.0
+        ],
+        [
+          810.0,
+          856.0
+        ],
+        [
+          810.0,
+          883.0
+        ],
+        [
+          312.0,
+          883.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 124.",
+      "block_bbox": [
+        68,
+        905,
+        662,
+        931
+      ],
+      "block_id": 10,
+      "block_order": 4,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          68.0,
+          905.0
+        ],
+        [
+          662.0,
+          905.0
+        ],
+        [
+          662.0,
+          931.0
+        ],
+        [
+          68.0,
+          931.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 124 — Semantics and type definition for EMAIDListType",
+      "block_bbox": [
+        241,
+        951,
+        880,
+        978
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          241.0,
+          951.0
+        ],
+        [
+          880.0,
+          951.0
+        ],
+        [
+          880.0,
+          978.0
+        ],
+        [
+          241.0,
+          978.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>EMAID</td><td>simpleType identifierType refer to Annex A for the type definition</td><td>Contains the EMAID as defined in C.1.</td></tr></table>",
+      "block_bbox": [
+        71,
+        986,
+        1048,
+        1138
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          71.0,
+          986.0
+        ],
+        [
+          1048.0,
+          986.0
+        ],
+        [
+          1048.0,
+          1138.0
+        ],
+        [
+          71.0,
+          1138.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.5.3.31 EIM_AReqAuthorizationModeType",
+      "block_bbox": [
+        68,
+        1162,
+        535,
+        1189
+      ],
+      "block_id": 13,
+      "block_order": 5,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          68.0,
+          1162.0
+        ],
+        [
+          535.0,
+          1162.0
+        ],
+        [
+          535.0,
+          1189.0
+        ],
+        [
+          68.0,
+          1189.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This type contains all elements of the AuthorizationReq message that are only required in case the authorization mode EIM is chosen.",
+      "block_bbox": [
+        67,
+        1211,
+        1052,
+        1266
+      ],
+      "block_id": 14,
+      "block_order": 6,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          67.0,
+          1211.0
+        ],
+        [
+          1052.0,
+          1211.0
+        ],
+        [
+          1052.0,
+          1266.0
+        ],
+        [
+          67.0,
+          1266.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1875]\nThe SECC and the EVCC shall implement this type as defined in Table 125 and Figure 128.",
+      "block_bbox": [
+        70,
+        1286,
+        220,
+        1313
+      ],
+      "block_id": 15,
+      "block_order": 7,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          70.0,
+          1286.0
+        ],
+        [
+          220.0,
+          1286.0
+        ],
+        [
+          220.0,
+          1313.0
+        ],
+        [
+          70.0,
+          1313.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        253,
+        1286,
+        1053,
+        1340
+      ],
+      "block_id": 16,
+      "block_order": 8,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          253.0,
+          1286.0
+        ],
+        [
+          1053.0,
+          1286.0
+        ],
+        [
+          1053.0,
+          1340.0
+        ],
+        [
+          253.0,
+          1340.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "EIM\\_AReqAuthorizationModeType",
+      "block_bbox": [
+        416,
+        1372,
+        702,
+        1397
+      ],
+      "block_id": 17,
+      "block_order": 9,
+      "group_id": 17,
+      "block_polygon_points": [
+        [
+          416.0,
+          1372.0
+        ],
+        [
+          696.0,
+          1372.0
+        ],
+        [
+          696.0,
+          1396.0
+        ],
+        [
+          416.0,
+          1396.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 128 — Schema diagram - EIM_AReqAuthorizationModeType",
+      "block_bbox": [
+        216,
+        1435,
+        906,
+        1463
+      ],
+      "block_id": 18,
+      "block_order": null,
+      "group_id": 18,
+      "block_polygon_points": [
+        [
+          216.0,
+          1435.0
+        ],
+        [
+          906.0,
+          1435.0
+        ],
+        [
+          906.0,
+          1463.0
+        ],
+        [
+          216.0,
+          1463.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 125 — Semantics and type definition for EIM_AReqAuthorizationModeType",
+      "block_bbox": [
+        144,
+        1470,
+        976,
+        1499
+      ],
+      "block_id": 19,
+      "block_order": null,
+      "group_id": 19,
+      "block_polygon_points": [
+        [
+          144.0,
+          1470.0
+        ],
+        [
+          976.0,
+          1470.0
+        ],
+        [
+          976.0,
+          1499.0
+        ],
+        [
+          144.0,
+          1499.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "270",
+      "block_bbox": [
+        69,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 20,
+      "block_order": null,
+      "group_id": 20,
+      "block_polygon_points": [
+        [
+          69.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          69.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1617,
+        1055,
+        1638
+      ],
+      "block_id": 21,
+      "block_order": null,
+      "group_id": 21,
+      "block_polygon_points": [
+        [
+          797.0,
+          1617.0
+        ],
+        [
+          1054.0,
+          1617.0
+        ],
+        [
+          1054.0,
+          1637.0
+        ],
+        [
+          797.0,
+          1637.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1635,
+        1119,
+        1683
+      ],
+      "block_id": 22,
+      "block_order": null,
+      "group_id": 22,
+      "block_polygon_points": [
+        [
+          61,
+          1643
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          976,
+          1682
+        ],
+        [
+          1118,
+          1666
+        ],
+        [
+          1118,
+          1635
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8833938241004944,
+        "coordinate": [
+          69,
+          68,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            69.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            69.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.883133053779602,
+        "coordinate": [
+          370,
+          166,
+          747,
+          234
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            370.0,
+            166.0
+          ],
+          [
+            747.0,
+            166.0
+          ],
+          [
+            747.0,
+            234.0
+          ],
+          [
+            370.0,
+            234.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8419001698493958,
+        "coordinate": [
+          298,
+          265,
+          823,
+          293
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            298.0,
+            265.0
+          ],
+          [
+            823.0,
+            265.0
+          ],
+          [
+            823.0,
+            293.0
+          ],
+          [
+            298.0,
+            293.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7358078956604004,
+        "coordinate": [
+          69,
+          313,
+          663,
+          340
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            69.0,
+            313.0
+          ],
+          [
+            663.0,
+            313.0
+          ],
+          [
+            663.0,
+            340.0
+          ],
+          [
+            69.0,
+            340.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8623886704444885,
+        "coordinate": [
+          224,
+          360,
+          896,
+          388
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            224.0,
+            360.0
+          ],
+          [
+            896.0,
+            360.0
+          ],
+          [
+            896.0,
+            388.0
+          ],
+          [
+            224.0,
+            388.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9446067810058594,
+        "coordinate": [
+          78,
+          395,
+          1041,
+          560
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            78.0,
+            395.0
+          ],
+          [
+            1041.0,
+            395.0
+          ],
+          [
+            1041.0,
+            560.0
+          ],
+          [
+            78.0,
+            560.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.5408052206039429,
+        "coordinate": [
+          69,
+          584,
+          343,
+          611
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            69.0,
+            584.0
+          ],
+          [
+            343.0,
+            584.0
+          ],
+          [
+            343.0,
+            611.0
+          ],
+          [
+            69.0,
+            611.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8918125033378601,
+        "coordinate": [
+          69,
+          632,
+          1053,
+          685
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            69.0,
+            632.0
+          ],
+          [
+            1053.0,
+            632.0
+          ],
+          [
+            1053.0,
+            685.0
+          ],
+          [
+            69.0,
+            685.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9014307260513306,
+        "coordinate": [
+          388,
+          758,
+          730,
+          825
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            388.0,
+            758.0
+          ],
+          [
+            730.0,
+            758.0
+          ],
+          [
+            730.0,
+            825.0
+          ],
+          [
+            388.0,
+            825.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8501479625701904,
+        "coordinate": [
+          312,
+          856,
+          810,
+          883
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            312.0,
+            856.0
+          ],
+          [
+            810.0,
+            856.0
+          ],
+          [
+            810.0,
+            883.0
+          ],
+          [
+            312.0,
+            883.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8308971524238586,
+        "coordinate": [
+          68,
+          905,
+          662,
+          931
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            68.0,
+            905.0
+          ],
+          [
+            662.0,
+            905.0
+          ],
+          [
+            662.0,
+            931.0
+          ],
+          [
+            68.0,
+            931.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.860636293888092,
+        "coordinate": [
+          241,
+          951,
+          880,
+          978
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            241.0,
+            951.0
+          ],
+          [
+            880.0,
+            951.0
+          ],
+          [
+            880.0,
+            978.0
+          ],
+          [
+            241.0,
+            978.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.952025830745697,
+        "coordinate": [
+          71,
+          986,
+          1048,
+          1138
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            71.0,
+            986.0
+          ],
+          [
+            1048.0,
+            986.0
+          ],
+          [
+            1048.0,
+            1138.0
+          ],
+          [
+            71.0,
+            1138.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8199383616447449,
+        "coordinate": [
+          68,
+          1162,
+          535,
+          1189
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            1162.0
+          ],
+          [
+            535.0,
+            1162.0
+          ],
+          [
+            535.0,
+            1189.0
+          ],
+          [
+            68.0,
+            1189.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9104627966880798,
+        "coordinate": [
+          67,
+          1211,
+          1052,
+          1266
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            67.0,
+            1211.0
+          ],
+          [
+            1052.0,
+            1211.0
+          ],
+          [
+            1052.0,
+            1266.0
+          ],
+          [
+            67.0,
+            1266.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7700127959251404,
+        "coordinate": [
+          70,
+          1286,
+          220,
+          1313
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            70.0,
+            1286.0
+          ],
+          [
+            220.0,
+            1286.0
+          ],
+          [
+            220.0,
+            1313.0
+          ],
+          [
+            70.0,
+            1313.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.912821352481842,
+        "coordinate": [
+          253,
+          1286,
+          1053,
+          1340
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            253.0,
+            1286.0
+          ],
+          [
+            1053.0,
+            1286.0
+          ],
+          [
+            1053.0,
+            1340.0
+          ],
+          [
+            253.0,
+            1340.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.48292243480682373,
+        "coordinate": [
+          416,
+          1372,
+          702,
+          1397
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            416.0,
+            1372.0
+          ],
+          [
+            696.0,
+            1372.0
+          ],
+          [
+            696.0,
+            1396.0
+          ],
+          [
+            416.0,
+            1396.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.5844786167144775,
+        "coordinate": [
+          216,
+          1435,
+          906,
+          1463
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            216.0,
+            1435.0
+          ],
+          [
+            906.0,
+            1435.0
+          ],
+          [
+            906.0,
+            1463.0
+          ],
+          [
+            216.0,
+            1463.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.43694791197776794,
+        "coordinate": [
+          144,
+          1470,
+          976,
+          1499
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            144.0,
+            1470.0
+          ],
+          [
+            976.0,
+            1470.0
+          ],
+          [
+            976.0,
+            1499.0
+          ],
+          [
+            144.0,
+            1499.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7600229382514954,
+        "coordinate": [
+          69,
+          1614,
+          116,
+          1636
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            69.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            69.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.37848061323165894,
+        "coordinate": [
+          797,
+          1617,
+          1055,
+          1638
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1617.0
+          ],
+          [
+            1054.0,
+            1617.0
+          ],
+          [
+            1054.0,
+            1637.0
+          ],
+          [
+            797.0,
+            1637.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5189406871795654,
+        "coordinate": [
+          61,
+          1635,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1643
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            976,
+            1682
+          ],
+          [
+            1118,
+            1666
+          ],
+          [
+            1118,
+            1635
+          ]
+        ]
+      }
+    ]
+  }
+}

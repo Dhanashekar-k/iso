@@ -1,0 +1,617 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 310,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        68,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          68.0
+        ],
+        [
+          1119.0,
+          68.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram illustrates the structure of the Dynamic_AC_CLReqControlModeType element within the ISO 15118-20 standard. It shows how this type extends v2gci_ct:Dynamic_CLReqControlModeType and includes various child elements related to energy requests, charge power limits, and present power states. The diagram highlights the hierarchical relationship between the main type and its sub-elements, which are crucial for defining dynamic control modes during AC charging sessions.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of Dynamic_AC_CLReqControlModeType showing its extension elements and their hierarchical structure.",
+      "caption": "Figure 170 — Schema diagram - Dynamic_AC_CLReqControlModeType\nThe elements of this message are used according to Table 161. | Table 161 — Semantics and type definition for Dynamic_AC_CLReqControlModeType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_204_170_985_1016.jpg",
+      "entities": [
+        "Dynamic_AC_CLReqControlModeType",
+        "v2gci_ct:Dynamic_CLReqControlModeType",
+        "DepartureTime",
+        "EVTargetEnergyRequest",
+        "EVMaximumEnergyRequest",
+        "EVMinimumEnergyRequest",
+        "EVMaximumChargePower",
+        "EVMinimumChargePower",
+        "EVPresentActivePower",
+        "EVPresentReactivePower"
+      ],
+      "relations": [
+        "Dynamic_AC_CLReqControlModeType extends v2gci_ct:Dynamic_CLReqControlModeType",
+        "DepartureTime, EVTargetEnergyRequest, EVMaximumEnergyRequest, and EVMinimumEnergyRequest are direct children of Dynamic_AC_CLReqControlModeType",
+        "EVMaximumChargePower, EVMinimumChargePower, EVPresentActivePower, and EVPresentReactivePower have phase-specific variants (L2, L3)"
+      ],
+      "protocol_elements": [
+        "Dynamic_AC_CLReqControlModeType",
+        "v2gci_ct:Dynamic_CLReqControlModeType",
+        "DepartureTime",
+        "EVTargetEnergyRequest",
+        "EVMaximumEnergyRequest",
+        "EVMinimumEnergyRequest",
+        "EVMaximumChargePower",
+        "EVMinimumChargePower",
+        "EVPresentActivePower",
+        "EVPresentReactivePower",
+        "extension"
+      ],
+      "security_observations": [
+        "The schema does not directly indicate security mechanisms but defines data elements that could be part of secure message exchanges.",
+        "Elements like DepartureTime and energy/power requests may require integrity protection to prevent tampering."
+      ],
+      "attack_surface_hints": [
+        "Potential manipulation of energy requests and charge power limits could impact charging session efficiency and grid stability.",
+        "Tampering with departure time might affect scheduling and load management."
+      ],
+      "protocol_relevance": [
+        "Understanding this schema is essential for implementing correct message structures in EVCC to SECC communications.",
+        "It ensures interoperability by defining the required data elements for dynamic control mode requests in AC charging."
+      ],
+      "visible_text": [
+        "Dynamic_AC_CLReqControlModeType",
+        "v2gci_ct:Dynamic_CLReqControlModeType (extension)",
+        "DepartureTime",
+        "EVTargetEnergyRequest",
+        "EVMaximumEnergyRequest",
+        "EVMinimumEnergyRequest",
+        "EVMaximumChargePower",
+        "EVMaximumChargePower_L2",
+        "EVMaximumChargePower_L3",
+        "EVMinimumChargePower",
+        "EVMinimumChargePower_L2",
+        "EVMinimumChargePower_L3",
+        "EVPresentActivePower",
+        "EVPresentActivePower_L2",
+        "EVPresentActivePower_L3",
+        "EVPresentReactivePower",
+        "EVPresentReactivePower_L2",
+        "EVPresentReactivePower_L3"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          204,
+          170,
+          985,
+          1016
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 170 — Schema diagram - Dynamic_AC_CLReqControlModeType\nThe elements of this message are used according to Table 161.",
+      "block_bbox": [
+        137,
+        1051,
+        989,
+        1119
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          137,
+          1085
+        ],
+        [
+          137,
+          1118
+        ],
+        [
+          911,
+          1118
+        ],
+        [
+          983,
+          1118
+        ],
+        [
+          988,
+          1051
+        ],
+        [
+          269,
+          1051
+        ],
+        [
+          167,
+          1085
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 161 — Semantics and type definition for Dynamic_AC_CLReqControlModeType",
+      "block_bbox": [
+        197,
+        1138,
+        1059,
+        1165
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          197.0,
+          1138.0
+        ],
+        [
+          1059.0,
+          1138.0
+        ],
+        [
+          1059.0,
+          1165.0
+        ],
+        [
+          197.0,
+          1165.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>DepartureTime</td><td>simpleType:xs:unsignedInt</td><td>Optional:DepartureTime given to the EVCC by the user, will overwrite the last given DepartureTime.This element is used to indicate when the EV intends to finish the energy transfer process.The value is encoded in seconds since the TimeStamp of the message header (see [V2G20-2104]).</td></tr><tr><td>EVTargetEnergyRequest</td><td>complexType:RationalNumberTyperefer to 8.3.5.3.8</td><td>The energy request of the EV it needs to fulfil the target SOC as specified by the owner.</td></tr></table>",
+      "block_bbox": [
+        167,
+        1169,
+        1088,
+        1567
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          167.0,
+          1169.0
+        ],
+        [
+          1088.0,
+          1169.0
+        ],
+        [
+          1088.0,
+          1567.0
+        ],
+        [
+          167.0,
+          1567.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1120,
+        1683
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1120.0,
+          1630.0
+        ],
+        [
+          1120.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "305",
+      "block_bbox": [
+        1077,
+        1623,
+        1119,
+        1645
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          1077,
+          1623
+        ],
+        [
+          1077,
+          1644
+        ],
+        [
+          1118,
+          1644
+        ],
+        [
+          1118,
+          1623
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8645284175872803,
+        "coordinate": [
+          866,
+          68,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            68.0
+          ],
+          [
+            1119.0,
+            68.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9580751657485962,
+        "coordinate": [
+          204,
+          170,
+          985,
+          1016
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            204.0,
+            170.0
+          ],
+          [
+            985.0,
+            170.0
+          ],
+          [
+            985.0,
+            1016.0
+          ],
+          [
+            204.0,
+            1016.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.7189690470695496,
+        "coordinate": [
+          268,
+          1053,
+          987,
+          1082
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            268,
+            1053
+          ],
+          [
+            274,
+            1081
+          ],
+          [
+            303,
+            1081
+          ],
+          [
+            304,
+            1074
+          ],
+          [
+            880,
+            1074
+          ],
+          [
+            881,
+            1081
+          ],
+          [
+            952,
+            1081
+          ],
+          [
+            981,
+            1081
+          ],
+          [
+            986,
+            1053
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.3238721787929535,
+        "coordinate": [
+          137,
+          1051,
+          989,
+          1119
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            137,
+            1085
+          ],
+          [
+            137,
+            1118
+          ],
+          [
+            911,
+            1118
+          ],
+          [
+            983,
+            1118
+          ],
+          [
+            988,
+            1051
+          ],
+          [
+            269,
+            1051
+          ],
+          [
+            167,
+            1085
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.38781049847602844,
+        "coordinate": [
+          134,
+          1091,
+          732,
+          1119
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            134,
+            1091
+          ],
+          [
+            134,
+            1118
+          ],
+          [
+            731,
+            1118
+          ],
+          [
+            731,
+            1091
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8560431003570557,
+        "coordinate": [
+          197,
+          1138,
+          1059,
+          1165
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            197.0,
+            1138.0
+          ],
+          [
+            1059.0,
+            1138.0
+          ],
+          [
+            1059.0,
+            1165.0
+          ],
+          [
+            197.0,
+            1165.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.969471275806427,
+        "coordinate": [
+          167,
+          1169,
+          1088,
+          1567
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            167.0,
+            1169.0
+          ],
+          [
+            1088.0,
+            1169.0
+          ],
+          [
+            1088.0,
+            1567.0
+          ],
+          [
+            167.0,
+            1567.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8026231527328491,
+        "coordinate": [
+          61,
+          1630,
+          1120,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1120.0,
+            1630.0
+          ],
+          [
+            1120.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7376522421836853,
+        "coordinate": [
+          1077,
+          1623,
+          1119,
+          1645
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            1077,
+            1623
+          ],
+          [
+            1077,
+            1644
+          ],
+          [
+            1118,
+            1644
+          ],
+          [
+            1118,
+            1623
+          ]
+        ]
+      }
+    ]
+  }
+}

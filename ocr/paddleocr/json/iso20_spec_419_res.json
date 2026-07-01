@@ -1,0 +1,1018 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 419,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        67,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          67.0
+        ],
+        [
+          323.0,
+          67.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "\"OK\", the EVCC shall send a ServiceDiscoveryReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215.",
+      "block_bbox": [
+        254,
+        167,
+        1051,
+        223
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          254.0,
+          167.0
+        ],
+        [
+          1051.0,
+          167.0
+        ],
+        [
+          1051.0,
+          223.0
+        ],
+        [
+          254.0,
+          223.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1478] If in the first ServiceDiscoveryRes of the service session the SECC has set ServiceRenegotiationSupported to \"False\", after waking up from a Pause, the EVCC shall select exactly the same ServiceIDs and ParameterSetIDs it previously selected in the last ServiceSelectionReq. This means it shall not select additional services, deselect previously selected services or change ParameterSetID of a service.",
+      "block_bbox": [
+        67,
+        242,
+        1053,
+        375
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          67.0,
+          242.0
+        ],
+        [
+          1053.0,
+          242.0
+        ],
+        [
+          1053.0,
+          375.0
+        ],
+        [
+          67.0,
+          375.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1479] If in the first ServiceDiscoveryRes of the service session the SECC has set ServiceRenegotiationSupported to \"True\", after waking up from a Pause, the EVCC may select any offered services and parameters independent of the selection in the last ServiceSelectionReq.",
+      "block_bbox": [
+        69,
+        395,
+        1053,
+        502
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          69.0,
+          395.0
+        ],
+        [
+          1053.0,
+          395.0
+        ],
+        [
+          1053.0,
+          502.0
+        ],
+        [
+          69.0,
+          502.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1480] The EVCC shall only consider the status of the parameter ServiceRenegotiationSupported sent in the first ServiceDiscoveryRes of the service session.",
+      "block_bbox": [
+        68,
+        522,
+        1054,
+        602
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          68.0,
+          522.0
+        ],
+        [
+          1054.0,
+          522.0
+        ],
+        [
+          1054.0,
+          602.0
+        ],
+        [
+          68.0,
+          602.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1661] If the first ServiceDiscoveryRes message of the service session had the parameter ServiceRenegotiationSupported set to \"True\" and the EVCC decided to perform a ServiceRenegotiation for adapting its service selection, the EVCC shall send a PowerDeliveryReq with parameter ChargeProgress set to \"Stop\" after ChargeLoopRes has been received while V2G_EVCC_Sequence_Timer is smaller than V2G_EVCC_Sequence_Performance_Time.",
+      "block_bbox": [
+        67,
+        624,
+        1054,
+        781
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          67.0,
+          624.0
+        ],
+        [
+          1054.0,
+          624.0
+        ],
+        [
+          1054.0,
+          781.0
+        ],
+        [
+          67.0,
+          781.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 5 As the renegotiation of a service requires to properly end the current charging session (energy transfer) the EVCC will process all required messages (depending on currently selected service) to session stop where the request for a ServiceRenegotiation is to be set according to [V2G20-1476].",
+      "block_bbox": [
+        68,
+        803,
+        1053,
+        878
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          68.0,
+          803.0
+        ],
+        [
+          1053.0,
+          803.0
+        ],
+        [
+          1053.0,
+          878.0
+        ],
+        [
+          68.0,
+          878.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.6.4.5.3.2 AC message flow",
+      "block_bbox": [
+        125,
+        896,
+        446,
+        923
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          125.0,
+          896.0
+        ],
+        [
+          446.0,
+          896.0
+        ],
+        [
+          446.0,
+          923.0
+        ],
+        [
+          125.0,
+          923.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2097] After receiving the SessionSetupRes with ResponseCode equal to \"OK\", the EVCC shall send the proper AC_ChargeParameterDiscoveryReq while V2G_EVCC_Sequence_Timer is smaller than V2G_EVCC_Sequence_Performance_Time, in case the EVCC resumes a previously paused V2G communication session.",
+      "block_bbox": [
+        67,
+        944,
+        1057,
+        1050
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          67.0,
+          944.0
+        ],
+        [
+          1057.0,
+          944.0
+        ],
+        [
+          1057.0,
+          1050.0
+        ],
+        [
+          67.0,
+          1050.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 1 In case of a resumed session, the authorization is not required, as authorization details of the previous communication session are valid for the whole service session, see [V2G20-1844].",
+      "block_bbox": [
+        67,
+        1071,
+        1052,
+        1121
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          67.0,
+          1071.0
+        ],
+        [
+          1052.0,
+          1071.0
+        ],
+        [
+          1052.0,
+          1121.0
+        ],
+        [
+          67.0,
+          1121.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1596] If EVCC is using ServiceName = AC or AC_BPT in Table 204, after receiving the ScheduleExchangeRes with \"ResponseCode = OK\", and EVSEProcessing set to \"Finished\", the EVCC shall send a PowerDeliveryReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215.",
+      "block_bbox": [
+        69,
+        1142,
+        1053,
+        1249
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          69.0,
+          1142.0
+        ],
+        [
+          1053.0,
+          1142.0
+        ],
+        [
+          1053.0,
+          1249.0
+        ],
+        [
+          69.0,
+          1249.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1437] If EVCC uses ServiceName = AC or AC_ACDP or AC_BPT or AC_ACD_BPT from Table 204, after receiving the PowerDeliveryRes with \"ResponseCode = OK\" or \"ResponseCode = WARNING_PowerToleranceNotConfirmed\", the EVCC shall send an AC_ChargeLoopReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 216 to start the energy transfer, a schedule renegotiation or to enter a standby period.",
+      "block_bbox": [
+        68,
+        1269,
+        1053,
+        1426
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          68.0,
+          1269.0
+        ],
+        [
+          1053.0,
+          1269.0
+        ],
+        [
+          1053.0,
+          1426.0
+        ],
+        [
+          68.0,
+          1426.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 During standby both EV and EVSE contactors are to stay closed. The standby concept is solely used as communication state within this documents and therefore is not reflected in related documents, e.g. IEC 61851-1 or IEC 61851-23.",
+      "block_bbox": [
+        68,
+        1448,
+        1053,
+        1520
+      ],
+      "block_id": 12,
+      "block_order": 12,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          68.0,
+          1448.0
+        ],
+        [
+          1053.0,
+          1448.0
+        ],
+        [
+          1053.0,
+          1520.0
+        ],
+        [
+          68.0,
+          1520.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "414",
+      "block_bbox": [
+        68,
+        1614,
+        116,
+        1637
+      ],
+      "block_id": 13,
+      "block_order": 13,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          67.99998474121094,
+          1614.0
+        ],
+        [
+          114.99998474121094,
+          1614.0
+        ],
+        [
+          114.99998474121094,
+          1636.0
+        ],
+        [
+          67.99998474121094,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1615,
+        1054,
+        1637
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          797.0,
+          1615.0
+        ],
+        [
+          1054.0,
+          1615.0
+        ],
+        [
+          1054.0,
+          1637.0
+        ],
+        [
+          797.0,
+          1637.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1636,
+        1119,
+        1681
+      ],
+      "block_id": 15,
+      "block_order": 14,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          61,
+          1644
+        ],
+        [
+          61,
+          1680
+        ],
+        [
+          1047,
+          1680
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1636
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8729375004768372,
+        "coordinate": [
+          70,
+          67,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            67.0
+          ],
+          [
+            323.0,
+            67.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8833386898040771,
+        "coordinate": [
+          254,
+          167,
+          1051,
+          223
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            254.0,
+            167.0
+          ],
+          [
+            1051.0,
+            167.0
+          ],
+          [
+            1051.0,
+            223.0
+          ],
+          [
+            254.0,
+            223.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9480266571044922,
+        "coordinate": [
+          67,
+          242,
+          1053,
+          375
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            67.0,
+            242.0
+          ],
+          [
+            1053.0,
+            242.0
+          ],
+          [
+            1053.0,
+            375.0
+          ],
+          [
+            67.0,
+            375.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9249338507652283,
+        "coordinate": [
+          69,
+          395,
+          1053,
+          502
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            69.0,
+            395.0
+          ],
+          [
+            1053.0,
+            395.0
+          ],
+          [
+            1053.0,
+            502.0
+          ],
+          [
+            69.0,
+            502.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9090242981910706,
+        "coordinate": [
+          68,
+          522,
+          1054,
+          602
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            68.0,
+            522.0
+          ],
+          [
+            1054.0,
+            522.0
+          ],
+          [
+            1054.0,
+            602.0
+          ],
+          [
+            68.0,
+            602.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9474796652793884,
+        "coordinate": [
+          67,
+          624,
+          1054,
+          781
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            67.0,
+            624.0
+          ],
+          [
+            1054.0,
+            624.0
+          ],
+          [
+            1054.0,
+            781.0
+          ],
+          [
+            67.0,
+            781.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9138027429580688,
+        "coordinate": [
+          68,
+          803,
+          1053,
+          878
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            68.0,
+            803.0
+          ],
+          [
+            1053.0,
+            803.0
+          ],
+          [
+            1053.0,
+            878.0
+          ],
+          [
+            68.0,
+            878.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.6324416995048523,
+        "coordinate": [
+          125,
+          896,
+          446,
+          923
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            125.0,
+            896.0
+          ],
+          [
+            446.0,
+            896.0
+          ],
+          [
+            446.0,
+            923.0
+          ],
+          [
+            125.0,
+            923.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9253109097480774,
+        "coordinate": [
+          67,
+          944,
+          1057,
+          1050
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            67.0,
+            944.0
+          ],
+          [
+            1057.0,
+            944.0
+          ],
+          [
+            1057.0,
+            1050.0
+          ],
+          [
+            67.0,
+            1050.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9103618264198303,
+        "coordinate": [
+          67,
+          1071,
+          1052,
+          1121
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            67.0,
+            1071.0
+          ],
+          [
+            1052.0,
+            1071.0
+          ],
+          [
+            1052.0,
+            1121.0
+          ],
+          [
+            67.0,
+            1121.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9202557802200317,
+        "coordinate": [
+          69,
+          1142,
+          1053,
+          1249
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            69.0,
+            1142.0
+          ],
+          [
+            1053.0,
+            1142.0
+          ],
+          [
+            1053.0,
+            1249.0
+          ],
+          [
+            69.0,
+            1249.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9328851699829102,
+        "coordinate": [
+          68,
+          1269,
+          1053,
+          1426
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            68.0,
+            1269.0
+          ],
+          [
+            1053.0,
+            1269.0
+          ],
+          [
+            1053.0,
+            1426.0
+          ],
+          [
+            68.0,
+            1426.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8683314323425293,
+        "coordinate": [
+          68,
+          1448,
+          1053,
+          1520
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            68.0,
+            1448.0
+          ],
+          [
+            1053.0,
+            1448.0
+          ],
+          [
+            1053.0,
+            1520.0
+          ],
+          [
+            68.0,
+            1520.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.4613029658794403,
+        "coordinate": [
+          68,
+          1614,
+          116,
+          1637
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            67.99998474121094,
+            1614.0
+          ],
+          [
+            114.99998474121094,
+            1614.0
+          ],
+          [
+            114.99998474121094,
+            1636.0
+          ],
+          [
+            67.99998474121094,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.3680517077445984,
+        "coordinate": [
+          797,
+          1615,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1615.0
+          ],
+          [
+            1054.0,
+            1615.0
+          ],
+          [
+            1054.0,
+            1637.0
+          ],
+          [
+            797.0,
+            1637.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.3715378940105438,
+        "coordinate": [
+          61,
+          1636,
+          1119,
+          1681
+        ],
+        "order": 14,
+        "polygon_points": [
+          [
+            61,
+            1644
+          ],
+          [
+            61,
+            1680
+          ],
+          [
+            1047,
+            1680
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1636
+          ]
+        ]
+      }
+    ]
+  }
+}

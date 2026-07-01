@@ -1,0 +1,993 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 23,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.2 Service primitive concept of OSI layered architecture",
+      "block_bbox": [
+        68,
+        167,
+        646,
+        194
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          68.0,
+          167.0
+        ],
+        [
+          646.0,
+          167.0
+        ],
+        [
+          646.0,
+          194.0
+        ],
+        [
+          68.0,
+          194.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.2.1 Overview",
+      "block_bbox": [
+        140,
+        215,
+        319,
+        241
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          140.0,
+          215.0
+        ],
+        [
+          319.0,
+          215.0
+        ],
+        [
+          319.0,
+          241.0
+        ],
+        [
+          140.0,
+          241.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This subclause explains how the OSI layered architecture is applied for the purpose of this document. It is intended to provide simple means for describing the interfaces between the individual communication protocol layers required by this document and furthermore allows for defining timing requirements more precisely.",
+      "block_bbox": [
+        67,
+        264,
+        1055,
+        370
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          67.0,
+          264.0
+        ],
+        [
+          1055.0,
+          264.0
+        ],
+        [
+          1055.0,
+          370.0
+        ],
+        [
+          67.0,
+          370.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Services are specified by describing the service primitives and parameters that characterize a service. This is an abstract definition of services and does not force a particular implementation.",
+      "block_bbox": [
+        67,
+        392,
+        1052,
+        446
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          67.0,
+          392.0
+        ],
+        [
+          1052.0,
+          392.0
+        ],
+        [
+          1052.0,
+          446.0
+        ],
+        [
+          67.0,
+          446.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Figure 3 depicts a simplified view of OSI layer interaction sufficient to understand the OSI layered architecture principles for the context of this document.",
+      "block_bbox": [
+        68,
+        467,
+        1053,
+        520
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          68.0,
+          467.0
+        ],
+        [
+          1053.0,
+          467.0
+        ],
+        [
+          1053.0,
+          520.0
+        ],
+        [
+          68.0,
+          520.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram illustrates the OSI layered architecture principles within the context of V2G (Vehicle-to-Grid) communication. It shows two V2G entities, m and m+1, interacting through layers i and i+1. Layer i handles the actual data transmission between peer entities using PDUs (Protocol Data Units), while layer i+1 manages request and response data. The interaction includes I-DATA.request, I-DATA.confirmation, I-DATA.indication, and I-DATA.response primitives, demonstrating how data is encapsulated with Protocol Control Information (PCI) and Service Data Units (SDU) during transmission.",
+      "diagram_type": "architecture_diagram",
+      "summary_short": "Simplified OSI layer interaction for V2G entities showing data exchange between peer entities at different layers.",
+      "caption": "Figure 3 — OSI layered architecture principles",
+      "clause_context": "7.2.1 Overview",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_117_561_1011_1161.jpg",
+      "entities": [
+        "V2G entity m",
+        "V2G entity m+1",
+        "layer i",
+        "layer i+1"
+      ],
+      "relations": [
+        "data transmission between peer entities",
+        "I-DATA.request(i-SDU_m)",
+        "I-DATA.confirmation(i-SDU_m+1)",
+        "I-DATA.indication(i-SDU_m)",
+        "I-DATA.response(i-SDU_m+1)"
+      ],
+      "protocol_elements": [
+        "i-PDU_m [i-PCI+i-SDU]",
+        "i-PDU_m+1 [i-PCI+i-SDU]",
+        "layer i+1 request data_m",
+        "layer i+1 response data_m+1",
+        "layer i+1 request data_m+1"
+      ],
+      "security_observations": [
+        "The diagram does not explicitly show security mechanisms but implies that data integrity and confidentiality should be considered at each layer.",
+        "PCI may contain security-related information necessary for proper data handling."
+      ],
+      "attack_surface_hints": [
+        "Potential interception or manipulation of i-PDUs during data transmission between peer entities.",
+        "Possible tampering with SDUs or PCIs if not properly secured."
+      ],
+      "protocol_relevance": [
+        "This figure is crucial for understanding how data is structured and transmitted between V2G entities according to OSI principles.",
+        "It highlights the importance of layer-specific protocols and their roles in V2G communication.",
+        "Understanding this interaction is essential for designing secure and efficient V2G communication systems."
+      ],
+      "visible_text": [
+        "V2G entity m",
+        "V2G entity m+1",
+        "layer i+1",
+        "layer i",
+        "I-DATA.request(i-SDU_m)",
+        "I-DATA.confirmation(i-SDU_m+1)",
+        "I-DATA.indication(i-SDU_m)",
+        "I-DATA.response(i-SDU_m+1)",
+        "i-PDU_m [i-PCI+i-SDU]",
+        "i-PDU_m+1 [i-PCI+i-SDU]",
+        "data transmission between peer entities"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 6,
+        "block_bbox": [
+          117,
+          561,
+          1011,
+          1161
+        ],
+        "group_id": 6,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 3 — OSI layered architecture principles",
+      "block_bbox": [
+        320,
+        1310,
+        801,
+        1339
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          320.0,
+          1310.0
+        ],
+        [
+          801.0,
+          1310.0
+        ],
+        [
+          801.0,
+          1339.0
+        ],
+        [
+          320.0,
+          1339.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "When a layer i+1 instance of V2G entity m exchanges data with a layer i+1 instance of V2G entity m+1 each instance uses services of an instance of layer i. A service is defined as a set of service primitives.",
+      "block_bbox": [
+        67,
+        1358,
+        1053,
+        1412
+      ],
+      "block_id": 8,
+      "block_order": 6,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          67.0,
+          1358.0
+        ],
+        [
+          1053.0,
+          1358.0
+        ],
+        [
+          1053.0,
+          1412.0
+        ],
+        [
+          67.0,
+          1412.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.2.2 Syntax of service primitives",
+      "block_bbox": [
+        140,
+        1431,
+        502,
+        1458
+      ],
+      "block_id": 9,
+      "block_order": 7,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          140.0,
+          1431.0
+        ],
+        [
+          502.0,
+          1431.0
+        ],
+        [
+          502.0,
+          1458.0
+        ],
+        [
+          140.0,
+          1458.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Service primitives are described with the following syntax:",
+      "block_bbox": [
+        68,
+        1482,
+        629,
+        1509
+      ],
+      "block_id": 10,
+      "block_order": 8,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          68.0,
+          1482.0
+        ],
+        [
+          629.0,
+          1482.0
+        ],
+        [
+          629.0,
+          1509.0
+        ],
+        [
+          68.0,
+          1509.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "- [Initial of layer]-[NAME].[primitive type](parameter list);",
+      "block_bbox": [
+        106,
+        1531,
+        696,
+        1560
+      ],
+      "block_id": 11,
+      "block_order": 9,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          106.0,
+          1531.0
+        ],
+        [
+          696.0,
+          1531.0
+        ],
+        [
+          696.0,
+          1560.0
+        ],
+        [
+          106.0,
+          1560.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "18",
+      "block_bbox": [
+        72,
+        1614,
+        103,
+        1636
+      ],
+      "block_id": 12,
+      "block_order": 10,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          72.0,
+          1614.0
+        ],
+        [
+          102.0,
+          1614.0
+        ],
+        [
+          102.0,
+          1635.0
+        ],
+        [
+          72.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1617,
+        1057,
+        1638
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          797.0,
+          1617.0
+        ],
+        [
+          1056.0,
+          1617.0
+        ],
+        [
+          1056.0,
+          1637.0
+        ],
+        [
+          797.0,
+          1637.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1635,
+        1119,
+        1683
+      ],
+      "block_id": 14,
+      "block_order": 11,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          60,
+          1643
+        ],
+        [
+          60,
+          1682
+        ],
+        [
+          1071,
+          1682
+        ],
+        [
+          1118,
+          1666
+        ],
+        [
+          1118,
+          1635
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8818070292472839,
+        "coordinate": [
+          70,
+          68,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8859996795654297,
+        "coordinate": [
+          68,
+          167,
+          646,
+          194
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            68.0,
+            167.0
+          ],
+          [
+            646.0,
+            167.0
+          ],
+          [
+            646.0,
+            194.0
+          ],
+          [
+            68.0,
+            194.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8424951434135437,
+        "coordinate": [
+          140,
+          215,
+          319,
+          241
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            140.0,
+            215.0
+          ],
+          [
+            319.0,
+            215.0
+          ],
+          [
+            319.0,
+            241.0
+          ],
+          [
+            140.0,
+            241.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9447392225265503,
+        "coordinate": [
+          67,
+          264,
+          1055,
+          370
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            67.0,
+            264.0
+          ],
+          [
+            1055.0,
+            264.0
+          ],
+          [
+            1055.0,
+            370.0
+          ],
+          [
+            67.0,
+            370.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9209285974502563,
+        "coordinate": [
+          67,
+          392,
+          1052,
+          446
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            67.0,
+            392.0
+          ],
+          [
+            1052.0,
+            392.0
+          ],
+          [
+            1052.0,
+            446.0
+          ],
+          [
+            67.0,
+            446.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9106861352920532,
+        "coordinate": [
+          68,
+          467,
+          1053,
+          520
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            467.0
+          ],
+          [
+            1053.0,
+            467.0
+          ],
+          [
+            1053.0,
+            520.0
+          ],
+          [
+            68.0,
+            520.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.969184160232544,
+        "coordinate": [
+          117,
+          561,
+          1011,
+          1161
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            117.0,
+            561.0
+          ],
+          [
+            1011.0,
+            561.0
+          ],
+          [
+            1011.0,
+            1161.0
+          ],
+          [
+            117.0,
+            1161.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8187678456306458,
+        "coordinate": [
+          320,
+          1310,
+          801,
+          1339
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            320.0,
+            1310.0
+          ],
+          [
+            801.0,
+            1310.0
+          ],
+          [
+            801.0,
+            1339.0
+          ],
+          [
+            320.0,
+            1339.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.932089626789093,
+        "coordinate": [
+          67,
+          1358,
+          1053,
+          1412
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            67.0,
+            1358.0
+          ],
+          [
+            1053.0,
+            1358.0
+          ],
+          [
+            1053.0,
+            1412.0
+          ],
+          [
+            67.0,
+            1412.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8640478849411011,
+        "coordinate": [
+          140,
+          1431,
+          502,
+          1458
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            140.0,
+            1431.0
+          ],
+          [
+            502.0,
+            1431.0
+          ],
+          [
+            502.0,
+            1458.0
+          ],
+          [
+            140.0,
+            1458.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8578397035598755,
+        "coordinate": [
+          68,
+          1482,
+          629,
+          1509
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            68.0,
+            1482.0
+          ],
+          [
+            629.0,
+            1482.0
+          ],
+          [
+            629.0,
+            1509.0
+          ],
+          [
+            68.0,
+            1509.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8603121638298035,
+        "coordinate": [
+          106,
+          1531,
+          696,
+          1560
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            106.0,
+            1531.0
+          ],
+          [
+            696.0,
+            1531.0
+          ],
+          [
+            696.0,
+            1560.0
+          ],
+          [
+            106.0,
+            1560.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.5994307398796082,
+        "coordinate": [
+          72,
+          1614,
+          103,
+          1636
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            72.0,
+            1614.0
+          ],
+          [
+            102.0,
+            1614.0
+          ],
+          [
+            102.0,
+            1635.0
+          ],
+          [
+            72.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.3119254410266876,
+        "coordinate": [
+          797,
+          1617,
+          1057,
+          1638
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1617.0
+          ],
+          [
+            1056.0,
+            1617.0
+          ],
+          [
+            1056.0,
+            1637.0
+          ],
+          [
+            797.0,
+            1637.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.484688401222229,
+        "coordinate": [
+          60,
+          1635,
+          1119,
+          1683
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            60,
+            1643
+          ],
+          [
+            60,
+            1682
+          ],
+          [
+            1071,
+            1682
+          ],
+          [
+            1118,
+            1666
+          ],
+          [
+            1118,
+            1635
+          ]
+        ]
+      }
+    ]
+  }
+}

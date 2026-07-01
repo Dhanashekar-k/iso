@@ -1,0 +1,759 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 212,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>ObservedIDCode</td><td>simpleType:numericIDTyperefer to Annex A for the type definition</td><td>Optional:The identifier observed by the EV through P2PSignaling according to the pairing method applied.(omitted if not required for the pairing method).</td></tr><tr><td>EVResultCode</td><td>simpleType:WPT_EVResultTyperefer to Annex A for the type definition</td><td>Parameter with which the EV can inform the SECC about the result of the pairing process:— EVResultUnknown,— EVResultSuccess,— EVResultFailed.</td></tr><tr><td>VendorSpecificDataContainer</td><td>simpleType:WPT_DataContainerTyperefer to Annex A for the type definition</td><td>Optional:Data container for additional vendor specific information.</td></tr></table>",
+      "block_bbox": [
+        151,
+        162,
+        1105,
+        670
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          151.0,
+          162.0
+        ],
+        [
+          1105.0,
+          162.0
+        ],
+        [
+          1105.0,
+          670.0
+        ],
+        [
+          151.0,
+          670.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.6.4.3 WPT_PairingRes",
+      "block_bbox": [
+        192,
+        691,
+        515,
+        718
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          192.0,
+          691.0
+        ],
+        [
+          515.0,
+          691.0
+        ],
+        [
+          515.0,
+          718.0
+        ],
+        [
+          192.0,
+          718.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-5101] The EVCC and the SECC shall implement the message elements as defined in Figure 77 and Table 73.",
+      "block_bbox": [
+        136,
+        739,
+        1118,
+        794
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          739.0
+        ],
+        [
+          1118.0,
+          739.0
+        ],
+        [
+          1118.0,
+          794.0
+        ],
+        [
+          136.0,
+          794.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram details the composition of the WPT_PairingRes message, which is part of the ISO 15118-20 standard for EV charging communications. It shows how the WPT_PairingResType extends the v2gci_ct:V2GResponseType, including mandatory elements like Header and ResponseCode. Additional optional elements such as EVSEProcessing, ObservedIDCode, AlternativeSECCList, and VendorSpecificDataContainer are also depicted, highlighting their roles in the message structure.",
+      "diagram_type": "message_flow",
+      "summary_short": "Schema diagram illustrating the structure of the WPT_PairingRes message within the ISO 15118-20 protocol.",
+      "caption": "Figure 77 — Schema diagram - WPT_PairingRes | Table 73 — Semantics and type definition for WPT_PairingRes",
+      "clause_context": "8.3.4.6.4.3 WPT_PairingRes",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_306_820_930_1198.jpg",
+      "entities": [
+        "WPT_PairingResType",
+        "v2gci_ct:V2GResponseType",
+        "Header",
+        "ResponseCode",
+        "EVSEProcessing",
+        "ObservedIDCode",
+        "AlternativeSECCList",
+        "VendorSpecificDataContainer"
+      ],
+      "relations": [
+        "WPT_PairingResType extends v2gci_ct:V2GResponseType",
+        "Header and ResponseCode are mandatory components",
+        "EVSEProcessing, ObservedIDCode, AlternativeSECCList, and VendorSpecificDataContainer are optional components"
+      ],
+      "protocol_elements": [
+        "WPT_PairingRes",
+        "V2GResponseType",
+        "Header",
+        "ResponseCode",
+        "EVSEProcessing",
+        "ObservedIDCode",
+        "AlternativeSECCList",
+        "VendorSpecificDataContainer"
+      ],
+      "security_observations": [
+        "The inclusion of ObservedIDCode may provide additional security by verifying identities during pairing.",
+        "VendorSpecificDataContainer could introduce variability in implementation, requiring careful validation to maintain security."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities in the ObservedIDCode verification process.",
+        "Custom implementations using VendorSpecificDataContainer might expose new attack vectors if not properly secured."
+      ],
+      "protocol_relevance": [
+        "Understanding the WPT_PairingRes message structure is crucial for implementing secure EV charging communications.",
+        "The diagram clarifies the relationship between WPT_PairingRes and other message types, aiding in protocol compliance."
+      ],
+      "visible_text": [
+        "WPT_PairingResType",
+        "v2gci_ct:V2GResponseType (extension)",
+        "Header",
+        "ResponseCode",
+        "EVSEProcessing",
+        "ObservedIDCode",
+        "AlternativeSECCList",
+        "VendorSpecificDataContainer",
+        "0..16"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 4,
+        "block_bbox": [
+          306,
+          820,
+          930,
+          1198
+        ],
+        "group_id": 4,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 77 — Schema diagram - WPT_PairingRes",
+      "block_bbox": [
+        353,
+        1220,
+        849,
+        1247
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          353.0,
+          1220.0
+        ],
+        [
+          849.0,
+          1220.0
+        ],
+        [
+          849.0,
+          1247.0
+        ],
+        [
+          353.0,
+          1247.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The message elements of this message are used as defined in Table 73.",
+      "block_bbox": [
+        136,
+        1258,
+        807,
+        1285
+      ],
+      "block_id": 6,
+      "block_order": 3,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          136.0,
+          1258.0
+        ],
+        [
+          807.0,
+          1258.0
+        ],
+        [
+          807.0,
+          1285.0
+        ],
+        [
+          136.0,
+          1285.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 73 — Semantics and type definition for WPT_PairingRes",
+      "block_bbox": [
+        310,
+        1307,
+        947,
+        1334
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          310.0,
+          1307.0
+        ],
+        [
+          947.0,
+          1307.0
+        ],
+        [
+          947.0,
+          1334.0
+        ],
+        [
+          310.0,
+          1334.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>Header</td><td>complexType:MessageHeaderTypeRefer to 8.3.3</td><td>Contains general information, used for all messages.</td></tr></table>",
+      "block_bbox": [
+        144,
+        1342,
+        1112,
+        1479
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          144.0,
+          1342.0
+        ],
+        [
+          1112.0,
+          1342.0
+        ],
+        [
+          1112.0,
+          1479.0
+        ],
+        [
+          144.0,
+          1479.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "207",
+      "block_bbox": [
+        1077,
+        1624,
+        1119,
+        1646
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          1076.9998779296875,
+          1624.0
+        ],
+        [
+          1117.9998779296875,
+          1624.0
+        ],
+        [
+          1117.9998779296875,
+          1645.0
+        ],
+        [
+          1076.9998779296875,
+          1645.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1118,
+        1683
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1088,
+          1682
+        ],
+        [
+          1117,
+          1665
+        ],
+        [
+          1117,
+          1639
+        ],
+        [
+          1070,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8772839307785034,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9714295864105225,
+        "coordinate": [
+          151,
+          162,
+          1105,
+          670
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            151.0,
+            162.0
+          ],
+          [
+            1105.0,
+            162.0
+          ],
+          [
+            1105.0,
+            670.0
+          ],
+          [
+            151.0,
+            670.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.499578595161438,
+        "coordinate": [
+          192,
+          691,
+          515,
+          718
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            192.0,
+            691.0
+          ],
+          [
+            515.0,
+            691.0
+          ],
+          [
+            515.0,
+            718.0
+          ],
+          [
+            192.0,
+            718.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8470828533172607,
+        "coordinate": [
+          136,
+          739,
+          1118,
+          794
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            136.0,
+            739.0
+          ],
+          [
+            1118.0,
+            739.0
+          ],
+          [
+            1118.0,
+            794.0
+          ],
+          [
+            136.0,
+            794.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9654496908187866,
+        "coordinate": [
+          306,
+          820,
+          930,
+          1198
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            306.0,
+            820.0
+          ],
+          [
+            930.0,
+            820.0
+          ],
+          [
+            930.0,
+            1198.0
+          ],
+          [
+            306.0,
+            1198.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8657149076461792,
+        "coordinate": [
+          353,
+          1220,
+          849,
+          1247
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            353.0,
+            1220.0
+          ],
+          [
+            849.0,
+            1220.0
+          ],
+          [
+            849.0,
+            1247.0
+          ],
+          [
+            353.0,
+            1247.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7045146226882935,
+        "coordinate": [
+          136,
+          1258,
+          807,
+          1285
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            1258.0
+          ],
+          [
+            807.0,
+            1258.0
+          ],
+          [
+            807.0,
+            1285.0
+          ],
+          [
+            136.0,
+            1285.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8582611680030823,
+        "coordinate": [
+          310,
+          1307,
+          947,
+          1334
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            310.0,
+            1307.0
+          ],
+          [
+            947.0,
+            1307.0
+          ],
+          [
+            947.0,
+            1334.0
+          ],
+          [
+            310.0,
+            1334.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9539769887924194,
+        "coordinate": [
+          144,
+          1342,
+          1112,
+          1479
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            144.0,
+            1342.0
+          ],
+          [
+            1112.0,
+            1342.0
+          ],
+          [
+            1112.0,
+            1479.0
+          ],
+          [
+            144.0,
+            1479.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7632757425308228,
+        "coordinate": [
+          1077,
+          1624,
+          1119,
+          1646
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            1076.9998779296875,
+            1624.0
+          ],
+          [
+            1117.9998779296875,
+            1624.0
+          ],
+          [
+            1117.9998779296875,
+            1645.0
+          ],
+          [
+            1076.9998779296875,
+            1645.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8767361640930176,
+        "coordinate": [
+          61,
+          1630,
+          1118,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1088,
+            1682
+          ],
+          [
+            1117,
+            1665
+          ],
+          [
+            1117,
+            1639
+          ],
+          [
+            1070,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

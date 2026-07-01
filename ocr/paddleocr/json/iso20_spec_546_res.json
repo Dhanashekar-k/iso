@@ -1,0 +1,491 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 546,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "responder/CRL issuer, etc. So the adversary can provide bogus responses for compromised certificates and the relying party would never know since it trusts the root CA certificate which has been abandoned.",
+      "block_bbox": [
+        135,
+        168,
+        1122,
+        223
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          135.0,
+          168.0
+        ],
+        [
+          1122.0,
+          168.0
+        ],
+        [
+          1122.0,
+          223.0
+        ],
+        [
+          135.0,
+          223.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.7 Security appliances and their associated certificates",
+      "block_bbox": [
+        136,
+        246,
+        768,
+        274
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          136.0,
+          246.0
+        ],
+        [
+          768.0,
+          246.0
+        ],
+        [
+          768.0,
+          274.0
+        ],
+        [
+          136.0,
+          274.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This subclause with Table H.2 provides an overview over the different security use cases.",
+      "block_bbox": [
+        136,
+        298,
+        980,
+        325
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          298.0
+        ],
+        [
+          980.0,
+          298.0
+        ],
+        [
+          980.0,
+          325.0
+        ],
+        [
+          136.0,
+          325.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table H.2 — Security use cases and their associated certificates",
+      "block_bbox": [
+        306,
+        345,
+        952,
+        372
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          306.0,
+          345.0
+        ],
+        [
+          952.0,
+          345.0
+        ],
+        [
+          952.0,
+          372.0
+        ],
+        [
+          306.0,
+          372.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td colspan=\"2\"></td><td colspan=\"3\">Relevant credentials</td></tr><tr><td>Security appliances</td><td>Comment</td><td>EVCC (EV)</td><td>SECC (EVSE) private SECC (for PE only)</td><td>Secondary actor</td></tr><tr><td>Simplified certificate management in private environment -challenge 1 -manufacturer installs trust anchors Please refer to H.1.2</td><td>DC/AC charging with simplified key management -TLS authentication of SECC -TLS authentication of EVCC -TLS based confidential data exchange between EV and SECC (service discovery, power delivery, metering) -TLS based integrity of data between EV and EVSE (service discovery, power delivery, metering) TLS: AES used for stream/session encryption, ECDH used for key exchange</td><td>Vehicle leaf key pair (vehicle leaf private key and certificate for TLS) certified by a sub-CA which was certified by an OEM root CA or a V2G root CA All vehicle sub-CA certificates of the certificate chain above the SECC leaf certificate PE private root CA certificate(s) installed by the OEM</td><td>PE TLS key pair (PE TLS private key and certificate) certified by PE private root CA All PE sub-CA certificates of the certificate chain above the PE certificate OEM root CA certificate(s) (if not below a V2G root. V2G root CA certificate(s) otherwise) installed by the private SECC manufacturer</td><td>PE private root CA key pair</td></tr><tr><td>Simplified certificate management in private environment -challenge 2 -user installs trust anchors Please refer to H.1.2</td><td>DC/AC charging with simplified key management -TLS authentication of SECC -TLS authentication of EVCC -TLS based confidential data exchange between EV and SECC (service discovery, power delivery, metering) -TLS based integrity of data between EV and EVSE (service discovery, power delivery, metering) TLS: AES used for stream/session encryption, ECDH used for key exchange</td><td>Vehicle leaf key pair (vehicle leaf private key and certificate for TLS) certified by a sub-CA which was certified by an OEM root CA or a V2G root CA All vehicle sub-CA certificates of the certificate chain above the vehicle certificate OEM root CA certificate (if not below a V2G root. V2G root CA certificate otherwise) (installed by OEM to provide it to private SECC in CPM4PE) PE private root CA certificate(s) installed by the user</td><td>PE TLS key pair (PE TLS private key and certificate) certified by PE private root CA All PE sub-CA certificates of the certificate chain above the PE certificate PE private root CA certificate (installed by private SECC manufacturer to provide it to EV in CPM4PE) OEM root CA certificate(s) (if not below a V2G root. V2G root CA certificate(s) otherwise) installed by the user</td><td>PE private root CA key pair</td></tr></table>",
+      "block_bbox": [
+        139,
+        382,
+        1117,
+        1471
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          139.0,
+          382.0
+        ],
+        [
+          1117.0,
+          382.0
+        ],
+        [
+          1117.0,
+          1471.0
+        ],
+        [
+          139.0,
+          1471.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8889659643173218,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9212571978569031,
+        "coordinate": [
+          135,
+          168,
+          1122,
+          223
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            135.0,
+            168.0
+          ],
+          [
+            1122.0,
+            168.0
+          ],
+          [
+            1122.0,
+            223.0
+          ],
+          [
+            135.0,
+            223.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8760721683502197,
+        "coordinate": [
+          136,
+          246,
+          768,
+          274
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            136.0,
+            246.0
+          ],
+          [
+            768.0,
+            246.0
+          ],
+          [
+            768.0,
+            274.0
+          ],
+          [
+            136.0,
+            274.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8312050700187683,
+        "coordinate": [
+          136,
+          298,
+          980,
+          325
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            298.0
+          ],
+          [
+            980.0,
+            298.0
+          ],
+          [
+            980.0,
+            325.0
+          ],
+          [
+            136.0,
+            325.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8800177574157715,
+        "coordinate": [
+          306,
+          345,
+          952,
+          372
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            306.0,
+            345.0
+          ],
+          [
+            952.0,
+            345.0
+          ],
+          [
+            952.0,
+            372.0
+          ],
+          [
+            306.0,
+            372.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9844555854797363,
+        "coordinate": [
+          139,
+          382,
+          1117,
+          1471
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            382.0
+          ],
+          [
+            1117.0,
+            382.0
+          ],
+          [
+            1117.0,
+            1471.0
+          ],
+          [
+            139.0,
+            1471.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8334730863571167,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7446560859680176,
+        "coordinate": [
+          1078,
+          1624,
+          1118,
+          1645
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            1078,
+            1624
+          ],
+          [
+            1078,
+            1644
+          ],
+          [
+            1117,
+            1644
+          ],
+          [
+            1117,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

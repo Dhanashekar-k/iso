@@ -1,0 +1,888 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 519,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        69,
+        68,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          69.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          69.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "– whenever the EVCC stores a whole certificate chain, the chain length should be short;",
+      "block_bbox": [
+        101,
+        168,
+        947,
+        196
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          101.0,
+          168.0
+        ],
+        [
+          947.0,
+          168.0
+        ],
+        [
+          947.0,
+          196.0
+        ],
+        [
+          101.0,
+          196.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "– whenever it is necessary to store multiple certificates of the same type (e.g. multiple root certificates) in the EVCC, the number of these certificates should be small.",
+      "block_bbox": [
+        101,
+        218,
+        1053,
+        270
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          101.0,
+          218.0
+        ],
+        [
+          1053.0,
+          218.0
+        ],
+        [
+          1053.0,
+          270.0
+        ],
+        [
+          101.0,
+          270.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.1.3 Demands of the secondary actors",
+      "block_bbox": [
+        68,
+        292,
+        477,
+        319
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          68.0,
+          292.0
+        ],
+        [
+          477.0,
+          292.0
+        ],
+        [
+          477.0,
+          319.0
+        ],
+        [
+          68.0,
+          319.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "A secondary actor (resp. the organization) that manages its PKI (public key infrastructure) typically has the general demands listed below. They result from the fact that the organizational overhead to manage a PKI should be kept small. This overhead increases if multiple companies or organizations coordinate their actions or when task cannot be distributed to multiple organizations because of the certificate structure defined in this document.",
+      "block_bbox": [
+        66,
+        342,
+        1052,
+        473
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          66.0,
+          342.0
+        ],
+        [
+          1052.0,
+          342.0
+        ],
+        [
+          1052.0,
+          473.0
+        ],
+        [
+          66.0,
+          473.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "R4 In order to be able to distribute a common root certificate (that is for instance installed in each EV), the secondary actors build a group that uses a common (i.e. single) root certificate. All certificates created by these secondary actors are derived (indirectly) from this root certificate (i.e. the certificates are signed with the private key that belongs to this root certificate). It is difficult to achieve that all secondary actors (world-wide) work together in only one group. Probably, multiple groups are required for secondary actors of different continents or of different kind (e.g. operators of EVSEs, utilities, mobility providers). If many different groups are built it becomes easier to organize these groups (each with its own root certificate).",
+      "block_bbox": [
+        69,
+        495,
+        1054,
+        706
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          69.0,
+          495.0
+        ],
+        [
+          1054.0,
+          495.0
+        ],
+        [
+          1054.0,
+          706.0
+        ],
+        [
+          69.0,
+          706.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "R5 A central organization of each group creates its root certificate and the corresponding (very secret) private key. It is not realistic that this organization creates (and signs) all certificates that are required by all secondary actors (e.g. all contract certificates of all customers). Instead, each secondary actor needs to have the possibility to create its certificates itself. For this purpose, it needs an \"intermediate certificate\" that is signed by the root certificate and used to sign the (leaf) certificates created by this secondary actor. That means, a chain of certificates is required. Furthermore, it is not realistic that the central (root) organization directly signs the \"intermediate certificates\" of all secondary actors. Instead, several \"intermediate organizations\" are needed (e.g. one for each country). This results in a certificate chain with 2 \"intermediate certificates\". If more \"intermediate certificates\" (i.e. levels for intermediate organizations) are used it becomes easier to manage the cooperation between the different organizations.",
+      "block_bbox": [
+        69,
+        725,
+        1054,
+        1014
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          69.0,
+          725.0
+        ],
+        [
+          1054.0,
+          725.0
+        ],
+        [
+          1054.0,
+          1014.0
+        ],
+        [
+          69.0,
+          1014.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "R6 Communication between an SECC and an SA IT delays the start of the charging procedure and reduces the availability of the EVSE (since communication may fail). Therefore, such communication should be avoided whenever possible (from the perspective of an SA). Instead, it is preferred that an EVSE stays offline during a whole charging procedure.",
+      "block_bbox": [
+        69,
+        1033,
+        1054,
+        1139
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          69.0,
+          1033.0
+        ],
+        [
+          1054.0,
+          1033.0
+        ],
+        [
+          1054.0,
+          1139.0
+        ],
+        [
+          69.0,
+          1139.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE Demand R6 respects communication costs and delays before start of charging. However, there can be other priorities of the participants as well. Furthermore, there can exist scenarios where no relevant communication costs are created (e.g. if the EVSE possesses a LAN or WLAN connection to the internet (resp. its backend system)). For example in the use case [C2] of ISO 15118-1, the EVCC communicates directly with the secondary actor using a direct TLS channel. If it is intended that this communication link exists permanently during charging, demand R6 is not applicable. As another example, the SECC can offer an internet connection or a TCP/IP connection to an arbitrary server as (value added) service to the EV. This connection can exist the whole time during charging (or even longer) and results in communication traffic as well. In both examples, the implementation of the SECC will handle the communication traffic appropriately.",
+      "block_bbox": [
+        66,
+        1160,
+        1054,
+        1375
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          66.0,
+          1160.0
+        ],
+        [
+          1054.0,
+          1160.0
+        ],
+        [
+          1054.0,
+          1375.0
+        ],
+        [
+          66.0,
+          1375.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.1.4 Rationale for decisions in this document",
+      "block_bbox": [
+        68,
+        1395,
+        549,
+        1421
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          68.0,
+          1395.0
+        ],
+        [
+          549.0,
+          1395.0
+        ],
+        [
+          549.0,
+          1421.0
+        ],
+        [
+          68.0,
+          1421.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Based on the demands presented in H.1.2 and H.1.3, the security/certificate decisions made in this document are described in detail below. Since some of the demands result in conflictive goals, some of the decisions are a compromise between the demands of the OEMs and the demands of the secondary actors.",
+      "block_bbox": [
+        67,
+        1444,
+        1055,
+        1549
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          67.0,
+          1444.0
+        ],
+        [
+          1055.0,
+          1444.0
+        ],
+        [
+          1055.0,
+          1549.0
+        ],
+        [
+          67.0,
+          1549.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "514",
+      "block_bbox": [
+        69,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          69.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          69.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1119,
+        1682
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          59.720428466796875,
+          1644.0025634765625
+        ],
+        [
+          1118.0001220703125,
+          1636.0003662109375
+        ],
+        [
+          1118.3372802734375,
+          1680.5970458984375
+        ],
+        [
+          60.0576171875,
+          1688.5992431640625
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8674061894416809,
+        "coordinate": [
+          69,
+          68,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            69.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            69.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8439401388168335,
+        "coordinate": [
+          101,
+          168,
+          947,
+          196
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            101.0,
+            168.0
+          ],
+          [
+            947.0,
+            168.0
+          ],
+          [
+            947.0,
+            196.0
+          ],
+          [
+            101.0,
+            196.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9046799540519714,
+        "coordinate": [
+          101,
+          218,
+          1053,
+          270
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            101.0,
+            218.0
+          ],
+          [
+            1053.0,
+            218.0
+          ],
+          [
+            1053.0,
+            270.0
+          ],
+          [
+            101.0,
+            270.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8565364480018616,
+        "coordinate": [
+          68,
+          292,
+          477,
+          319
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            292.0
+          ],
+          [
+            477.0,
+            292.0
+          ],
+          [
+            477.0,
+            319.0
+          ],
+          [
+            68.0,
+            319.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9476897716522217,
+        "coordinate": [
+          66,
+          342,
+          1052,
+          473
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            66.0,
+            342.0
+          ],
+          [
+            1052.0,
+            342.0
+          ],
+          [
+            1052.0,
+            473.0
+          ],
+          [
+            66.0,
+            473.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9623019099235535,
+        "coordinate": [
+          69,
+          495,
+          1054,
+          706
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            69.0,
+            495.0
+          ],
+          [
+            1054.0,
+            495.0
+          ],
+          [
+            1054.0,
+            706.0
+          ],
+          [
+            69.0,
+            706.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.962001383304596,
+        "coordinate": [
+          69,
+          725,
+          1054,
+          1014
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            69.0,
+            725.0
+          ],
+          [
+            1054.0,
+            725.0
+          ],
+          [
+            1054.0,
+            1014.0
+          ],
+          [
+            69.0,
+            1014.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9439986348152161,
+        "coordinate": [
+          69,
+          1033,
+          1054,
+          1139
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            69.0,
+            1033.0
+          ],
+          [
+            1054.0,
+            1033.0
+          ],
+          [
+            1054.0,
+            1139.0
+          ],
+          [
+            69.0,
+            1139.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9624798893928528,
+        "coordinate": [
+          66,
+          1160,
+          1054,
+          1375
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            66.0,
+            1160.0
+          ],
+          [
+            1054.0,
+            1160.0
+          ],
+          [
+            1054.0,
+            1375.0
+          ],
+          [
+            66.0,
+            1375.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8587168455123901,
+        "coordinate": [
+          68,
+          1395,
+          549,
+          1421
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            68.0,
+            1395.0
+          ],
+          [
+            549.0,
+            1395.0
+          ],
+          [
+            549.0,
+            1421.0
+          ],
+          [
+            68.0,
+            1421.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9523095488548279,
+        "coordinate": [
+          67,
+          1444,
+          1055,
+          1549
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            67.0,
+            1444.0
+          ],
+          [
+            1055.0,
+            1444.0
+          ],
+          [
+            1055.0,
+            1549.0
+          ],
+          [
+            67.0,
+            1549.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.35909444093704224,
+        "coordinate": [
+          69,
+          1614,
+          116,
+          1636
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            69.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            69.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5403241515159607,
+        "coordinate": [
+          797,
+          1616,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.4162750244140625,
+        "coordinate": [
+          60,
+          1636,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.720428466796875,
+            1644.0025634765625
+          ],
+          [
+            1118.0001220703125,
+            1636.0003662109375
+          ],
+          [
+            1118.3372802734375,
+            1680.5970458984375
+          ],
+          [
+            60.0576171875,
+            1688.5992431640625
+          ]
+        ]
+      }
+    ]
+  }
+}

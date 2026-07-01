@@ -1,0 +1,979 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 70,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2411] If the OCSP status of any certificate in SECC certificate chain is not provided by the public SECC in the \"ServerHello\", the EVCC may contact the OCSP server listed in the said certificate for the OCSP status of that certificate.",
+      "block_bbox": [
+        137,
+        168,
+        1119,
+        247
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          137.0,
+          168.0
+        ],
+        [
+          1119.0,
+          168.0
+        ],
+        [
+          1119.0,
+          247.0
+        ],
+        [
+          137.0,
+          247.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 35 The EVCC can determine that the received certificate chain is linked to a V2G root CA certificate. In that case, the received certificate is a SECC certificate and the EVCC is connected to a public SECC.",
+      "block_bbox": [
+        136,
+        268,
+        1120,
+        319
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          136.0,
+          268.0
+        ],
+        [
+          1120.0,
+          268.0
+        ],
+        [
+          1120.0,
+          319.0
+        ],
+        [
+          136.0,
+          319.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 36 It is not in the scope of this document to specify the methodology for the EVCC to contact the OCSP server directly.",
+      "block_bbox": [
+        137,
+        339,
+        1120,
+        389
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          137.0,
+          339.0
+        ],
+        [
+          1120.0,
+          339.0
+        ],
+        [
+          1120.0,
+          389.0
+        ],
+        [
+          137.0,
+          389.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "If the private SECC provided OCSP status of at least one but not all of the certificates in the PE certificate chain in the \"ServerHello\", the EVCC may contact the OCSP server listed in the said certificate for the OCSP status of that certificate.",
+      "block_bbox": [
+        309,
+        411,
+        1121,
+        490
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          309.0,
+          411.0
+        ],
+        [
+          1121.0,
+          411.0
+        ],
+        [
+          1121.0,
+          490.0
+        ],
+        [
+          309.0,
+          490.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 37 The EVCC can determine that the received certificate chain is linked to a PE private root CA certificate. In that case, the received certificate is a PE certificate and the EVCC is connected to a private SECC in a private environment.",
+      "block_bbox": [
+        136,
+        511,
+        1121,
+        584
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          136.0,
+          511.0
+        ],
+        [
+          1121.0,
+          511.0
+        ],
+        [
+          1121.0,
+          584.0
+        ],
+        [
+          136.0,
+          584.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 38 It is not in the scope of this document to specify the methodology for the EVCC to contact the OCSP server directly.",
+      "block_bbox": [
+        137,
+        606,
+        1120,
+        656
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          137.0,
+          606.0
+        ],
+        [
+          1120.0,
+          606.0
+        ],
+        [
+          1120.0,
+          656.0
+        ],
+        [
+          137.0,
+          656.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2413] Per IETF RFC 6960 (as updated by IETF RFC 8954), the EVCC will verify the OCSP responder certificate before accepting the OCSP response. If the EVCC is unable to successfully verify the OCSP responder certificate (e.g. when the OCSP responder's certificate is derived from a root not trusted by the EVCC) for any of the OCSP responses, the EVCC shall consider the entire SECC/PE certificate chain to have failed validation.",
+      "block_bbox": [
+        135,
+        676,
+        1121,
+        834
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          135.0,
+          676.0
+        ],
+        [
+          1121.0,
+          676.0
+        ],
+        [
+          1121.0,
+          834.0
+        ],
+        [
+          135.0,
+          834.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2414] Per IETF RFC 6960 (as updated by IETF RFC 8954), the EVCC will verify the signature on the received OCSP response. If the EVCC is unable to successfully verify the signature on the OCSP response (e.g. when the signature on the response does not match the signature calculated by the EVCC using the OCSP responder's certificate) for any of the OCSP responses, the EVCC shall consider the entire SECC/PE certificate chain to have failed validation.",
+      "block_bbox": [
+        135,
+        854,
+        1122,
+        1013
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          135.0,
+          854.0
+        ],
+        [
+          1122.0,
+          854.0
+        ],
+        [
+          1122.0,
+          1013.0
+        ],
+        [
+          135.0,
+          1013.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2415] If the certificate status of any certificate in the received SECC/PE certificate chain is not \"good\", the EVCC shall consider the entire SECC/PE certificate chain to have failed validation.",
+      "block_bbox": [
+        136,
+        1034,
+        1121,
+        1113
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          136.0,
+          1034.0
+        ],
+        [
+          1121.0,
+          1034.0
+        ],
+        [
+          1121.0,
+          1113.0
+        ],
+        [
+          136.0,
+          1113.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 39 Refer to IETF RFC 6960 (as updated by IETF RFC 8954) for further details of the certificate status as provided by OCSP server.",
+      "block_bbox": [
+        136,
+        1136,
+        1120,
+        1185
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          136.0,
+          1136.0
+        ],
+        [
+          1120.0,
+          1136.0
+        ],
+        [
+          1120.0,
+          1185.0
+        ],
+        [
+          136.0,
+          1185.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2416] If the revocation status of any certificate in the received SECC certificate chain from the SECC is not available or cannot be determined, the EVCC shall consider the entire SECC certificate chain to have failed validation.",
+      "block_bbox": [
+        137,
+        1207,
+        1120,
+        1286
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          137.0,
+          1207.0
+        ],
+        [
+          1120.0,
+          1207.0
+        ],
+        [
+          1120.0,
+          1286.0
+        ],
+        [
+          137.0,
+          1286.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 40 The EVCC can determine that the received certificate chain is linked to a V2G root CA certificate. In that case, the received certificate is an SECC certificate and the EVCC is connected to a public SECC.",
+      "block_bbox": [
+        136,
+        1308,
+        1120,
+        1358
+      ],
+      "block_id": 12,
+      "block_order": 12,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          136.0,
+          1308.0
+        ],
+        [
+          1120.0,
+          1308.0
+        ],
+        [
+          1120.0,
+          1358.0
+        ],
+        [
+          136.0,
+          1358.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2417] If the revocation status of at least one certificate of the received PE certificate chain from the private SECC is available, but the revocation status of all other certificates of the received PE certificate chain from the private SECC is not available or cannot be determined, the EVCC shall consider the entire PE certificate chain to have failed validation.",
+      "block_bbox": [
+        134,
+        1379,
+        1119,
+        1512
+      ],
+      "block_id": 13,
+      "block_order": 13,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          134.0,
+          1379.0
+        ],
+        [
+          1119.0,
+          1379.0
+        ],
+        [
+          1119.0,
+          1512.0
+        ],
+        [
+          134.0,
+          1512.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.878402054309845,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8582850098609924,
+        "coordinate": [
+          137,
+          168,
+          1119,
+          247
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            168.0
+          ],
+          [
+            1119.0,
+            168.0
+          ],
+          [
+            1119.0,
+            247.0
+          ],
+          [
+            137.0,
+            247.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.912710964679718,
+        "coordinate": [
+          136,
+          268,
+          1120,
+          319
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            136.0,
+            268.0
+          ],
+          [
+            1120.0,
+            268.0
+          ],
+          [
+            1120.0,
+            319.0
+          ],
+          [
+            136.0,
+            319.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8864138722419739,
+        "coordinate": [
+          137,
+          339,
+          1120,
+          389
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            137.0,
+            339.0
+          ],
+          [
+            1120.0,
+            339.0
+          ],
+          [
+            1120.0,
+            389.0
+          ],
+          [
+            137.0,
+            389.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7082927227020264,
+        "coordinate": [
+          309,
+          411,
+          1121,
+          490
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            309.0,
+            411.0
+          ],
+          [
+            1121.0,
+            411.0
+          ],
+          [
+            1121.0,
+            490.0
+          ],
+          [
+            309.0,
+            490.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9288691282272339,
+        "coordinate": [
+          136,
+          511,
+          1121,
+          584
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            136.0,
+            511.0
+          ],
+          [
+            1121.0,
+            511.0
+          ],
+          [
+            1121.0,
+            584.0
+          ],
+          [
+            136.0,
+            584.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8934139013290405,
+        "coordinate": [
+          137,
+          606,
+          1120,
+          656
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            137.0,
+            606.0
+          ],
+          [
+            1120.0,
+            606.0
+          ],
+          [
+            1120.0,
+            656.0
+          ],
+          [
+            137.0,
+            656.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9384162425994873,
+        "coordinate": [
+          135,
+          676,
+          1121,
+          834
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            135.0,
+            676.0
+          ],
+          [
+            1121.0,
+            676.0
+          ],
+          [
+            1121.0,
+            834.0
+          ],
+          [
+            135.0,
+            834.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9440292716026306,
+        "coordinate": [
+          135,
+          854,
+          1122,
+          1013
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            135.0,
+            854.0
+          ],
+          [
+            1122.0,
+            854.0
+          ],
+          [
+            1122.0,
+            1013.0
+          ],
+          [
+            135.0,
+            1013.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9231230020523071,
+        "coordinate": [
+          136,
+          1034,
+          1121,
+          1113
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            136.0,
+            1034.0
+          ],
+          [
+            1121.0,
+            1034.0
+          ],
+          [
+            1121.0,
+            1113.0
+          ],
+          [
+            136.0,
+            1113.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9204914569854736,
+        "coordinate": [
+          136,
+          1136,
+          1120,
+          1185
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            136.0,
+            1136.0
+          ],
+          [
+            1120.0,
+            1136.0
+          ],
+          [
+            1120.0,
+            1185.0
+          ],
+          [
+            136.0,
+            1185.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9206985831260681,
+        "coordinate": [
+          137,
+          1207,
+          1120,
+          1286
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            137.0,
+            1207.0
+          ],
+          [
+            1120.0,
+            1207.0
+          ],
+          [
+            1120.0,
+            1286.0
+          ],
+          [
+            137.0,
+            1286.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9260684847831726,
+        "coordinate": [
+          136,
+          1308,
+          1120,
+          1358
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            136.0,
+            1308.0
+          ],
+          [
+            1120.0,
+            1308.0
+          ],
+          [
+            1120.0,
+            1358.0
+          ],
+          [
+            136.0,
+            1358.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9246940612792969,
+        "coordinate": [
+          134,
+          1379,
+          1119,
+          1512
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            134.0,
+            1379.0
+          ],
+          [
+            1119.0,
+            1379.0
+          ],
+          [
+            1119.0,
+            1512.0
+          ],
+          [
+            134.0,
+            1512.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8391397595405579,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7339579463005066,
+        "coordinate": [
+          1091,
+          1624,
+          1119,
+          1646
+        ],
+        "order": 14,
+        "polygon_points": [
+          [
+            1091,
+            1624
+          ],
+          [
+            1091,
+            1645
+          ],
+          [
+            1118,
+            1645
+          ],
+          [
+            1118,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

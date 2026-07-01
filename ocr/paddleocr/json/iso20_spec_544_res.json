@@ -1,0 +1,776 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 544,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This sequence diagram illustrates the process of OEM certificate provisioning within the ISO 15118-20 framework. It begins with vehicle production where a unique OEM provisioning certificate is created and installed in each vehicle. During vehicle delivery, the CertID of the OEM provisioning certificate is provided to the customer. At contract conclusion, the CertID is sent to the contract partner (such as a mobility provider or utility) who assigns the vehicle to the contract. Finally, during the first charging session, the OEM provisioning certificate is transmitted to the SECC, which forwards it to the clearing house/utility. The clearing house checks the OEM provisioning certificate, identifies the contract, creates a contract certificate including its private key, and sends it back to the SECC. The SECC then stores the contract certificate in the vehicle while retaining the OEM provisioning certificate.",
+      "diagram_type": "sequence_diagram",
+      "summary_short": "Sequence of activities for OEM certificate provisioning in ISO 15118-20, covering vehicle production, delivery, contract conclusion, and first charging session.",
+      "caption": "Figure H.13 — Activities required for OEM certificate provisioning",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_157_156_1103_1061.jpg",
+      "entities": [
+        "Vehicle",
+        "OEM provisioning certificate",
+        "Customer",
+        "Contract partner (mobility provider/utility)",
+        "Clearing house/utility",
+        "SECC"
+      ],
+      "relations": [
+        "create and install OEM provisioning certificate in vehicle",
+        "transmit CertID to customer",
+        "send CertID to contract partner",
+        "transmit OEM provisioning certificate to SECC",
+        "forward OEM provisioning certificate to clearing house",
+        "check OEM provisioning certificate and create contract certificate",
+        "store contract certificate in vehicle"
+      ],
+      "protocol_elements": [
+        "OEM provisioning certificate",
+        "CertID",
+        "contract certificate",
+        "private key",
+        "SECC",
+        "clearing house/utility",
+        "first charging session"
+      ],
+      "security_observations": [
+        "OEM provisioning certificate is unique per vehicle ensuring individual identification",
+        "CertID is shared between multiple parties requiring secure handling",
+        "Private key inclusion in contract certificate implies need for strong encryption and secure storage"
+      ],
+      "attack_surface_hints": [
+        "Potential interception of CertID during transmission",
+        "Risk of unauthorized access to private key in contract certificate",
+        "Trust boundary between vehicle, SECC, and clearing house/utility"
+      ],
+      "protocol_relevance": [
+        "This diagram is crucial for understanding the certificate provisioning process in ISO 15118-20",
+        "It highlights the importance of secure certificate management throughout the vehicle lifecycle",
+        "The sequence ensures proper authentication and authorization for EV charging sessions"
+      ],
+      "visible_text": [
+        "Vehicle production:",
+        "create OEM provisioning certificate (unique for each individual vehicle)",
+        "install in vehicle",
+        "Vehicle delivery:",
+        "CertID of the OEM provisioning certificate is given to customer (e.g. in an information sheet/customer letter)",
+        "Contract conclusion:",
+        "when confirming a contract: send CertID of the OEM provisioning certificate to the contract partner (mobility provider/utility)",
+        "Clearing house/utility: assign vehicle (CertID) to the contract",
+        "First charging (with this contract):",
+        "transmit OEM provisioning certificate",
+        "store contract certificate in vehicle (OEM provisioning cert. remains in the vehicle)",
+        "forward OEM provisioning certificate",
+        "create and send a contract certificate (incl. its private key)",
+        "check OEM provisioning certificate and identify contract"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          157,
+          156,
+          1103,
+          1061
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure H.13 — Activities required for OEM certificate provisioning",
+      "block_bbox": [
+        289,
+        1095,
+        967,
+        1124
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          289.0,
+          1095.0
+        ],
+        [
+          967.0,
+          1095.0
+        ],
+        [
+          967.0,
+          1124.0
+        ],
+        [
+          289.0,
+          1124.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.5.1 Processes",
+      "block_bbox": [
+        137,
+        1142,
+        311,
+        1169
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          137.0,
+          1142.0
+        ],
+        [
+          311.0,
+          1142.0
+        ],
+        [
+          311.0,
+          1169.0
+        ],
+        [
+          137.0,
+          1169.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.5.1.1 Vehicle production",
+      "block_bbox": [
+        137,
+        1188,
+        426,
+        1216
+      ],
+      "block_id": 4,
+      "block_order": 2,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          137.0,
+          1188.0
+        ],
+        [
+          426.0,
+          1188.0
+        ],
+        [
+          426.0,
+          1216.0
+        ],
+        [
+          137.0,
+          1216.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "At EV production time, unique OEM provisioning certificates and the corresponding private keys are installed in each EV (refer to Figure H.13 – Step 1). Each OEM provisioning certificate contains a unique ID (for short: PCID) and is derived from the OEM provisioning root certificate of the issuing OEM.",
+      "block_bbox": [
+        136,
+        1239,
+        1122,
+        1320
+      ],
+      "block_id": 5,
+      "block_order": 3,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          136.0,
+          1239.0
+        ],
+        [
+          1122.0,
+          1239.0
+        ],
+        [
+          1122.0,
+          1320.0
+        ],
+        [
+          136.0,
+          1320.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.5.1.2 Vehicle hand-over",
+      "block_bbox": [
+        137,
+        1338,
+        419,
+        1365
+      ],
+      "block_id": 6,
+      "block_order": 4,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          137.0,
+          1338.0
+        ],
+        [
+          419.0,
+          1338.0
+        ],
+        [
+          419.0,
+          1365.0
+        ],
+        [
+          137.0,
+          1365.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "At or before EV hand-over, the customer is informed about his/her PCID (refer to Figure H.13, step 2), e.g. by distributing information sheets, integrating the PCID in the EV documentation, offering online access to the PCID, etc.",
+      "block_bbox": [
+        136,
+        1387,
+        1120,
+        1466
+      ],
+      "block_id": 7,
+      "block_order": 5,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          136.0,
+          1387.0
+        ],
+        [
+          1120.0,
+          1387.0
+        ],
+        [
+          1120.0,
+          1466.0
+        ],
+        [
+          136.0,
+          1466.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.5.1.3 Contract conclusion",
+      "block_bbox": [
+        137,
+        1486,
+        434,
+        1513
+      ],
+      "block_id": 8,
+      "block_order": 6,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          137.0,
+          1486.0
+        ],
+        [
+          434.0,
+          1486.0
+        ],
+        [
+          434.0,
+          1513.0
+        ],
+        [
+          137.0,
+          1513.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "539",
+      "block_bbox": [
+        1078,
+        1624,
+        1119,
+        1644
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          1078.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1643.0
+        ],
+        [
+          1078.0,
+          1643.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1118,
+        1683
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1082,
+          1682
+        ],
+        [
+          1117,
+          1665
+        ],
+        [
+          1117,
+          1639
+        ],
+        [
+          1082,
+          1630
+        ],
+        [
+          1076,
+          1639
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8770434260368347,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.8955742120742798,
+        "coordinate": [
+          157,
+          156,
+          1103,
+          1061
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            157.0,
+            156.0
+          ],
+          [
+            1103.0,
+            156.0
+          ],
+          [
+            1103.0,
+            1061.0
+          ],
+          [
+            157.0,
+            1061.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8686912059783936,
+        "coordinate": [
+          289,
+          1095,
+          967,
+          1124
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            289.0,
+            1095.0
+          ],
+          [
+            967.0,
+            1095.0
+          ],
+          [
+            967.0,
+            1124.0
+          ],
+          [
+            289.0,
+            1124.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8353089690208435,
+        "coordinate": [
+          137,
+          1142,
+          311,
+          1169
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            1142.0
+          ],
+          [
+            311.0,
+            1142.0
+          ],
+          [
+            311.0,
+            1169.0
+          ],
+          [
+            137.0,
+            1169.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.838202714920044,
+        "coordinate": [
+          137,
+          1188,
+          426,
+          1216
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            1188.0
+          ],
+          [
+            426.0,
+            1188.0
+          ],
+          [
+            426.0,
+            1216.0
+          ],
+          [
+            137.0,
+            1216.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9384847283363342,
+        "coordinate": [
+          136,
+          1239,
+          1122,
+          1320
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            1239.0
+          ],
+          [
+            1122.0,
+            1239.0
+          ],
+          [
+            1122.0,
+            1320.0
+          ],
+          [
+            136.0,
+            1320.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8651583194732666,
+        "coordinate": [
+          137,
+          1338,
+          419,
+          1365
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            137.0,
+            1338.0
+          ],
+          [
+            419.0,
+            1338.0
+          ],
+          [
+            419.0,
+            1365.0
+          ],
+          [
+            137.0,
+            1365.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.936699628829956,
+        "coordinate": [
+          136,
+          1387,
+          1120,
+          1466
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            136.0,
+            1387.0
+          ],
+          [
+            1120.0,
+            1387.0
+          ],
+          [
+            1120.0,
+            1466.0
+          ],
+          [
+            136.0,
+            1466.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8659802079200745,
+        "coordinate": [
+          137,
+          1486,
+          434,
+          1513
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            137.0,
+            1486.0
+          ],
+          [
+            434.0,
+            1486.0
+          ],
+          [
+            434.0,
+            1513.0
+          ],
+          [
+            137.0,
+            1513.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7604515552520752,
+        "coordinate": [
+          1078,
+          1624,
+          1119,
+          1644
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            1078.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1643.0
+          ],
+          [
+            1078.0,
+            1643.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8584166765213013,
+        "coordinate": [
+          61,
+          1630,
+          1118,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1082,
+            1682
+          ],
+          [
+            1117,
+            1665
+          ],
+          [
+            1117,
+            1639
+          ],
+          [
+            1082,
+            1630
+          ],
+          [
+            1076,
+            1639
+          ]
+        ]
+      }
+    ]
+  }
+}

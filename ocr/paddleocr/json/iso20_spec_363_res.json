@@ -1,0 +1,1173 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 363,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        69,
+        67,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          69.0,
+          67.0
+        ],
+        [
+          323.0,
+          67.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          69.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 198 — Semantics and type definition for WPT_LF_RxRSSIListType",
+      "block_bbox": [
+        195,
+        167,
+        926,
+        195
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          195.0,
+          167.0
+        ],
+        [
+          926.0,
+          167.0
+        ],
+        [
+          926.0,
+          195.0
+        ],
+        [
+          195.0,
+          195.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>RSSIDataList</td><td>complexType:WPT_LF_RxRSSITypeSee 8.3.5.6.4.13</td><td>List of received RSSI signalsThe order of the RSSI values listed here should correspond to the PulseOrder which was given during fine positioning setup</td></tr></table>",
+      "block_bbox": [
+        66,
+        203,
+        1053,
+        386
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          66.0,
+          203.0
+        ],
+        [
+          1053.0,
+          203.0
+        ],
+        [
+          1053.0,
+          386.0
+        ],
+        [
+          66.0,
+          386.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "8.3.5.6.4.13 WPT\\_LF\\_RxRSSIType",
+      "block_bbox": [
+        124,
+        409,
+        490,
+        436
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          124.0,
+          409.0
+        ],
+        [
+          490.0,
+          409.0
+        ],
+        [
+          490.0,
+          436.0
+        ],
+        [
+          124.0,
+          436.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-5118] The EVCC and the SECC shall implement this type as defined in Figure 208 and Table 199.",
+      "block_bbox": [
+        68,
+        458,
+        1053,
+        511
+      ],
+      "block_id": 4,
+      "block_order": 2,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          68.0,
+          458.0
+        ],
+        [
+          1053.0,
+          458.0
+        ],
+        [
+          1053.0,
+          511.0
+        ],
+        [
+          68.0,
+          511.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram illustrates the schema structure of the WPT_LF_RxRSSIType, which is a data type used within the ISO 15118-20 standard for wireless power transfer (WPT) communications between the EVCC and SECC. It shows the composition of the WPT_LF_RxRSSIType including its relationship with TxIdentifier and RSSI elements. This schema is crucial for defining how received signal strength information (RSSI) is encapsulated and transmitted during wireless charging sessions.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of the WPT_LF_RxRSSIType data structure in ISO 15118-20.",
+      "caption": "Table 198 — Semantics and type definition for WPT_LF_RxRSSIListType | Figure 208 — Schema diagram - WPT_LF_RxRSSIType | Table 199 — Semantics and type definition for WPT_LF_RxRSSIType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_342_537_776_626.jpg",
+      "entities": [
+        "WPT_LF_RxRSSIType",
+        "TxIdentifier",
+        "RSSI"
+      ],
+      "relations": [
+        "WPT_LF_RxRSSIType contains or references TxIdentifier",
+        "WPT_LF_RxRSSIType contains or references RSSI"
+      ],
+      "protocol_elements": [
+        "WPT_LF_RxRSSIType",
+        "TxIdentifier",
+        "RSSI",
+        "data structure"
+      ],
+      "security_observations": [
+        "The inclusion of RSSI values may provide insights into the physical layer's performance, potentially useful for diagnosing connectivity issues but also a vector for side-channel attacks if not properly secured."
+      ],
+      "attack_surface_hints": [
+        "Potential exposure of RSSI values could allow attackers to infer proximity or environmental conditions affecting the wireless charging session."
+      ],
+      "protocol_relevance": [
+        "Understanding the WPT_LF_RxRSSIType is essential for implementing correct wireless charging signal strength reporting.",
+        "The structure ensures interoperability between EVCC and SECC in WPT scenarios."
+      ],
+      "visible_text": [
+        "WPT_LF_RxRSSIType",
+        "TxIdentifier",
+        "RSSI"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 5,
+        "block_bbox": [
+          342,
+          537,
+          776,
+          626
+        ],
+        "group_id": 5,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 208 — Schema diagram - WPT_LF_RxRSSIType",
+      "block_bbox": [
+        285,
+        658,
+        836,
+        685
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          285.0,
+          658.0
+        ],
+        [
+          836.0,
+          658.0
+        ],
+        [
+          836.0,
+          685.0
+        ],
+        [
+          285.0,
+          685.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 199.",
+      "block_bbox": [
+        68,
+        695,
+        663,
+        723
+      ],
+      "block_id": 7,
+      "block_order": 3,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          68.0,
+          695.0
+        ],
+        [
+          663.0,
+          695.0
+        ],
+        [
+          663.0,
+          723.0
+        ],
+        [
+          68.0,
+          723.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 199 — Semantics and type definition for WPT_LF_RxRSSIType",
+      "block_bbox": [
+        215,
+        744,
+        907,
+        772
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          215.0,
+          744.0
+        ],
+        [
+          907.0,
+          744.0
+        ],
+        [
+          907.0,
+          772.0
+        ],
+        [
+          215.0,
+          772.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>TxIdentifier</td><td>simpleType:numericIDTyperefer to Annex A for the type definition</td><td>Identifier of the transmitter which is assigned to the LF signal (pulse) received</td></tr><tr><td>RSSI</td><td>complexType:RationalNumberTyperefer to 8.3.5.3.8</td><td>(Pre-processed) RSSI value of the received LF signal (pulse)</td></tr></table>",
+      "block_bbox": [
+        66,
+        779,
+        1053,
+        1042
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          66.0,
+          779.0
+        ],
+        [
+          1053.0,
+          779.0
+        ],
+        [
+          1053.0,
+          1042.0
+        ],
+        [
+          66.0,
+          1042.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.5.6.4.14 WPT_LF_DataPackageListType",
+      "block_bbox": [
+        124,
+        1065,
+        587,
+        1092
+      ],
+      "block_id": 10,
+      "block_order": 4,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          124.0,
+          1065.0
+        ],
+        [
+          587.0,
+          1065.0
+        ],
+        [
+          587.0,
+          1092.0
+        ],
+        [
+          124.0,
+          1092.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-5121] The EVCC and the SECC shall implement this type as defined in Figure 209 and Table 200.",
+      "block_bbox": [
+        68,
+        1114,
+        1053,
+        1166
+      ],
+      "block_id": 11,
+      "block_order": 5,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          68.0,
+          1114.0
+        ],
+        [
+          1053.0,
+          1114.0
+        ],
+        [
+          1053.0,
+          1166.0
+        ],
+        [
+          68.0,
+          1166.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram illustrates the schema structure of WPT_LF_DataPackageListType, which is a data type used within the ISO 15118-20 standard for wireless power transfer (WPT) communications between EVCC and SECC. It shows that WPT_LF_DataPackageListType contains a variable number of WPT_LF_DataPackage instances, indicated by the multiplicity symbol (*). Additionally, it includes a field named 'NumPackages', likely representing the count of data packages contained within the list. This structure is essential for defining how data packages are organized and transmitted during WPT sessions.",
+      "diagram_type": "architecture_diagram",
+      "summary_short": "Schema representation of WPT_LF_DataPackageListType showing its composition in ISO 15118-20.",
+      "caption": "Table 199 — Semantics and type definition for WPT_LF_RxRSSIType | Figure 209 — Schema diagram - WPT_LF_DataPackageListType",
+      "clause_context": "8.3.5.6.4.14 WPT_LF_DataPackageListType",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_260_1187_862_1281.jpg",
+      "entities": [
+        "WPT_LF_DataPackageListType",
+        "WPT_LF_DataPackage",
+        "NumPackages"
+      ],
+      "relations": [
+        "WPT_LF_DataPackageListType contains multiple WPT_LF_DataPackage instances",
+        "NumPackages indicates the number of WPT_LF_DataPackage instances"
+      ],
+      "protocol_elements": [
+        "WPT_LF_DataPackageListType",
+        "WPT_LF_DataPackage",
+        "NumPackages",
+        "multiplicity symbol (*)"
+      ],
+      "security_observations": [
+        "The structure does not directly indicate any security mechanisms but implies the need for integrity checks on the NumPackages field to prevent discrepancies in expected vs. actual package counts."
+      ],
+      "attack_surface_hints": [
+        "Potential manipulation of the NumPackages field could lead to denial-of-service attacks if the receiver expects a different number of packages.",
+        "External input validation is necessary to ensure the integrity of WPT_LF_DataPackage instances."
+      ],
+      "protocol_relevance": [
+        "Understanding this data structure is crucial for implementing correct data handling in WPT sessions as per ISO 15118-20.",
+        "It ensures proper organization and transmission of data packages between EVCC and SECC."
+      ],
+      "visible_text": [
+        "WPT_LF_DataPackageListType",
+        "NumPackages",
+        "WPT_LF_DataPackage"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 12,
+        "block_bbox": [
+          260,
+          1187,
+          862,
+          1281
+        ],
+        "group_id": 12,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 209 — Schema diagram - WPT_LF_DataPackageListType",
+      "block_bbox": [
+        237,
+        1313,
+        884,
+        1341
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          237.0,
+          1313.0
+        ],
+        [
+          884.0,
+          1313.0
+        ],
+        [
+          884.0,
+          1341.0
+        ],
+        [
+          237.0,
+          1341.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 200.",
+      "block_bbox": [
+        68,
+        1350,
+        663,
+        1377
+      ],
+      "block_id": 14,
+      "block_order": 6,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          68.0,
+          1350.0
+        ],
+        [
+          663.0,
+          1350.0
+        ],
+        [
+          663.0,
+          1377.0
+        ],
+        [
+          68.0,
+          1377.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "358",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 15,
+      "block_order": null,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1617,
+        1054,
+        1637
+      ],
+      "block_id": 16,
+      "block_order": null,
+      "group_id": 16,
+      "block_polygon_points": [
+        [
+          797.0,
+          1617.0
+        ],
+        [
+          1053.0,
+          1617.0
+        ],
+        [
+          1053.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1119,
+        1682
+      ],
+      "block_id": 17,
+      "block_order": null,
+      "group_id": 17,
+      "block_polygon_points": [
+        [
+          59.720436096191406,
+          1644.0025634765625
+        ],
+        [
+          1118.0001220703125,
+          1636.0003662109375
+        ],
+        [
+          1118.3338623046875,
+          1680.1434326171875
+        ],
+        [
+          60.05419921875,
+          1688.1456298828125
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8807567954063416,
+        "coordinate": [
+          69,
+          67,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            69.0,
+            67.0
+          ],
+          [
+            323.0,
+            67.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            69.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8403723835945129,
+        "coordinate": [
+          195,
+          167,
+          926,
+          195
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            195.0,
+            167.0
+          ],
+          [
+            926.0,
+            167.0
+          ],
+          [
+            926.0,
+            195.0
+          ],
+          [
+            195.0,
+            195.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9619611501693726,
+        "coordinate": [
+          66,
+          203,
+          1053,
+          386
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            66.0,
+            203.0
+          ],
+          [
+            1053.0,
+            203.0
+          ],
+          [
+            1053.0,
+            386.0
+          ],
+          [
+            66.0,
+            386.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5011577606201172,
+        "coordinate": [
+          124,
+          409,
+          490,
+          436
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            124.0,
+            409.0
+          ],
+          [
+            490.0,
+            409.0
+          ],
+          [
+            490.0,
+            436.0
+          ],
+          [
+            124.0,
+            436.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8725454807281494,
+        "coordinate": [
+          68,
+          458,
+          1053,
+          511
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            68.0,
+            458.0
+          ],
+          [
+            1053.0,
+            458.0
+          ],
+          [
+            1053.0,
+            511.0
+          ],
+          [
+            68.0,
+            511.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9239869713783264,
+        "coordinate": [
+          342,
+          537,
+          776,
+          626
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            342.0,
+            537.0
+          ],
+          [
+            776.0,
+            537.0
+          ],
+          [
+            776.0,
+            626.0
+          ],
+          [
+            342.0,
+            626.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.848042368888855,
+        "coordinate": [
+          285,
+          658,
+          836,
+          685
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            285.0,
+            658.0
+          ],
+          [
+            836.0,
+            658.0
+          ],
+          [
+            836.0,
+            685.0
+          ],
+          [
+            285.0,
+            685.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7585827112197876,
+        "coordinate": [
+          68,
+          695,
+          663,
+          723
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            695.0
+          ],
+          [
+            663.0,
+            695.0
+          ],
+          [
+            663.0,
+            723.0
+          ],
+          [
+            68.0,
+            723.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8679962158203125,
+        "coordinate": [
+          215,
+          744,
+          907,
+          772
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            215.0,
+            744.0
+          ],
+          [
+            907.0,
+            744.0
+          ],
+          [
+            907.0,
+            772.0
+          ],
+          [
+            215.0,
+            772.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9677867293357849,
+        "coordinate": [
+          66,
+          779,
+          1053,
+          1042
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            66.0,
+            779.0
+          ],
+          [
+            1053.0,
+            779.0
+          ],
+          [
+            1053.0,
+            1042.0
+          ],
+          [
+            66.0,
+            1042.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.481941819190979,
+        "coordinate": [
+          124,
+          1065,
+          587,
+          1092
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            124.0,
+            1065.0
+          ],
+          [
+            587.0,
+            1065.0
+          ],
+          [
+            587.0,
+            1092.0
+          ],
+          [
+            124.0,
+            1092.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8723635673522949,
+        "coordinate": [
+          68,
+          1114,
+          1053,
+          1166
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            1114.0
+          ],
+          [
+            1053.0,
+            1114.0
+          ],
+          [
+            1053.0,
+            1166.0
+          ],
+          [
+            68.0,
+            1166.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9281753897666931,
+        "coordinate": [
+          260,
+          1187,
+          862,
+          1281
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            260.0,
+            1187.0
+          ],
+          [
+            862.0,
+            1187.0
+          ],
+          [
+            862.0,
+            1281.0
+          ],
+          [
+            260.0,
+            1281.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.844433069229126,
+        "coordinate": [
+          237,
+          1313,
+          884,
+          1341
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            237.0,
+            1313.0
+          ],
+          [
+            884.0,
+            1313.0
+          ],
+          [
+            884.0,
+            1341.0
+          ],
+          [
+            237.0,
+            1341.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6491785645484924,
+        "coordinate": [
+          68,
+          1350,
+          663,
+          1377
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            68.0,
+            1350.0
+          ],
+          [
+            663.0,
+            1350.0
+          ],
+          [
+            663.0,
+            1377.0
+          ],
+          [
+            68.0,
+            1377.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.758827269077301,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5169825553894043,
+        "coordinate": [
+          797,
+          1617,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1617.0
+          ],
+          [
+            1053.0,
+            1617.0
+          ],
+          [
+            1053.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5780526995658875,
+        "coordinate": [
+          60,
+          1636,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.720436096191406,
+            1644.0025634765625
+          ],
+          [
+            1118.0001220703125,
+            1636.0003662109375
+          ],
+          [
+            1118.3338623046875,
+            1680.1434326171875
+          ],
+          [
+            60.05419921875,
+            1688.1456298828125
+          ]
+        ]
+      }
+    ]
+  }
+}

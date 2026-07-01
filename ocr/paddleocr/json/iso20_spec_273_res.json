@@ -1,0 +1,619 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 273,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        67,
+        324,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          67.0
+        ],
+        [
+          324.0,
+          67.0
+        ],
+        [
+          324.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The schema diagram represents the data structure of DisplayParametersType, which includes various parameters related to the state of charge (SOC) and other relevant metrics for an EV charging session. It shows a composite structure with multiple attributes such as PresentSOC, MinimumSOC, TargetSOC, MaximumSOC, RemainingTimeToMinimumSOC, RemainingTimeToTargetSOC, RemainingTimeToMaximumSOC, ChargingComplete, BatteryEnergyCapacity, and InletHot. These parameters are likely used by the EVCC and SECC to communicate and display charging status information during a session.",
+      "diagram_type": "cryptographic_data_structure",
+      "summary_short": "Schema diagram illustrating the structure of DisplayParametersType used in ISO 15118-20 for EV charging session display parameters.",
+      "caption": "Figure 125 — Schema diagram - DisplayParametersType | Table 122 — Semantics and type definition for - DisplayParametersType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_248_166_871_657.jpg",
+      "entities": [
+        "DisplayParametersType",
+        "PresentSOC",
+        "MinimumSOC",
+        "TargetSOC",
+        "MaximumSOC",
+        "RemainingTimeToMinimumSOC",
+        "RemainingTimeToTargetSOC",
+        "RemainingTimeToMaximumSOC",
+        "ChargingComplete",
+        "BatteryEnergyCapacity",
+        "InletHot"
+      ],
+      "relations": [
+        "DisplayParametersType contains multiple attributes related to SOC and charging status."
+      ],
+      "protocol_elements": [
+        "DisplayParametersType",
+        "attributes",
+        "data structure",
+        "state of charge (SOC)",
+        "charging status"
+      ],
+      "security_observations": [
+        "The data structure does not inherently imply any direct security mechanisms but could be part of a larger secure communication framework within ISO 15118-20."
+      ],
+      "attack_surface_hints": [
+        "Potential tampering with SOC values or charging status could mislead the EV or charging station, affecting session management."
+      ],
+      "protocol_relevance": [
+        "Understanding DisplayParametersType is crucial for implementing correct display logic in EVs and charging stations.",
+        "The structure supports interoperability by defining a standardized format for SOC and charging status data."
+      ],
+      "visible_text": [
+        "DisplayParametersType",
+        "PresentSOC",
+        "MinimumSOC",
+        "TargetSOC",
+        "MaximumSOC",
+        "RemainingTimeToMinimumSOC",
+        "RemainingTimeToTargetSOC",
+        "RemainingTimeToMaximumSOC",
+        "ChargingComplete",
+        "BatteryEnergyCapacity",
+        "InletHot"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          248,
+          166,
+          871,
+          657
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 125 — Schema diagram - DisplayParametersType",
+      "block_bbox": [
+        270,
+        688,
+        851,
+        716
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          270.0,
+          688.0
+        ],
+        [
+          851.0,
+          688.0
+        ],
+        [
+          851.0,
+          716.0
+        ],
+        [
+          270.0,
+          716.0
+        ]
+      ]
+    },
+    {
+      "block_label": "vision_footnote",
+      "block_content": "The elements of this message are used according to Table 122.",
+      "block_bbox": [
+        69,
+        726,
+        663,
+        754
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          69.0,
+          726.0
+        ],
+        [
+          663.0,
+          726.0
+        ],
+        [
+          663.0,
+          754.0
+        ],
+        [
+          69.0,
+          754.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 122 — Semantics and type definition for - DisplayParametersType",
+      "block_bbox": [
+        189,
+        775,
+        933,
+        803
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          189.0,
+          775.0
+        ],
+        [
+          933.0,
+          775.0
+        ],
+        [
+          933.0,
+          803.0
+        ],
+        [
+          189.0,
+          803.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td rowspan=\"3\">PresentSOC</td><td>simpleType:</td><td>Optional:</td></tr><tr><td>percentValueType</td><td>Current State of Charge of the EV battery</td></tr><tr><td>refer to Annex A for the type definition</td><td>Mandatory when service parameter MobilityNeedsMode was set to 2</td></tr><tr><td rowspan=\"3\">MinimumSOC</td><td>simpleType:</td><td>Optional:</td></tr><tr><td>percentValueType</td><td>Minimum State of Charge EV needs after charging of the EV battery the EV to keep throughout the charging session.</td></tr><tr><td>refer to Annex A for the type definition</td><td>Mandatory when service parameter MobilityNeedsMode was set to 2</td></tr><tr><td rowspan=\"3\">TargetSOC</td><td>simpleType:</td><td>Optional:</td></tr><tr><td>percentValueType</td><td>Target State of Charge of the EV battery EV needs after charging</td></tr><tr><td>refer to Annex A for the type definition</td><td>Mandatory when service parameter MobilityNeedsMode was set to 2</td></tr><tr><td rowspan=\"3\">MaximumSOC</td><td>simpleType:</td><td>Optional:</td></tr><tr><td>percentValueType</td><td rowspan=\"2\">The SOC at which the EV will prohibit any further charging.</td></tr><tr><td>refer to Annex A for the type definition</td></tr></table>",
+      "block_bbox": [
+        73,
+        818,
+        1047,
+        1411
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          73.0,
+          818.0
+        ],
+        [
+          1047.0,
+          818.0
+        ],
+        [
+          1047.0,
+          1411.0
+        ],
+        [
+          73.0,
+          1411.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "268",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1054,
+        1637
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1637,
+        1119,
+        1682
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          59.72800827026367,
+          1645.0023193359375
+        ],
+        [
+          1118.0,
+          1637.0001220703125
+        ],
+        [
+          1118.32568359375,
+          1680.0599365234375
+        ],
+        [
+          60.0537109375,
+          1688.0621337890625
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8711147904396057,
+        "coordinate": [
+          70,
+          67,
+          324,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            67.0
+          ],
+          [
+            324.0,
+            67.0
+          ],
+          [
+            324.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.951913595199585,
+        "coordinate": [
+          248,
+          166,
+          871,
+          657
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            248.0,
+            166.0
+          ],
+          [
+            871.0,
+            166.0
+          ],
+          [
+            871.0,
+            657.0
+          ],
+          [
+            248.0,
+            657.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8572725057601929,
+        "coordinate": [
+          270,
+          688,
+          851,
+          716
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            270.0,
+            688.0
+          ],
+          [
+            851.0,
+            688.0
+          ],
+          [
+            851.0,
+            716.0
+          ],
+          [
+            270.0,
+            716.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 24,
+        "label": "vision_footnote",
+        "score": 0.4222450852394104,
+        "coordinate": [
+          69,
+          726,
+          663,
+          754
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            69.0,
+            726.0
+          ],
+          [
+            663.0,
+            726.0
+          ],
+          [
+            663.0,
+            754.0
+          ],
+          [
+            69.0,
+            754.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8761406540870667,
+        "coordinate": [
+          189,
+          775,
+          933,
+          803
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            189.0,
+            775.0
+          ],
+          [
+            933.0,
+            775.0
+          ],
+          [
+            933.0,
+            803.0
+          ],
+          [
+            189.0,
+            803.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9766383171081543,
+        "coordinate": [
+          73,
+          818,
+          1047,
+          1411
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            73.0,
+            818.0
+          ],
+          [
+            1047.0,
+            818.0
+          ],
+          [
+            1047.0,
+            1411.0
+          ],
+          [
+            73.0,
+            1411.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7758865356445312,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5571985244750977,
+        "coordinate": [
+          797,
+          1616,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6489847898483276,
+        "coordinate": [
+          60,
+          1637,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.72800827026367,
+            1645.0023193359375
+          ],
+          [
+            1118.0,
+            1637.0001220703125
+          ],
+          [
+            1118.32568359375,
+            1680.0599365234375
+          ],
+          [
+            60.0537109375,
+            1688.0621337890625
+          ]
+        ]
+      }
+    ]
+  }
+}

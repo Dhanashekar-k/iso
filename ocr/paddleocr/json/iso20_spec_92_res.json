@@ -1,0 +1,935 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 92,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "[V2G20-800]",
+      "block_bbox": [
+        139,
+        168,
+        274,
+        195
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          139.0,
+          168.0
+        ],
+        [
+          274.0,
+          168.0
+        ],
+        [
+          274.0,
+          195.0
+        ],
+        [
+          139.0,
+          195.0
+        ]
+      ]
+    },
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        68,
+        1119,
+        96
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          866.0,
+          68.0
+        ],
+        [
+          1119.0,
+          68.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "If the V2GTP header contains wrong data (e.g. not supported payload type, wrong payload length, or not supported V2GTP version) the V2GTP entity shall ignore this message.",
+      "block_bbox": [
+        322,
+        168,
+        1121,
+        248
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          322.0,
+          168.0
+        ],
+        [
+          1121.0,
+          168.0
+        ],
+        [
+          1121.0,
+          248.0
+        ],
+        [
+          322.0,
+          248.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This state machine diagram outlines the sequential steps involved in validating a V2GTP header during message processing in an EV charging session. It begins with 'Start header check', followed by checks for version and inverse version fields, payload type, and payload length. Each step is associated with a specific requirement code (V2G20-XXX). The process concludes with 'Stop header check'. This flow ensures that only valid messages proceed further in the protocol stack, maintaining integrity and security.",
+      "diagram_type": "state_machine",
+      "summary_short": "A state machine illustrating the V2GTP header validation process within ISO 15118-20.",
+      "caption": "Figure 11 — V2GTP generic header handler",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_480_264_780_1082.jpg",
+      "entities": [
+        "V2GTP entity",
+        "EVCC",
+        "SECC"
+      ],
+      "relations": [
+        "Sequential relationship between header check steps",
+        "Transition from start to stop based on validation outcomes"
+      ],
+      "protocol_elements": [
+        "V2GTP header",
+        "version field",
+        "inverse version field",
+        "payload type",
+        "payload length",
+        "V2GTP entity",
+        "message validation"
+      ],
+      "security_observations": [
+        "Ensures only correctly formatted messages are processed, reducing risk of malformed data attacks",
+        "Version checking helps prevent compatibility issues and potential exploitation of outdated protocols"
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerability if version or payload checks are bypassed",
+        "External input validation is critical at the V2GTP entity interface"
+      ],
+      "protocol_relevance": [
+        "This figure is crucial for understanding how message integrity is maintained in ISO 15118-20",
+        "It highlights the importance of header validation in preventing protocol misuse"
+      ],
+      "visible_text": [
+        "Start header check",
+        "[V2G20-090]",
+        "check version and inverse version field",
+        "[V2G20-092]",
+        "check payload type",
+        "[V2G20-094]",
+        "check payload length",
+        "[V2G20-096]",
+        "stop header check"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 3,
+        "block_bbox": [
+          480,
+          264,
+          780,
+          1082
+        ],
+        "group_id": 3,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 11 — V2GTP generic header handler",
+      "block_bbox": [
+        404,
+        1108,
+        853,
+        1137
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          404.0,
+          1108.0
+        ],
+        [
+          853.0,
+          1108.0
+        ],
+        [
+          853.0,
+          1137.0
+        ],
+        [
+          404.0,
+          1137.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.9 Presentation layer",
+      "block_bbox": [
+        138,
+        1156,
+        370,
+        1183
+      ],
+      "block_id": 5,
+      "block_order": 2,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          138.0,
+          1156.0
+        ],
+        [
+          370.0,
+          1156.0
+        ],
+        [
+          370.0,
+          1183.0
+        ],
+        [
+          138.0,
+          1183.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.9.1 XML and efficient XML interchange (EXI)",
+      "block_bbox": [
+        209,
+        1204,
+        695,
+        1232
+      ],
+      "block_id": 6,
+      "block_order": 3,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          209.0,
+          1204.0
+        ],
+        [
+          695.0,
+          1204.0
+        ],
+        [
+          695.0,
+          1232.0
+        ],
+        [
+          209.0,
+          1232.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.9.1.1 Overview",
+      "block_bbox": [
+        219,
+        1250,
+        432,
+        1278
+      ],
+      "block_id": 7,
+      "block_order": 4,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          219.0,
+          1250.0
+        ],
+        [
+          432.0,
+          1250.0
+        ],
+        [
+          432.0,
+          1278.0
+        ],
+        [
+          219.0,
+          1278.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "For the purpose of describing the V2G message set the presentation layer uses the widely adopted XML data representation. The document defines messages (i.e. data structures and data types) based on XML schema which allows the type aware use of XML and enables simplified validity evaluation of exchanged messages.",
+      "block_bbox": [
+        136,
+        1300,
+        1122,
+        1406
+      ],
+      "block_id": 8,
+      "block_order": 5,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          136.0,
+          1300.0
+        ],
+        [
+          1122.0,
+          1300.0
+        ],
+        [
+          1122.0,
+          1406.0
+        ],
+        [
+          136.0,
+          1406.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "[V2G20-097]",
+      "block_bbox": [
+        139,
+        1427,
+        275,
+        1455
+      ],
+      "block_id": 9,
+      "block_order": 6,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          139.0,
+          1427.0
+        ],
+        [
+          275.0,
+          1427.0
+        ],
+        [
+          275.0,
+          1455.0
+        ],
+        [
+          139.0,
+          1455.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "When transmitting V2G messages defined in this document by using XML all V2G entities shall use encoding format according to definitions of W3C EXI 1.0.",
+      "block_bbox": [
+        322,
+        1426,
+        1120,
+        1481
+      ],
+      "block_id": 10,
+      "block_order": 7,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          322.0,
+          1426.0
+        ],
+        [
+          1120.0,
+          1426.0
+        ],
+        [
+          1120.0,
+          1481.0
+        ],
+        [
+          322.0,
+          1481.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.9.1.2 Efficient XML interchange",
+      "block_bbox": [
+        218,
+        1500,
+        595,
+        1528
+      ],
+      "block_id": 11,
+      "block_order": 8,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          218.0,
+          1500.0
+        ],
+        [
+          595.0,
+          1500.0
+        ],
+        [
+          595.0,
+          1528.0
+        ],
+        [
+          218.0,
+          1528.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "87",
+      "block_bbox": [
+        1091,
+        1624,
+        1118,
+        1646
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          1091.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1645.0
+        ],
+        [
+          1091.0,
+          1645.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1631,
+        1119,
+        1683
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          61,
+          1631
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1095,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1640
+        ],
+        [
+          1083,
+          1631
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8715794682502747,
+        "coordinate": [
+          139,
+          168,
+          274,
+          195
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            168.0
+          ],
+          [
+            274.0,
+            168.0
+          ],
+          [
+            274.0,
+            195.0
+          ],
+          [
+            139.0,
+            195.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8852384686470032,
+        "coordinate": [
+          866,
+          68,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            68.0
+          ],
+          [
+            1119.0,
+            68.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9366066455841064,
+        "coordinate": [
+          322,
+          168,
+          1121,
+          248
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            322.0,
+            168.0
+          ],
+          [
+            1121.0,
+            168.0
+          ],
+          [
+            1121.0,
+            248.0
+          ],
+          [
+            322.0,
+            248.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9671472907066345,
+        "coordinate": [
+          480,
+          264,
+          780,
+          1082
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            480.0,
+            264.0
+          ],
+          [
+            780.0,
+            264.0
+          ],
+          [
+            780.0,
+            1082.0
+          ],
+          [
+            480.0,
+            1082.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8699604868888855,
+        "coordinate": [
+          404,
+          1108,
+          853,
+          1137
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            404.0,
+            1108.0
+          ],
+          [
+            853.0,
+            1108.0
+          ],
+          [
+            853.0,
+            1137.0
+          ],
+          [
+            404.0,
+            1137.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8604588508605957,
+        "coordinate": [
+          138,
+          1156,
+          370,
+          1183
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            138.0,
+            1156.0
+          ],
+          [
+            370.0,
+            1156.0
+          ],
+          [
+            370.0,
+            1183.0
+          ],
+          [
+            138.0,
+            1183.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8599516153335571,
+        "coordinate": [
+          209,
+          1204,
+          695,
+          1232
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            209.0,
+            1204.0
+          ],
+          [
+            695.0,
+            1204.0
+          ],
+          [
+            695.0,
+            1232.0
+          ],
+          [
+            209.0,
+            1232.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8490340113639832,
+        "coordinate": [
+          219,
+          1250,
+          432,
+          1278
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            219.0,
+            1250.0
+          ],
+          [
+            432.0,
+            1250.0
+          ],
+          [
+            432.0,
+            1278.0
+          ],
+          [
+            219.0,
+            1278.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9531083703041077,
+        "coordinate": [
+          136,
+          1300,
+          1122,
+          1406
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            136.0,
+            1300.0
+          ],
+          [
+            1122.0,
+            1300.0
+          ],
+          [
+            1122.0,
+            1406.0
+          ],
+          [
+            136.0,
+            1406.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.728675127029419,
+        "coordinate": [
+          139,
+          1427,
+          275,
+          1455
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            139.0,
+            1427.0
+          ],
+          [
+            275.0,
+            1427.0
+          ],
+          [
+            275.0,
+            1455.0
+          ],
+          [
+            139.0,
+            1455.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.917635977268219,
+        "coordinate": [
+          322,
+          1426,
+          1120,
+          1481
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            322.0,
+            1426.0
+          ],
+          [
+            1120.0,
+            1426.0
+          ],
+          [
+            1120.0,
+            1481.0
+          ],
+          [
+            322.0,
+            1481.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8581909537315369,
+        "coordinate": [
+          218,
+          1500,
+          595,
+          1528
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            218.0,
+            1500.0
+          ],
+          [
+            595.0,
+            1500.0
+          ],
+          [
+            595.0,
+            1528.0
+          ],
+          [
+            218.0,
+            1528.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7598474621772766,
+        "coordinate": [
+          1091,
+          1624,
+          1118,
+          1646
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            1091.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1645.0
+          ],
+          [
+            1091.0,
+            1645.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8652386665344238,
+        "coordinate": [
+          61,
+          1631,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1631
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1095,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1640
+          ],
+          [
+            1083,
+            1631
+          ]
+        ]
+      }
+    ]
+  }
+}

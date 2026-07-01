@@ -1,0 +1,645 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 199,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram illustrates the structure of the DC_ChargeLoopResType message within the ISO 15118-20 standard. It shows how the message extends v2gci_ct:ChargeLoopResType and includes various elements such as Header, ResponseCode, EVSEStatus, MeterInfo, and Receipt. Further details include specific parameters like EVSEPresentCurrent, EVSEPresentVoltage, and control modes like Dynamic_DC_CLResControlMode and Scheduled_DC_CLResControlMode. This diagram is crucial for understanding the data structure and composition of messages exchanged between EVCC and SECC during direct current charging sessions.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of DC_ChargeLoopResType showing its structure and extension elements relevant to ISO 15118-20.",
+      "caption": "Figure 69 — Schema diagram - DC_ChargeLoopRes | Table 65 — Semantics and type definition for DC_ChargeLoopRes",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_177_167_914_989.jpg",
+      "entities": [
+        "DC_ChargeLoopResType",
+        "v2gci_ct:ChargeLoopResType",
+        "Header",
+        "ResponseCode",
+        "EVSEStatus",
+        "MeterInfo",
+        "Receipt",
+        "EVSEPresentCurrent",
+        "EVSEPresentVoltage",
+        "EVSEPowerLimitAchieved",
+        "EVSECurrentLimitAchieved",
+        "EVSEVoltageLimitAchieved",
+        "CLResControlMode",
+        "Dynamic_DC_CLResControlMode",
+        "BPT_Dynamic_DC_CLResControlMode",
+        "Scheduled_DC_CLResControlMode",
+        "BPT_Scheduled_DC_CLResControlMode"
+      ],
+      "relations": [
+        "DC_ChargeLoopResType extends v2gci_ct:ChargeLoopResType",
+        "v2gci_ct:ChargeLoopResType contains Header, ResponseCode, EVSEStatus, MeterInfo, and Receipt",
+        "DC_ChargeLoopResType includes EVSEPresentCurrent, EVSEPresentVoltage, and other EVSE-related parameters",
+        "CLResControlMode has variants like Dynamic_DC_CLResControlMode and Scheduled_DC_CLResControlMode"
+      ],
+      "protocol_elements": [
+        "DC_ChargeLoopResType",
+        "v2gci_ct:ChargeLoopResType",
+        "EVSEStatus",
+        "MeterInfo",
+        "Receipt",
+        "EVSEPresentCurrent",
+        "EVSEPresentVoltage",
+        "EVSEPowerLimitAchieved",
+        "EVSECurrentLimitAchieved",
+        "EVSEVoltageLimitAchieved",
+        "CLResControlMode",
+        "Dynamic_DC_CLResControlMode",
+        "Scheduled_DC_CLResControlMode"
+      ],
+      "security_observations": [
+        "The schema does not directly indicate security mechanisms but implies the need for secure transmission of EVSE status and control parameters.",
+        "Elements like EVSEStatus and MeterInfo may require integrity protection to prevent tampering."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities could arise if the message structure is not properly validated, leading to injection attacks.",
+        "External interfaces handling these parameters should be secured against unauthorized access."
+      ],
+      "protocol_relevance": [
+        "Understanding this schema is essential for implementing correct message parsing and construction in EVCC and SECC.",
+        "It ensures interoperability by defining a standardized format for charge loop responses in DC charging scenarios.",
+        "The structure supports dynamic and scheduled control modes, enabling flexible power management strategies."
+      ],
+      "visible_text": [
+        "DC_ChargeLoopResType",
+        "v2gci_ct:ChargeLoopResType",
+        "Header",
+        "ResponseCode",
+        "EVSEStatus",
+        "MeterInfo",
+        "Receipt",
+        "EVSEPresentCurrent",
+        "EVSEPresentVoltage",
+        "EVSEPowerLimitAchieved",
+        "EVSECurrentLimitAchieved",
+        "EVSEVoltageLimitAchieved",
+        "CLResControlMode",
+        "Dynamic_DC_CLResControlMode",
+        "BPT_Dynamic_DC_CLResControlMode",
+        "Scheduled_DC_CLResControlMode",
+        "BPT_Scheduled_DC_CLResControlMode"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          177,
+          167,
+          914,
+          989
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 69 — Schema diagram - DC_ChargeLoopRes",
+      "block_bbox": [
+        301,
+        1025,
+        821,
+        1052
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          301.0,
+          1025.0
+        ],
+        [
+          821.0,
+          1025.0
+        ],
+        [
+          821.0,
+          1052.0
+        ],
+        [
+          301.0,
+          1052.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 65.",
+      "block_bbox": [
+        68,
+        1072,
+        650,
+        1100
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          68.0,
+          1072.0
+        ],
+        [
+          650.0,
+          1072.0
+        ],
+        [
+          650.0,
+          1100.0
+        ],
+        [
+          68.0,
+          1100.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 65 — Semantics and type definition for DC_ChargeLoopRes",
+      "block_bbox": [
+        230,
+        1119,
+        892,
+        1146
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          230.0,
+          1119.0
+        ],
+        [
+          892.0,
+          1119.0
+        ],
+        [
+          892.0,
+          1146.0
+        ],
+        [
+          230.0,
+          1146.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>Header</td><td>complexType:MessageHeaderTyperefer to 8.3.3</td><td>Contains general information, used for all messages.</td></tr><tr><td>ResponseCode</td><td>simpleType:responseCodeTypeenumerationrefer to Annex A for the type definition</td><td>ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.</td></tr></table>",
+      "block_bbox": [
+        71,
+        1152,
+        1051,
+        1444
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          71.0,
+          1152.0
+        ],
+        [
+          1051.0,
+          1152.0
+        ],
+        [
+          1051.0,
+          1444.0
+        ],
+        [
+          71.0,
+          1444.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "194",
+      "block_bbox": [
+        72,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          72.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          72.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1617,
+        1053,
+        1637
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          797.0,
+          1617.0
+        ],
+        [
+          1052.0,
+          1617.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1637,
+        1119,
+        1682
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          59.72801971435547,
+          1645.002197265625
+        ],
+        [
+          1118.0001220703125,
+          1637.0
+        ],
+        [
+          1118.3287353515625,
+          1680.460693359375
+        ],
+        [
+          60.056640625,
+          1688.462890625
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8798590898513794,
+        "coordinate": [
+          70,
+          68,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.954179584980011,
+        "coordinate": [
+          177,
+          167,
+          914,
+          989
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            177.0,
+            167.0
+          ],
+          [
+            914.0,
+            167.0
+          ],
+          [
+            914.0,
+            989.0
+          ],
+          [
+            177.0,
+            989.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8743657469749451,
+        "coordinate": [
+          301,
+          1025,
+          821,
+          1052
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            301.0,
+            1025.0
+          ],
+          [
+            821.0,
+            1025.0
+          ],
+          [
+            821.0,
+            1052.0
+          ],
+          [
+            301.0,
+            1052.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8403661251068115,
+        "coordinate": [
+          68,
+          1072,
+          650,
+          1100
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            68.0,
+            1072.0
+          ],
+          [
+            650.0,
+            1072.0
+          ],
+          [
+            650.0,
+            1100.0
+          ],
+          [
+            68.0,
+            1100.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.862481951713562,
+        "coordinate": [
+          230,
+          1119,
+          892,
+          1146
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            230.0,
+            1119.0
+          ],
+          [
+            892.0,
+            1119.0
+          ],
+          [
+            892.0,
+            1146.0
+          ],
+          [
+            230.0,
+            1146.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9682554602622986,
+        "coordinate": [
+          71,
+          1152,
+          1051,
+          1444
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            71.0,
+            1152.0
+          ],
+          [
+            1051.0,
+            1152.0
+          ],
+          [
+            1051.0,
+            1444.0
+          ],
+          [
+            71.0,
+            1444.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7319492101669312,
+        "coordinate": [
+          72,
+          1614,
+          116,
+          1636
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            72.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            72.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.596025288105011,
+        "coordinate": [
+          797,
+          1617,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1617.0
+          ],
+          [
+            1052.0,
+            1617.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6449940204620361,
+        "coordinate": [
+          60,
+          1637,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.72801971435547,
+            1645.002197265625
+          ],
+          [
+            1118.0001220703125,
+            1637.0
+          ],
+          [
+            1118.3287353515625,
+            1680.460693359375
+          ],
+          [
+            60.056640625,
+            1688.462890625
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,974 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 233,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        67,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          67.0
+        ],
+        [
+          323.0,
+          67.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>EVSEMechanicalChargingDeviceStatus</td><td>simpleType: mechanicalChargingDeviceStatusType refer to Annex A for the type definition</td><td>This element provides the information if the ACDP status of the EVSE is in home, or end position or if it is in a moving state.</td></tr></table>",
+      "block_bbox": [
+        85,
+        164,
+        1034,
+        410
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          85.0,
+          164.0
+        ],
+        [
+          1034.0,
+          164.0
+        ],
+        [
+          1034.0,
+          410.0
+        ],
+        [
+          85.0,
+          410.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.7.7 ACDP_DisconnectReq/Res",
+      "block_bbox": [
+        68,
+        434,
+        450,
+        461
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          68.0,
+          434.0
+        ],
+        [
+          443.99993896484375,
+          434.0
+        ],
+        [
+          443.99993896484375,
+          460.0
+        ],
+        [
+          68.0,
+          460.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.7.7.1 ACDP_DisconnectReq",
+      "block_bbox": [
+        124,
+        481,
+        495,
+        508
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          124.0,
+          481.0
+        ],
+        [
+          495.0,
+          481.0
+        ],
+        [
+          495.0,
+          508.0
+        ],
+        [
+          124.0,
+          508.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-4008] The EVCC and the SECC shall implement the message elements as defined in Figure 88 and\nTable 85.",
+      "block_bbox": [
+        68,
+        530,
+        1044,
+        607
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          68.0,
+          530.0
+        ],
+        [
+          1044.0,
+          530.0
+        ],
+        [
+          1044.0,
+          607.0
+        ],
+        [
+          68.0,
+          607.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram illustrates the schema structure of the ACDP_DisconnectReq message, which is part of the ISO 15118-20 protocol. It shows that ACDP_DisconnectReq inherits from ACDP_ConnectReqType, indicating shared message elements. The ACDP_ConnectReqType includes a Header and EVElectricalChargingDeviceStatus components, suggesting these are also relevant for ACDP_DisconnectReq. This schema helps define the message format required for EVCC and SECC implementations during the disconnect request process.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of ACDP_DisconnectReq message structure within ISO 15118-20, showing its relationship to ACDP_ConnectReqType.",
+      "caption": "Figure 88 — Schema diagram - ACDP_DisconnectReq | Table 85 — Semantics and type definition for ACDP_DisconnectReq",
+      "clause_context": "8.3.4.7.7.1 ACDP_DisconnectReq",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_228_637_889_787.jpg",
+      "entities": [
+        "ACDP_DisconnectReq",
+        "ACDP_ConnectReqType",
+        "Header",
+        "EVElectricalChargingDeviceStatus"
+      ],
+      "relations": [
+        "ACDP_DisconnectReq inherits from ACDP_ConnectReqType",
+        "ACDP_ConnectReqType contains Header and EVElectricalChargingDeviceStatus"
+      ],
+      "protocol_elements": [
+        "ACDP_DisconnectReq",
+        "ACDP_ConnectReqType",
+        "Header",
+        "EVElectricalChargingDeviceStatus",
+        "message inheritance"
+      ],
+      "security_observations": [
+        "The inheritance from ACDP_ConnectReqType implies shared security properties, such as header integrity checks.",
+        "EVElectricalChargingDeviceStatus may contain sensitive operational data requiring protection."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities in the Header component could affect both connect and disconnect requests.",
+        "Improper handling of EVElectricalChargingDeviceStatus might expose device status to unauthorized access."
+      ],
+      "protocol_relevance": [
+        "This schema is crucial for defining the correct message format for ACDP_DisconnectReq, ensuring interoperability between EVCC and SECC.",
+        "Understanding the inheritance from ACDP_ConnectReqType aids in implementing consistent message structures across related requests."
+      ],
+      "visible_text": [
+        "ACDP_DisconnectReq",
+        "ACDP_ConnectReqType",
+        "Header",
+        "EVElectricalChargingDeviceStatus"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 5,
+        "block_bbox": [
+          228,
+          637,
+          889,
+          787
+        ],
+        "group_id": 5,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 88 — Schema diagram - ACDP_DisconnectReq",
+      "block_bbox": [
+        290,
+        823,
+        831,
+        849
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          290.0,
+          823.0
+        ],
+        [
+          831.0,
+          823.0
+        ],
+        [
+          831.0,
+          849.0
+        ],
+        [
+          290.0,
+          849.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 85.",
+      "block_bbox": [
+        69,
+        860,
+        650,
+        886
+      ],
+      "block_id": 7,
+      "block_order": 4,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          69.0,
+          860.0
+        ],
+        [
+          650.0,
+          860.0
+        ],
+        [
+          650.0,
+          886.0
+        ],
+        [
+          69.0,
+          886.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 85 — Semantics and type definition for ACDP_DisconnectReq",
+      "block_bbox": [
+        218,
+        898,
+        902,
+        925
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          218.0,
+          898.0
+        ],
+        [
+          902.0,
+          898.0
+        ],
+        [
+          902.0,
+          925.0
+        ],
+        [
+          218.0,
+          925.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>Header</td><td>complexType:MessageHeaderTyperefer to 8.3.3</td><td>Contains general information, used for all messages.</td></tr><tr><td>EVElectricalChargingDeviceStatus</td><td>simpleType:electricalChargingDeviceStatusTyperefer to Annex A for the type definition</td><td>This element provides the information if the conductive connection between the EV and EVSE is in state &quot;connected&quot; (CP State = B, C or D) or &quot;disconnected&quot; (CP State = A).</td></tr></table>",
+      "block_bbox": [
+        72,
+        932,
+        1047,
+        1276
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          72.0,
+          932.0
+        ],
+        [
+          1047.0,
+          932.0
+        ],
+        [
+          1047.0,
+          1276.0
+        ],
+        [
+          72.0,
+          1276.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.7.7.2 ACDP_DisconnectRes",
+      "block_bbox": [
+        125,
+        1299,
+        492,
+        1325
+      ],
+      "block_id": 10,
+      "block_order": 5,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          125.0,
+          1299.0
+        ],
+        [
+          492.0,
+          1299.0
+        ],
+        [
+          492.0,
+          1325.0
+        ],
+        [
+          125.0,
+          1325.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The EVCC and the SECC shall implement the message elements as defined in Figure 89 and Table 86.",
+      "block_bbox": [
+        317,
+        1349,
+        1053,
+        1401
+      ],
+      "block_id": 11,
+      "block_order": 6,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          317.0,
+          1349.0
+        ],
+        [
+          1053.0,
+          1349.0
+        ],
+        [
+          1053.0,
+          1401.0
+        ],
+        [
+          317.0,
+          1401.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "228",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1617,
+        1054,
+        1637
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          797.0,
+          1617.0
+        ],
+        [
+          1053.0,
+          1617.0
+        ],
+        [
+          1053.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1119,
+        1683
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          59.71291732788086,
+          1644.0025634765625
+        ],
+        [
+          1118.0001220703125,
+          1636.0003662109375
+        ],
+        [
+          1118.3428955078125,
+          1681.3248291015625
+        ],
+        [
+          60.0556640625,
+          1689.3270263671875
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8787922263145447,
+        "coordinate": [
+          70,
+          67,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            67.0
+          ],
+          [
+            323.0,
+            67.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9582691788673401,
+        "coordinate": [
+          85,
+          164,
+          1034,
+          410
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            85.0,
+            164.0
+          ],
+          [
+            1034.0,
+            164.0
+          ],
+          [
+            1034.0,
+            410.0
+          ],
+          [
+            85.0,
+            410.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8060689568519592,
+        "coordinate": [
+          68,
+          434,
+          450,
+          461
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            68.0,
+            434.0
+          ],
+          [
+            443.99993896484375,
+            434.0
+          ],
+          [
+            443.99993896484375,
+            460.0
+          ],
+          [
+            68.0,
+            460.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.7436912059783936,
+        "coordinate": [
+          124,
+          481,
+          495,
+          508
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            124.0,
+            481.0
+          ],
+          [
+            495.0,
+            481.0
+          ],
+          [
+            495.0,
+            508.0
+          ],
+          [
+            124.0,
+            508.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9056077003479004,
+        "coordinate": [
+          68,
+          530,
+          1044,
+          607
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            530.0
+          ],
+          [
+            1044.0,
+            530.0
+          ],
+          [
+            1044.0,
+            607.0
+          ],
+          [
+            68.0,
+            607.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9459478855133057,
+        "coordinate": [
+          228,
+          637,
+          889,
+          787
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            228.0,
+            637.0
+          ],
+          [
+            889.0,
+            637.0
+          ],
+          [
+            889.0,
+            787.0
+          ],
+          [
+            228.0,
+            787.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8126268982887268,
+        "coordinate": [
+          290,
+          823,
+          831,
+          849
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            290.0,
+            823.0
+          ],
+          [
+            831.0,
+            823.0
+          ],
+          [
+            831.0,
+            849.0
+          ],
+          [
+            290.0,
+            849.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8105402588844299,
+        "coordinate": [
+          69,
+          860,
+          650,
+          886
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            69.0,
+            860.0
+          ],
+          [
+            650.0,
+            860.0
+          ],
+          [
+            650.0,
+            886.0
+          ],
+          [
+            69.0,
+            886.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8679942488670349,
+        "coordinate": [
+          218,
+          898,
+          902,
+          925
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            218.0,
+            898.0
+          ],
+          [
+            902.0,
+            898.0
+          ],
+          [
+            902.0,
+            925.0
+          ],
+          [
+            218.0,
+            925.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9638282656669617,
+        "coordinate": [
+          72,
+          932,
+          1047,
+          1276
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            72.0,
+            932.0
+          ],
+          [
+            1047.0,
+            932.0
+          ],
+          [
+            1047.0,
+            1276.0
+          ],
+          [
+            72.0,
+            1276.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.7863026857376099,
+        "coordinate": [
+          125,
+          1299,
+          492,
+          1325
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            125.0,
+            1299.0
+          ],
+          [
+            492.0,
+            1299.0
+          ],
+          [
+            492.0,
+            1325.0
+          ],
+          [
+            125.0,
+            1325.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8851064443588257,
+        "coordinate": [
+          317,
+          1349,
+          1053,
+          1401
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            317.0,
+            1349.0
+          ],
+          [
+            1053.0,
+            1349.0
+          ],
+          [
+            1053.0,
+            1401.0
+          ],
+          [
+            317.0,
+            1401.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7612707018852234,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5847852230072021,
+        "coordinate": [
+          797,
+          1617,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1617.0
+          ],
+          [
+            1053.0,
+            1617.0
+          ],
+          [
+            1053.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5829108953475952,
+        "coordinate": [
+          60,
+          1636,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.71291732788086,
+            1644.0025634765625
+          ],
+          [
+            1118.0001220703125,
+            1636.0003662109375
+          ],
+          [
+            1118.3428955078125,
+            1681.3248291015625
+          ],
+          [
+            60.0556640625,
+            1689.3270263671875
+          ]
+        ]
+      }
+    ]
+  }
+}

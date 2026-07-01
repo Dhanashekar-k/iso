@@ -1,0 +1,660 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 266,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>PowerTolerance</td><td>complexType:RationalNumberTyperefer to 8.3.5.3.8</td><td>Optional:A value greater than zero which defines the highest acceptable deviation from the power values communicated via the EVPowerProfile.The SECC forms each PowerTolerance band by applying the PowerTolerance symmetrically to each EVPowerProfile entry.The SECC shall only send the parameter PowerTolerance if it requires the EVCC to stay within a certain tolerance band.</td></tr><tr><td>PowerScheduleEntries</td><td>complexType:PowerScheduleEntryListTyperefer to 8.3.5.3.19</td><td>List of PowerScheduleEntry elements.The number of PowerScheduleEntry elements is limited by the parameter MaximumSupportPoints (according to [V2G20-1544]).</td></tr></table>",
+      "block_bbox": [
+        139,
+        165,
+        1116,
+        668
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          139.0,
+          165.0
+        ],
+        [
+          1116.0,
+          165.0
+        ],
+        [
+          1116.0,
+          668.0
+        ],
+        [
+          139.0,
+          668.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1016] The TimeAnchor of a PowerScheduleType element shall define the point in time when the first PowerScheduleEntry element starts to be active.",
+      "block_bbox": [
+        139,
+        672,
+        1119,
+        725
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          139.0,
+          672.0
+        ],
+        [
+          1119.0,
+          672.0
+        ],
+        [
+          1119.0,
+          725.0
+        ],
+        [
+          139.0,
+          725.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1863] In case the applied power profile violates the accepted band provided by the parameter PowerTolerance and exceeds the boundaries referred to by [V2G20-1547] the SECC may respond with the response code \"WARNING_EVPowerProfileViolation\" and trigger a schedule renegotiation. In case the EVCC fails to comply with the renegotiated EVPowerProfile, the SECC may stop the charging session and respond with the response code \"FAILED_EVPowerProfileViolation\".",
+      "block_bbox": [
+        137,
+        746,
+        1122,
+        930
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          137.0,
+          746.0
+        ],
+        [
+          1122.0,
+          746.0
+        ],
+        [
+          1122.0,
+          930.0
+        ],
+        [
+          137.0,
+          930.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1864] If a PowerTolerance band was defined (see [V2G20-1870]), then the SECC shall issue a \"WARNING_EVPowerProfileViolation\", as defined in [V2G20-1947], [V2G20-1948] and [V2G20-5078], whenever the applied power is outside the presently valid boundaries of the PowerTolerance band. This shall not apply if any of the exception conditions of [V2G20-1865] are met.",
+      "block_bbox": [
+        137,
+        951,
+        1120,
+        1083
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          137.0,
+          951.0
+        ],
+        [
+          1120.0,
+          951.0
+        ],
+        [
+          1120.0,
+          1083.0
+        ],
+        [
+          137.0,
+          1083.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1865] If a PowerTolerance band was defined (see [V2G20-1870]), then the SECC shall issue a \"FAILED_EVPowerProfileViolation\", as defined in [V2G20-1950], [V2G20-1951] and [V2G20-5079], whenever the arithmetic average of the applied power over a time period of the last 30 s is outside the presently valid boundaries of the PowerTolerance band. This shall not apply if the violation of the PowerTolerance band is the result of other instructions issued by the SECC which have a higher priority (e.g. EVTargetActivePower goals).",
+      "block_bbox": [
+        136,
+        1104,
+        1121,
+        1290
+      ],
+      "block_id": 5,
+      "block_order": 4,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          136.0,
+          1104.0
+        ],
+        [
+          1121.0,
+          1104.0
+        ],
+        [
+          1121.0,
+          1290.0
+        ],
+        [
+          136.0,
+          1290.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1866] The EVCC shall always send the parameter PowerToleranceAcceptance in PowerDeliveryReq if the parameter PowerTolerance has been provided by the SECC in the schedule that was selected by the EVCC with the SelectedScheduleTupleID.",
+      "block_bbox": [
+        137,
+        1308,
+        1121,
+        1389
+      ],
+      "block_id": 6,
+      "block_order": 5,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          137.0,
+          1308.0
+        ],
+        [
+          1121.0,
+          1308.0
+        ],
+        [
+          1121.0,
+          1389.0
+        ],
+        [
+          137.0,
+          1389.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1870] The parameter PowerTolerance defines the absolute allowed deviation in relation to the power values communicated via the EVPowerProfile in PowerDeliveryReq message. As the EVPowerProfile is defining the average power over time ([V2G20-1010]), the PowerTolerance parameter is applied symmetrically (+/-) in order to define what is called the PowerTolerance band. The PowerTolerance band defines the boundaries of the acceptable true power flow. This does not apply, if the",
+      "block_bbox": [
+        136,
+        1410,
+        1122,
+        1570
+      ],
+      "block_id": 7,
+      "block_order": 6,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          136.0,
+          1410.0
+        ],
+        [
+          1122.0,
+          1410.0
+        ],
+        [
+          1122.0,
+          1570.0
+        ],
+        [
+          136.0,
+          1570.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "261",
+      "block_bbox": [
+        1077,
+        1624,
+        1118,
+        1645
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          1077.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1644.0
+        ],
+        [
+          1077.0,
+          1644.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          60,
+          1630
+        ],
+        [
+          60,
+          1682
+        ],
+        [
+          1083,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1639
+        ],
+        [
+          1071,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8749540448188782,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9696133732795715,
+        "coordinate": [
+          139,
+          165,
+          1116,
+          668
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            165.0
+          ],
+          [
+            1116.0,
+            165.0
+          ],
+          [
+            1116.0,
+            668.0
+          ],
+          [
+            139.0,
+            668.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7185328006744385,
+        "coordinate": [
+          139,
+          672,
+          1119,
+          725
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            139.0,
+            672.0
+          ],
+          [
+            1119.0,
+            672.0
+          ],
+          [
+            1119.0,
+            725.0
+          ],
+          [
+            139.0,
+            725.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9419312477111816,
+        "coordinate": [
+          137,
+          746,
+          1122,
+          930
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            746.0
+          ],
+          [
+            1122.0,
+            746.0
+          ],
+          [
+            1122.0,
+            930.0
+          ],
+          [
+            137.0,
+            930.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9358551502227783,
+        "coordinate": [
+          137,
+          951,
+          1120,
+          1083
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            137.0,
+            951.0
+          ],
+          [
+            1120.0,
+            951.0
+          ],
+          [
+            1120.0,
+            1083.0
+          ],
+          [
+            137.0,
+            1083.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9480038285255432,
+        "coordinate": [
+          136,
+          1104,
+          1121,
+          1290
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            136.0,
+            1104.0
+          ],
+          [
+            1121.0,
+            1104.0
+          ],
+          [
+            1121.0,
+            1290.0
+          ],
+          [
+            136.0,
+            1290.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.919576108455658,
+        "coordinate": [
+          137,
+          1308,
+          1121,
+          1389
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            137.0,
+            1308.0
+          ],
+          [
+            1121.0,
+            1308.0
+          ],
+          [
+            1121.0,
+            1389.0
+          ],
+          [
+            137.0,
+            1389.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9474833011627197,
+        "coordinate": [
+          136,
+          1410,
+          1122,
+          1570
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            136.0,
+            1410.0
+          ],
+          [
+            1122.0,
+            1410.0
+          ],
+          [
+            1122.0,
+            1570.0
+          ],
+          [
+            136.0,
+            1570.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7526606321334839,
+        "coordinate": [
+          1077,
+          1624,
+          1118,
+          1645
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            1077.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1644.0
+          ],
+          [
+            1077.0,
+            1644.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8715412616729736,
+        "coordinate": [
+          60,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60,
+            1630
+          ],
+          [
+            60,
+            1682
+          ],
+          [
+            1083,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1639
+          ],
+          [
+            1071,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

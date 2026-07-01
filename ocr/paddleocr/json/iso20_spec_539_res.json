@@ -1,0 +1,445 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 539,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        322,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          322.0,
+          68.0
+        ],
+        [
+          322.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This sequence diagram details the process of installing missing trust anchors for mutual authentication in CPM4PE mode under Challenge 2. It outlines the steps involving user interaction with both the EVCC and Private SECC, setting provisioning modes, establishing connections, validating certificates, and handling successful or failed outcomes. The diagram emphasizes the user's responsibility for ensuring valid certificates are installed before initiating the handshake, contrasting it with Challenge 1 where the manufacturer ensures certificate validity.",
+      "diagram_type": "sequence_diagram",
+      "summary_short": "A sequence diagram illustrating the installation of missing trust anchors for mutual authentication in CPM4PE within ISO 15118-20, focusing on user interaction and certificate validation.",
+      "caption": "Figure H.12 — A detailed example of installing trust anchors for mutual authentication in CPM4PE",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_173_162_951_1462.jpg",
+      "entities": [
+        "User",
+        "EVCC",
+        "Private SECC",
+        "CPM4PE"
+      ],
+      "relations": [
+        "User interacts with EVCC and Private SECC",
+        "EVCC and Private SECC exchange messages",
+        "Certificate validation between EVCC and Private SECC"
+      ],
+      "protocol_elements": [
+        "setProvisioningMode",
+        "setPairingCountdownInSeconds",
+        "establishIpv6BasedConnection",
+        "clientHello",
+        "serverHello",
+        "validate",
+        "certificate",
+        "tcp(RST)",
+        "supportedAppProtocol",
+        "PairingMode"
+      ],
+      "security_observations": [
+        "Mutual authentication requires valid trust anchors",
+        "Certificates are validated against installed root CA certificates",
+        "Secure storage of validated certificates to prevent manipulation"
+      ],
+      "attack_surface_hints": [
+        "Potential for invalid certificates if not properly installed by the user",
+        "Risk of manipulation if certificates are not securely stored",
+        "Communication termination points if errors occur during the process"
+      ],
+      "protocol_relevance": [
+        "This figure is crucial for understanding how users ensure proper certificate installation for mutual authentication in CPM4PE",
+        "It highlights the differences between Challenge 1 and Challenge 2 in terms of certificate management responsibilities",
+        "The sequence demonstrates the importance of secure certificate validation and storage in maintaining the integrity of the communication"
+      ],
+      "visible_text": [
+        "Pre-Conditions for provisioning mode CPM4PE or Challenge 2:",
+        "The idea is that the user should have previously loaded either side before charging starts within CountdownSeconds.",
+        "seq Pre-Conditions",
+        "seq Switch mode CPM4PE on",
+        "seq build a connection",
+        "alt PairingMode (on both sides)",
+        "alt PairingTimelnSeconds (on both sides)"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          173,
+          162,
+          951,
+          1462
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure H.12 — A detailed example of installing trust anchors for mutual authentication in CPM4PE",
+      "block_bbox": [
+        106,
+        1471,
+        1013,
+        1522
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          106.0,
+          1471.0
+        ],
+        [
+          1013.0,
+          1471.0
+        ],
+        [
+          1013.0,
+          1522.0
+        ],
+        [
+          106.0,
+          1522.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "534",
+      "block_bbox": [
+        71,
+        1614,
+        115,
+        1636
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          71.0,
+          1614.0
+        ],
+        [
+          114.0,
+          1614.0
+        ],
+        [
+          114.0,
+          1635.0
+        ],
+        [
+          71.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1617,
+        1053,
+        1637
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          797.0,
+          1617.0
+        ],
+        [
+          1052.0,
+          1617.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1631,
+        1118,
+        1682
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          60,
+          1640
+        ],
+        [
+          60,
+          1681
+        ],
+        [
+          1040,
+          1681
+        ],
+        [
+          1117,
+          1664
+        ],
+        [
+          1117,
+          1631
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8692148923873901,
+        "coordinate": [
+          70,
+          68,
+          322,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            322.0,
+            68.0
+          ],
+          [
+            322.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.969965398311615,
+        "coordinate": [
+          173,
+          162,
+          951,
+          1462
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            173.0,
+            162.0
+          ],
+          [
+            951.0,
+            162.0
+          ],
+          [
+            951.0,
+            1462.0
+          ],
+          [
+            173.0,
+            1462.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8806146383285522,
+        "coordinate": [
+          106,
+          1471,
+          1013,
+          1522
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            106.0,
+            1471.0
+          ],
+          [
+            1013.0,
+            1471.0
+          ],
+          [
+            1013.0,
+            1522.0
+          ],
+          [
+            106.0,
+            1522.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.6060473322868347,
+        "coordinate": [
+          71,
+          1614,
+          115,
+          1636
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            71.0,
+            1614.0
+          ],
+          [
+            114.0,
+            1614.0
+          ],
+          [
+            114.0,
+            1635.0
+          ],
+          [
+            71.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.3376469016075134,
+        "coordinate": [
+          797,
+          1617,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1617.0
+          ],
+          [
+            1052.0,
+            1617.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.3552014231681824,
+        "coordinate": [
+          60,
+          1631,
+          1118,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60,
+            1640
+          ],
+          [
+            60,
+            1681
+          ],
+          [
+            1040,
+            1681
+          ],
+          [
+            1117,
+            1664
+          ],
+          [
+            1117,
+            1631
+          ]
+        ]
+      }
+    ]
+  }
+}

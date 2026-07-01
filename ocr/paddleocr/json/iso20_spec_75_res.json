@@ -1,0 +1,1079 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 75,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        322,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          322.0,
+          68.0
+        ],
+        [
+          322.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 As defined in IETF RFC 6960 (as updated by IETF RFC 8954), an OCSP responder can either be the sub-CA itself, or it can be an entity which is directly signed by the corresponding sub-CA/root CA using a key pair with a special extended key usage flag in the certificate.",
+      "block_bbox": [
+        68,
+        167,
+        1052,
+        241
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          68.0,
+          167.0
+        ],
+        [
+          1052.0,
+          167.0
+        ],
+        [
+          1052.0,
+          241.0
+        ],
+        [
+          68.0,
+          241.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2450] Each of the OCSP responses received by the SECC should be signed by a certificate derived from one of the root certificates supported by the SECC.",
+      "block_bbox": [
+        70,
+        261,
+        1052,
+        316
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          70.0,
+          261.0
+        ],
+        [
+          1052.0,
+          261.0
+        ],
+        [
+          1052.0,
+          316.0
+        ],
+        [
+          70.0,
+          316.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 It is not in the scope of this document to define the methodology used by the SECC to indicate to the OCSP responder the roots that are trusted by the SECC. Refer to IETF RFC 6960 (as updated by IETF RFC 8954) for further details.",
+      "block_bbox": [
+        68,
+        337,
+        1053,
+        409
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          68.0,
+          337.0
+        ],
+        [
+          1053.0,
+          337.0
+        ],
+        [
+          1053.0,
+          409.0
+        ],
+        [
+          68.0,
+          409.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2451] Per IETF RFC 6960 (as updated by IETF RFC 8954), the SECC will verify the OCSP responder certificate before accepting the OCSP response. If the SECC is unable to successfully authenticate the OCSP responder certificate (e.g. when the OCSP responder's certificate is derived from a root not trusted by the SECC), the SECC shall consider the received vehicle certificate chain to have failed validation.",
+      "block_bbox": [
+        69,
+        431,
+        1052,
+        563
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          69.0,
+          431.0
+        ],
+        [
+          1052.0,
+          431.0
+        ],
+        [
+          1052.0,
+          563.0
+        ],
+        [
+          69.0,
+          563.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2452] Per IETF RFC 6960 (as updated by IETF RFC 8954), the SECC will verify the signature on the received OCSP response. If the SECC is unable to successfully verify the signature on the OCSP response (e.g. when the signature on the response does not match the signature calculated by the SECC using the OCSP responder's certificate), the SECC shall consider the received vehicle certificate chain to have failed validation.",
+      "block_bbox": [
+        69,
+        583,
+        1053,
+        715
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          69.0,
+          583.0
+        ],
+        [
+          1053.0,
+          583.0
+        ],
+        [
+          1053.0,
+          715.0
+        ],
+        [
+          69.0,
+          715.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.7.3.3.2 Vehicle certificate revocation check via CRL",
+      "block_bbox": [
+        69,
+        735,
+        624,
+        762
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          69.0,
+          735.0
+        ],
+        [
+          624.0,
+          735.0
+        ],
+        [
+          624.0,
+          762.0
+        ],
+        [
+          69.0,
+          762.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2453] The validity period of the CRL provided for a vehicle certificate shall not be longer than 1 week.",
+      "block_bbox": [
+        70,
+        785,
+        1052,
+        840
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          70.0,
+          785.0
+        ],
+        [
+          1052.0,
+          785.0
+        ],
+        [
+          1052.0,
+          840.0
+        ],
+        [
+          70.0,
+          840.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 1 Each CRL can be updated at least once every one week. The validity period is left to the discretion of the CRL issuer. The CRL validity cannot be longer than as specified by [V2G20-2453], but it can be shorter than specified by [V2G20-2453].",
+      "block_bbox": [
+        68,
+        860,
+        1053,
+        934
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          68.0,
+          860.0
+        ],
+        [
+          1053.0,
+          860.0
+        ],
+        [
+          1053.0,
+          934.0
+        ],
+        [
+          68.0,
+          934.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2454] In the case where the CRL for a certificate was not signed by the issuing CA of the certificate (V2G root CA, OEM root CA, OEM sub-CA1, OEM sub-CA1, OEM sub-CA2 or any corresponding cross-certified CA), each CRL shall contain the associated CRL issuer's certificate chain up to, but not including, the corresponding root. If a cross-certificate is used, the CRL issuer's certificate chain shall including any necessary cross-certificates. Each certificate in the CRL certificate chain (except the CRL certificate itself and the root certificate) shall include the CRLDistributionPoints extension.",
+      "block_bbox": [
+        67,
+        954,
+        1054,
+        1138
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          67.0,
+          954.0
+        ],
+        [
+          1054.0,
+          954.0
+        ],
+        [
+          1054.0,
+          1138.0
+        ],
+        [
+          67.0,
+          1138.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 As defined in IETF RFC 5280 (as updated by IETF RFC 6818, IETF RFC 8398 and IETF RFC 8399), a CRL issuer can either be the sub-CA itself, or it can be an entity which is directly signed by the corresponding sub-CA/root CA using a key pair with a special extended key usage flag in the certificate.",
+      "block_bbox": [
+        68,
+        1159,
+        1053,
+        1233
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          68.0,
+          1159.0
+        ],
+        [
+          1053.0,
+          1159.0
+        ],
+        [
+          1053.0,
+          1233.0
+        ],
+        [
+          68.0,
+          1233.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2455] Each of the CRL received by the SECC should be signed by a certificate derived from one of the root certificates supported by the SECC.",
+      "block_bbox": [
+        70,
+        1254,
+        1052,
+        1308
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          70.0,
+          1254.0
+        ],
+        [
+          1052.0,
+          1254.0
+        ],
+        [
+          1052.0,
+          1308.0
+        ],
+        [
+          70.0,
+          1308.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 It is not in the scope of this document to define the methodology used by the SECC to indicate to the CRL issuer the roots that are trusted by the SECC. Refer to IETF RFC 5280 (as updated by IETF RFC 6818, IETF RFC 8398 and IETF RFC 8399) for further details.",
+      "block_bbox": [
+        68,
+        1328,
+        1054,
+        1402
+      ],
+      "block_id": 12,
+      "block_order": 12,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          68.0,
+          1328.0
+        ],
+        [
+          1054.0,
+          1328.0
+        ],
+        [
+          1054.0,
+          1402.0
+        ],
+        [
+          68.0,
+          1402.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2456] Per IETF RFC 5280 (as updated by IETF RFC 6818, IETF RFC 8398 and IETF RFC 8399), the SECC will verify the CRL issuer certificate before accepting the CRL. If the SECC is unable to successfully authenticate the CRL issuer certificate (e.g. when the CRL issuer's certificate is derived from a root not trusted by the SECC), the SECC shall consider the received vehicle certificate chain to have failed validation.",
+      "block_bbox": [
+        68,
+        1423,
+        1053,
+        1554
+      ],
+      "block_id": 13,
+      "block_order": 13,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          68.0,
+          1423.0
+        ],
+        [
+          1053.0,
+          1423.0
+        ],
+        [
+          1053.0,
+          1554.0
+        ],
+        [
+          68.0,
+          1554.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "70",
+      "block_bbox": [
+        71,
+        1614,
+        102,
+        1636
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          71.0,
+          1614.0
+        ],
+        [
+          101.0,
+          1614.0
+        ],
+        [
+          101.0,
+          1635.0
+        ],
+        [
+          71.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 15,
+      "block_order": 14,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1635,
+        1119,
+        1683
+      ],
+      "block_id": 16,
+      "block_order": 15,
+      "group_id": 16,
+      "block_polygon_points": [
+        [
+          61,
+          1643
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1023,
+          1682
+        ],
+        [
+          1118,
+          1666
+        ],
+        [
+          1118,
+          1635
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8681594729423523,
+        "coordinate": [
+          70,
+          68,
+          322,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            322.0,
+            68.0
+          ],
+          [
+            322.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.927423357963562,
+        "coordinate": [
+          68,
+          167,
+          1052,
+          241
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            68.0,
+            167.0
+          ],
+          [
+            1052.0,
+            167.0
+          ],
+          [
+            1052.0,
+            241.0
+          ],
+          [
+            68.0,
+            241.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8809741139411926,
+        "coordinate": [
+          70,
+          261,
+          1052,
+          316
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            70.0,
+            261.0
+          ],
+          [
+            1052.0,
+            261.0
+          ],
+          [
+            1052.0,
+            316.0
+          ],
+          [
+            70.0,
+            316.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9277166724205017,
+        "coordinate": [
+          68,
+          337,
+          1053,
+          409
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            337.0
+          ],
+          [
+            1053.0,
+            337.0
+          ],
+          [
+            1053.0,
+            409.0
+          ],
+          [
+            68.0,
+            409.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9459037184715271,
+        "coordinate": [
+          69,
+          431,
+          1052,
+          563
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            69.0,
+            431.0
+          ],
+          [
+            1052.0,
+            431.0
+          ],
+          [
+            1052.0,
+            563.0
+          ],
+          [
+            69.0,
+            563.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9457607269287109,
+        "coordinate": [
+          69,
+          583,
+          1053,
+          715
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            69.0,
+            583.0
+          ],
+          [
+            1053.0,
+            583.0
+          ],
+          [
+            1053.0,
+            715.0
+          ],
+          [
+            69.0,
+            715.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.5114299654960632,
+        "coordinate": [
+          69,
+          735,
+          624,
+          762
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            69.0,
+            735.0
+          ],
+          [
+            624.0,
+            735.0
+          ],
+          [
+            624.0,
+            762.0
+          ],
+          [
+            69.0,
+            762.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8850262761116028,
+        "coordinate": [
+          70,
+          785,
+          1052,
+          840
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            70.0,
+            785.0
+          ],
+          [
+            1052.0,
+            785.0
+          ],
+          [
+            1052.0,
+            840.0
+          ],
+          [
+            70.0,
+            840.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.935007631778717,
+        "coordinate": [
+          68,
+          860,
+          1053,
+          934
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            68.0,
+            860.0
+          ],
+          [
+            1053.0,
+            860.0
+          ],
+          [
+            1053.0,
+            934.0
+          ],
+          [
+            68.0,
+            934.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9550982713699341,
+        "coordinate": [
+          67,
+          954,
+          1054,
+          1138
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            67.0,
+            954.0
+          ],
+          [
+            1054.0,
+            954.0
+          ],
+          [
+            1054.0,
+            1138.0
+          ],
+          [
+            67.0,
+            1138.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9431600570678711,
+        "coordinate": [
+          68,
+          1159,
+          1053,
+          1233
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            68.0,
+            1159.0
+          ],
+          [
+            1053.0,
+            1159.0
+          ],
+          [
+            1053.0,
+            1233.0
+          ],
+          [
+            68.0,
+            1233.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8958017230033875,
+        "coordinate": [
+          70,
+          1254,
+          1052,
+          1308
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            70.0,
+            1254.0
+          ],
+          [
+            1052.0,
+            1254.0
+          ],
+          [
+            1052.0,
+            1308.0
+          ],
+          [
+            70.0,
+            1308.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9495418667793274,
+        "coordinate": [
+          68,
+          1328,
+          1054,
+          1402
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            68.0,
+            1328.0
+          ],
+          [
+            1054.0,
+            1328.0
+          ],
+          [
+            1054.0,
+            1402.0
+          ],
+          [
+            68.0,
+            1402.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9340034127235413,
+        "coordinate": [
+          68,
+          1423,
+          1053,
+          1554
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            68.0,
+            1423.0
+          ],
+          [
+            1053.0,
+            1423.0
+          ],
+          [
+            1053.0,
+            1554.0
+          ],
+          [
+            68.0,
+            1554.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.588553249835968,
+        "coordinate": [
+          71,
+          1614,
+          102,
+          1636
+        ],
+        "order": 14,
+        "polygon_points": [
+          [
+            71.0,
+            1614.0
+          ],
+          [
+            101.0,
+            1614.0
+          ],
+          [
+            101.0,
+            1635.0
+          ],
+          [
+            71.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.351804256439209,
+        "coordinate": [
+          797,
+          1616,
+          1053,
+          1637
+        ],
+        "order": 15,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5632193684577942,
+        "coordinate": [
+          61,
+          1635,
+          1119,
+          1683
+        ],
+        "order": 16,
+        "polygon_points": [
+          [
+            61,
+            1643
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1023,
+            1682
+          ],
+          [
+            1118,
+            1666
+          ],
+          [
+            1118,
+            1635
+          ]
+        ]
+      }
+    ]
+  }
+}

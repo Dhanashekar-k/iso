@@ -1,0 +1,964 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 538,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "For challenge 2, PE EVSE manufacturers and OEMs do not install the trust anchors for the leaf certificates that their devices/EVs are allowed to work with. The user performs some explicit actions on both the PE EVSE and the vehicle to install the necessary trust anchors. This will be a one-time action if the same PE EVSE and the same vehicle are used. It may be performed again if the EV visits different PE EVSEs (see Figure H.11 for details of this process).",
+      "block_bbox": [
+        136,
+        169,
+        1122,
+        300
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          136.0,
+          169.0
+        ],
+        [
+          1122.0,
+          169.0
+        ],
+        [
+          1122.0,
+          300.0
+        ],
+        [
+          136.0,
+          300.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This sequence diagram details the process of installing PE certificate chains for challenge 1 and 2 in the EVCC and Private SECC. It outlines the initialization of trust anchors by EVCC and Private SECC, the acquisition of devices by vehicle and home owners, and the subsequent certificate signing requests and responses involving OEM CA, VehicleOwner, PrivateSECC Manufacturer, and PrivateEVSE Manufacturer. The diagram emphasizes the secure environment required for installing trust anchors and the validation steps taken by various entities.",
+      "diagram_type": "sequence_diagram",
+      "summary_short": "Sequence diagram illustrating the installation of PE certificate chains for challenge 1 and 2 in EVCC and Private SECC within the ISO 15118-20 framework.",
+      "caption": "Figure H.11 — Installation of PE certificate chain for challenge 1 and 2",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_193_318_1058_858.jpg",
+      "entities": [
+        "HomeOwner",
+        "VehicleOwner",
+        "OemCa",
+        "EVCC",
+        "PrivateSECC",
+        "PrivateEVSE-Manufacturer",
+        "OEM Sub CA",
+        "Private SECC Manufacturer's CA"
+      ],
+      "relations": [
+        "HomeOwner acquires a PrivateSECC",
+        "VehicleOwner acquires an EVCC",
+        "EVCC and PrivateSECC initialize their own trust anchors",
+        "OEM Sub CA installs OEM's trust anchor in a secure environment",
+        "OEM's CA issues Vehicle Certificate and initializes trust store",
+        "Private SECC Manufacturer's CA installs PE trust anchor in a secure environment",
+        "Private SECC Manufacturer's CA issues PE Certificate and initializes trust store"
+      ],
+      "protocol_elements": [
+        "TLS",
+        "certSigningReq",
+        "certSigningRes",
+        "install(OEM Root CA certificate)",
+        "install(PE Root CA Certificate)",
+        "validate",
+        "acquire",
+        "trust anchors",
+        "certificate chains",
+        "OEM root CA certificate",
+        "Vehicle Certificate",
+        "PE Certificate",
+        "PE Sub-CA and PE Leaf Certificate"
+      ],
+      "security_observations": [
+        "Trust anchors must be installed in a secure environment to prevent tampering.",
+        "Validation of certificates against trust anchors ensures authenticity and integrity.",
+        "Secure certificate issuance and storage processes are critical for maintaining trust."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities in the certificate issuance and validation processes.",
+        "Risk of unauthorized access during the installation of trust anchors.",
+        "Exposed trust boundaries between different manufacturers and owners."
+      ],
+      "protocol_relevance": [
+        "This figure is crucial for understanding how trust is established between EVCC and SECC in ISO 15118-20.",
+        "It highlights the importance of secure certificate management in EV charging systems.",
+        "The process described is essential for enabling secure vehicle-to-grid communications."
+      ],
+      "visible_text": [
+        "Precondition: No TrustAnchors are installed in the EVCC and Private SECC.",
+        "seq EVCC and Private SECC initialize their own trust anchors.",
+        "seq Initialization - CAs shall initialize their own trust anchors in their own devices.",
+        "install(OEM Root CA certificate)",
+        "certSigningReq",
+        "certSigningRes(Vehicle Sub CA certificates, Vehicle Certificate)",
+        "validate",
+        "install(PE Root CA Certificate)",
+        "certSigningRes(PE Sub-CA- and PE Leaf Certificate)",
+        "seq acquire a device",
+        "acquire"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 2,
+        "block_bbox": [
+          193,
+          318,
+          1058,
+          858
+        ],
+        "group_id": 2,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure H.11 — Installation of PE certificate chain for challenge 1 and 2",
+      "block_bbox": [
+        271,
+        888,
+        986,
+        916
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          271.0,
+          888.0
+        ],
+        [
+          986.0,
+          888.0
+        ],
+        [
+          986.0,
+          916.0
+        ],
+        [
+          271.0,
+          916.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.2.2.2 Installation of a PE certificate into an EVSE",
+      "block_bbox": [
+        136,
+        935,
+        663,
+        962
+      ],
+      "block_id": 4,
+      "block_order": 2,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          136.0,
+          935.0
+        ],
+        [
+          663.0,
+          935.0
+        ],
+        [
+          663.0,
+          962.0
+        ],
+        [
+          136.0,
+          962.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Typically some certificate for the private SECC is included on delivery and gets preinstalled by the manufacturer for convenience reasons.",
+      "block_bbox": [
+        136,
+        985,
+        1120,
+        1040
+      ],
+      "block_id": 5,
+      "block_order": 3,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          136.0,
+          985.0
+        ],
+        [
+          1120.0,
+          985.0
+        ],
+        [
+          1120.0,
+          1040.0
+        ],
+        [
+          136.0,
+          1040.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "For security reasons the certificates in private SECC should be upgradeable and replaceable by the CSO.",
+      "block_bbox": [
+        136,
+        1061,
+        1112,
+        1088
+      ],
+      "block_id": 6,
+      "block_order": 4,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          136.0,
+          1061.0
+        ],
+        [
+          1112.0,
+          1061.0
+        ],
+        [
+          1112.0,
+          1088.0
+        ],
+        [
+          136.0,
+          1088.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The manufacturers of EVSEs which are targeted at the use in private environments should provide the CSO with documentation and the necessary tools to enable the replacement of outdated or potentially compromised certificates.",
+      "block_bbox": [
+        136,
+        1110,
+        1121,
+        1191
+      ],
+      "block_id": 7,
+      "block_order": 5,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          136.0,
+          1110.0
+        ],
+        [
+          1121.0,
+          1110.0
+        ],
+        [
+          1121.0,
+          1191.0
+        ],
+        [
+          136.0,
+          1191.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Certificate installation could be done by using any secure communication channel offered for this purpose. This may include a local network interface, an USB interface or similar technologies. It is highly recommended that for security reasons an activation of this upgrade mode or a confirmation of this step is physically performed on the PE EVSE (e.g. by entering a PIN, etc.). This ensures that only authorized personnel are allowed to modify the core security configurations of the private SECC.",
+      "block_bbox": [
+        135,
+        1212,
+        1124,
+        1344
+      ],
+      "block_id": 8,
+      "block_order": 6,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          135.0,
+          1212.0
+        ],
+        [
+          1124.0,
+          1212.0
+        ],
+        [
+          1124.0,
+          1344.0
+        ],
+        [
+          135.0,
+          1344.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.2.2.3 Installation of root CA certificates in the private SECC/EVCC",
+      "block_bbox": [
+        136,
+        1362,
+        832,
+        1390
+      ],
+      "block_id": 9,
+      "block_order": 7,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          136.0,
+          1362.0
+        ],
+        [
+          832.0,
+          1362.0
+        ],
+        [
+          832.0,
+          1390.0
+        ],
+        [
+          136.0,
+          1390.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "For challenge 2, after the manufacturer has installed their root CA certificate chain in the device/EV, the root CA certificates of other manufacturers to enable mutual authentication are still missing.",
+      "block_bbox": [
+        136,
+        1411,
+        1120,
+        1465
+      ],
+      "block_id": 10,
+      "block_order": 8,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          136.0,
+          1411.0
+        ],
+        [
+          1120.0,
+          1411.0
+        ],
+        [
+          1120.0,
+          1465.0
+        ],
+        [
+          136.0,
+          1465.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The user may need to put both the private SECC and the EVCC in a certificate provisioning mode for private environment (CPM4PE) to install the trust anchors necessary to establish TLS session for V2G communications.",
+      "block_bbox": [
+        136,
+        1488,
+        1121,
+        1565
+      ],
+      "block_id": 11,
+      "block_order": 9,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          136.0,
+          1488.0
+        ],
+        [
+          1121.0,
+          1488.0
+        ],
+        [
+          1121.0,
+          1565.0
+        ],
+        [
+          136.0,
+          1565.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "533",
+      "block_bbox": [
+        1078,
+        1624,
+        1119,
+        1644
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          1078.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1643.0
+        ],
+        [
+          1078.0,
+          1643.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1631,
+        1118,
+        1683
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          60,
+          1631
+        ],
+        [
+          60,
+          1682
+        ],
+        [
+          1094,
+          1682
+        ],
+        [
+          1117,
+          1665
+        ],
+        [
+          1117,
+          1640
+        ],
+        [
+          1082,
+          1631
+        ],
+        [
+          1070,
+          1631
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8859185576438904,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9557369947433472,
+        "coordinate": [
+          136,
+          169,
+          1122,
+          300
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            136.0,
+            169.0
+          ],
+          [
+            1122.0,
+            169.0
+          ],
+          [
+            1122.0,
+            300.0
+          ],
+          [
+            136.0,
+            300.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9741237163543701,
+        "coordinate": [
+          193,
+          318,
+          1058,
+          858
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            193.0,
+            318.0
+          ],
+          [
+            1058.0,
+            318.0
+          ],
+          [
+            1058.0,
+            858.0
+          ],
+          [
+            193.0,
+            858.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.884539783000946,
+        "coordinate": [
+          271,
+          888,
+          986,
+          916
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            271.0,
+            888.0
+          ],
+          [
+            986.0,
+            888.0
+          ],
+          [
+            986.0,
+            916.0
+          ],
+          [
+            271.0,
+            916.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8743754625320435,
+        "coordinate": [
+          136,
+          935,
+          663,
+          962
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            136.0,
+            935.0
+          ],
+          [
+            663.0,
+            935.0
+          ],
+          [
+            663.0,
+            962.0
+          ],
+          [
+            136.0,
+            962.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8972705006599426,
+        "coordinate": [
+          136,
+          985,
+          1120,
+          1040
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            985.0
+          ],
+          [
+            1120.0,
+            985.0
+          ],
+          [
+            1120.0,
+            1040.0
+          ],
+          [
+            136.0,
+            1040.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8568201661109924,
+        "coordinate": [
+          136,
+          1061,
+          1112,
+          1088
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            136.0,
+            1061.0
+          ],
+          [
+            1112.0,
+            1061.0
+          ],
+          [
+            1112.0,
+            1088.0
+          ],
+          [
+            136.0,
+            1088.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9355713725090027,
+        "coordinate": [
+          136,
+          1110,
+          1121,
+          1191
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            136.0,
+            1110.0
+          ],
+          [
+            1121.0,
+            1110.0
+          ],
+          [
+            1121.0,
+            1191.0
+          ],
+          [
+            136.0,
+            1191.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9549384117126465,
+        "coordinate": [
+          135,
+          1212,
+          1124,
+          1344
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            135.0,
+            1212.0
+          ],
+          [
+            1124.0,
+            1212.0
+          ],
+          [
+            1124.0,
+            1344.0
+          ],
+          [
+            135.0,
+            1344.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8693529963493347,
+        "coordinate": [
+          136,
+          1362,
+          832,
+          1390
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            136.0,
+            1362.0
+          ],
+          [
+            832.0,
+            1362.0
+          ],
+          [
+            832.0,
+            1390.0
+          ],
+          [
+            136.0,
+            1390.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9290443658828735,
+        "coordinate": [
+          136,
+          1411,
+          1120,
+          1465
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            136.0,
+            1411.0
+          ],
+          [
+            1120.0,
+            1411.0
+          ],
+          [
+            1120.0,
+            1465.0
+          ],
+          [
+            136.0,
+            1465.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9395559430122375,
+        "coordinate": [
+          136,
+          1488,
+          1121,
+          1565
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            136.0,
+            1488.0
+          ],
+          [
+            1121.0,
+            1488.0
+          ],
+          [
+            1121.0,
+            1565.0
+          ],
+          [
+            136.0,
+            1565.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7663203477859497,
+        "coordinate": [
+          1078,
+          1624,
+          1119,
+          1644
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            1078.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1643.0
+          ],
+          [
+            1078.0,
+            1643.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8719152212142944,
+        "coordinate": [
+          60,
+          1631,
+          1118,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60,
+            1631
+          ],
+          [
+            60,
+            1682
+          ],
+          [
+            1094,
+            1682
+          ],
+          [
+            1117,
+            1665
+          ],
+          [
+            1117,
+            1640
+          ],
+          [
+            1082,
+            1631
+          ],
+          [
+            1070,
+            1631
+          ]
+        ]
+      }
+    ]
+  }
+}

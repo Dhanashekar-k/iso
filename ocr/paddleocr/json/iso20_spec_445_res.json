@@ -1,0 +1,773 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 445,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 217 shows the WPT message sequence diagram.",
+      "block_bbox": [
+        69,
+        168,
+        594,
+        196
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          69.0,
+          168.0
+        ],
+        [
+          594.0,
+          168.0
+        ],
+        [
+          594.0,
+          196.0
+        ],
+        [
+          69.0,
+          196.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This sequence diagram details the WPT message exchange process within ISO 15118-20, starting from SupportedAppProtocol negotiation through SessionSetup, WPT_Pairing, fine positioning setup, authorization, certificate installation, service discovery and selection, schedule exchange, alignment check, power delivery, and finally session stop. Each step includes specific message IDs indicating the protocol's detailed flow and state transitions. The diagram highlights the interaction between EVCC and SECC during wireless charging sessions, emphasizing the procedural steps required for secure and efficient WPT.",
+      "diagram_type": "sequence_diagram",
+      "summary_short": "A sequence diagram illustrating the Wireless Power Transfer (WPT) message flow between EVCC and SECC according to ISO 15118-20.",
+      "caption": "Figure 217 shows the WPT message sequence diagram. | Figure 217 — WPT message sequence diagram",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_140_210_977_1389.jpg",
+      "entities": [
+        "EVCC",
+        "SECC",
+        "SupportedAppProtocol",
+        "SessionSetup",
+        "WPT_Pairing",
+        "WPT_FinePositioning",
+        "Authorization",
+        "CertificateInstallation",
+        "ServiceDiscovery",
+        "ServiceDetail",
+        "ServiceSelection",
+        "ScheduleExchange",
+        "WPT_AlignmentCheck",
+        "PowerDelivery",
+        "SessionStop"
+      ],
+      "relations": [
+        "SupportedAppProtocol leads to SessionSetup",
+        "SessionSetup initiates WPT_Pairing and WPT_FinePositioning",
+        "WPT_FinePositioning leads to Authorization",
+        "Authorization involves CertificateInstallation",
+        "CertificateInstallation precedes ServiceDiscovery",
+        "ServiceDiscovery leads to ServiceDetail then ServiceSelection",
+        "ServiceSelection triggers ScheduleExchange",
+        "ScheduleExchange includes WPT_ChargeParameterDiscovery and WPT_AlignmentCheck",
+        "WPT_AlignmentCheck precedes PowerDelivery",
+        "PowerDelivery leads to WPT_ChargeLoop",
+        "SessionStop concludes the process"
+      ],
+      "protocol_elements": [
+        "V2GTP",
+        "TLS",
+        "Message IDs (e.g., V2G20-5030, V2G20-5031)",
+        "State Transitions",
+        "Certificates",
+        "Keys",
+        "Ports",
+        "AAD",
+        "SKI",
+        "PCID",
+        "WPT-specific messages"
+      ],
+      "security_observations": [
+        "CertificateInstallation ensures secure communication via mutual authentication",
+        "Authorization step verifies identities and permissions",
+        "TLS is likely used for encrypted communication throughout the process",
+        "Message IDs indicate strict adherence to protocol specifications for security and interoperability"
+      ],
+      "attack_surface_hints": [
+        "Potential interception points at message exchanges",
+        "CertificateInstallation as a critical point for man-in-the-middle attacks",
+        "WPT_FinePositioning and WPT_AlignmentCheck may be vulnerable to physical interference",
+        "PowerDelivery phase could be targeted for unauthorized access or disruption"
+      ],
+      "protocol_relevance": [
+        "This diagram is crucial for understanding the sequential flow of WPT in ISO 15118-20",
+        "It provides insight into the necessary steps for establishing a secure wireless charging session",
+        "The detailed message IDs help in precise implementation and debugging of the protocol",
+        "Understanding this sequence is essential for developers and security analysts working with WPT in EV charging systems"
+      ],
+      "visible_text": [
+        "SupportedAppProtocol",
+        "SessionSetup",
+        "WPT_Pairing",
+        "WPT_FinePositioning",
+        "Authorization",
+        "CertificateInstallation",
+        "ServiceDiscovery",
+        "ServiceDetail",
+        "ServiceSelection",
+        "ScheduleExchange",
+        "WPT_AlignmentCheck",
+        "PowerDelivery",
+        "SessionStop",
+        "After pausing...",
+        "Figure 217 — WPT message sequence diagram"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 2,
+        "block_bbox": [
+          140,
+          210,
+          977,
+          1389
+        ],
+        "group_id": 2,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "text",
+      "block_content": "Key",
+      "block_bbox": [
+        69,
+        1400,
+        109,
+        1423
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          69.0,
+          1400.0
+        ],
+        [
+          108.0,
+          1400.0
+        ],
+        [
+          108.0,
+          1422.0
+        ],
+        [
+          69.0,
+          1422.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Text EVCC",
+      "block_bbox": [
+        71,
+        1430,
+        159,
+        1452
+      ],
+      "block_id": 4,
+      "block_order": 2,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          71.0,
+          1430.0
+        ],
+        [
+          158.0,
+          1430.0
+        ],
+        [
+          158.0,
+          1451.0
+        ],
+        [
+          71.0,
+          1451.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Text SECC",
+      "block_bbox": [
+        71,
+        1462,
+        158,
+        1484
+      ],
+      "block_id": 5,
+      "block_order": 3,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          71.0,
+          1462.0
+        ],
+        [
+          157.0,
+          1462.0
+        ],
+        [
+          157.0,
+          1483.0
+        ],
+        [
+          71.0,
+          1483.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 217 — WPT message sequence diagram",
+      "block_bbox": [
+        321,
+        1500,
+        801,
+        1527
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          321.0,
+          1500.0
+        ],
+        [
+          801.0,
+          1500.0
+        ],
+        [
+          801.0,
+          1527.0
+        ],
+        [
+          321.0,
+          1527.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Figure 218 shows the ACDP message sequence diagram.",
+      "block_bbox": [
+        69,
+        1538,
+        603,
+        1565
+      ],
+      "block_id": 7,
+      "block_order": 4,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          69.0,
+          1538.0
+        ],
+        [
+          603.0,
+          1538.0
+        ],
+        [
+          603.0,
+          1565.0
+        ],
+        [
+          69.0,
+          1565.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "440",
+      "block_bbox": [
+        69,
+        1614,
+        117,
+        1637
+      ],
+      "block_id": 8,
+      "block_order": 5,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          68.99998474121094,
+          1614.0
+        ],
+        [
+          115.99998474121094,
+          1614.0
+        ],
+        [
+          115.99998474121094,
+          1636.0
+        ],
+        [
+          68.99998474121094,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1054,
+        1637
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1636,
+        1119,
+        1682
+      ],
+      "block_id": 10,
+      "block_order": 6,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          60.71997833251953,
+          1644.002197265625
+        ],
+        [
+          1118.0,
+          1636.0
+        ],
+        [
+          1118.337890625,
+          1680.6416015625
+        ],
+        [
+          61.057861328125,
+          1688.643798828125
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.866010844707489,
+        "coordinate": [
+          70,
+          68,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.6775190830230713,
+        "coordinate": [
+          69,
+          168,
+          594,
+          196
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            69.0,
+            168.0
+          ],
+          [
+            594.0,
+            168.0
+          ],
+          [
+            594.0,
+            196.0
+          ],
+          [
+            69.0,
+            196.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9636183381080627,
+        "coordinate": [
+          140,
+          210,
+          977,
+          1389
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            140.0,
+            210.0
+          ],
+          [
+            977.0,
+            210.0
+          ],
+          [
+            977.0,
+            1389.0
+          ],
+          [
+            140.0,
+            1389.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5013691186904907,
+        "coordinate": [
+          69,
+          1400,
+          109,
+          1423
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            69.0,
+            1400.0
+          ],
+          [
+            108.0,
+            1400.0
+          ],
+          [
+            108.0,
+            1422.0
+          ],
+          [
+            69.0,
+            1422.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6703580021858215,
+        "coordinate": [
+          71,
+          1430,
+          159,
+          1452
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            71.0,
+            1430.0
+          ],
+          [
+            158.0,
+            1430.0
+          ],
+          [
+            158.0,
+            1451.0
+          ],
+          [
+            71.0,
+            1451.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6849514842033386,
+        "coordinate": [
+          71,
+          1462,
+          158,
+          1484
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            71.0,
+            1462.0
+          ],
+          [
+            157.0,
+            1462.0
+          ],
+          [
+            157.0,
+            1483.0
+          ],
+          [
+            71.0,
+            1483.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8134505748748779,
+        "coordinate": [
+          321,
+          1500,
+          801,
+          1527
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            321.0,
+            1500.0
+          ],
+          [
+            801.0,
+            1500.0
+          ],
+          [
+            801.0,
+            1527.0
+          ],
+          [
+            321.0,
+            1527.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6249955296516418,
+        "coordinate": [
+          69,
+          1538,
+          603,
+          1565
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            69.0,
+            1538.0
+          ],
+          [
+            603.0,
+            1538.0
+          ],
+          [
+            603.0,
+            1565.0
+          ],
+          [
+            69.0,
+            1565.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.3900601863861084,
+        "coordinate": [
+          69,
+          1614,
+          117,
+          1637
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.99998474121094,
+            1614.0
+          ],
+          [
+            115.99998474121094,
+            1614.0
+          ],
+          [
+            115.99998474121094,
+            1636.0
+          ],
+          [
+            68.99998474121094,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.3459451496601105,
+        "coordinate": [
+          797,
+          1616,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5299040675163269,
+        "coordinate": [
+          61,
+          1636,
+          1119,
+          1682
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            60.71997833251953,
+            1644.002197265625
+          ],
+          [
+            1118.0,
+            1636.0
+          ],
+          [
+            1118.337890625,
+            1680.6416015625
+          ],
+          [
+            61.057861328125,
+            1688.643798828125
+          ]
+        ]
+      }
+    ]
+  }
+}

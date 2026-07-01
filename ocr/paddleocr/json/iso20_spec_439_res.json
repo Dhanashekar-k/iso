@@ -1,0 +1,949 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 439,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "V2G_SECC_Msg_Performance_Time according to Table 196, if the charge parameter discovery process is finished. The next allowed request shall be ACDP_ConnectReq if  $ ServiceName = DC\\_ACDP $, in Table 204 was selected. The V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        256,
+        168,
+        1054,
+        273
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          256.0,
+          168.0
+        ],
+        [
+          1054.0,
+          168.0
+        ],
+        [
+          1054.0,
+          273.0
+        ],
+        [
+          256.0,
+          273.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-4071] If SECC is using ServiceName = DC_ACDP, after receiving the ACDP_ConnectReq, the SECC shall respond with a ACDP_ConnectRes with EVSEProcessing set to \"Ongoing\" within V2G_SECC_Msg_Performance_Time according to Table 215 while the device connection is still ongoing. The next allowed request shall be ACDP_ConnectReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        69,
+        294,
+        1053,
+        427
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          69.0,
+          294.0
+        ],
+        [
+          1053.0,
+          294.0
+        ],
+        [
+          1053.0,
+          427.0
+        ],
+        [
+          69.0,
+          427.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-4072] If SECC is using ServiceName = DC_ACDP, after receiving the ACDP_ConnectReq, the SECC shall respond with a ACDP_ConnectRes with EVSEProcessing set to \"Finished\" within V2G_SECC_Msg_Performance_Time according to Table 215, when the device connection has finished. The next allowed request shall be DC_CableCheckReq if ServiceName = DC_ACDP or DC_ACDP_BPT in Table 204 was selected and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        69,
+        449,
+        1053,
+        606
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          69.0,
+          449.0
+        ],
+        [
+          1053.0,
+          449.0
+        ],
+        [
+          1053.0,
+          606.0
+        ],
+        [
+          69.0,
+          606.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 The following DC requirements apply [V2G20-2003], [V2G20-2004], [V2G20-2005], [V2G20-2006], [V2G20-2007] (common), [V2G20-2008] (common), [V2G20-2013] and [V2G20-919].",
+      "block_bbox": [
+        68,
+        627,
+        1051,
+        678
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          68.0,
+          627.0
+        ],
+        [
+          1051.0,
+          627.0
+        ],
+        [
+          1051.0,
+          678.0
+        ],
+        [
+          68.0,
+          678.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 4 The general requirement [V2G20-1959] applies for an EVSE initiated stop.",
+      "block_bbox": [
+        69,
+        699,
+        806,
+        725
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          69.0,
+          699.0
+        ],
+        [
+          806.0,
+          699.0
+        ],
+        [
+          806.0,
+          725.0
+        ],
+        [
+          69.0,
+          725.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-4073] If SECC is using ServiceName = DC_ACDP in Table 204, after receiving the PowerDeliveryReq with ChargeProgress set to \"Stop\", the SECC shall respond with PowerDeliveryRes containing \"ResponseCode=OK\" within V2G_SECC_Msg_Performance_Time according to Table 215. The allowed next request shall be ACDP_DisconnectReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        70,
+        746,
+        1053,
+        902
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          70.0,
+          746.0
+        ],
+        [
+          1053.0,
+          746.0
+        ],
+        [
+          1053.0,
+          902.0
+        ],
+        [
+          70.0,
+          902.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-4074] After receiving the ACDP_DisconnectReq, the SECC shall respond with ACDP_DisconnectRes containing \"ResponseCode = OK\" and \"EVSEProcessing=Ongoing\" within V2G_SECC_Msg_Performance_Time according to Table 215, if the processing of the information is successfully passed and the ACDP_Disconnect is ongoing. The allowed next request shall be ACDP_DisconnectReq and the V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        69,
+        925,
+        1052,
+        1083
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          69.0,
+          925.0
+        ],
+        [
+          1052.0,
+          925.0
+        ],
+        [
+          1052.0,
+          1083.0
+        ],
+        [
+          69.0,
+          1083.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-4075] After receiving the ACDP_DisconnectReq, the SECC shall respond with ACDP_DisconnectRes containing \"ResponseCode = OK\" and \"EVSEProcessing=Finished\" within V2G_SECC_Msg_Performance_Time according to Table 215, if the charging device is in the home position as defined in IEC 61851-23-1. The allowed next request shall be SessionStopReq and V2G_SECC_Sequence_Timeout is set according to Table 215.",
+      "block_bbox": [
+        69,
+        1104,
+        1053,
+        1262
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          69.0,
+          1104.0
+        ],
+        [
+          1053.0,
+          1104.0
+        ],
+        [
+          1053.0,
+          1262.0
+        ],
+        [
+          69.0,
+          1262.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 5 The common requirements [V2G20-1632] and [V2G20-1633] apply.",
+      "block_bbox": [
+        68,
+        1283,
+        752,
+        1310
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          68.0,
+          1283.0
+        ],
+        [
+          752.0,
+          1283.0
+        ],
+        [
+          752.0,
+          1310.0
+        ],
+        [
+          68.0,
+          1310.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.6.5 Multiplexed communication",
+      "block_bbox": [
+        140,
+        1328,
+        505,
+        1355
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          140.0,
+          1328.0
+        ],
+        [
+          505.0,
+          1328.0
+        ],
+        [
+          505.0,
+          1355.0
+        ],
+        [
+          140.0,
+          1355.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Besides the regular main stream message flow with EXI encoded V2GTP payload types in the range 0x8001 up to 0x80FF, a multiplexed communication is enabled by making use of other V2GTP payload types (schedule renegotiation V2G messages, ACDP_SystemStatus messages, MeteringConfirmation Messages, ParkingStatus messages (see Table 14)). This subclause refers to communication using EXI encoded messages with V2GTP payload type in the range 0x8101 up to 0x81FF as the side stream.",
+      "block_bbox": [
+        68,
+        1379,
+        1054,
+        1510
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          68.0,
+          1379.0
+        ],
+        [
+          1054.0,
+          1379.0
+        ],
+        [
+          1054.0,
+          1510.0
+        ],
+        [
+          68.0,
+          1510.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "434",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1637
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1636.0
+        ],
+        [
+          70.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        798,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          798.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          798.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1119,
+        1682
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          59.72044372558594,
+          1644.00244140625
+        ],
+        [
+          1118.0,
+          1636.000244140625
+        ],
+        [
+          1118.3359375,
+          1680.41552734375
+        ],
+        [
+          60.056396484375,
+          1688.417724609375
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8736695647239685,
+        "coordinate": [
+          70,
+          68,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9381136894226074,
+        "coordinate": [
+          256,
+          168,
+          1054,
+          273
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            256.0,
+            168.0
+          ],
+          [
+            1054.0,
+            168.0
+          ],
+          [
+            1054.0,
+            273.0
+          ],
+          [
+            256.0,
+            273.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9360817074775696,
+        "coordinate": [
+          69,
+          294,
+          1053,
+          427
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            69.0,
+            294.0
+          ],
+          [
+            1053.0,
+            294.0
+          ],
+          [
+            1053.0,
+            427.0
+          ],
+          [
+            69.0,
+            427.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.936921238899231,
+        "coordinate": [
+          69,
+          449,
+          1053,
+          606
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            69.0,
+            449.0
+          ],
+          [
+            1053.0,
+            449.0
+          ],
+          [
+            1053.0,
+            606.0
+          ],
+          [
+            69.0,
+            606.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8961390256881714,
+        "coordinate": [
+          68,
+          627,
+          1051,
+          678
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            68.0,
+            627.0
+          ],
+          [
+            1051.0,
+            627.0
+          ],
+          [
+            1051.0,
+            678.0
+          ],
+          [
+            68.0,
+            678.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7710699439048767,
+        "coordinate": [
+          69,
+          699,
+          806,
+          725
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            69.0,
+            699.0
+          ],
+          [
+            806.0,
+            699.0
+          ],
+          [
+            806.0,
+            725.0
+          ],
+          [
+            69.0,
+            725.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9322965741157532,
+        "coordinate": [
+          70,
+          746,
+          1053,
+          902
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            70.0,
+            746.0
+          ],
+          [
+            1053.0,
+            746.0
+          ],
+          [
+            1053.0,
+            902.0
+          ],
+          [
+            70.0,
+            902.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9420931935310364,
+        "coordinate": [
+          69,
+          925,
+          1052,
+          1083
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            69.0,
+            925.0
+          ],
+          [
+            1052.0,
+            925.0
+          ],
+          [
+            1052.0,
+            1083.0
+          ],
+          [
+            69.0,
+            1083.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9298244118690491,
+        "coordinate": [
+          69,
+          1104,
+          1053,
+          1262
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            69.0,
+            1104.0
+          ],
+          [
+            1053.0,
+            1104.0
+          ],
+          [
+            1053.0,
+            1262.0
+          ],
+          [
+            69.0,
+            1262.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8312054872512817,
+        "coordinate": [
+          68,
+          1283,
+          752,
+          1310
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            68.0,
+            1283.0
+          ],
+          [
+            752.0,
+            1283.0
+          ],
+          [
+            752.0,
+            1310.0
+          ],
+          [
+            68.0,
+            1310.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.843878984451294,
+        "coordinate": [
+          140,
+          1328,
+          505,
+          1355
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            140.0,
+            1328.0
+          ],
+          [
+            505.0,
+            1328.0
+          ],
+          [
+            505.0,
+            1355.0
+          ],
+          [
+            140.0,
+            1355.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9531043767929077,
+        "coordinate": [
+          68,
+          1379,
+          1054,
+          1510
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            68.0,
+            1379.0
+          ],
+          [
+            1054.0,
+            1379.0
+          ],
+          [
+            1054.0,
+            1510.0
+          ],
+          [
+            68.0,
+            1510.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.3133566975593567,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1637
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1636.0
+          ],
+          [
+            70.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5212216377258301,
+        "coordinate": [
+          798,
+          1616,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            798.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            798.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.3800033628940582,
+        "coordinate": [
+          60,
+          1636,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.72044372558594,
+            1644.00244140625
+          ],
+          [
+            1118.0,
+            1636.000244140625
+          ],
+          [
+            1118.3359375,
+            1680.41552734375
+          ],
+          [
+            60.056396484375,
+            1688.417724609375
+          ]
+        ]
+      }
+    ]
+  }
+}

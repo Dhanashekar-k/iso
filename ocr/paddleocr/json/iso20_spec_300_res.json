@@ -1,0 +1,751 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 300,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The image presents a schema diagram for the ReceiptType element, which is part of the ISO 15118-20 standard's data model. It shows ReceiptType as a container for various cost-related elements including TimeAnchor, EnergyCosts, OccupancyCosts, AdditionalServicesCosts, OverstayCosts, and TaxCosts. Each of these elements represents different types of costs that may be included in a charging session receipt. The diagram indicates that there can be up to ten instances of the TaxCosts element, suggesting flexibility in how taxes are reported.",
+      "diagram_type": "certificate_structure",
+      "summary_short": "A schema diagram illustrating the structure of the ReceiptType element within the ISO 15118-20 standard, detailing its cost-related components.",
+      "caption": "Figure 162 — Schema diagram — ReceiptType | Table 153 — Semantics and type definition for ReceiptType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_390_168_870_482.jpg",
+      "entities": [
+        "ReceiptType",
+        "TimeAnchor",
+        "EnergyCosts",
+        "OccupancyCosts",
+        "AdditionalServicesCosts",
+        "OverstayCosts",
+        "TaxCosts"
+      ],
+      "relations": [
+        "ReceiptType contains multiple cost-related elements",
+        "TaxCosts can occur 0 to 10 times within ReceiptType"
+      ],
+      "protocol_elements": [
+        "ReceiptType",
+        "cost elements",
+        "data structure",
+        "schema representation"
+      ],
+      "security_observations": [
+        "The structure does not directly imply any security mechanisms but is critical for accurate cost reporting, which could be a target for tampering if not properly secured."
+      ],
+      "attack_surface_hints": [
+        "Potential manipulation of cost elements within ReceiptType could lead to billing discrepancies.",
+        "External systems relying on this data should validate the integrity of the ReceiptType structure."
+      ],
+      "protocol_relevance": [
+        "Understanding the ReceiptType structure is essential for implementing correct cost calculation and reporting in EV charging sessions.",
+        "The schema ensures consistency in how different cost components are communicated between EVCC and SECC."
+      ],
+      "visible_text": [
+        "ReceiptType",
+        "TimeAnchor",
+        "EnergyCosts",
+        "OccupancyCosts",
+        "AdditionalServicesCosts",
+        "OverstayCosts",
+        "TaxCosts",
+        "0..10"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          390,
+          168,
+          870,
+          482
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 162 — Schema diagram — ReceiptType",
+      "block_bbox": [
+        390,
+        501,
+        867,
+        529
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          390.0,
+          501.0
+        ],
+        [
+          867.0,
+          501.0
+        ],
+        [
+          867.0,
+          529.0
+        ],
+        [
+          390.0,
+          529.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 153.",
+      "block_bbox": [
+        136,
+        539,
+        731,
+        567
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          539.0
+        ],
+        [
+          731.0,
+          539.0
+        ],
+        [
+          731.0,
+          567.0
+        ],
+        [
+          136.0,
+          567.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 153 — Semantics and type definition for ReceiptType",
+      "block_bbox": [
+        324,
+        587,
+        933,
+        613
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          324.0,
+          587.0
+        ],
+        [
+          933.0,
+          587.0
+        ],
+        [
+          933.0,
+          613.0
+        ],
+        [
+          324.0,
+          613.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>TimeAnchor</td><td>simpleType:xs-unsignedLong</td><td>The time at which the receipt was issued. The value is encoded at microseconds resolution in SECC time, a concept that is defined in 8.3.3.3.</td></tr><tr><td>EnergyCosts</td><td>complexType:DetailedCostTyperefer to Annex A for the type definition</td><td>Optional:Energy cost - reported in amount (kWh) and costPerUnit (current per kWh).</td></tr><tr><td>OccupancyCosts</td><td>complexType:DetailedCostTyperefer to Annex A for the type definition</td><td>Optional:Occupancy cost - reported in amount (duration) and costPerUnit (cost per duration).</td></tr><tr><td>AdditionalServicesCosts</td><td>complexType:DetailedCostTyperefer to Annex A for the type definition</td><td>Optional:Cost of additional services - name of service, and cost of the service</td></tr><tr><td>OverstayCosts</td><td>complexType:DetailedCostTyperefer to Annex A for the type definition</td><td>Optional:Overstay cost - reported in amount (duration) and costPerUnit (current per duration).</td></tr><tr><td>TaxCosts</td><td>complexType:DetailedTaxTyperefer to 8.3.5.3.60</td><td>Optional:Tax cost - name of tax rule and cost of the tax</td></tr></table>",
+      "block_bbox": [
+        138,
+        620,
+        1118,
+        1350
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          138.0,
+          620.0
+        ],
+        [
+          1118.0,
+          620.0
+        ],
+        [
+          1118.0,
+          1350.0
+        ],
+        [
+          138.0,
+          1350.0
+        ]
+      ]
+    },
+    {
+      "block_label": "vision_footnote",
+      "block_content": "[V2G20-1918] There shall be at least one cost per ReceiptType.",
+      "block_bbox": [
+        139,
+        1354,
+        785,
+        1381
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          139.0,
+          1354.0
+        ],
+        [
+          785.0,
+          1354.0
+        ],
+        [
+          785.0,
+          1381.0
+        ],
+        [
+          139.0,
+          1381.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1919] If the receipt is based on kWh measurements, then the associated MeterInfo shall be sent as well.",
+      "block_bbox": [
+        137,
+        1403,
+        1120,
+        1457
+      ],
+      "block_id": 7,
+      "block_order": 2,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          137.0,
+          1403.0
+        ],
+        [
+          1120.0,
+          1403.0
+        ],
+        [
+          1120.0,
+          1457.0
+        ],
+        [
+          137.0,
+          1457.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.5.3.60 Detailed Tax Type",
+      "block_bbox": [
+        137,
+        1475,
+        427,
+        1503
+      ],
+      "block_id": 8,
+      "block_order": 3,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          137.0,
+          1475.0
+        ],
+        [
+          427.0,
+          1475.0
+        ],
+        [
+          427.0,
+          1503.0
+        ],
+        [
+          137.0,
+          1503.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "295",
+      "block_bbox": [
+        1077,
+        1624,
+        1119,
+        1644
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          1076.9998779296875,
+          1624.0
+        ],
+        [
+          1117.9998779296875,
+          1624.0
+        ],
+        [
+          1117.9998779296875,
+          1643.0
+        ],
+        [
+          1076.9998779296875,
+          1643.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1120,
+        1683
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1096,
+          1682
+        ],
+        [
+          1119,
+          1665
+        ],
+        [
+          1119,
+          1639
+        ],
+        [
+          1072,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8654645085334778,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9584349393844604,
+        "coordinate": [
+          390,
+          168,
+          870,
+          482
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            390.0,
+            168.0
+          ],
+          [
+            870.0,
+            168.0
+          ],
+          [
+            870.0,
+            482.0
+          ],
+          [
+            390.0,
+            482.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8678951263427734,
+        "coordinate": [
+          390,
+          501,
+          867,
+          529
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            390.0,
+            501.0
+          ],
+          [
+            867.0,
+            501.0
+          ],
+          [
+            867.0,
+            529.0
+          ],
+          [
+            390.0,
+            529.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7627739906311035,
+        "coordinate": [
+          136,
+          539,
+          731,
+          567
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            136.0,
+            539.0
+          ],
+          [
+            731.0,
+            539.0
+          ],
+          [
+            731.0,
+            567.0
+          ],
+          [
+            136.0,
+            567.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8838397860527039,
+        "coordinate": [
+          324,
+          587,
+          933,
+          613
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            324.0,
+            587.0
+          ],
+          [
+            933.0,
+            587.0
+          ],
+          [
+            933.0,
+            613.0
+          ],
+          [
+            324.0,
+            613.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9772230982780457,
+        "coordinate": [
+          138,
+          620,
+          1118,
+          1350
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            138.0,
+            620.0
+          ],
+          [
+            1118.0,
+            620.0
+          ],
+          [
+            1118.0,
+            1350.0
+          ],
+          [
+            138.0,
+            1350.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 24,
+        "label": "vision_footnote",
+        "score": 0.8101151585578918,
+        "coordinate": [
+          139,
+          1354,
+          785,
+          1381
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            1354.0
+          ],
+          [
+            785.0,
+            1354.0
+          ],
+          [
+            785.0,
+            1381.0
+          ],
+          [
+            139.0,
+            1381.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.818247377872467,
+        "coordinate": [
+          137,
+          1403,
+          1120,
+          1457
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            1403.0
+          ],
+          [
+            1120.0,
+            1403.0
+          ],
+          [
+            1120.0,
+            1457.0
+          ],
+          [
+            137.0,
+            1457.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.611614465713501,
+        "coordinate": [
+          137,
+          1475,
+          427,
+          1503
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            137.0,
+            1475.0
+          ],
+          [
+            427.0,
+            1475.0
+          ],
+          [
+            427.0,
+            1503.0
+          ],
+          [
+            137.0,
+            1503.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7749452590942383,
+        "coordinate": [
+          1077,
+          1624,
+          1119,
+          1644
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            1076.9998779296875,
+            1624.0
+          ],
+          [
+            1117.9998779296875,
+            1624.0
+          ],
+          [
+            1117.9998779296875,
+            1643.0
+          ],
+          [
+            1076.9998779296875,
+            1643.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8702377676963806,
+        "coordinate": [
+          61,
+          1630,
+          1120,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1096,
+            1682
+          ],
+          [
+            1119,
+            1665
+          ],
+          [
+            1119,
+            1639
+          ],
+          [
+            1072,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

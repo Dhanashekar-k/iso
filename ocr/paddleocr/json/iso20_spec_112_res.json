@@ -1,0 +1,973 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 112,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Private keys belonging to contract certificates need to be protected (i.e. encrypted) when distributed from the SA (eMSP) to the EVCC. This subclause (and the subclauses within) describes how the contract certificate private key is encrypted and decrypted for installation in an EVCC that contains TPM 2.0. Use of TPM to protect the keys is optional. Refer to 7.3.6 (and its subclauses) for further details.",
+      "block_bbox": [
+        136,
+        168,
+        1122,
+        274
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          136.0,
+          168.0
+        ],
+        [
+          1122.0,
+          168.0
+        ],
+        [
+          1122.0,
+          274.0
+        ],
+        [
+          136.0,
+          274.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "If the EVCC does not contain a TPM 2.0, 7.9.2.5.2 (and its subclauses) applies instead.",
+      "block_bbox": [
+        135,
+        294,
+        939,
+        323
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          135.0,
+          294.0
+        ],
+        [
+          939.0,
+          294.0
+        ],
+        [
+          939.0,
+          323.0
+        ],
+        [
+          135.0,
+          323.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "When an EVCC that contains TPM 2.0, a private key should be encrypted for a direct import into the EVCC's TPM 2.0 to exclude a situation when these critical keys are temporarily held unencrypted in the EVCC's memory and thus made vulnerable to compromise. A direct import of contract certificate private key into the EVCC's TPM guarantees the confidentiality of private key without having to trust the EVCC's software stack.",
+      "block_bbox": [
+        136,
+        345,
+        1122,
+        476
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          136.0,
+          345.0
+        ],
+        [
+          1122.0,
+          345.0
+        ],
+        [
+          1122.0,
+          476.0
+        ],
+        [
+          136.0,
+          476.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.9.2.5.3.1 TPM 2.0 protected storage hierarchy for EVCC's keys",
+      "block_bbox": [
+        192,
+        495,
+        875,
+        523
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          192.0,
+          495.0
+        ],
+        [
+          875.0,
+          495.0
+        ],
+        [
+          875.0,
+          523.0
+        ],
+        [
+          192.0,
+          523.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "An asymmetric contract certificate key is a protected object in TPM 2.0, which consists of a public part and a private/sensitive part that follows a pre-defined format. The public part is described in the TPM key profile (see Table 19) and contains the contract certificate public key (in its \"unique\" field). The encrypted sensitive part contains the contract certificate private key. In this subclause, the term \"contract certificate key\" and \"contract key\" (or, similarly, OEM provisioning key) is used interchangeably to refer to the protected object representing the asymmetric contract certificate keys (or, similarly, OEM provisioning certificate keys). When a contract certificate public or private key is considered, it is named unambiguously. Similarly, when an OEM provisioning certificate public or private key is considered, it is named unambiguously.",
+      "block_bbox": [
+        134,
+        546,
+        1123,
+        779
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          134.0,
+          546.0
+        ],
+        [
+          1123.0,
+          546.0
+        ],
+        [
+          1123.0,
+          779.0
+        ],
+        [
+          134.0,
+          779.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "TPM objects belong to a hierarchy. The import operation allows a protected object not created by a TPM such as an asymmetric contract key generated by an SA/eMSP to be incorporated into a protected storage hierarchy of the TPM. The parent for the contract key in this hierarchy is referred to as a \"storage key\". This subclause specifies the requirements that SAs should follow in order to provide certificates and keys in a fashion such that the EVCC can securely install asymmetric contract certificate keys under the protection of the TPM 2.0. Only TPM key profiles are specific to a particular (elliptic curve) EC, e.g. secp521r1 or Curve448. The rest of the requirements in this subclause and the subclauses within is valid for any ECC algorithm supported by EVCC.",
+      "block_bbox": [
+        134,
+        801,
+        1121,
+        1012
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          134.0,
+          801.0
+        ],
+        [
+          1121.0,
+          801.0
+        ],
+        [
+          1121.0,
+          1012.0
+        ],
+        [
+          134.0,
+          1012.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The cryptographic protections for the contract key include encryption to prevent disclosure of the confidential contents, i.e. the private key and an integrity check to allow detection of modifications to either the confidential or the non-confidential portions of the asymmetric key object. The integrity value is computed in such a way that the confidential contract certificate private key will not be decrypted if it is not properly paired with the public area including its respective public key.",
+      "block_bbox": [
+        134,
+        1031,
+        1123,
+        1165
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          134.0,
+          1031.0
+        ],
+        [
+          1123.0,
+          1031.0
+        ],
+        [
+          1123.0,
+          1165.0
+        ],
+        [
+          134.0,
+          1165.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2511] The EVCC's TPM 2.0 shall contain a storage key pair. The storage key pair in the EVCC's TPM shall use the storage key profile from Table 19 for the default ECC algorithm (see [V2G20-2674]) or a separately defined TPM key profile for an alternative ECC algorithm (see [V2G20-2319]).",
+      "block_bbox": [
+        137,
+        1184,
+        1122,
+        1289
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          137.0,
+          1184.0
+        ],
+        [
+          1122.0,
+          1184.0
+        ],
+        [
+          1122.0,
+          1289.0
+        ],
+        [
+          137.0,
+          1289.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "As the storage public key is used in ECDHE to encrypt the contract private key, the EVCC shall possess at least two storage keys to support the configuration mechanism defined in [V2G20-2320].",
+      "block_bbox": [
+        136,
+        1311,
+        1121,
+        1361
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          136.0,
+          1311.0
+        ],
+        [
+          1121.0,
+          1311.0
+        ],
+        [
+          1121.0,
+          1361.0
+        ],
+        [
+          136.0,
+          1361.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 1 OEM can generate and store a storage key pair into the EVCC's TPM in a secure environment.",
+      "block_bbox": [
+        137,
+        1381,
+        1030,
+        1407
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          137.0,
+          1381.0
+        ],
+        [
+          1030.0,
+          1381.0
+        ],
+        [
+          1030.0,
+          1407.0
+        ],
+        [
+          137.0,
+          1407.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 The storage key is a restricted decryption key, i.e. this key can only be used with specific commands and on strictly formatted objects, e.g. for direct import of specifically encrypted keys into the TPM. The storage key cannot be used for general-purpose decryption. This is one of the reasons why OEM provisioning key cannot be used as a storage key.",
+      "block_bbox": [
+        136,
+        1429,
+        1122,
+        1526
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          136.0,
+          1429.0
+        ],
+        [
+          1122.0,
+          1429.0
+        ],
+        [
+          1122.0,
+          1526.0
+        ],
+        [
+          136.0,
+          1526.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 This storage key can be a primary key of the TPM, i.e. a storage root key.",
+      "block_bbox": [
+        136,
+        1547,
+        855,
+        1574
+      ],
+      "block_id": 12,
+      "block_order": 12,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          136.0,
+          1547.0
+        ],
+        [
+          855.0,
+          1547.0
+        ],
+        [
+          855.0,
+          1574.0
+        ],
+        [
+          136.0,
+          1574.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "107",
+      "block_bbox": [
+        1079,
+        1624,
+        1119,
+        1646
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          1079.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1624.0
+        ],
+        [
+          1118.0,
+          1645.0
+        ],
+        [
+          1079.0,
+          1645.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1631,
+        1118,
+        1682
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          60,
+          1631
+        ],
+        [
+          60,
+          1681
+        ],
+        [
+          1094,
+          1681
+        ],
+        [
+          1117,
+          1664
+        ],
+        [
+          1117,
+          1640
+        ],
+        [
+          1082,
+          1631
+        ],
+        [
+          1076,
+          1640
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8792797327041626,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9464962482452393,
+        "coordinate": [
+          136,
+          168,
+          1122,
+          274
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            136.0,
+            168.0
+          ],
+          [
+            1122.0,
+            168.0
+          ],
+          [
+            1122.0,
+            274.0
+          ],
+          [
+            136.0,
+            274.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8512409329414368,
+        "coordinate": [
+          135,
+          294,
+          939,
+          323
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            135.0,
+            294.0
+          ],
+          [
+            939.0,
+            294.0
+          ],
+          [
+            939.0,
+            323.0
+          ],
+          [
+            135.0,
+            323.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9493268728256226,
+        "coordinate": [
+          136,
+          345,
+          1122,
+          476
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            345.0
+          ],
+          [
+            1122.0,
+            345.0
+          ],
+          [
+            1122.0,
+            476.0
+          ],
+          [
+            136.0,
+            476.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8719820976257324,
+        "coordinate": [
+          192,
+          495,
+          875,
+          523
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            192.0,
+            495.0
+          ],
+          [
+            875.0,
+            495.0
+          ],
+          [
+            875.0,
+            523.0
+          ],
+          [
+            192.0,
+            523.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9664900898933411,
+        "coordinate": [
+          134,
+          546,
+          1123,
+          779
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            134.0,
+            546.0
+          ],
+          [
+            1123.0,
+            546.0
+          ],
+          [
+            1123.0,
+            779.0
+          ],
+          [
+            134.0,
+            779.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9621347188949585,
+        "coordinate": [
+          134,
+          801,
+          1121,
+          1012
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            134.0,
+            801.0
+          ],
+          [
+            1121.0,
+            801.0
+          ],
+          [
+            1121.0,
+            1012.0
+          ],
+          [
+            134.0,
+            1012.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9552399516105652,
+        "coordinate": [
+          134,
+          1031,
+          1123,
+          1165
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            134.0,
+            1031.0
+          ],
+          [
+            1123.0,
+            1031.0
+          ],
+          [
+            1123.0,
+            1165.0
+          ],
+          [
+            134.0,
+            1165.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8868019580841064,
+        "coordinate": [
+          137,
+          1184,
+          1122,
+          1289
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            137.0,
+            1184.0
+          ],
+          [
+            1122.0,
+            1184.0
+          ],
+          [
+            1122.0,
+            1289.0
+          ],
+          [
+            137.0,
+            1289.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9222363233566284,
+        "coordinate": [
+          136,
+          1311,
+          1121,
+          1361
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            136.0,
+            1311.0
+          ],
+          [
+            1121.0,
+            1311.0
+          ],
+          [
+            1121.0,
+            1361.0
+          ],
+          [
+            136.0,
+            1361.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8515835404396057,
+        "coordinate": [
+          137,
+          1381,
+          1030,
+          1407
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            137.0,
+            1381.0
+          ],
+          [
+            1030.0,
+            1381.0
+          ],
+          [
+            1030.0,
+            1407.0
+          ],
+          [
+            137.0,
+            1407.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9553265571594238,
+        "coordinate": [
+          136,
+          1429,
+          1122,
+          1526
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            136.0,
+            1429.0
+          ],
+          [
+            1122.0,
+            1429.0
+          ],
+          [
+            1122.0,
+            1526.0
+          ],
+          [
+            136.0,
+            1526.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8737387657165527,
+        "coordinate": [
+          136,
+          1547,
+          855,
+          1574
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            136.0,
+            1547.0
+          ],
+          [
+            855.0,
+            1547.0
+          ],
+          [
+            855.0,
+            1574.0
+          ],
+          [
+            136.0,
+            1574.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7623064517974854,
+        "coordinate": [
+          1079,
+          1624,
+          1119,
+          1646
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            1079.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1624.0
+          ],
+          [
+            1118.0,
+            1645.0
+          ],
+          [
+            1079.0,
+            1645.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8573426008224487,
+        "coordinate": [
+          60,
+          1631,
+          1118,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60,
+            1631
+          ],
+          [
+            60,
+            1681
+          ],
+          [
+            1094,
+            1681
+          ],
+          [
+            1117,
+            1664
+          ],
+          [
+            1117,
+            1640
+          ],
+          [
+            1082,
+            1631
+          ],
+          [
+            1076,
+            1640
+          ]
+        ]
+      }
+    ]
+  }
+}

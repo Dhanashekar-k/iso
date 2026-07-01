@@ -1,0 +1,585 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 446,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        68,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          865.0,
+          68.0
+        ],
+        [
+          1119.0,
+          68.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          865.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This sequence diagram details the ACDP (Automated Charging Data Protocol) message exchange between the EVCC (Electric Vehicle Communication Controller) and SECC (Station Equipment Communication Controller) within the ISO 15118-20 framework. It begins with the SupportedAppProtocol message, followed by SessionSetup, ACDP_VehiclePositioning, AuthorizationSetup, CertificateInstallation, ServiceDiscovery, ServiceDetail, ServiceSelection, ScheduleExchange, and concludes with various DC charging phases including DC_CableCheck, DC_PreCharge, PowerDelivery, and ends with SessionStop. Each step includes specific message IDs indicating the protocol's detailed flow and state transitions.",
+      "diagram_type": "sequence_diagram",
+      "summary_short": "A sequence diagram illustrating the ACDP message flow between EVCC and SECC during an ISO 15118-20 charging session.",
+      "caption": "Figure 218 — ACDP message sequence diagram",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_223_161_1033_1354.jpg",
+      "entities": [
+        "EVCC",
+        "SECC",
+        "ACDP",
+        "SupportedAppProtocol",
+        "SessionSetup",
+        "AuthorizationSetup",
+        "CertificateInstallation",
+        "ServiceDiscovery",
+        "ServiceDetail",
+        "ServiceSelection",
+        "ScheduleExchange",
+        "DC_CableCheck",
+        "DC_PreCharge",
+        "PowerDelivery",
+        "SessionStop"
+      ],
+      "relations": [
+        "Message flow from EVCC to SECC",
+        "State transitions during charging session",
+        "Certificate installation process",
+        "Service discovery and selection",
+        "DC charging phases"
+      ],
+      "protocol_elements": [
+        "V2G20 message IDs",
+        "TLS",
+        "ACDP messages",
+        "Session management",
+        "Authorization",
+        "Certificate handling",
+        "Service negotiation",
+        "Charging parameter discovery",
+        "Power delivery control"
+      ],
+      "security_observations": [
+        "Certificate installation ensures secure communication",
+        "Authorization setup enforces access control",
+        "TLS likely used for encrypted message exchanges",
+        "Message IDs provide traceability and integrity checks"
+      ],
+      "attack_surface_hints": [
+        "Potential interception points during message exchanges",
+        "Certificate installation as a critical security step",
+        "Authorization setup as a potential target for bypass attempts",
+        "Service discovery and selection may expose service details"
+      ],
+      "protocol_relevance": [
+        "This diagram is crucial for understanding the ACDP message sequence in ISO 15118-20",
+        "It highlights the importance of certificate installation and authorization in secure charging sessions",
+        "The sequence provides insight into the state transitions required for successful power delivery",
+        "Understanding this flow is essential for implementing compliant EV charging systems"
+      ],
+      "visible_text": [
+        "Figure 218 — ACDP message sequence diagram",
+        "SupportedAppProtocol",
+        "SessionSetup",
+        "ACDP_VehiclePositioning",
+        "AuthorizationSetup",
+        "CertificateInstallation",
+        "ServiceDiscovery",
+        "ServiceDetail",
+        "ServiceSelection",
+        "ScheduleExchange",
+        "DC_CableCheck",
+        "DC_PreCharge",
+        "PowerDelivery",
+        "SessionStop",
+        "ACDP_Connect",
+        "ACDP_Disconnect",
+        "DC_ChargeParameterDiscovery",
+        "DC_ChargeLoop"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          223,
+          161,
+          1033,
+          1354
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "text",
+      "block_content": "Key",
+      "block_bbox": [
+        137,
+        1377,
+        177,
+        1400
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          137.0,
+          1377.0
+        ],
+        [
+          176.0,
+          1377.0
+        ],
+        [
+          176.0,
+          1399.0
+        ],
+        [
+          137.0,
+          1399.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Text EVCC",
+      "block_bbox": [
+        138,
+        1407,
+        228,
+        1430
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          138.0,
+          1407.0
+        ],
+        [
+          227.0,
+          1407.0
+        ],
+        [
+          227.0,
+          1429.0
+        ],
+        [
+          138.0,
+          1429.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Text SECC",
+      "block_bbox": [
+        138,
+        1439,
+        226,
+        1462
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          138.0,
+          1439.0
+        ],
+        [
+          225.0,
+          1439.0
+        ],
+        [
+          225.0,
+          1461.0
+        ],
+        [
+          138.0,
+          1461.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 218 — ACDP message sequence diagram",
+      "block_bbox": [
+        385,
+        1477,
+        873,
+        1506
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          385.0,
+          1477.0
+        ],
+        [
+          873.0,
+          1477.0
+        ],
+        [
+          873.0,
+          1506.0
+        ],
+        [
+          385.0,
+          1506.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 6,
+      "block_order": 4,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "441",
+      "block_bbox": [
+        1078,
+        1624,
+        1117,
+        1644
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          1078,
+          1624
+        ],
+        [
+          1078,
+          1643
+        ],
+        [
+          1116,
+          1643
+        ],
+        [
+          1116,
+          1624
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8657717704772949,
+        "coordinate": [
+          865,
+          68,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            68.0
+          ],
+          [
+            1119.0,
+            68.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            865.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9750741720199585,
+        "coordinate": [
+          223,
+          161,
+          1033,
+          1354
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            223.0,
+            161.0
+          ],
+          [
+            1033.0,
+            161.0
+          ],
+          [
+            1033.0,
+            1354.0
+          ],
+          [
+            223.0,
+            1354.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7207224369049072,
+        "coordinate": [
+          137,
+          1377,
+          177,
+          1400
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            1377.0
+          ],
+          [
+            176.0,
+            1377.0
+          ],
+          [
+            176.0,
+            1399.0
+          ],
+          [
+            137.0,
+            1399.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.756829023361206,
+        "coordinate": [
+          138,
+          1407,
+          228,
+          1430
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            138.0,
+            1407.0
+          ],
+          [
+            227.0,
+            1407.0
+          ],
+          [
+            227.0,
+            1429.0
+          ],
+          [
+            138.0,
+            1429.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7463572025299072,
+        "coordinate": [
+          138,
+          1439,
+          226,
+          1462
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            138.0,
+            1439.0
+          ],
+          [
+            225.0,
+            1439.0
+          ],
+          [
+            225.0,
+            1461.0
+          ],
+          [
+            138.0,
+            1461.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8673592805862427,
+        "coordinate": [
+          385,
+          1477,
+          873,
+          1506
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            385.0,
+            1477.0
+          ],
+          [
+            873.0,
+            1477.0
+          ],
+          [
+            873.0,
+            1506.0
+          ],
+          [
+            385.0,
+            1506.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5285912752151489,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.6685921549797058,
+        "coordinate": [
+          1078,
+          1624,
+          1117,
+          1644
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            1078,
+            1624
+          ],
+          [
+            1078,
+            1643
+          ],
+          [
+            1116,
+            1643
+          ],
+          [
+            1116,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

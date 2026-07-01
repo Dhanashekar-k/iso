@@ -1,0 +1,794 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 331,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        69,
+        67,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          69.0,
+          67.0
+        ],
+        [
+          323.0,
+          67.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          69.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1769]\nThe SECC and the EVCC shall implement this type as defined in Figure 178 and Table 169.",
+      "block_bbox": [
+        69,
+        167,
+        219,
+        195
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          69.0,
+          167.0
+        ],
+        [
+          219.0,
+          167.0
+        ],
+        [
+          219.0,
+          195.0
+        ],
+        [
+          69.0,
+          195.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        241,
+        167,
+        1046,
+        220
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          241.0,
+          167.0
+        ],
+        [
+          1046.0,
+          167.0
+        ],
+        [
+          1046.0,
+          220.0
+        ],
+        [
+          241.0,
+          220.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram represents the structure of the BPT_Dynamic_AC_CLResControlModeType, which is an extension type used in ISO 15118-20 for defining dynamic AC charging control modes between the EVCC and SECC. It includes base elements like DepartureTime, MinimumSOC, TargetSOC, and AckMaxDelay, along with extended elements specifying target and present active/reactive power levels across phases L1, L2, and L3. This structure is crucial for negotiating and controlling power delivery parameters during charging sessions.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema diagram illustrating the structure of BPT_Dynamic_AC_CLResControlModeType, detailing its elements and extensions relevant to ISO 15118-20 AC charging control modes.",
+      "caption": "Figure 178 — Schema diagram - BPT_Dynamic_AC_CLResControlModeType\nThe elements of this message are used according to Table 169. | Table 169 — Semantics and type definition for BPT_Dynamic_AC_CLResControlModeType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_170_247_931_941.jpg",
+      "entities": [
+        "BPT_Dynamic_AC_CLResControlModeType",
+        "Dynamic_AC_CLResControlModeType",
+        "DepartureTime",
+        "MinimumSOC",
+        "TargetSOC",
+        "AckMaxDelay",
+        "EVSETargetActivePower",
+        "EVSETargetActivePower_L2",
+        "EVSETargetActivePower_L3",
+        "EVSETargetReactivePower",
+        "EVSETargetReactivePower_L2",
+        "EVSETargetReactivePower_L3",
+        "EVSEPresentActivePower",
+        "EVSEPresentActivePower_L2",
+        "EVSEPresentActivePower_L3"
+      ],
+      "relations": [
+        "BPT_Dynamic_AC_CLResControlModeType extends Dynamic_AC_CLResControlModeType",
+        "Base elements relate to core charging parameters",
+        "Extended elements specify phase-specific power levels"
+      ],
+      "protocol_elements": [
+        "BPT_Dynamic_AC_CLResControlModeType",
+        "Dynamic_AC_CLResControlModeType",
+        "AC charging control mode",
+        "target power",
+        "present power",
+        "phase-specific power",
+        "extension type"
+      ],
+      "security_observations": [
+        "No direct security elements are depicted, but the integrity of these parameters is critical for secure charging operations.",
+        "Manipulation of power parameters could lead to safety or billing issues."
+      ],
+      "attack_surface_hints": [
+        "Potential tampering with power level specifications could affect charging efficiency and grid stability.",
+        "Trust boundary exists between EVCC and SECC regarding accurate reporting of power parameters."
+      ],
+      "protocol_relevance": [
+        "This figure is essential for understanding how dynamic AC charging parameters are structured and negotiated in ISO 15118-20.",
+        "It provides insight into the detailed control mechanisms required for efficient and flexible AC charging sessions."
+      ],
+      "visible_text": [
+        "BPT_Dynamic_AC_CLResControlIM...",
+        "Dynamic_AC_CLResControlModeType (extension)",
+        "DepartureTime",
+        "MinimumSOC",
+        "TargetSOC",
+        "AckMaxDelay",
+        "EVSETargetActivePower",
+        "EVSETargetActivePower_L2",
+        "EVSETargetActivePower_L3",
+        "EVSETargetReactivePower",
+        "EVSETargetReactivePower_L2",
+        "EVSETargetReactivePower_L3",
+        "EVSEPresentActivePower",
+        "EVSEPresentActivePower_L2",
+        "EVSEPresentActivePower_L3"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 3,
+        "block_bbox": [
+          170,
+          247,
+          931,
+          941
+        ],
+        "group_id": 3,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 178 — Schema diagram - BPT_Dynamic_AC_CLResControlModeType\nThe elements of this message are used according to Table 169.",
+      "block_bbox": [
+        68,
+        975,
+        943,
+        1042
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          74,
+          1017
+        ],
+        [
+          86,
+          1041
+        ],
+        [
+          942,
+          1041
+        ],
+        [
+          942,
+          975
+        ],
+        [
+          176,
+          975
+        ],
+        [
+          104,
+          1009
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 169 — Semantics and type definition for BPT_Dynamic_AC_CLResControlModeType",
+      "block_bbox": [
+        107,
+        1063,
+        1013,
+        1091
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          107.0,
+          1063.0
+        ],
+        [
+          1013.0,
+          1063.0
+        ],
+        [
+          1013.0,
+          1091.0
+        ],
+        [
+          107.0,
+          1091.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>DepartureTime</td><td>simpleType:xs:unsignedInt</td><td>Optional:This element is used to indicate when the EV intends to finish the charging process.Only used when service parameter MobilityNeedsMode was set to 2The value is encoded in seconds since the TimeStamp of the message header (see [V2G20-2104]).</td></tr><tr><td>MinimumSOC</td><td>simpleType:percentValueTyperefer to Annex A for the type definition</td><td>Optional:New MinimumSOC value updated by the user from EVSE&#x27;s sideOnly used when service parameter MobilityNeedsMode was set to 2.</td></tr></table>",
+      "block_bbox": [
+        72,
+        1107,
+        1048,
+        1511
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          72.0,
+          1107.0
+        ],
+        [
+          1048.0,
+          1107.0
+        ],
+        [
+          1048.0,
+          1511.0
+        ],
+        [
+          72.0,
+          1511.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "326",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1119,
+        1683
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          59.7128791809082,
+          1644.00244140625
+        ],
+        [
+          1118.0001220703125,
+          1636.000244140625
+        ],
+        [
+          1118.343505859375,
+          1681.41552734375
+        ],
+        [
+          60.0562744140625,
+          1689.417724609375
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8739305138587952,
+        "coordinate": [
+          69,
+          67,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            69.0,
+            67.0
+          ],
+          [
+            323.0,
+            67.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            69.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.43447771668434143,
+        "coordinate": [
+          69,
+          167,
+          219,
+          195
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            69.0,
+            167.0
+          ],
+          [
+            219.0,
+            167.0
+          ],
+          [
+            219.0,
+            195.0
+          ],
+          [
+            69.0,
+            195.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8044264316558838,
+        "coordinate": [
+          241,
+          167,
+          1046,
+          220
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            241.0,
+            167.0
+          ],
+          [
+            1046.0,
+            167.0
+          ],
+          [
+            1046.0,
+            220.0
+          ],
+          [
+            241.0,
+            220.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9645423293113708,
+        "coordinate": [
+          170,
+          247,
+          931,
+          941
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            170.0,
+            247.0
+          ],
+          [
+            931.0,
+            247.0
+          ],
+          [
+            931.0,
+            941.0
+          ],
+          [
+            170.0,
+            941.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.697742760181427,
+        "coordinate": [
+          175,
+          975,
+          945,
+          1004
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            175.0,
+            975.0
+          ],
+          [
+            945.0,
+            975.0
+          ],
+          [
+            945.0,
+            1004.0
+          ],
+          [
+            175.0,
+            1004.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.32458633184432983,
+        "coordinate": [
+          68,
+          975,
+          943,
+          1042
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            74,
+            1017
+          ],
+          [
+            86,
+            1041
+          ],
+          [
+            942,
+            1041
+          ],
+          [
+            942,
+            975
+          ],
+          [
+            176,
+            975
+          ],
+          [
+            104,
+            1009
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.35352253913879395,
+        "coordinate": [
+          67,
+          1014,
+          664,
+          1042
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            67,
+            1021
+          ],
+          [
+            67,
+            1041
+          ],
+          [
+            658,
+            1041
+          ],
+          [
+            658,
+            1014
+          ],
+          [
+            511,
+            1014
+          ],
+          [
+            504,
+            1014
+          ],
+          [
+            492,
+            1014
+          ],
+          [
+            298,
+            1014
+          ],
+          [
+            273,
+            1014
+          ],
+          [
+            73,
+            1014
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8572059273719788,
+        "coordinate": [
+          107,
+          1063,
+          1013,
+          1091
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            107.0,
+            1063.0
+          ],
+          [
+            1013.0,
+            1063.0
+          ],
+          [
+            1013.0,
+            1091.0
+          ],
+          [
+            107.0,
+            1091.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9682641625404358,
+        "coordinate": [
+          72,
+          1107,
+          1048,
+          1511
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            72.0,
+            1107.0
+          ],
+          [
+            1048.0,
+            1107.0
+          ],
+          [
+            1048.0,
+            1511.0
+          ],
+          [
+            72.0,
+            1511.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7710064649581909,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6689397692680359,
+        "coordinate": [
+          797,
+          1616,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5531816482543945,
+        "coordinate": [
+          60,
+          1636,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.7128791809082,
+            1644.00244140625
+          ],
+          [
+            1118.0001220703125,
+            1636.000244140625
+          ],
+          [
+            1118.343505859375,
+            1681.41552734375
+          ],
+          [
+            60.0562744140625,
+            1689.417724609375
+          ]
+        ]
+      }
+    ]
+  }
+}

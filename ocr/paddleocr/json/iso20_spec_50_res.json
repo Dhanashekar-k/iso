@@ -1,0 +1,489 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 50,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "[V2G20-727]",
+      "block_bbox": [
+        139,
+        168,
+        274,
+        195
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          139.0,
+          168.0
+        ],
+        [
+          274.0,
+          168.0
+        ],
+        [
+          274.0,
+          195.0
+        ],
+        [
+          139.0,
+          195.0
+        ]
+      ]
+    },
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        68,
+        1119,
+        96
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          865.0,
+          68.0
+        ],
+        [
+          1119.0,
+          68.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          865.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "If the SECC identifies any error it shall indicate a data link error (D-LINK_ERROR.request()) and continue with [V2G20-721].",
+      "block_bbox": [
+        322,
+        166,
+        1120,
+        223
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          322.0,
+          166.0
+        ],
+        [
+          1120.0,
+          166.0
+        ],
+        [
+          1120.0,
+          223.0
+        ],
+        [
+          322.0,
+          223.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This state machine diagram outlines the sequential states involved in establishing and managing a V2G communication session between the SECC and EVCC according to ISO 15118-20. It begins with IP address assignment, followed by SECC discovery, TLS connection establishment, and finally the active SECC V2G communication session. The diagram also includes error handling paths and concludes with TLS connection termination, leading to a 'no communication' state.",
+      "diagram_type": "state_machine",
+      "summary_short": "State machine illustrating the SECC's V2G communication session states during a charging session.",
+      "caption": "Figure 9 — Overview V2G communication session states SECC",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_300_243_947_1481.jpg",
+      "entities": [
+        "SECC",
+        "EVCC",
+        "TLS connection",
+        "IP address assignment"
+      ],
+      "relations": [
+        "IP address assignment leads to SECC discovery",
+        "SECC discovery leads to TLS connection establishment",
+        "TLS connection establishment leads to SECC V2G communication session",
+        "SECC V2G communication session ends with TLS connection termination"
+      ],
+      "protocol_elements": [
+        "V2G20-721",
+        "V2G20-026",
+        "V2G20-027",
+        "V2G20-030",
+        "V2G20-031",
+        "V2G20-033",
+        "V2G20-034",
+        "V2G20-723",
+        "V2G20-032",
+        "V2G20-724",
+        "V2G20-725",
+        "V2G20-726",
+        "V2G20-727",
+        "TLS",
+        "IP address assignment",
+        "SECC discovery",
+        "SECC V2G communication session",
+        "TLS connection termination"
+      ],
+      "security_observations": [
+        "TLS connection establishment ensures secure communication between SECC and EVCC",
+        "Error handling paths ([V2G20-723], [V2G20-032]) provide mechanisms to manage failures securely",
+        "The final state of 'no communication' implies a secure disconnection process"
+      ],
+      "attack_surface_hints": [
+        "IP address assignment phase may be vulnerable to IP spoofing attacks",
+        "SECC discovery could be targeted for man-in-the-middle attacks if not properly secured",
+        "TLS connection establishment is critical; failure here could expose sensitive data"
+      ],
+      "protocol_relevance": [
+        "This diagram is crucial for understanding the state transitions required for a successful V2G communication session",
+        "It highlights the importance of secure TLS connections in maintaining the integrity of the charging session",
+        "Error handling paths ensure robustness against potential issues during the session"
+      ],
+      "visible_text": [
+        "Start",
+        "[V2G20-721]",
+        "IP address assignment [V2G20-026]",
+        "[V2G20-027]",
+        "SECC discovery",
+        "[V2G20-030]",
+        "TLS connection establishment [V2G20-031]",
+        "[V2G20-033]",
+        "SECC V2G communication session",
+        "Stop",
+        "[V2G20-034]",
+        "TLS connection termination",
+        "[V2G20-724]",
+        "[V2G20-725]",
+        "[V2G20-727]",
+        "no communication",
+        "[V2G20-726]",
+        "[V2G20-029]",
+        "[V2G20-723]",
+        "[V2G20-032]"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 3,
+        "block_bbox": [
+          300,
+          243,
+          947,
+          1481
+        ],
+        "group_id": 3,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 9 — Overview V2G communication session states SECC",
+      "block_bbox": [
+        314,
+        1500,
+        943,
+        1530
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          314.0,
+          1500.0
+        ],
+        [
+          943.0,
+          1500.0
+        ],
+        [
+          943.0,
+          1530.0
+        ],
+        [
+          314.0,
+          1530.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1120,
+        1683
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1120.0,
+          1630.0
+        ],
+        [
+          1120.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8732524514198303,
+        "coordinate": [
+          139,
+          168,
+          274,
+          195
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            168.0
+          ],
+          [
+            274.0,
+            168.0
+          ],
+          [
+            274.0,
+            195.0
+          ],
+          [
+            139.0,
+            195.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.883211076259613,
+        "coordinate": [
+          865,
+          68,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            68.0
+          ],
+          [
+            1119.0,
+            68.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            865.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9070882797241211,
+        "coordinate": [
+          322,
+          166,
+          1120,
+          223
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            322.0,
+            166.0
+          ],
+          [
+            1120.0,
+            166.0
+          ],
+          [
+            1120.0,
+            223.0
+          ],
+          [
+            322.0,
+            223.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.960034966468811,
+        "coordinate": [
+          300,
+          243,
+          947,
+          1481
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            300.0,
+            243.0
+          ],
+          [
+            947.0,
+            243.0
+          ],
+          [
+            947.0,
+            1481.0
+          ],
+          [
+            300.0,
+            1481.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8937761187553406,
+        "coordinate": [
+          314,
+          1500,
+          943,
+          1530
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            314.0,
+            1500.0
+          ],
+          [
+            943.0,
+            1500.0
+          ],
+          [
+            943.0,
+            1530.0
+          ],
+          [
+            314.0,
+            1530.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.7296016812324524,
+        "coordinate": [
+          61,
+          1630,
+          1120,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1120.0,
+            1630.0
+          ],
+          [
+            1120.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7131054997444153,
+        "coordinate": [
+          1092,
+          1624,
+          1119,
+          1645
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            1092,
+            1624
+          ],
+          [
+            1092,
+            1644
+          ],
+          [
+            1118,
+            1644
+          ],
+          [
+            1118,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

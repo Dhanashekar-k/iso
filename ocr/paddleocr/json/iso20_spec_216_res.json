@@ -1,0 +1,790 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 216,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td rowspan=\"3\">EVPCNaturalFrequency</td><td>complexType</td><td rowspan=\"3\">Self-resonance frequency of the EV device under fully loaded condition (primary device not present)</td></tr><tr><td>RationalNumberType</td></tr><tr><td>refer to 8.3.5.3.8</td></tr><tr><td rowspan=\"2\">EVPCDeviceLocalControl</td><td>simpleType:</td><td rowspan=\"2\">True, if EV device has a local control loop, which modifies reactance or power, false otherwise.</td></tr><tr><td>xs:boolean</td></tr><tr><td rowspan=\"3\">VendorSpecificDataContainer</td><td>simpleType:</td><td>Optional:</td></tr><tr><td>WPT_DataContainerType</td><td rowspan=\"2\">Manufacturer specific data container, containing, e.g. manufacturer ID and Model ID</td></tr><tr><td>refer to Annex A for the type definition</td></tr></table>",
+      "block_bbox": [
+        144,
+        165,
+        1112,
+        504
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          144.0,
+          165.0
+        ],
+        [
+          1112.0,
+          165.0
+        ],
+        [
+          1112.0,
+          504.0
+        ],
+        [
+          144.0,
+          504.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE The parameters related to current, power and voltage provided in WPT_ChargeParameterDiscovery message pair can be considered as physical limitations, meaning that they are related to the physical abilities of the system under rated operating conditions. Later during the charging process, depending on the external and environmental conditions (SOC, temperatures, etc.), the values of these limitations can change into more conservative values.",
+      "block_bbox": [
+        137,
+        509,
+        1120,
+        629
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          137.0,
+          509.0
+        ],
+        [
+          1120.0,
+          509.0
+        ],
+        [
+          1120.0,
+          629.0
+        ],
+        [
+          137.0,
+          629.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.6.5.3 WPT_ChargeParameterDiscoveryRes",
+      "block_bbox": [
+        193,
+        648,
+        721,
+        674
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          193.0,
+          648.0
+        ],
+        [
+          721.0,
+          648.0
+        ],
+        [
+          721.0,
+          674.0
+        ],
+        [
+          193.0,
+          674.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "With the WPT_ChargeParameterDiscoveryRes message the SECC provides applicable charge parameters from the grid's perspective.",
+      "block_bbox": [
+        137,
+        697,
+        1120,
+        751
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          137.0,
+          697.0
+        ],
+        [
+          1120.0,
+          697.0
+        ],
+        [
+          1120.0,
+          751.0
+        ],
+        [
+          137.0,
+          751.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-5021] The SECC shall respond with a WPT_ChargeParameterDiscoveryRes with the ResponseCode = OK when the element values received from the EVCC allow a system setup for successful power transfer at the supply device.",
+      "block_bbox": [
+        137,
+        773,
+        1120,
+        852
+      ],
+      "block_id": 5,
+      "block_order": 4,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          137.0,
+          773.0
+        ],
+        [
+          1120.0,
+          773.0
+        ],
+        [
+          1120.0,
+          852.0
+        ],
+        [
+          137.0,
+          852.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-5022] The SECC shall respond with a WPT_ChargeParameterDiscoveryRes with the ResponseCode = FAILED when the element values received from the EVCC do not allow a system setup for any power transfer at the supply device.",
+      "block_bbox": [
+        137,
+        873,
+        1121,
+        955
+      ],
+      "block_id": 6,
+      "block_order": 5,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          137.0,
+          873.0
+        ],
+        [
+          1121.0,
+          873.0
+        ],
+        [
+          1121.0,
+          955.0
+        ],
+        [
+          137.0,
+          955.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-5066] The SECC shall respond with a WPT_ChargeParameterDiscoveryRes with the ResponseCode = WARNING_WPT when the element values received from the EVCC only allow a system setup for limited (significantly lower) power transfer at the supply device.",
+      "block_bbox": [
+        135,
+        975,
+        1122,
+        1080
+      ],
+      "block_id": 7,
+      "block_order": 6,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          135.0,
+          975.0
+        ],
+        [
+          1122.0,
+          975.0
+        ],
+        [
+          1122.0,
+          1080.0
+        ],
+        [
+          135.0,
+          1080.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE It is up to the implementation of the SECC when to response with WARNING_WPT or FAILED based on the system behavior.",
+      "block_bbox": [
+        136,
+        1102,
+        1120,
+        1152
+      ],
+      "block_id": 8,
+      "block_order": 7,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          136.0,
+          1102.0
+        ],
+        [
+          1120.0,
+          1102.0
+        ],
+        [
+          1120.0,
+          1152.0
+        ],
+        [
+          136.0,
+          1152.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-5127] The EVCC and the SECC shall implement the message elements as defined in Figure 79 and Table 75.",
+      "block_bbox": [
+        137,
+        1174,
+        1120,
+        1225
+      ],
+      "block_id": 9,
+      "block_order": 8,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          137.0,
+          1174.0
+        ],
+        [
+          1120.0,
+          1174.0
+        ],
+        [
+          1120.0,
+          1225.0
+        ],
+        [
+          137.0,
+          1225.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "211",
+      "block_bbox": [
+        1077,
+        1624,
+        1118,
+        1645
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          1077.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1644.0
+        ],
+        [
+          1077.0,
+          1644.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1077,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1639
+        ],
+        [
+          1083,
+          1630
+        ],
+        [
+          1077,
+          1639
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8798310160636902,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9722505807876587,
+        "coordinate": [
+          144,
+          165,
+          1112,
+          504
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            144.0,
+            165.0
+          ],
+          [
+            1112.0,
+            165.0
+          ],
+          [
+            1112.0,
+            504.0
+          ],
+          [
+            144.0,
+            504.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6885139346122742,
+        "coordinate": [
+          137,
+          509,
+          1120,
+          629
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            509.0
+          ],
+          [
+            1120.0,
+            509.0
+          ],
+          [
+            1120.0,
+            629.0
+          ],
+          [
+            137.0,
+            629.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8661026954650879,
+        "coordinate": [
+          193,
+          648,
+          721,
+          674
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            193.0,
+            648.0
+          ],
+          [
+            721.0,
+            648.0
+          ],
+          [
+            721.0,
+            674.0
+          ],
+          [
+            193.0,
+            674.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9246267676353455,
+        "coordinate": [
+          137,
+          697,
+          1120,
+          751
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            137.0,
+            697.0
+          ],
+          [
+            1120.0,
+            697.0
+          ],
+          [
+            1120.0,
+            751.0
+          ],
+          [
+            137.0,
+            751.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.920130729675293,
+        "coordinate": [
+          137,
+          773,
+          1120,
+          852
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            137.0,
+            773.0
+          ],
+          [
+            1120.0,
+            773.0
+          ],
+          [
+            1120.0,
+            852.0
+          ],
+          [
+            137.0,
+            852.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9280860424041748,
+        "coordinate": [
+          137,
+          873,
+          1121,
+          955
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            137.0,
+            873.0
+          ],
+          [
+            1121.0,
+            873.0
+          ],
+          [
+            1121.0,
+            955.0
+          ],
+          [
+            137.0,
+            955.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9360782504081726,
+        "coordinate": [
+          135,
+          975,
+          1122,
+          1080
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            135.0,
+            975.0
+          ],
+          [
+            1122.0,
+            975.0
+          ],
+          [
+            1122.0,
+            1080.0
+          ],
+          [
+            135.0,
+            1080.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9179383516311646,
+        "coordinate": [
+          136,
+          1102,
+          1120,
+          1152
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            136.0,
+            1102.0
+          ],
+          [
+            1120.0,
+            1102.0
+          ],
+          [
+            1120.0,
+            1152.0
+          ],
+          [
+            136.0,
+            1152.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9073103666305542,
+        "coordinate": [
+          137,
+          1174,
+          1120,
+          1225
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            137.0,
+            1174.0
+          ],
+          [
+            1120.0,
+            1174.0
+          ],
+          [
+            1120.0,
+            1225.0
+          ],
+          [
+            137.0,
+            1225.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7692579627037048,
+        "coordinate": [
+          1077,
+          1624,
+          1118,
+          1645
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            1077.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1644.0
+          ],
+          [
+            1077.0,
+            1644.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8760547637939453,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1077,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1639
+          ],
+          [
+            1083,
+            1630
+          ],
+          [
+            1077,
+            1639
+          ]
+        ]
+      }
+    ]
+  }
+}

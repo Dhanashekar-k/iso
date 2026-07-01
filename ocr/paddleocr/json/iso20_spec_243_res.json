@@ -1,0 +1,800 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 243,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "such as \"VehicleFrame\" and \"ParkingSpace\" will have a chance to be applied to the EV geometry and direction check within a parking lot in some cases.",
+      "block_bbox": [
+        67,
+        168,
+        1053,
+        223
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          67.0,
+          168.0
+        ],
+        [
+          1053.0,
+          168.0
+        ],
+        [
+          1053.0,
+          223.0
+        ],
+        [
+          67.0,
+          223.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.8.1.1.3 VehicleCheckInRes",
+      "block_bbox": [
+        69,
+        241,
+        415,
+        267
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          69.0,
+          241.0
+        ],
+        [
+          415.0,
+          241.0
+        ],
+        [
+          415.0,
+          267.0
+        ],
+        [
+          69.0,
+          267.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1299] The EVCC and the SECC shall implement the message elements as defined in Table 91 and Figure 95.",
+      "block_bbox": [
+        68,
+        290,
+        1050,
+        342
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          68.0,
+          290.0
+        ],
+        [
+          1050.0,
+          290.0
+        ],
+        [
+          1050.0,
+          342.0
+        ],
+        [
+          68.0,
+          342.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram details the composition of the VehicleCheckInResType message, which is part of the ISO 15118-20 standard. It shows how VehicleCheckInResType extends v2gci_ct:V2GResponseType, including mandatory elements like Header and ResponseCode. Additional optional elements such as ParkingSpace, DeviceLocation, and TargetDistance are also depicted, providing insight into the message's structure for EVCC and SECC implementations.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema diagram illustrating the structure of VehicleCheckInResType within the ISO 15118-20 protocol.",
+      "caption": "Figure 95 — Schema diagram - VehicleCheckInRes | Table 91 — Semantics and type definition for VehicleCheckInRes",
+      "clause_context": "8.3.4.8.1.1.3 VehicleCheckInRes",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_261_375_811_676.jpg",
+      "entities": [
+        "VehicleCheckInResType",
+        "v2gci_ct:V2GResponseType",
+        "Header",
+        "ResponseCode",
+        "ParkingSpace",
+        "DeviceLocation",
+        "TargetDistance"
+      ],
+      "relations": [
+        "VehicleCheckInResType extends v2gci_ct:V2GResponseType",
+        "Header and ResponseCode are mandatory components of VehicleCheckInResType",
+        "ParkingSpace, DeviceLocation, and TargetDistance are optional components of VehicleCheckInResType"
+      ],
+      "protocol_elements": [
+        "VehicleCheckInResType",
+        "v2gci_ct:V2GResponseType",
+        "Header",
+        "ResponseCode",
+        "ParkingSpace",
+        "DeviceLocation",
+        "TargetDistance"
+      ],
+      "security_observations": [
+        "The inclusion of optional elements like ParkingSpace and DeviceLocation may introduce additional data exposure risks if not properly secured.",
+        "The structure ensures that critical elements like Header and ResponseCode are always present, maintaining core protocol integrity."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities could arise from improper validation of optional elements like ParkingSpace and DeviceLocation.",
+        "External systems interacting with these elements should be considered as part of the trust boundary."
+      ],
+      "protocol_relevance": [
+        "Understanding the structure of VehicleCheckInResType is crucial for correct implementation of message exchanges between EVCC and SECC.",
+        "The diagram clarifies the mandatory and optional components, aiding in compliance with ISO 15118-20 requirements."
+      ],
+      "visible_text": [
+        "VehicleCheckInResType",
+        "v2gci_ct:V2GResponseType (extension)",
+        "Header",
+        "ResponseCode",
+        "ParkingSpace",
+        "DeviceLocation",
+        "TargetDistance"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 4,
+        "block_bbox": [
+          261,
+          375,
+          811,
+          676
+        ],
+        "group_id": 4,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 95 — Schema diagram - VehicleCheckInRes",
+      "block_bbox": [
+        301,
+        711,
+        820,
+        738
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          301.0,
+          711.0
+        ],
+        [
+          820.0,
+          711.0
+        ],
+        [
+          820.0,
+          738.0
+        ],
+        [
+          301.0,
+          738.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 91.",
+      "block_bbox": [
+        69,
+        749,
+        650,
+        776
+      ],
+      "block_id": 6,
+      "block_order": 4,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          69.0,
+          749.0
+        ],
+        [
+          650.0,
+          749.0
+        ],
+        [
+          650.0,
+          776.0
+        ],
+        [
+          69.0,
+          776.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 91 — Semantics and type definition for VehicleCheckInRes",
+      "block_bbox": [
+        231,
+        788,
+        892,
+        813
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          231.0,
+          788.0
+        ],
+        [
+          892.0,
+          788.0
+        ],
+        [
+          892.0,
+          813.0
+        ],
+        [
+          231.0,
+          813.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>Header</td><td>complexType: MessageHeaderType refer to 8.3.3</td><td>Contains general information, used for all messages.</td></tr><tr><td>ResponseCode</td><td>simpleType: responseCodeType enumeration refer to Annex A for the type definition</td><td>ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.</td></tr><tr><td>ParkingSpace</td><td>simpleType: xs:short</td><td>Optional: This element provides the information about 2 dimensional parking space, given by (ParkingWidth, ParkingLength).</td></tr><tr><td>DeviceLocation</td><td>simpleType: xs:short</td><td>Optional: This element provides information of parking WPT device location in parking space, given by (LocationWidth, LocationLength).</td></tr><tr><td>TargetDistance</td><td>simpleType: xs:short</td><td>Optional: This element provides the distance information between WPT parking device and EV device measured by EVSE, given by (DistanceX, DistanceY).</td></tr></table>",
+      "block_bbox": [
+        72,
+        819,
+        1051,
+        1538
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          72.0,
+          819.0
+        ],
+        [
+          1051.0,
+          819.0
+        ],
+        [
+          1051.0,
+          1538.0
+        ],
+        [
+          72.0,
+          1538.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "238",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1637,
+        1118,
+        1682
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          59.7274055480957,
+          1645.001708984375
+        ],
+        [
+          1116.9998779296875,
+          1636.999755859375
+        ],
+        [
+          1117.3277587890625,
+          1680.32373046875
+        ],
+        [
+          60.0552978515625,
+          1688.32568359375
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8872533440589905,
+        "coordinate": [
+          70,
+          68,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9149173498153687,
+        "coordinate": [
+          67,
+          168,
+          1053,
+          223
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            67.0,
+            168.0
+          ],
+          [
+            1053.0,
+            168.0
+          ],
+          [
+            1053.0,
+            223.0
+          ],
+          [
+            67.0,
+            223.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8039864301681519,
+        "coordinate": [
+          69,
+          241,
+          415,
+          267
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            69.0,
+            241.0
+          ],
+          [
+            415.0,
+            241.0
+          ],
+          [
+            415.0,
+            267.0
+          ],
+          [
+            69.0,
+            267.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8758653998374939,
+        "coordinate": [
+          68,
+          290,
+          1050,
+          342
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            290.0
+          ],
+          [
+            1050.0,
+            290.0
+          ],
+          [
+            1050.0,
+            342.0
+          ],
+          [
+            68.0,
+            342.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9560528993606567,
+        "coordinate": [
+          261,
+          375,
+          811,
+          676
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            261.0,
+            375.0
+          ],
+          [
+            811.0,
+            375.0
+          ],
+          [
+            811.0,
+            676.0
+          ],
+          [
+            261.0,
+            676.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8770248889923096,
+        "coordinate": [
+          301,
+          711,
+          820,
+          738
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            301.0,
+            711.0
+          ],
+          [
+            820.0,
+            711.0
+          ],
+          [
+            820.0,
+            738.0
+          ],
+          [
+            301.0,
+            738.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8043296933174133,
+        "coordinate": [
+          69,
+          749,
+          650,
+          776
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            69.0,
+            749.0
+          ],
+          [
+            650.0,
+            749.0
+          ],
+          [
+            650.0,
+            776.0
+          ],
+          [
+            69.0,
+            776.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8789641261100769,
+        "coordinate": [
+          231,
+          788,
+          892,
+          813
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            231.0,
+            788.0
+          ],
+          [
+            892.0,
+            788.0
+          ],
+          [
+            892.0,
+            813.0
+          ],
+          [
+            231.0,
+            813.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9791918396949768,
+        "coordinate": [
+          72,
+          819,
+          1051,
+          1538
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            72.0,
+            819.0
+          ],
+          [
+            1051.0,
+            819.0
+          ],
+          [
+            1051.0,
+            1538.0
+          ],
+          [
+            72.0,
+            1538.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7066351771354675,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5563147068023682,
+        "coordinate": [
+          797,
+          1616,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.40855610370635986,
+        "coordinate": [
+          60,
+          1637,
+          1118,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.7274055480957,
+            1645.001708984375
+          ],
+          [
+            1116.9998779296875,
+            1636.999755859375
+          ],
+          [
+            1117.3277587890625,
+            1680.32373046875
+          ],
+          [
+            60.0552978515625,
+            1688.32568359375
+          ]
+        ]
+      }
+    ]
+  }
+}

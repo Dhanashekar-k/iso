@@ -1,0 +1,489 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 328,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        68,
+        1119,
+        97
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          68.0
+        ],
+        [
+          1119.0,
+          68.0
+        ],
+        [
+          1119.0,
+          97.0
+        ],
+        [
+          866.0,
+          97.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram represents the structure of the BPT_Scheduled_AC_CLReqControlModeType message within the ISO 15118-20 standard. It shows various elements extending from Scheduled_AC_CLReqControlModeType, including energy request parameters, maximum and minimum charge power specifications per phase, current active and reactive power states, and discharge power limits. Each element is organized hierarchically, indicating their relationship and relevance in defining control modes for scheduled AC charging requests.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema diagram illustrating the structure of BPT_Scheduled_AC_CLReqControlModeType, detailing its elements related to energy requests, charge power limits, present power states, and discharge power limits.",
+      "caption": "Figure 177 — Schema diagram - BPT_Scheduled_AC_CLReqControlModeType\nThe elements of this message are used according to Table 168. | Table 168 — Semantics and type definition for BPT_Scheduled_AC_CLReqControlModeType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_209_163_1001_1266.jpg",
+      "entities": [
+        "BPT_Scheduled_AC_CLReqControlModeType",
+        "Scheduled_AC_CLReqControlModeType",
+        "EVTargetEnergyRequest",
+        "EVMaximumEnergyRequest",
+        "EVMinimumEnergyRequest",
+        "EVMaximumChargePower",
+        "EVMaximumChargePower_L2",
+        "EVMaximumChargePower_L3",
+        "EVMinimumChargePower",
+        "EVMinimumChargePower_L2",
+        "EVMinimumChargePower_L3",
+        "EVPresentActivePower",
+        "EVPresentActivePower_L2",
+        "EVPresentActivePower_L3",
+        "EVPresentReactivePower",
+        "EVPresentReactivePower_L2",
+        "EVPresentReactivePower_L3",
+        "EVMaximumDischargePower",
+        "EVMaximumDischargePower_L2",
+        "EVMaximumDischargePower_L3",
+        "EVMinimumDischargePower",
+        "EVMinimumDischargePower_L2",
+        "EVMinimumDischargePower_L3"
+      ],
+      "relations": [
+        "BPT_Scheduled_AC_CLReqControlModeType extends Scheduled_AC_CLReqControlModeType",
+        "Scheduled_AC_CLReqControlModeType includes multiple elements for energy requests, charge power limits, present power states, and discharge power limits"
+      ],
+      "protocol_elements": [
+        "BPT_Scheduled_AC_CLReqControlModeType",
+        "Scheduled_AC_CLReqControlModeType",
+        "energy request parameters",
+        "charge power limits",
+        "present power states",
+        "discharge power limits",
+        "per-phase specifications"
+      ],
+      "security_observations": [
+        "The schema does not directly indicate security mechanisms but defines data elements that could be subject to integrity checks and encryption during transmission."
+      ],
+      "attack_surface_hints": [
+        "Potential tampering with energy request values or power limits could impact charging session safety and efficiency.",
+        "Manipulation of present power states might mislead the charging system about the EV's actual power consumption."
+      ],
+      "protocol_relevance": [
+        "Understanding this schema is crucial for implementing correct message structures in EVCC and SECC communications.",
+        "It ensures proper negotiation of charging parameters between the EV and the charging station.",
+        "The detailed breakdown aids in compliance with ISO 15118-20 for scheduled AC charging scenarios."
+      ],
+      "visible_text": [
+        "Scheduled_AC_CLReqControlModeType (extension)",
+        "BPT_Scheduled_AC_CLReqControlMode...",
+        "EVTargetEnergyRequest",
+        "EVMaximumEnergyRequest",
+        "EVMinimumEnergyRequest",
+        "EVMaximumChargePower",
+        "EVMaximumChargePower_L2",
+        "EVMaximumChargePower_L3",
+        "EVMinimumChargePower",
+        "EVMinimumChargePower_L2",
+        "EVMinimumChargePower_L3",
+        "EVPresentActivePower",
+        "EVPresentActivePower_L2",
+        "EVPresentActivePower_L3",
+        "EVPresentReactivePower",
+        "EVPresentReactivePower_L2",
+        "EVPresentReactivePower_L3",
+        "EVMaximumDischargePower",
+        "EVMaximumDischargePower_L2",
+        "EVMaximumDischargePower_L3",
+        "EVMinimumDischargePower",
+        "EVMinimumDischargePower_L2",
+        "EVMinimumDischargePower_L3"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          209,
+          163,
+          1001,
+          1266
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 177 — Schema diagram - BPT_Scheduled_AC_CLReqControlModeType\nThe elements of this message are used according to Table 168.",
+      "block_bbox": [
+        136,
+        1300,
+        1022,
+        1367
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          136.0,
+          1300.0
+        ],
+        [
+          1022.0,
+          1300.0
+        ],
+        [
+          1022.0,
+          1367.0
+        ],
+        [
+          136.0,
+          1367.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 168 — Semantics and type definition for BPT_Scheduled_AC_CLReqControlModeType",
+      "block_bbox": [
+        166,
+        1385,
+        1093,
+        1415
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          166.0,
+          1385.0
+        ],
+        [
+          1093.0,
+          1385.0
+        ],
+        [
+          1093.0,
+          1415.0
+        ],
+        [
+          166.0,
+          1415.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1629,
+        1120,
+        1683
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          61.0,
+          1637.0
+        ],
+        [
+          1119.0,
+          1637.0
+        ],
+        [
+          1119.0,
+          1682.0
+        ],
+        [
+          61.0,
+          1682.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "223",
+      "block_bbox": [
+        1077,
+        1623,
+        1119,
+        1647
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          1077,
+          1623
+        ],
+        [
+          1077,
+          1638
+        ],
+        [
+          1106,
+          1638
+        ],
+        [
+          1107,
+          1639
+        ],
+        [
+          1107,
+          1646
+        ],
+        [
+          1118,
+          1646
+        ],
+        [
+          1118,
+          1623
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8639501929283142,
+        "coordinate": [
+          866,
+          68,
+          1119,
+          97
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            68.0
+          ],
+          [
+            1119.0,
+            68.0
+          ],
+          [
+            1119.0,
+            97.0
+          ],
+          [
+            866.0,
+            97.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9391741752624512,
+        "coordinate": [
+          209,
+          163,
+          1001,
+          1266
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            209.0,
+            163.0
+          ],
+          [
+            1001.0,
+            163.0
+          ],
+          [
+            1001.0,
+            1266.0
+          ],
+          [
+            209.0,
+            1266.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8634600639343262,
+        "coordinate": [
+          136,
+          1300,
+          1022,
+          1367
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            136.0,
+            1300.0
+          ],
+          [
+            1022.0,
+            1300.0
+          ],
+          [
+            1022.0,
+            1367.0
+          ],
+          [
+            136.0,
+            1367.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8237004280090332,
+        "coordinate": [
+          166,
+          1385,
+          1093,
+          1415
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            166.0,
+            1385.0
+          ],
+          [
+            1093.0,
+            1385.0
+          ],
+          [
+            1093.0,
+            1415.0
+          ],
+          [
+            166.0,
+            1415.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8685043454170227,
+        "coordinate": [
+          61,
+          1629,
+          1120,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1637.0
+          ],
+          [
+            1119.0,
+            1637.0
+          ],
+          [
+            1119.0,
+            1682.0
+          ],
+          [
+            61.0,
+            1682.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7148731350898743,
+        "coordinate": [
+          1077,
+          1623,
+          1119,
+          1647
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            1077,
+            1623
+          ],
+          [
+            1077,
+            1638
+          ],
+          [
+            1106,
+            1638
+          ],
+          [
+            1107,
+            1639
+          ],
+          [
+            1107,
+            1646
+          ],
+          [
+            1118,
+            1646
+          ],
+          [
+            1118,
+            1623
+          ]
+        ]
+      }
+    ]
+  }
+}

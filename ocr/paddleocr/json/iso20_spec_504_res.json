@@ -1,0 +1,857 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 504,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "<PCID> = <WMI> <S> <ID Type> <S> <OEM's own unique ID> <S>\n<Check Digit>\n<WMI> = 3 (ALPHA / DIGIT)\n; Three alphanumeric characters for the World\nManufacturer Identifier (WMI) code, as per ISO\n3780\n<ID Type> = \"P\"\n; one character \"P\" indicating that this ID\nrepresents a reference to a PCID\n<OEM's own unique ID> = Minimum 13 (ALPHA / DIGIT)\nMaximum 250 (ALPHA / DIGIT)\n; OEM's own unique ID for clearly identifying\na single vehicle made by the manufacturer\n<Check Digit> = *1 (ALPHA / DIGIT)\n; Used to verify valid PCID, see sub-clause\nC.6 for its computation\nALPHA = %x41-5A / %x61-7A\n; according to IETF RFC 5234 (7-Bit ASCII), case-\ninsensitive (IETF RFC 7405)\nDIGIT = %x30-39\n; according to IETF RFC 5234 (7-Bit ASCII)\n<S> = *1 (\"-\" )\n; optional separator, but advised not to use it between\nIT systems and only for visibility purposes",
+      "block_bbox": [
+        375,
+        159,
+        1121,
+        1062
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          375.0,
+          159.0
+        ],
+        [
+          1121.0,
+          159.0
+        ],
+        [
+          1121.0,
+          1062.0
+        ],
+        [
+          375.0,
+          1062.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "C.2.2 PCID semantics",
+      "block_bbox": [
+        137,
+        1078,
+        366,
+        1105
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          137.0,
+          1078.0
+        ],
+        [
+          366.0,
+          1078.0
+        ],
+        [
+          366.0,
+          1105.0
+        ],
+        [
+          137.0,
+          1105.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "[V2G20-2081]",
+      "block_bbox": [
+        139,
+        1128,
+        287,
+        1157
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          139.0,
+          1128.0
+        ],
+        [
+          287.0,
+          1128.0
+        ],
+        [
+          287.0,
+          1157.0
+        ],
+        [
+          139.0,
+          1157.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The <PCID> shall be interpreted as case-insensitive, i.e. \"DE8-P-AA00003C4D58Y-2\" is exactly the same ID as \"de8-P-aA00003C4d58y-2\".",
+      "block_bbox": [
+        314,
+        1129,
+        1113,
+        1180
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          314.0,
+          1129.0
+        ],
+        [
+          1113.0,
+          1129.0
+        ],
+        [
+          1113.0,
+          1180.0
+        ],
+        [
+          314.0,
+          1180.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The hyphen (\"-\") is simply used as a separator between the elements <WMI>, <ID Type>, <OEM's own unique ID> and <Check Digit>.",
+      "block_bbox": [
+        136,
+        1205,
+        1119,
+        1258
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          136.0,
+          1205.0
+        ],
+        [
+          1119.0,
+          1205.0
+        ],
+        [
+          1119.0,
+          1258.0
+        ],
+        [
+          136.0,
+          1258.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "C.3 Supply equipment communications controller identifier (SECCID)",
+      "block_bbox": [
+        136,
+        1283,
+        915,
+        1313
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          136.0,
+          1283.0
+        ],
+        [
+          915.0,
+          1283.0
+        ],
+        [
+          915.0,
+          1313.0
+        ],
+        [
+          136.0,
+          1313.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2082]\nThe CSO/SA operating the SECC shall ensure that the SECCID does not change during an ISO 15118-20 communication session.",
+      "block_bbox": [
+        139,
+        1333,
+        287,
+        1361
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          139.0,
+          1333.0
+        ],
+        [
+          287.0,
+          1333.0
+        ],
+        [
+          287.0,
+          1361.0
+        ],
+        [
+          139.0,
+          1361.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        321,
+        1334,
+        1121,
+        1386
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          321.0,
+          1334.0
+        ],
+        [
+          1121.0,
+          1334.0
+        ],
+        [
+          1121.0,
+          1386.0
+        ],
+        [
+          321.0,
+          1386.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE Since SECCID is included in the SECC certificate, the only way to change the SECCID is to update the SECC certificate. The CSO/SA operating the SECC can update the SECC certificate in the SECC with a new one. At its discretion, the CSO/SA operating the SECC can choose to use a different SECCID in this new SECC certificate. Changing the certificate while it is in use can result in unforeseen issues.",
+      "block_bbox": [
+        136,
+        1409,
+        1121,
+        1507
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          136.0,
+          1409.0
+        ],
+        [
+          1121.0,
+          1409.0
+        ],
+        [
+          1121.0,
+          1507.0
+        ],
+        [
+          136.0,
+          1507.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "C.3.1 SECCID syntax",
+      "block_bbox": [
+        138,
+        1526,
+        354,
+        1553
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          138.0,
+          1526.0
+        ],
+        [
+          354.0,
+          1526.0
+        ],
+        [
+          354.0,
+          1553.0
+        ],
+        [
+          138.0,
+          1553.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1631,
+        1119,
+        1682
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          61.0,
+          1631.0
+        ],
+        [
+          1119.0,
+          1631.0
+        ],
+        [
+          1119.0,
+          1682.0
+        ],
+        [
+          61.0,
+          1682.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "499",
+      "block_bbox": [
+        1078,
+        1624,
+        1119,
+        1643
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          1078,
+          1624
+        ],
+        [
+          1078,
+          1642
+        ],
+        [
+          1118,
+          1642
+        ],
+        [
+          1118,
+          1624
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8684767484664917,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.957379162311554,
+        "coordinate": [
+          375,
+          159,
+          1121,
+          1062
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            375.0,
+            159.0
+          ],
+          [
+            1121.0,
+            159.0
+          ],
+          [
+            1121.0,
+            1062.0
+          ],
+          [
+            375.0,
+            1062.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8370125889778137,
+        "coordinate": [
+          137,
+          1078,
+          366,
+          1105
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            1078.0
+          ],
+          [
+            366.0,
+            1078.0
+          ],
+          [
+            366.0,
+            1105.0
+          ],
+          [
+            137.0,
+            1105.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.48696109652519226,
+        "coordinate": [
+          139,
+          1128,
+          287,
+          1157
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            139.0,
+            1128.0
+          ],
+          [
+            287.0,
+            1128.0
+          ],
+          [
+            287.0,
+            1157.0
+          ],
+          [
+            139.0,
+            1157.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7891788482666016,
+        "coordinate": [
+          314,
+          1129,
+          1113,
+          1180
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            314.0,
+            1129.0
+          ],
+          [
+            1113.0,
+            1129.0
+          ],
+          [
+            1113.0,
+            1180.0
+          ],
+          [
+            314.0,
+            1180.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9015515446662903,
+        "coordinate": [
+          136,
+          1205,
+          1119,
+          1258
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            136.0,
+            1205.0
+          ],
+          [
+            1119.0,
+            1205.0
+          ],
+          [
+            1119.0,
+            1258.0
+          ],
+          [
+            136.0,
+            1258.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8651090860366821,
+        "coordinate": [
+          136,
+          1283,
+          915,
+          1313
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            136.0,
+            1283.0
+          ],
+          [
+            915.0,
+            1283.0
+          ],
+          [
+            915.0,
+            1313.0
+          ],
+          [
+            136.0,
+            1313.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 15,
+        "label": "inline_formula",
+        "score": 0.5076652765274048,
+        "coordinate": [
+          259,
+          1206,
+          301,
+          1232
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            258.9999694824219,
+            1205.9998779296875
+          ],
+          [
+            299.9999694824219,
+            1205.9998779296875
+          ],
+          [
+            299.9999694824219,
+            1230.9998779296875
+          ],
+          [
+            258.9999694824219,
+            1230.9998779296875
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.46917837858200073,
+        "coordinate": [
+          139,
+          1333,
+          287,
+          1361
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            139.0,
+            1333.0
+          ],
+          [
+            287.0,
+            1333.0
+          ],
+          [
+            287.0,
+            1361.0
+          ],
+          [
+            139.0,
+            1361.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9029858112335205,
+        "coordinate": [
+          321,
+          1334,
+          1121,
+          1386
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            321.0,
+            1334.0
+          ],
+          [
+            1121.0,
+            1334.0
+          ],
+          [
+            1121.0,
+            1386.0
+          ],
+          [
+            321.0,
+            1386.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9452266693115234,
+        "coordinate": [
+          136,
+          1409,
+          1121,
+          1507
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            136.0,
+            1409.0
+          ],
+          [
+            1121.0,
+            1409.0
+          ],
+          [
+            1121.0,
+            1507.0
+          ],
+          [
+            136.0,
+            1507.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8491395711898804,
+        "coordinate": [
+          138,
+          1526,
+          354,
+          1553
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            138.0,
+            1526.0
+          ],
+          [
+            354.0,
+            1526.0
+          ],
+          [
+            354.0,
+            1553.0
+          ],
+          [
+            138.0,
+            1553.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6998059749603271,
+        "coordinate": [
+          61,
+          1631,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1631.0
+          ],
+          [
+            1119.0,
+            1631.0
+          ],
+          [
+            1119.0,
+            1682.0
+          ],
+          [
+            61.0,
+            1682.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7796692252159119,
+        "coordinate": [
+          1078,
+          1624,
+          1119,
+          1643
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            1078,
+            1624
+          ],
+          [
+            1078,
+            1642
+          ],
+          [
+            1118,
+            1642
+          ],
+          [
+            1118,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

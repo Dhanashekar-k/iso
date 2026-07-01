@@ -1,0 +1,1063 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 116,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        68,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          68.0
+        ],
+        [
+          1118.0,
+          68.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This diagram illustrates the structure of a contract certificate data packet used in ISO 15118-20 for secure EV charging communications. It shows how the contract private key is encrypted using parameters provided by the OEM provisioning certificate and public key. The encrypted key is then packaged along with ephemeral DH public key into a contract certificate data packet. This packet is signed by the Certificate Provisioning Service (CPS) and verified by the EVCC. The eMSP Root CA certificate and Sub-CA certificates form part of the trust chain for the contract certificate.",
+      "diagram_type": "certificate_structure",
+      "summary_short": "Illustration of the contract certificate data packet structure and its encryption process within the ISO 15118-20 framework.",
+      "caption": "",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_147_164_1108_725.jpg",
+      "entities": [
+        "eMSP Root CA certificate",
+        "OEM prov. certificate",
+        "OEM prov. public key",
+        "contract certificate",
+        "contract private key",
+        "contract public key",
+        "ephemeral DH public key",
+        "SECC",
+        "EVCC",
+        "SA/eMSP"
+      ],
+      "relations": [
+        "Encryption of contract private key by SA/eMSP",
+        "Parameter exchange between OEM prov. certificate and contract certificate data packet",
+        "Signature verification of CPS by EVCC",
+        "Trust chain involving eMSP Root CA certificate and Sub-CA certificates"
+      ],
+      "protocol_elements": [
+        "contract certificate data packet",
+        "encryption",
+        "signature",
+        "public key",
+        "private key",
+        "ephemeral DH public key",
+        "B2B communication",
+        "trust chain",
+        "root certificate",
+        "sub-CA certificates"
+      ],
+      "security_observations": [
+        "The contract private key is securely encrypted using parameters from the OEM provisioning certificate.",
+        "The contract certificate data packet includes a signature verifiable by the EVCC for authenticity.",
+        "The trust chain ensures the integrity and trustworthiness of the certificates involved."
+      ],
+      "attack_surface_hints": [
+        "Potential interception during B2B communication if not properly secured.",
+        "Risk of unauthorized access to the contract private key if encryption is compromised.",
+        "Vulnerability in the trust chain if any of the certificates are compromised."
+      ],
+      "protocol_relevance": [
+        "This figure is crucial for understanding the secure handling of contract certificates in ISO 15118-20.",
+        "It highlights the importance of proper encryption and signature verification in maintaining the security of EV charging communications.",
+        "The trust chain depicted is essential for establishing a secure connection between the EVCC and SECC."
+      ],
+      "visible_text": [
+        "eMSP Root CA certificate",
+        "OEM prov. certificate",
+        "OEM prov. public key",
+        "contract certificate",
+        "contract private key",
+        "contract public key",
+        "ephemeral DH public key",
+        "encrypted by SA/eMSP",
+        "contract certificate data packet",
+        "signature of CPS that EVCC can verify",
+        "SECC",
+        "EVCC",
+        "SA",
+        "eMobility service provider (eMSP)",
+        "B2B communication (not defined in this document)",
+        "certificate provisioning service (CPS)"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          147,
+          164,
+          1108,
+          725
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "text",
+      "block_content": "Key",
+      "block_bbox": [
+        137,
+        749,
+        177,
+        772
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          137.0,
+          749.0
+        ],
+        [
+          176.0,
+          749.0
+        ],
+        [
+          176.0,
+          771.0
+        ],
+        [
+          137.0,
+          771.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "This is the root certificate which the eMSP uses to derive the contract certificate. This root does not need to be present in the EVCC but the CPS needs to handle it according to well established guidelines.",
+      "block_bbox": [
+        135,
+        781,
+        1112,
+        829
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          135.0,
+          781.0
+        ],
+        [
+          1112.0,
+          781.0
+        ],
+        [
+          1112.0,
+          829.0
+        ],
+        [
+          135.0,
+          829.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "b The signature of the CPS ensures that the data are authentic.",
+      "block_bbox": [
+        136,
+        836,
+        648,
+        861
+      ],
+      "block_id": 4,
+      "block_order": 3,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          136.0,
+          836.0
+        ],
+        [
+          648.0,
+          836.0
+        ],
+        [
+          648.0,
+          861.0
+        ],
+        [
+          136.0,
+          861.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Encrypted with AES in CFB mode based on ECDH shared secret with input from the TPM 2.0 TPM storage key (public key) coming from the OEM provisioning certificate and is additionally protected with an HMAC which binds the encrypted contract private key to the corresponding contract public key.",
+      "block_bbox": [
+        135,
+        870,
+        1083,
+        942
+      ],
+      "block_id": 5,
+      "block_order": 4,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          135.0,
+          870.0
+        ],
+        [
+          1083.0,
+          870.0
+        ],
+        [
+          1083.0,
+          942.0
+        ],
+        [
+          135.0,
+          942.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Figure 26 — Contract key encryption for direct import into EVCC's TPM 2.0 (for (elliptic curve) EC P-521/secp521r1)",
+      "block_bbox": [
+        146,
+        951,
+        1107,
+        1005
+      ],
+      "block_id": 6,
+      "block_order": 5,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          146.0,
+          951.0
+        ],
+        [
+          1107.0,
+          951.0
+        ],
+        [
+          1107.0,
+          1005.0
+        ],
+        [
+          146.0,
+          1005.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 5 Key encryption process and structures illustrated in Figure 26 are valid for both currently specified (elliptic curve) ECs. In case of the Ed448 curve, the length of the contract private key, encrypted TPM 2.0 contract private key and HMAC should be adjusted.",
+      "block_bbox": [
+        136,
+        1013,
+        1121,
+        1088
+      ],
+      "block_id": 7,
+      "block_order": 6,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          136.0,
+          1013.0
+        ],
+        [
+          1121.0,
+          1013.0
+        ],
+        [
+          1121.0,
+          1088.0
+        ],
+        [
+          136.0,
+          1088.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 6 The SA can either send secp521 (see [V2G20-2674]) or Curve448 (see [V2G20-2319]) based encrypted contract private key using the TPM_EncryptedPrivateKey parameter.",
+      "block_bbox": [
+        135,
+        1107,
+        1119,
+        1158
+      ],
+      "block_id": 8,
+      "block_order": 7,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          135.0,
+          1107.0
+        ],
+        [
+          1119.0,
+          1107.0
+        ],
+        [
+          1119.0,
+          1158.0
+        ],
+        [
+          135.0,
+          1158.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2522]\nOnce the sender sends the data to the certificate provisioning service (CPS) for verification and signature generation, the sender shall irretrievably erase/delete/destroy the contract certificate private keys (both the encrypted and unencrypted format), ECDHE private key and the session key as generated in 7.9.2.5.3.",
+      "block_bbox": [
+        138,
+        1179,
+        288,
+        1207
+      ],
+      "block_id": 9,
+      "block_order": 8,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          138.0,
+          1179.0
+        ],
+        [
+          288.0,
+          1179.0
+        ],
+        [
+          288.0,
+          1207.0
+        ],
+        [
+          138.0,
+          1207.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        321,
+        1179,
+        1121,
+        1311
+      ],
+      "block_id": 10,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          321.0,
+          1179.0
+        ],
+        [
+          1121.0,
+          1179.0
+        ],
+        [
+          1121.0,
+          1311.0
+        ],
+        [
+          321.0,
+          1311.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 7 This ensures that the contract certificate private key cannot be compromised through a compromised SA. It also ensures that the ECDHE private key or session key are not reused. It further ensures that the same ciphertext is not sent out again to the receiver.",
+      "block_bbox": [
+        137,
+        1331,
+        1120,
+        1406
+      ],
+      "block_id": 11,
+      "block_order": 10,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          137.0,
+          1331.0
+        ],
+        [
+          1120.0,
+          1331.0
+        ],
+        [
+          1120.0,
+          1406.0
+        ],
+        [
+          137.0,
+          1406.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 8 This requirement is simply alluding to unencrypted contract certificate private keys, ciphertext, session keys, etc. It does not refer to the SignedInstallationData that the eMSP gets back from the CPS which includes the CPS certificates and the CPS signature on the entire data. It also does not refer to the ECDH public key that the eMSP sends to the EVCC in DHPublicKey parameter.",
+      "block_bbox": [
+        136,
+        1427,
+        1121,
+        1523
+      ],
+      "block_id": 12,
+      "block_order": 11,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          136.0,
+          1427.0
+        ],
+        [
+          1121.0,
+          1427.0
+        ],
+        [
+          1121.0,
+          1523.0
+        ],
+        [
+          136.0,
+          1523.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.9.2.5.3.4 Direct import of contract certificate private key into EVCC with TPM 2.0",
+      "block_bbox": [
+        194,
+        1542,
+        1066,
+        1569
+      ],
+      "block_id": 13,
+      "block_order": 12,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          194.0,
+          1542.0
+        ],
+        [
+          1066.0,
+          1542.0
+        ],
+        [
+          1066.0,
+          1569.0
+        ],
+        [
+          194.0,
+          1569.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          61.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1630.0
+        ],
+        [
+          1119.0,
+          1683.0
+        ],
+        [
+          61.0,
+          1683.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "111",
+      "block_bbox": [
+        1079,
+        1624,
+        1118,
+        1644
+      ],
+      "block_id": 15,
+      "block_order": null,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          1079,
+          1624
+        ],
+        [
+          1079,
+          1643
+        ],
+        [
+          1117,
+          1643
+        ],
+        [
+          1117,
+          1624
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8699009418487549,
+        "coordinate": [
+          866,
+          68,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            68.0
+          ],
+          [
+            1118.0,
+            68.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9671170711517334,
+        "coordinate": [
+          147,
+          164,
+          1108,
+          725
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            147.0,
+            164.0
+          ],
+          [
+            1108.0,
+            164.0
+          ],
+          [
+            1108.0,
+            725.0
+          ],
+          [
+            147.0,
+            725.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.4440707862377167,
+        "coordinate": [
+          137,
+          749,
+          177,
+          772
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            749.0
+          ],
+          [
+            176.0,
+            749.0
+          ],
+          [
+            176.0,
+            771.0
+          ],
+          [
+            137.0,
+            771.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8909313082695007,
+        "coordinate": [
+          135,
+          781,
+          1112,
+          829
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            135.0,
+            781.0
+          ],
+          [
+            1112.0,
+            781.0
+          ],
+          [
+            1112.0,
+            829.0
+          ],
+          [
+            135.0,
+            829.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8454402089118958,
+        "coordinate": [
+          136,
+          836,
+          648,
+          861
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            836.0
+          ],
+          [
+            648.0,
+            836.0
+          ],
+          [
+            648.0,
+            861.0
+          ],
+          [
+            136.0,
+            861.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9187219738960266,
+        "coordinate": [
+          135,
+          870,
+          1083,
+          942
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            135.0,
+            870.0
+          ],
+          [
+            1083.0,
+            870.0
+          ],
+          [
+            1083.0,
+            942.0
+          ],
+          [
+            135.0,
+            942.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6616663932800293,
+        "coordinate": [
+          146,
+          951,
+          1107,
+          1005
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            146.0,
+            951.0
+          ],
+          [
+            1107.0,
+            951.0
+          ],
+          [
+            1107.0,
+            1005.0
+          ],
+          [
+            146.0,
+            1005.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9286481738090515,
+        "coordinate": [
+          136,
+          1013,
+          1121,
+          1088
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            136.0,
+            1013.0
+          ],
+          [
+            1121.0,
+            1013.0
+          ],
+          [
+            1121.0,
+            1088.0
+          ],
+          [
+            136.0,
+            1088.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9032300114631653,
+        "coordinate": [
+          135,
+          1107,
+          1119,
+          1158
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            135.0,
+            1107.0
+          ],
+          [
+            1119.0,
+            1107.0
+          ],
+          [
+            1119.0,
+            1158.0
+          ],
+          [
+            135.0,
+            1158.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6324942708015442,
+        "coordinate": [
+          138,
+          1179,
+          288,
+          1207
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            138.0,
+            1179.0
+          ],
+          [
+            288.0,
+            1179.0
+          ],
+          [
+            288.0,
+            1207.0
+          ],
+          [
+            138.0,
+            1207.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9518125653266907,
+        "coordinate": [
+          321,
+          1179,
+          1121,
+          1311
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            321.0,
+            1179.0
+          ],
+          [
+            1121.0,
+            1179.0
+          ],
+          [
+            1121.0,
+            1311.0
+          ],
+          [
+            321.0,
+            1311.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9195846319198608,
+        "coordinate": [
+          137,
+          1331,
+          1120,
+          1406
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            137.0,
+            1331.0
+          ],
+          [
+            1120.0,
+            1331.0
+          ],
+          [
+            1120.0,
+            1406.0
+          ],
+          [
+            137.0,
+            1406.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.949009895324707,
+        "coordinate": [
+          136,
+          1427,
+          1121,
+          1523
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            136.0,
+            1427.0
+          ],
+          [
+            1121.0,
+            1427.0
+          ],
+          [
+            1121.0,
+            1523.0
+          ],
+          [
+            136.0,
+            1523.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.6046746373176575,
+        "coordinate": [
+          194,
+          1542,
+          1066,
+          1569
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            194.0,
+            1542.0
+          ],
+          [
+            1066.0,
+            1542.0
+          ],
+          [
+            1066.0,
+            1569.0
+          ],
+          [
+            194.0,
+            1569.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8187900185585022,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1630.0
+          ],
+          [
+            1119.0,
+            1683.0
+          ],
+          [
+            61.0,
+            1683.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7297630906105042,
+        "coordinate": [
+          1079,
+          1624,
+          1118,
+          1644
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            1079,
+            1624
+          ],
+          [
+            1079,
+            1643
+          ],
+          [
+            1117,
+            1643
+          ],
+          [
+            1117,
+            1624
+          ]
+        ]
+      }
+    ]
+  }
+}

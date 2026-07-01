@@ -1,0 +1,641 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 217,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram details the composition of the WPT_ChargeParameterDiscoveryRes message within the ISO 15118-20 standard. It shows the hierarchical structure starting with the root element 'WPT_ChargeParameterDiscoveryRes' which extends 'v2gci_ct:ChargeParameterDiscoveryResType'. The message includes a Header and ResponseCode at the top level. Further down, it specifies parameters related to power class, minimum and maximum output powers, ground clearance support, coil current limits, and manufacturer-specific data containers. This structure is crucial for defining how wireless power transfer charge parameters are communicated between the EVCC and SECC during the discovery phase.",
+      "diagram_type": "message_flow",
+      "summary_short": "Schema diagram illustrating the structure of WPT_ChargeParameterDiscoveryRes message in ISO 15118-20.",
+      "caption": "Figure 79 — Schema diagram - WPT_ChargeParameterDiscoveryRes | Table 75 — Semantics and type definition for WPT_ChargeParameterDiscoveryRes",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_143_173_938_748.jpg",
+      "entities": [
+        "WPT_ChargeParameterDiscoveryRes",
+        "v2gci_ct:ChargeParameterDiscoveryResType",
+        "Header",
+        "ResponseCode",
+        "PDInputPowerClass",
+        "SDMinOutputPower",
+        "SDMaxOutputPower",
+        "SDMaxGroundClearanceSupport",
+        "SDMinGroundClearanceSupport",
+        "PDMinCoilCurrent",
+        "PDMaxCoilCurrent",
+        "SDManufacturerSpecificDataContainer"
+      ],
+      "relations": [
+        "WPT_ChargeParameterDiscoveryRes extends v2gci_ct:ChargeParameterDiscoveryResType",
+        "Header and ResponseCode are direct children of WPT_ChargeParameterDiscoveryRes",
+        "PDInputPowerClass, SDMinOutputPower, SDMaxOutputPower, SDMaxGroundClearanceSupport, SDMinGroundClearanceSupport, PDMinCoilCurrent, PDMaxCoilCurrent, and SDManufacturerSpecificDataContainer are nested under WPT_ChargeParameterDiscoveryRes"
+      ],
+      "protocol_elements": [
+        "WPT_ChargeParameterDiscoveryRes",
+        "v2gci_ct:ChargeParameterDiscoveryResType",
+        "Header",
+        "ResponseCode",
+        "PDInputPowerClass",
+        "SDMinOutputPower",
+        "SDMaxOutputPower",
+        "SDMaxGroundClearanceSupport",
+        "SDMinGroundClearanceSupport",
+        "PDMinCoilCurrent",
+        "PDMaxCoilCurrent",
+        "SDManufacturerSpecificDataContainer"
+      ],
+      "security_observations": [
+        "The message structure does not directly indicate any security mechanisms but implies the need for secure transmission of charge parameters.",
+        "Sensitive parameters like power limits and coil currents should be protected against tampering."
+      ],
+      "attack_surface_hints": [
+        "Potential interception or modification of charge parameter messages could lead to unsafe charging conditions.",
+        "Trust boundary exists between the EVCC and SECC where this message is exchanged."
+      ],
+      "protocol_relevance": [
+        "Understanding this message structure is essential for implementing the WPT charge parameter discovery process correctly.",
+        "It ensures interoperability between different EVs and charging stations supporting wireless power transfer."
+      ],
+      "visible_text": [
+        "WPT_ChargeParameterDiscoveryRes",
+        "v2gci_ct:ChargeParameterDiscoveryResType",
+        "Header",
+        "ResponseCode",
+        "PDInputPowerClass",
+        "SDMinOutputPower",
+        "SDMaxOutputPower",
+        "SDMaxGroundClearanceSupport",
+        "SDMinGroundClearanceSupport",
+        "PDMinCoilCurrent",
+        "PDMaxCoilCurrent",
+        "SDManufacturerSpecificDataContainer",
+        "0..16"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          143,
+          173,
+          938,
+          748
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 79 — Schema diagram - WPT_ChargeParameterDiscoveryRes",
+      "block_bbox": [
+        210,
+        781,
+        911,
+        809
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          210.0,
+          781.0
+        ],
+        [
+          911.0,
+          781.0
+        ],
+        [
+          911.0,
+          809.0
+        ],
+        [
+          210.0,
+          809.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 75.",
+      "block_bbox": [
+        67,
+        829,
+        651,
+        856
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          67.0,
+          829.0
+        ],
+        [
+          651.0,
+          829.0
+        ],
+        [
+          651.0,
+          856.0
+        ],
+        [
+          67.0,
+          856.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 75 — Semantics and type definition for WPT_ChargeParameterDiscoveryRes",
+      "block_bbox": [
+        138,
+        876,
+        982,
+        904
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          138.0,
+          876.0
+        ],
+        [
+          982.0,
+          876.0
+        ],
+        [
+          982.0,
+          904.0
+        ],
+        [
+          138.0,
+          904.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>Header</td><td>complexType:MessageHeaderTyperefer to 8.3.3</td><td>Contains general information, used for all messages.</td></tr><tr><td>ResponseCode</td><td>simpleType:responseCodeTyperefer to Annex A for the type definition</td><td>ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC.</td></tr><tr><td>PDInputPowerClass</td><td>simpleType:WPT_PowerClassTyperefer to Annex A for the type definition</td><td>Power class supported by the primary device. Possible values for MF-WPT input power classes are:MF-WPT1,MF-WPT2,MF-WPT3 and MF-WPT4 according to IEC TS 61980-3</td></tr><tr><td>SDMinOutputPower</td><td>complexType:RationalNumberTyperefer to 8.3.5.3.8</td><td>Minimum power in watts drawn by the secondary device</td></tr><tr><td>SDMaxOutputPower</td><td>complexType:RationalNumberTyperefer to 8.3.5.3.8</td><td>Maximum power in watts drawn by the secondary device</td></tr></table>",
+      "block_bbox": [
+        67,
+        910,
+        1053,
+        1522
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          67.0,
+          910.0
+        ],
+        [
+          1053.0,
+          910.0
+        ],
+        [
+          1053.0,
+          1522.0
+        ],
+        [
+          67.0,
+          1522.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "212",
+      "block_bbox": [
+        69,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          69.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          69.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1635,
+        1119,
+        1683
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          60,
+          1643
+        ],
+        [
+          60,
+          1682
+        ],
+        [
+          1065,
+          1682
+        ],
+        [
+          1118,
+          1666
+        ],
+        [
+          1118,
+          1635
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8752596378326416,
+        "coordinate": [
+          70,
+          68,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9407345652580261,
+        "coordinate": [
+          143,
+          173,
+          938,
+          748
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            143.0,
+            173.0
+          ],
+          [
+            938.0,
+            173.0
+          ],
+          [
+            938.0,
+            748.0
+          ],
+          [
+            143.0,
+            748.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.882512629032135,
+        "coordinate": [
+          210,
+          781,
+          911,
+          809
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            210.0,
+            781.0
+          ],
+          [
+            911.0,
+            781.0
+          ],
+          [
+            911.0,
+            809.0
+          ],
+          [
+            210.0,
+            809.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6945971846580505,
+        "coordinate": [
+          67,
+          829,
+          651,
+          856
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            67.0,
+            829.0
+          ],
+          [
+            651.0,
+            829.0
+          ],
+          [
+            651.0,
+            856.0
+          ],
+          [
+            67.0,
+            856.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8769478797912598,
+        "coordinate": [
+          138,
+          876,
+          982,
+          904
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            138.0,
+            876.0
+          ],
+          [
+            982.0,
+            876.0
+          ],
+          [
+            982.0,
+            904.0
+          ],
+          [
+            138.0,
+            904.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9793233871459961,
+        "coordinate": [
+          67,
+          910,
+          1053,
+          1522
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            67.0,
+            910.0
+          ],
+          [
+            1053.0,
+            910.0
+          ],
+          [
+            1053.0,
+            1522.0
+          ],
+          [
+            67.0,
+            1522.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.6579192280769348,
+        "coordinate": [
+          69,
+          1614,
+          116,
+          1636
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            69.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            69.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5446920394897461,
+        "coordinate": [
+          797,
+          1616,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.49646300077438354,
+        "coordinate": [
+          60,
+          1635,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60,
+            1643
+          ],
+          [
+            60,
+            1682
+          ],
+          [
+            1065,
+            1682
+          ],
+          [
+            1118,
+            1666
+          ],
+          [
+            1118,
+            1635
+          ]
+        ]
+      }
+    ]
+  }
+}

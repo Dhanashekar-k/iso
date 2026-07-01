@@ -1,0 +1,1082 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 107,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This diagram illustrates the AES-GCM-256 encryption process applied to a 521-bit contract certificate private key within the ISO 15118-20 framework. It shows how the plain text (521-bit private key), combined with additional data, is encrypted using a 96-bit Initialization Vector (IV) and a session key. The result is a 528-bit ciphertext along with a 128-bit authentication tag, ensuring secure transmission of the private key between the SA (eMSP) and the EVCC without TPM 2.0.",
+      "diagram_type": "cryptographic_data_structure",
+      "summary_short": "Illustration of the AES-GCM-256 encryption process for a 521-bit contract certificate private key in ISO 15118-20.",
+      "caption": "encrypted521bitPrivateKeyType | Figure 18 — encrypted521bitPrivateKeyType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_85_172_1036_695.jpg",
+      "entities": [
+        "Contract certificate private key",
+        "AES-GCM-256 encryption",
+        "Initialization Vector (IV)",
+        "Ciphertext (encrypted private key)",
+        "Tag"
+      ],
+      "relations": [
+        "The IV and plain text are inputs to the AES-GCM-256 encryption process.",
+        "The encryption outputs the ciphertext and tag."
+      ],
+      "protocol_elements": [
+        "AES-GCM-256",
+        "IV",
+        "521-bit private key",
+        "528-bit Plain Text",
+        "528-bit Ciphertext",
+        "128-bit Tag",
+        "PCID",
+        "SKI"
+      ],
+      "security_observations": [
+        "The use of AES-GCM-256 ensures confidentiality and integrity of the private key during transmission.",
+        "A 96-bit IV with sufficient entropy enhances security against replay attacks."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities if the IV lacks sufficient randomness.",
+        "Risk of exposure if the session key is compromised."
+      ],
+      "protocol_relevance": [
+        "This figure is crucial for understanding the encryption mechanism for private keys in ISO 15118-20, ensuring secure communication between the SA and EVCC.",
+        "It highlights the importance of proper IV generation and usage in maintaining the security of cryptographic operations."
+      ],
+      "visible_text": [
+        "IV",
+        "0",
+        "Contract certificate private key",
+        "PCID",
+        "SKI",
+        "96bits",
+        "7 bits",
+        "521bits",
+        "272bits",
+        "528 bit Plain Text - This is the data that is encrypted",
+        "AES-GCM-256 encryption",
+        "Ciphertext (encrypted private key)",
+        "Tag",
+        "96 bits (12B)",
+        "528 bits (66B)",
+        "128 bits (16B)"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          85,
+          172,
+          1036,
+          695
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "encrypted521bitPrivateKeyType",
+      "block_bbox": [
+        426,
+        707,
+        779,
+        736
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          426.0,
+          707.0
+        ],
+        [
+          779.0,
+          707.0
+        ],
+        [
+          779.0,
+          736.0
+        ],
+        [
+          426.0,
+          736.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 18 — encrypted521bitPrivateKeyType",
+      "block_bbox": [
+        324,
+        746,
+        797,
+        776
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          324.0,
+          746.0
+        ],
+        [
+          797.0,
+          746.0
+        ],
+        [
+          797.0,
+          776.0
+        ],
+        [
+          324.0,
+          776.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "7.9.2.5.2.2.3 Encryption of 448 bit contract certificate private key for EVCC without TPM 2.0",
+      "block_bbox": [
+        70,
+        794,
+        1013,
+        822
+      ],
+      "block_id": 4,
+      "block_order": 1,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          70.0,
+          794.0
+        ],
+        [
+          1013.0,
+          794.0
+        ],
+        [
+          1013.0,
+          822.0
+        ],
+        [
+          70.0,
+          822.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The 448 bit private key corresponding to the contract certificate shall be encrypted by the sender (the SA (eMSP)) using the same session key used to encrypt the 521 bit private key in [V2G20-2497]. The sender shall apply the algorithm AES-GCM-256 according to NIST Special Publication 800-38D for this encryption. The initialization vector (IV) for this encryption shall be randomly generated before encryption and shall have a length of 96 bits with minimum entropy as defined by the implementer(s). The AAD for this encryption shall be calculated according to [V2G20-2492]. The encryption shall produce the 448 bit long ciphertext (encrypted private key) and 128 bit long authentication tag (\"tag\" for short).",
+      "block_bbox": [
+        254,
+        845,
+        1056,
+        1079
+      ],
+      "block_id": 5,
+      "block_order": 2,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          254.0,
+          845.0
+        ],
+        [
+          1056.0,
+          845.0
+        ],
+        [
+          1056.0,
+          1079.0
+        ],
+        [
+          254.0,
+          1079.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 1 See Figure 19 for a pictorial reference.",
+      "block_bbox": [
+        69,
+        1099,
+        499,
+        1124
+      ],
+      "block_id": 6,
+      "block_order": 3,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          69.0,
+          1099.0
+        ],
+        [
+          499.0,
+          1099.0
+        ],
+        [
+          499.0,
+          1124.0
+        ],
+        [
+          69.0,
+          1124.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 No explicit padding is required here since the 448-bit private key is byte aligned.",
+      "block_bbox": [
+        68,
+        1147,
+        859,
+        1172
+      ],
+      "block_id": 7,
+      "block_order": 4,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          68.0,
+          1147.0
+        ],
+        [
+          859.0,
+          1147.0
+        ],
+        [
+          859.0,
+          1172.0
+        ],
+        [
+          68.0,
+          1172.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 Refer to 7.3.7 for further details on random number generation. Refer to 7.9.2.5.2.2 for further details of 521 bit contract certificate private key encryption.",
+      "block_bbox": [
+        68,
+        1195,
+        1052,
+        1242
+      ],
+      "block_id": 8,
+      "block_order": 5,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          68.0,
+          1195.0
+        ],
+        [
+          1052.0,
+          1195.0
+        ],
+        [
+          1052.0,
+          1242.0
+        ],
+        [
+          68.0,
+          1242.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram illustrates the AES-GCM-256 encryption process applied to a 448-bit contract certificate private key for an EVCC without TPM 2.0. It shows the structure of the encrypted output, which consists of a 96-bit initialization vector (IV), a 448-bit ciphertext of the contract certificate private key, and a 272-bit additional authenticated data (AAD). The encryption process ensures confidentiality and integrity of the private key during transmission.",
+      "diagram_type": "cryptographic_data_structure",
+      "summary_short": "Illustration of the AES-GCM-256 encryption process for a 448-bit contract certificate private key in the context of ISO 15118-20.",
+      "caption": "Figure 19 — 448 bit contract certificate private key encryption",
+      "clause_context": "7.9.2.5.2.2.3 Encryption of 448 bit contract certificate private key for EVCC without TPM 2.0",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_100_1257_1042_1328.jpg",
+      "entities": [
+        "Contract certificate private key",
+        "Initialization Vector (IV)",
+        "Additional Authenticated Data (AAD)",
+        "Ciphertext",
+        "Authentication Tag"
+      ],
+      "relations": [
+        "AES-GCM-256 encryption links the IV, contract certificate private key, and AAD to produce the ciphertext and authentication tag."
+      ],
+      "protocol_elements": [
+        "AES-GCM-256",
+        "IV",
+        "Contract certificate private key",
+        "AAD",
+        "Ciphertext",
+        "Authentication tag"
+      ],
+      "security_observations": [
+        "The use of AES-GCM-256 provides both confidentiality and integrity protection for the contract certificate private key.",
+        "The IV is crucial for ensuring the uniqueness of the encryption operation.",
+        "The AAD allows for the inclusion of additional data that needs to be authenticated but not encrypted."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities may arise if the IV is reused or predictable.",
+        "The security of the private key depends on the strength of the AES-GCM-256 implementation and the randomness of the IV and AAD."
+      ],
+      "protocol_relevance": [
+        "This figure is essential for understanding how contract certificate private keys are securely transmitted in ISO 15118-20.",
+        "It highlights the importance of proper encryption mechanisms in maintaining the security of sensitive information in EV charging communications."
+      ],
+      "visible_text": [
+        "Ciphertext, authentication tag",
+        "AES-GCM-256",
+        "IV",
+        "Contract certificate private key",
+        "AAD",
+        "96b",
+        "448b",
+        "272b"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 9,
+        "block_bbox": [
+          100,
+          1257,
+          1042,
+          1328
+        ],
+        "group_id": 9,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 19 — 448 bit contract certificate private key encryption",
+      "block_bbox": [
+        239,
+        1356,
+        882,
+        1384
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          239.0,
+          1356.0
+        ],
+        [
+          882.0,
+          1356.0
+        ],
+        [
+          882.0,
+          1384.0
+        ],
+        [
+          239.0,
+          1384.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "[V2G20-2501]",
+      "block_bbox": [
+        72,
+        1393,
+        219,
+        1420
+      ],
+      "block_id": 11,
+      "block_order": 6,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          72.0,
+          1393.0
+        ],
+        [
+          219.0,
+          1393.0
+        ],
+        [
+          219.0,
+          1420.0
+        ],
+        [
+          72.0,
+          1420.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The byte order of all input data elements for AES-GCM-256 encryption, as specified by [V2G20-2500], shall be big-endian. This includes leading zeros needed in any data element to reach the length as prescribed by [V2G20-2500] or NIST Special Publication 800-38D.",
+      "block_bbox": [
+        253,
+        1393,
+        1053,
+        1498
+      ],
+      "block_id": 12,
+      "block_order": 7,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          253.0,
+          1393.0
+        ],
+        [
+          1053.0,
+          1393.0
+        ],
+        [
+          1053.0,
+          1498.0
+        ],
+        [
+          253.0,
+          1498.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 4 Padding of the plain text (private key) is not required when its length is a multiple of the block size of the encryption algorithm used.",
+      "block_bbox": [
+        69,
+        1521,
+        1054,
+        1569
+      ],
+      "block_id": 13,
+      "block_order": 8,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          69.0,
+          1521.0
+        ],
+        [
+          1054.0,
+          1521.0
+        ],
+        [
+          1054.0,
+          1569.0
+        ],
+        [
+          69.0,
+          1569.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "102",
+      "block_bbox": [
+        72,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          72.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          72.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1637,
+        1118,
+        1683
+      ],
+      "block_id": 15,
+      "block_order": 9,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          60.71984100341797,
+          1645.00244140625
+        ],
+        [
+          1117.0001220703125,
+          1637.000244140625
+        ],
+        [
+          1117.3343505859375,
+          1681.103759765625
+        ],
+        [
+          61.0540771484375,
+          1689.10595703125
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8598023056983948,
+        "coordinate": [
+          70,
+          68,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9360277652740479,
+        "coordinate": [
+          85,
+          172,
+          1036,
+          695
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            85.0,
+            172.0
+          ],
+          [
+            1036.0,
+            172.0
+          ],
+          [
+            1036.0,
+            695.0
+          ],
+          [
+            85.0,
+            695.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.45687445998191833,
+        "coordinate": [
+          426,
+          707,
+          779,
+          736
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            426.0,
+            707.0
+          ],
+          [
+            779.0,
+            707.0
+          ],
+          [
+            779.0,
+            736.0
+          ],
+          [
+            426.0,
+            736.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.829634428024292,
+        "coordinate": [
+          324,
+          746,
+          797,
+          776
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            324.0,
+            746.0
+          ],
+          [
+            797.0,
+            746.0
+          ],
+          [
+            797.0,
+            776.0
+          ],
+          [
+            324.0,
+            776.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.7391869425773621,
+        "coordinate": [
+          70,
+          794,
+          1013,
+          822
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            70.0,
+            794.0
+          ],
+          [
+            1013.0,
+            794.0
+          ],
+          [
+            1013.0,
+            822.0
+          ],
+          [
+            70.0,
+            822.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9097573757171631,
+        "coordinate": [
+          254,
+          845,
+          1056,
+          1079
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            254.0,
+            845.0
+          ],
+          [
+            1056.0,
+            845.0
+          ],
+          [
+            1056.0,
+            1079.0
+          ],
+          [
+            254.0,
+            1079.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7185726165771484,
+        "coordinate": [
+          69,
+          1099,
+          499,
+          1124
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            69.0,
+            1099.0
+          ],
+          [
+            499.0,
+            1099.0
+          ],
+          [
+            499.0,
+            1124.0
+          ],
+          [
+            69.0,
+            1124.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6458277106285095,
+        "coordinate": [
+          68,
+          1147,
+          859,
+          1172
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            68.0,
+            1147.0
+          ],
+          [
+            859.0,
+            1147.0
+          ],
+          [
+            859.0,
+            1172.0
+          ],
+          [
+            68.0,
+            1172.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.796812891960144,
+        "coordinate": [
+          68,
+          1195,
+          1052,
+          1242
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            1195.0
+          ],
+          [
+            1052.0,
+            1195.0
+          ],
+          [
+            1052.0,
+            1242.0
+          ],
+          [
+            68.0,
+            1242.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.7919175624847412,
+        "coordinate": [
+          100,
+          1257,
+          1042,
+          1328
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            100.0,
+            1257.0
+          ],
+          [
+            1042.0,
+            1257.0
+          ],
+          [
+            1042.0,
+            1328.0
+          ],
+          [
+            100.0,
+            1328.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8156514167785645,
+        "coordinate": [
+          239,
+          1356,
+          882,
+          1384
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            239.0,
+            1356.0
+          ],
+          [
+            882.0,
+            1356.0
+          ],
+          [
+            882.0,
+            1384.0
+          ],
+          [
+            239.0,
+            1384.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.49162471294403076,
+        "coordinate": [
+          72,
+          1393,
+          219,
+          1420
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            72.0,
+            1393.0
+          ],
+          [
+            219.0,
+            1393.0
+          ],
+          [
+            219.0,
+            1420.0
+          ],
+          [
+            72.0,
+            1420.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8933840990066528,
+        "coordinate": [
+          253,
+          1393,
+          1053,
+          1498
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            253.0,
+            1393.0
+          ],
+          [
+            1053.0,
+            1393.0
+          ],
+          [
+            1053.0,
+            1498.0
+          ],
+          [
+            253.0,
+            1498.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7692093253135681,
+        "coordinate": [
+          69,
+          1521,
+          1054,
+          1569
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            69.0,
+            1521.0
+          ],
+          [
+            1054.0,
+            1521.0
+          ],
+          [
+            1054.0,
+            1569.0
+          ],
+          [
+            69.0,
+            1569.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.32648372650146484,
+        "coordinate": [
+          72,
+          1614,
+          116,
+          1636
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            72.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            72.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.4662879705429077,
+        "coordinate": [
+          61,
+          1637,
+          1118,
+          1683
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            60.71984100341797,
+            1645.00244140625
+          ],
+          [
+            1117.0001220703125,
+            1637.000244140625
+          ],
+          [
+            1117.3343505859375,
+            1681.103759765625
+          ],
+          [
+            61.0540771484375,
+            1689.10595703125
+          ]
+        ]
+      }
+    ]
+  }
+}

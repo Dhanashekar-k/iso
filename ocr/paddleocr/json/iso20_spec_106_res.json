@@ -1,0 +1,1058 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 106,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Special Publication 800-38D for this encryption. Per NIST Special Publication 800-38D, the private key shall be extended to 528 bits by padding 7 leading zero bits so that AES-GCM-256 can be applied. The Initialization Vector (IV) for this encryption shall be randomly generated before encryption and shall have a length of 96 bits with minimum entropy as defined by the implementer(s). The AAD for this encryption shall be calculated according to [V2G20-2492]. The encryption shall produce the 528-bit long ciphertext (encrypted private key) and 128 bit long authentication tag (\"tag\" for short).",
+      "block_bbox": [
+        323,
+        168,
+        1122,
+        377
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          323.0,
+          168.0
+        ],
+        [
+          1122.0,
+          168.0
+        ],
+        [
+          1122.0,
+          377.0
+        ],
+        [
+          323.0,
+          377.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 1 See Figure 17 for a pictorial reference.",
+      "block_bbox": [
+        137,
+        397,
+        567,
+        424
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          137.0,
+          397.0
+        ],
+        [
+          567.0,
+          397.0
+        ],
+        [
+          567.0,
+          424.0
+        ],
+        [
+          137.0,
+          424.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 Explicit padding is required by [V2G20-2497] since the 521-bit private key is not byte aligned.",
+      "block_bbox": [
+        137,
+        445,
+        1042,
+        472
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          137.0,
+          445.0
+        ],
+        [
+          1042.0,
+          445.0
+        ],
+        [
+          1042.0,
+          472.0
+        ],
+        [
+          137.0,
+          472.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "NOTE 3 Refer to 7.3.7 for further details on random number generation.",
+      "block_bbox": [
+        138,
+        492,
+        783,
+        518
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          138.0,
+          492.0
+        ],
+        [
+          783.0,
+          492.0
+        ],
+        [
+          783.0,
+          518.0
+        ],
+        [
+          138.0,
+          518.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The diagram depicts the structure of a ciphertext generated through AES-GCM-256 encryption. It shows how a 521-bit contract certificate private key is encrypted along with additional authenticated data (AAD). The resulting ciphertext includes an initialization vector (IV), a leading zero, the encrypted private key, and an authentication tag. This structure is crucial for secure transmission of private keys within the ISO 15118-20 protocol, ensuring confidentiality and integrity.",
+      "diagram_type": "cryptographic_data_structure",
+      "summary_short": "Illustration of AES-GCM-256 encryption applied to a 521-bit contract certificate private key.",
+      "caption": "NOTE 3 Refer to 7.3.7 for further details on random number generation. | Figure 17 — 521 bit contract certificate private key encryption",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_154_533_1105_602.jpg",
+      "entities": [
+        "Ciphertext",
+        "Authentication Tag",
+        "Contract Certificate Private Key",
+        "Additional Authenticated Data (AAD)",
+        "Initialization Vector (IV)"
+      ],
+      "relations": [
+        "AES-GCM-256 encryption process linking IV, Leading 0, Contract certificate private key, and AAD to produce Ciphertext and Authentication Tag"
+      ],
+      "protocol_elements": [
+        "AES-GCM-256ENC",
+        "IV",
+        "Leading 0",
+        "Contract certificate private key",
+        "AAD",
+        "Ciphertext",
+        "Authentication Tag"
+      ],
+      "security_observations": [
+        "Use of AES-GCM-256 ensures strong encryption and integrity protection.",
+        "The inclusion of an authentication tag provides assurance against tampering."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities if IV is reused or predictable.",
+        "Risk of exposure if the private key is not properly padded or handled."
+      ],
+      "protocol_relevance": [
+        "This figure is essential for understanding how private keys are securely transmitted in ISO 15118-20.",
+        "It highlights the importance of proper encryption mechanisms in maintaining the security of sensitive information during EV charging communications."
+      ],
+      "visible_text": [
+        "Ciphertext, authentication tag ← AES-GCM-256ENC",
+        "IV",
+        "Leading 0",
+        "Contract certificate private key",
+        "AAD",
+        "96b",
+        "7b",
+        "521b",
+        "272b"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 5,
+        "block_bbox": [
+          154,
+          533,
+          1105,
+          602
+        ],
+        "group_id": 5,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 17 — 521 bit contract certificate private key encryption",
+      "block_bbox": [
+        307,
+        630,
+        951,
+        658
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          307.0,
+          630.0
+        ],
+        [
+          951.0,
+          630.0
+        ],
+        [
+          951.0,
+          658.0
+        ],
+        [
+          307.0,
+          658.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "[V2G20-2498]",
+      "block_bbox": [
+        139,
+        668,
+        288,
+        695
+      ],
+      "block_id": 7,
+      "block_order": 4,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          139.0,
+          668.0
+        ],
+        [
+          288.0,
+          668.0
+        ],
+        [
+          288.0,
+          695.0
+        ],
+        [
+          139.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "block_label": "vision_footnote",
+      "block_content": "The byte order of all input data elements for AES-GCM-256 encryption, as specified by [V2G20-2497], shall be big-endian. This includes leading zeros needed in any data element to reach the length as prescribed by [V2G20-2497] or NIST Special Publication 800-38D.",
+      "block_bbox": [
+        317,
+        668,
+        1121,
+        774
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          317.0,
+          668.0
+        ],
+        [
+          1121.0,
+          668.0
+        ],
+        [
+          1121.0,
+          774.0
+        ],
+        [
+          317.0,
+          774.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 4 Padding of the plain text (private key) is not required when its length is a multiple of the block size of the encryption algorithm used.",
+      "block_bbox": [
+        137,
+        794,
+        1120,
+        845
+      ],
+      "block_id": 9,
+      "block_order": 5,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          137.0,
+          794.0
+        ],
+        [
+          1120.0,
+          794.0
+        ],
+        [
+          1120.0,
+          845.0
+        ],
+        [
+          137.0,
+          845.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The output of AES-GCM-256 encryption will be the ciphertext and the authentication tag. The 528 bit ciphertext contains the encrypted 521-bit contract certificate private key.",
+      "block_bbox": [
+        136,
+        866,
+        1120,
+        921
+      ],
+      "block_id": 10,
+      "block_order": 6,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          136.0,
+          866.0
+        ],
+        [
+          1120.0,
+          866.0
+        ],
+        [
+          1120.0,
+          921.0
+        ],
+        [
+          136.0,
+          921.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2499]\nThe IV (as defined by [V2G20-2497]) shall be transmitted in the 12 most significant bytes of the SECP521_EncryptedPrivateKey field. The ciphertext (encrypted private key) of 66 bytes shall be written after the IV in the SECP521_EncryptedPrivateKey field. The tag (as defined by [V2G20-2494]) shall make up the 16 least significant bytes of the SECP521_EncryptedPrivateKey field.",
+      "block_bbox": [
+        138,
+        942,
+        288,
+        970
+      ],
+      "block_id": 11,
+      "block_order": 7,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          138.0,
+          942.0
+        ],
+        [
+          288.0,
+          942.0
+        ],
+        [
+          288.0,
+          970.0
+        ],
+        [
+          138.0,
+          970.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        322,
+        942,
+        1122,
+        1073
+      ],
+      "block_id": 12,
+      "block_order": 8,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          322.0,
+          942.0
+        ],
+        [
+          1122.0,
+          942.0
+        ],
+        [
+          1122.0,
+          1073.0
+        ],
+        [
+          322.0,
+          1073.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 18 provides this structure in pictorial format.",
+      "block_bbox": [
+        137,
+        1095,
+        635,
+        1124
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          137.0,
+          1095.0
+        ],
+        [
+          635.0,
+          1095.0
+        ],
+        [
+          635.0,
+          1124.0
+        ],
+        [
+          137.0,
+          1124.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "101",
+      "block_bbox": [
+        1079,
+        1623,
+        1118,
+        1646
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          1079.0,
+          1623.0
+        ],
+        [
+          1117.0,
+          1623.0
+        ],
+        [
+          1117.0,
+          1645.0
+        ],
+        [
+          1079.0,
+          1645.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1118,
+        1683
+      ],
+      "block_id": 15,
+      "block_order": null,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1070,
+          1682
+        ],
+        [
+          1117,
+          1665
+        ],
+        [
+          1117,
+          1639
+        ],
+        [
+          1082,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8606159687042236,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9458760619163513,
+        "coordinate": [
+          323,
+          168,
+          1122,
+          377
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            323.0,
+            168.0
+          ],
+          [
+            1122.0,
+            168.0
+          ],
+          [
+            1122.0,
+            377.0
+          ],
+          [
+            323.0,
+            377.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5408067107200623,
+        "coordinate": [
+          137,
+          397,
+          567,
+          424
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            137.0,
+            397.0
+          ],
+          [
+            567.0,
+            397.0
+          ],
+          [
+            567.0,
+            424.0
+          ],
+          [
+            137.0,
+            424.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.4976264238357544,
+        "coordinate": [
+          137,
+          445,
+          1042,
+          472
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            137.0,
+            445.0
+          ],
+          [
+            1042.0,
+            445.0
+          ],
+          [
+            1042.0,
+            472.0
+          ],
+          [
+            137.0,
+            472.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.6797922253608704,
+        "coordinate": [
+          138,
+          492,
+          783,
+          518
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            138.0,
+            492.0
+          ],
+          [
+            783.0,
+            492.0
+          ],
+          [
+            783.0,
+            518.0
+          ],
+          [
+            138.0,
+            518.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.712137758731842,
+        "coordinate": [
+          154,
+          533,
+          1105,
+          602
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            154.0,
+            533.0
+          ],
+          [
+            1105.0,
+            533.0
+          ],
+          [
+            1105.0,
+            602.0
+          ],
+          [
+            154.0,
+            602.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8413118720054626,
+        "coordinate": [
+          307,
+          630,
+          951,
+          658
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            307.0,
+            630.0
+          ],
+          [
+            951.0,
+            630.0
+          ],
+          [
+            951.0,
+            658.0
+          ],
+          [
+            307.0,
+            658.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.31616371870040894,
+        "coordinate": [
+          139,
+          668,
+          288,
+          695
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            139.0,
+            668.0
+          ],
+          [
+            288.0,
+            668.0
+          ],
+          [
+            288.0,
+            695.0
+          ],
+          [
+            139.0,
+            695.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 24,
+        "label": "vision_footnote",
+        "score": 0.4231661856174469,
+        "coordinate": [
+          317,
+          668,
+          1121,
+          774
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            317.0,
+            668.0
+          ],
+          [
+            1121.0,
+            668.0
+          ],
+          [
+            1121.0,
+            774.0
+          ],
+          [
+            317.0,
+            774.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6931207776069641,
+        "coordinate": [
+          137,
+          794,
+          1120,
+          845
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            137.0,
+            794.0
+          ],
+          [
+            1120.0,
+            794.0
+          ],
+          [
+            1120.0,
+            845.0
+          ],
+          [
+            137.0,
+            845.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8936795592308044,
+        "coordinate": [
+          136,
+          866,
+          1120,
+          921
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            136.0,
+            866.0
+          ],
+          [
+            1120.0,
+            866.0
+          ],
+          [
+            1120.0,
+            921.0
+          ],
+          [
+            136.0,
+            921.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6223168969154358,
+        "coordinate": [
+          138,
+          942,
+          288,
+          970
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            138.0,
+            942.0
+          ],
+          [
+            288.0,
+            942.0
+          ],
+          [
+            288.0,
+            970.0
+          ],
+          [
+            138.0,
+            970.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9468621611595154,
+        "coordinate": [
+          322,
+          942,
+          1122,
+          1073
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            322.0,
+            942.0
+          ],
+          [
+            1122.0,
+            942.0
+          ],
+          [
+            1122.0,
+            1073.0
+          ],
+          [
+            322.0,
+            1073.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.6940043568611145,
+        "coordinate": [
+          137,
+          1095,
+          635,
+          1124
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            137.0,
+            1095.0
+          ],
+          [
+            635.0,
+            1095.0
+          ],
+          [
+            635.0,
+            1124.0
+          ],
+          [
+            137.0,
+            1124.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7163927555084229,
+        "coordinate": [
+          1079,
+          1623,
+          1118,
+          1646
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            1079.0,
+            1623.0
+          ],
+          [
+            1117.0,
+            1623.0
+          ],
+          [
+            1117.0,
+            1645.0
+          ],
+          [
+            1079.0,
+            1645.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.829382598400116,
+        "coordinate": [
+          61,
+          1630,
+          1118,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1070,
+            1682
+          ],
+          [
+            1117,
+            1665
+          ],
+          [
+            1117,
+            1639
+          ],
+          [
+            1082,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

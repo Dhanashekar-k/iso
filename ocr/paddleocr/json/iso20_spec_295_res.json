@@ -1,0 +1,1168 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 295,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          96.0
+        ],
+        [
+          70.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 147 — Semantics and type definition for PriceRuleStackType",
+      "block_bbox": [
+        218,
+        165,
+        903,
+        192
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          218.0,
+          165.0
+        ],
+        [
+          903.0,
+          165.0
+        ],
+        [
+          903.0,
+          192.0
+        ],
+        [
+          218.0,
+          192.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>Duration</td><td>simpleType:xs:unsignedInt</td><td>Duration of the stack of price rulesThe amount of seconds that define the duration of the given PriceRule(s).Note that this allows for roughly 17,8 h per PriceRuleStack.</td></tr><tr><td>PriceRule</td><td>complexType:PriceRuleTypeRefer to 8.3.5.3.54</td><td>Contains the PriceRule(s).</td></tr></table>",
+      "block_bbox": [
+        70,
+        200,
+        1050,
+        482
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          70.0,
+          200.0
+        ],
+        [
+          1050.0,
+          200.0
+        ],
+        [
+          1050.0,
+          482.0
+        ],
+        [
+          70.0,
+          482.0
+        ]
+      ]
+    },
+    {
+      "block_label": "vision_footnote",
+      "block_content": "[V2G20-1901] All PriceRule elements in PriceRuleStackType shall all start at the same time.",
+      "block_bbox": [
+        71,
+        487,
+        984,
+        513
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          71.0,
+          487.0
+        ],
+        [
+          984.0,
+          487.0
+        ],
+        [
+          984.0,
+          513.0
+        ],
+        [
+          71.0,
+          513.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 1 PriceRuleStack allows for PriceRule elements with different PowerRangeStart values.",
+      "block_bbox": [
+        70,
+        535,
+        900,
+        560
+      ],
+      "block_id": 4,
+      "block_order": 1,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          70.0,
+          535.0
+        ],
+        [
+          900.0,
+          535.0
+        ],
+        [
+          900.0,
+          560.0
+        ],
+        [
+          70.0,
+          560.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1902] A PriceRuleStack shall become active when the previous PriceRuleStack has expired, or when it is the first PriceRuleStack in the AbsolutePriceSchedule.",
+      "block_bbox": [
+        70,
+        582,
+        1052,
+        639
+      ],
+      "block_id": 5,
+      "block_order": 2,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          70.0,
+          582.0
+        ],
+        [
+          1052.0,
+          582.0
+        ],
+        [
+          1052.0,
+          639.0
+        ],
+        [
+          70.0,
+          639.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1903] A PriceRuleStack expires when the current time is greater than the starting time of the PriceRuleStack plus the Duration.",
+      "block_bbox": [
+        70,
+        658,
+        1053,
+        713
+      ],
+      "block_id": 6,
+      "block_order": 3,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          70.0,
+          658.0
+        ],
+        [
+          1053.0,
+          658.0
+        ],
+        [
+          1053.0,
+          713.0
+        ],
+        [
+          70.0,
+          713.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1904] The first PriceRuleStack shall start at the same time as the parent AbsolutePriceScheduleType's TimeAnchor.",
+      "block_bbox": [
+        69,
+        734,
+        1053,
+        789
+      ],
+      "block_id": 7,
+      "block_order": 4,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          69.0,
+          734.0
+        ],
+        [
+          1053.0,
+          734.0
+        ],
+        [
+          1053.0,
+          789.0
+        ],
+        [
+          69.0,
+          789.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 There can be more than one PriceRule in a PriceRuleStack, in which case those PriceRule elements are stacked.",
+      "block_bbox": [
+        68,
+        810,
+        1053,
+        860
+      ],
+      "block_id": 8,
+      "block_order": 5,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          68.0,
+          810.0
+        ],
+        [
+          1053.0,
+          810.0
+        ],
+        [
+          1053.0,
+          860.0
+        ],
+        [
+          68.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 If the PriceRuleStack is not intended to be stacked, then there will only be one PriceRule in that PriceRuleStack.",
+      "block_bbox": [
+        68,
+        880,
+        1053,
+        930
+      ],
+      "block_id": 9,
+      "block_order": 6,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          68.0,
+          880.0
+        ],
+        [
+          1053.0,
+          880.0
+        ],
+        [
+          1053.0,
+          930.0
+        ],
+        [
+          68.0,
+          930.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.5.3.54 PriceRuleType",
+      "block_bbox": [
+        69,
+        949,
+        335,
+        977
+      ],
+      "block_id": 10,
+      "block_order": 7,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          69.0,
+          949.0
+        ],
+        [
+          335.0,
+          949.0
+        ],
+        [
+          335.0,
+          977.0
+        ],
+        [
+          69.0,
+          977.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1764] The SECC and the EVCC shall implement this type as defined in Figure 157 and Table 148.",
+      "block_bbox": [
+        69,
+        998,
+        1052,
+        1050
+      ],
+      "block_id": 11,
+      "block_order": 8,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          69.0,
+          998.0
+        ],
+        [
+          1052.0,
+          998.0
+        ],
+        [
+          1052.0,
+          1050.0
+        ],
+        [
+          69.0,
+          1050.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "The schema diagram represents the hierarchical structure of the PriceRuleType, which is a critical component in defining pricing rules within the ISO 15118-20 standard. It shows that PriceRuleType contains multiple elements including EnergyFee, ParkingFee, ParkingFeePeriod, CarbonDioxideEmission, RenewableGenerationPercentage, and PowerRangeStart. These elements collectively define the cost structure and environmental impact considerations for EV charging sessions. The diagram uses UML-style notation to depict the composition and cardinality of these elements.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema diagram illustrating the structure of the PriceRuleType in ISO 15118-20, detailing its relationship with various fee types and environmental factors.",
+      "caption": "Figure 157 — Schema diagram - PriceRuleType",
+      "clause_context": "8.3.5.3.54 PriceRuleType",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_281_1077_839_1364.jpg",
+      "entities": [
+        "PriceRuleType",
+        "EnergyFee",
+        "ParkingFee",
+        "ParkingFeePeriod",
+        "CarbonDioxideEmission",
+        "RenewableGenerationPercentage",
+        "PowerRangeStart"
+      ],
+      "relations": [
+        "PriceRuleType contains EnergyFee",
+        "PriceRuleType contains ParkingFee",
+        "PriceRuleType contains ParkingFeePeriod",
+        "PriceRuleType contains CarbonDioxideEmission",
+        "PriceRuleType contains RenewableGenerationPercentage",
+        "PriceRuleType contains PowerRangeStart"
+      ],
+      "protocol_elements": [
+        "PriceRuleType",
+        "EnergyFee",
+        "ParkingFee",
+        "ParkingFeePeriod",
+        "CarbonDioxideEmission",
+        "RenewableGenerationPercentage",
+        "PowerRangeStart"
+      ],
+      "security_observations": [
+        "The schema does not directly indicate any security mechanisms but implies the need for secure data transmission of pricing and environmental information between EVCC and SECC."
+      ],
+      "attack_surface_hints": [
+        "Potential tampering with price-related data could lead to financial discrepancies.",
+        "Manipulation of environmental factor data might mislead about the carbon footprint of charging sessions."
+      ],
+      "protocol_relevance": [
+        "Understanding the PriceRuleType structure is essential for implementing accurate billing and environmental reporting in EV charging systems.",
+        "This schema ensures consistency in how pricing and environmental data are communicated between the EVCC and SECC."
+      ],
+      "visible_text": [
+        "PriceRuleType",
+        "EnergyFee",
+        "ParkingFee",
+        "ParkingFeePeriod",
+        "CarbonDioxideEmission",
+        "RenewableGenerationPercentage",
+        "PowerRangeStart"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 12,
+        "block_bbox": [
+          281,
+          1077,
+          839,
+          1364
+        ],
+        "group_id": 12,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 157 — Schema diagram - PriceRuleType",
+      "block_bbox": [
+        316,
+        1387,
+        805,
+        1414
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          316.0,
+          1387.0
+        ],
+        [
+          805.0,
+          1387.0
+        ],
+        [
+          805.0,
+          1414.0
+        ],
+        [
+          316.0,
+          1414.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 148.",
+      "block_bbox": [
+        68,
+        1424,
+        662,
+        1451
+      ],
+      "block_id": 14,
+      "block_order": 9,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          68.0,
+          1424.0
+        ],
+        [
+          662.0,
+          1424.0
+        ],
+        [
+          662.0,
+          1451.0
+        ],
+        [
+          68.0,
+          1451.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "290",
+      "block_bbox": [
+        70,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 15,
+      "block_order": null,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          70.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          70.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1053,
+        1637
+      ],
+      "block_id": 16,
+      "block_order": null,
+      "group_id": 16,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1616.0
+        ],
+        [
+          1052.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1638,
+        1118,
+        1682
+      ],
+      "block_id": 17,
+      "block_order": null,
+      "group_id": 17,
+      "block_polygon_points": [
+        [
+          60.0,
+          1638.0
+        ],
+        [
+          1118.0,
+          1638.0
+        ],
+        [
+          1118.0,
+          1682.0
+        ],
+        [
+          60.0,
+          1682.0
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8814839720726013,
+        "coordinate": [
+          70,
+          68,
+          323,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            96.0
+          ],
+          [
+            70.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8551426529884338,
+        "coordinate": [
+          218,
+          165,
+          903,
+          192
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            218.0,
+            165.0
+          ],
+          [
+            903.0,
+            165.0
+          ],
+          [
+            903.0,
+            192.0
+          ],
+          [
+            218.0,
+            192.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9666897654533386,
+        "coordinate": [
+          70,
+          200,
+          1050,
+          482
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            200.0
+          ],
+          [
+            1050.0,
+            200.0
+          ],
+          [
+            1050.0,
+            482.0
+          ],
+          [
+            70.0,
+            482.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 24,
+        "label": "vision_footnote",
+        "score": 0.576487123966217,
+        "coordinate": [
+          71,
+          487,
+          984,
+          513
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            71.0,
+            487.0
+          ],
+          [
+            984.0,
+            487.0
+          ],
+          [
+            984.0,
+            513.0
+          ],
+          [
+            71.0,
+            513.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7557844519615173,
+        "coordinate": [
+          70,
+          535,
+          900,
+          560
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            70.0,
+            535.0
+          ],
+          [
+            900.0,
+            535.0
+          ],
+          [
+            900.0,
+            560.0
+          ],
+          [
+            70.0,
+            560.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8933758735656738,
+        "coordinate": [
+          70,
+          582,
+          1052,
+          639
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            70.0,
+            582.0
+          ],
+          [
+            1052.0,
+            582.0
+          ],
+          [
+            1052.0,
+            639.0
+          ],
+          [
+            70.0,
+            639.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9046965837478638,
+        "coordinate": [
+          70,
+          658,
+          1053,
+          713
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            70.0,
+            658.0
+          ],
+          [
+            1053.0,
+            658.0
+          ],
+          [
+            1053.0,
+            713.0
+          ],
+          [
+            70.0,
+            713.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8876106142997742,
+        "coordinate": [
+          69,
+          734,
+          1053,
+          789
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            69.0,
+            734.0
+          ],
+          [
+            1053.0,
+            734.0
+          ],
+          [
+            1053.0,
+            789.0
+          ],
+          [
+            69.0,
+            789.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8720138072967529,
+        "coordinate": [
+          68,
+          810,
+          1053,
+          860
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            810.0
+          ],
+          [
+            1053.0,
+            810.0
+          ],
+          [
+            1053.0,
+            860.0
+          ],
+          [
+            68.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8971586227416992,
+        "coordinate": [
+          68,
+          880,
+          1053,
+          930
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            68.0,
+            880.0
+          ],
+          [
+            1053.0,
+            880.0
+          ],
+          [
+            1053.0,
+            930.0
+          ],
+          [
+            68.0,
+            930.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.7498041391372681,
+        "coordinate": [
+          69,
+          949,
+          335,
+          977
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            69.0,
+            949.0
+          ],
+          [
+            335.0,
+            949.0
+          ],
+          [
+            335.0,
+            977.0
+          ],
+          [
+            69.0,
+            977.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8641722202301025,
+        "coordinate": [
+          69,
+          998,
+          1052,
+          1050
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            69.0,
+            998.0
+          ],
+          [
+            1052.0,
+            998.0
+          ],
+          [
+            1052.0,
+            1050.0
+          ],
+          [
+            69.0,
+            1050.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9633489847183228,
+        "coordinate": [
+          281,
+          1077,
+          839,
+          1364
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            281.0,
+            1077.0
+          ],
+          [
+            839.0,
+            1077.0
+          ],
+          [
+            839.0,
+            1364.0
+          ],
+          [
+            281.0,
+            1364.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8524197936058044,
+        "coordinate": [
+          316,
+          1387,
+          805,
+          1414
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            316.0,
+            1387.0
+          ],
+          [
+            805.0,
+            1387.0
+          ],
+          [
+            805.0,
+            1414.0
+          ],
+          [
+            316.0,
+            1414.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5257327556610107,
+        "coordinate": [
+          68,
+          1424,
+          662,
+          1451
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            68.0,
+            1424.0
+          ],
+          [
+            662.0,
+            1424.0
+          ],
+          [
+            662.0,
+            1451.0
+          ],
+          [
+            68.0,
+            1451.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7679924368858337,
+        "coordinate": [
+          70,
+          1614,
+          116,
+          1636
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            70.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            70.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6758671998977661,
+        "coordinate": [
+          797,
+          1616,
+          1053,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1616.0
+          ],
+          [
+            1052.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5233597159385681,
+        "coordinate": [
+          60,
+          1638,
+          1118,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60.0,
+            1638.0
+          ],
+          [
+            1118.0,
+            1638.0
+          ],
+          [
+            1118.0,
+            1682.0
+          ],
+          [
+            60.0,
+            1682.0
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 533,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The vehicle certificate as shown above in Figure H.5, Figure H.6, Figure H.7, Figure H.8 and Figure H.9, could be derived or generated from the same sub-CAs used to derive or generate OEM provisioning certificate. It is left up to the discretion of the OEM (EV manufacturer) whether to use separate sub-CAs for vehicle certificate and OEM provisioning certificate or not.",
+      "block_bbox": [
+        67,
+        168,
+        1054,
+        274
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          67.0,
+          168.0
+        ],
+        [
+          1054.0,
+          168.0
+        ],
+        [
+          1054.0,
+          274.0
+        ],
+        [
+          67.0,
+          274.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "All OCSP signer certificates can be directly signed by the root certificate. This means that a single OCSP certificate signed by the V2G root CA certificate can be used to sign OCSP responses for CSO sub-CA1 certificate, CSO sub-CA2 certificate and SECC certificate. This also means that, regardless of the Figure H.5 depicting the need for separate OCSP certificates and servers, a single OCSP server can provide OCSP responses for CSO sub-CA1 certificate, CSO sub-CA2 certificate and SECC certificate.",
+      "block_bbox": [
+        67,
+        295,
+        1054,
+        428
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          67.0,
+          295.0
+        ],
+        [
+          1054.0,
+          295.0
+        ],
+        [
+          1054.0,
+          428.0
+        ],
+        [
+          67.0,
+          428.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The same methodology also applies to the certificates maintained by the OEM (EV manufacturer). A single OCSP certificate signed by the OEM root CA certificate (and cross-signed by the V2G root CA certificate) can be used to sign OCSP responses for OEM sub-CA1 certificate, vehicle sub-CA1 certificate, OEM sub-CA2 certificate, vehicle sub-CA2 certificate, OEM provisioning certificate and vehicle certificate. This also means that, regardless of the Figure H.5 depicting the need for separate OCSP certificates and servers, a single OCSP server can provide OCSP responses for OEM sub-CA1 certificate, vehicle sub-CA1 certificate, OEM sub-CA2 certificate, vehicle sub-CA2 certificate, OEM provisioning certificate and vehicle certificate.",
+      "block_bbox": [
+        68,
+        448,
+        1054,
+        632
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          68.0,
+          448.0
+        ],
+        [
+          1054.0,
+          448.0
+        ],
+        [
+          1054.0,
+          632.0
+        ],
+        [
+          68.0,
+          632.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Additionally sub-CA1 for all certificate chains could be bypassed. Similarly, sub-CA2 for private environments is optional.",
+      "block_bbox": [
+        67,
+        652,
+        1053,
+        704
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          67.0,
+          652.0
+        ],
+        [
+          1053.0,
+          652.0
+        ],
+        [
+          1053.0,
+          704.0
+        ],
+        [
+          67.0,
+          704.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Figure H.10 below depicts an alternative (simplified) certificate structure resulting from the comments above.",
+      "block_bbox": [
+        68,
+        725,
+        1053,
+        776
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          68.0,
+          725.0
+        ],
+        [
+          1053.0,
+          725.0
+        ],
+        [
+          1053.0,
+          776.0
+        ],
+        [
+          68.0,
+          776.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This diagram illustrates an alternative simplified certificate structure within the ISO 15118-20 framework. It shows three main root CAs: V2G Root CA, eMSP Root CA, and OEM Root CA. Each root CA issues certificates to sub-CAs which further issue leaf certificates to entities like SECC, CPS, EVCC, and others. The diagram highlights the signing relationships and OCSP responses between different levels of the certificate chain. It also indicates the roles of charge station operators, eMSPs, OE/vehicle manufacturers, and private environments in the certificate issuance process.",
+      "diagram_type": "certificate_structure",
+      "summary_short": "Alternative simplified certificate hierarchy for ISO 15118-20, showing root CAs, sub-CAs, and leaf certificates for various entities.",
+      "caption": "",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_76_791_1047_1304.jpg",
+      "entities": [
+        "V2G Root CA",
+        "eMSP Root CA",
+        "OEM Root CA",
+        "CPO Sub CA2",
+        "Prov Sub CA2",
+        "eMSP Sub CA2",
+        "OCSP signer cert",
+        "SECC certificate",
+        "CPS leaf certificate",
+        "contract certificate",
+        "vehicle certificate",
+        "OEM prov. certificate",
+        "PE certificate",
+        "SalesTariff"
+      ],
+      "relations": [
+        "V2G Root CA signs CPO Sub CA2 and Prov Sub CA2",
+        "eMSP Root CA signs eMSP Sub CA2",
+        "OEM Root CA signs vehicle Sub CA2 and OEM Sub CA2",
+        "Sub-CAs sign respective leaf certificates",
+        "OCSP signer cert signs OCSP responses for leaf certificates"
+      ],
+      "protocol_elements": [
+        "V2G RCA",
+        "eMSP RCA",
+        "OEM RCA",
+        "OCSP",
+        "leaf certificates",
+        "sub-CAs",
+        "root CAs",
+        "signing relationships",
+        "certificate chains"
+      ],
+      "security_observations": [
+        "Root CAs act as trust anchors for the certificate hierarchy",
+        "Sub-CAs provide flexibility in issuing certificates for specific roles",
+        "OCSP ensures revocation status checking for certificates",
+        "Private environment has its own certificate structure"
+      ],
+      "attack_surface_hints": [
+        "Potential compromise of root CAs could affect entire certificate chain",
+        "Sub-CAs introduce additional points of failure if not properly secured",
+        "OCSP infrastructure must be protected against attacks affecting revocation checks"
+      ],
+      "protocol_relevance": [
+        "This certificate structure is crucial for establishing trust in the ISO 15118-20 protocol",
+        "It enables secure communication between EVCC and SECC through verified identities",
+        "Understanding the certificate hierarchy helps in implementing proper cybersecurity measures"
+      ],
+      "visible_text": [
+        "V2G Root CA",
+        "eMSP Root CA",
+        "OEM Root CA",
+        "CPO Sub CA2",
+        "Prov Sub CA2",
+        "eMSP Sub CA2",
+        "OCSP signer cert",
+        "SECC certificate",
+        "CPS leaf certificate",
+        "contract certificate",
+        "vehicle certificate",
+        "OEM prov. certificate",
+        "PE certificate",
+        "SalesTariff",
+        "charge station/point operator",
+        "eMSP",
+        "OE/vehicle manufacturer",
+        "private environment"
+      ],
+      "normative_status": "illustrative",
+      "original_block": {
+        "block_id": 6,
+        "block_bbox": [
+          76,
+          791,
+          1047,
+          1304
+        ],
+        "group_id": 6,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "number",
+      "block_content": "528",
+      "block_bbox": [
+        71,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          71.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          71.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1054,
+        1637
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1119,
+        1683
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          59.712886810302734,
+          1644.0025634765625
+        ],
+        [
+          1118.0001220703125,
+          1636.0003662109375
+        ],
+        [
+          1118.3455810546875,
+          1681.6876220703125
+        ],
+        [
+          60.058349609375,
+          1689.6898193359375
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8589953184127808,
+        "coordinate": [
+          70,
+          68,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.941913902759552,
+        "coordinate": [
+          67,
+          168,
+          1054,
+          274
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            67.0,
+            168.0
+          ],
+          [
+            1054.0,
+            168.0
+          ],
+          [
+            1054.0,
+            274.0
+          ],
+          [
+            67.0,
+            274.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9492782950401306,
+        "coordinate": [
+          67,
+          295,
+          1054,
+          428
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            67.0,
+            295.0
+          ],
+          [
+            1054.0,
+            295.0
+          ],
+          [
+            1054.0,
+            428.0
+          ],
+          [
+            67.0,
+            428.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.957231342792511,
+        "coordinate": [
+          68,
+          448,
+          1054,
+          632
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            68.0,
+            448.0
+          ],
+          [
+            1054.0,
+            448.0
+          ],
+          [
+            1054.0,
+            632.0
+          ],
+          [
+            68.0,
+            632.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9022728204727173,
+        "coordinate": [
+          67,
+          652,
+          1053,
+          704
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            67.0,
+            652.0
+          ],
+          [
+            1053.0,
+            652.0
+          ],
+          [
+            1053.0,
+            704.0
+          ],
+          [
+            67.0,
+            704.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9116846323013306,
+        "coordinate": [
+          68,
+          725,
+          1053,
+          776
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            725.0
+          ],
+          [
+            1053.0,
+            725.0
+          ],
+          [
+            1053.0,
+            776.0
+          ],
+          [
+            68.0,
+            776.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9752427339553833,
+        "coordinate": [
+          76,
+          791,
+          1047,
+          1304
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            76.0,
+            791.0
+          ],
+          [
+            1047.0,
+            791.0
+          ],
+          [
+            1047.0,
+            1304.0
+          ],
+          [
+            76.0,
+            1304.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.6960550546646118,
+        "coordinate": [
+          71,
+          1614,
+          116,
+          1636
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            71.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            71.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.5980526208877563,
+        "coordinate": [
+          797,
+          1616,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.38585442304611206,
+        "coordinate": [
+          60,
+          1636,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.712886810302734,
+            1644.0025634765625
+          ],
+          [
+            1118.0001220703125,
+            1636.0003662109375
+          ],
+          [
+            1118.3455810546875,
+            1681.6876220703125
+          ],
+          [
+            60.058349609375,
+            1689.6898193359375
+          ]
+        ]
+      }
+    ]
+  }
+}

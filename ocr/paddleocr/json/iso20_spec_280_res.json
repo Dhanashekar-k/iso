@@ -1,0 +1,818 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 280,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        68,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          865.0,
+          68.0
+        ],
+        [
+          1119.0,
+          68.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          865.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>SelectedScheduleTupleID</td><td>simpleType:numericIDTyperefer to Annex A for the type definition</td><td>This element includes the ScheduleTupleID the EV chose for this session.</td></tr></table>",
+      "block_bbox": [
+        138,
+        166,
+        1118,
+        318
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          138.0,
+          166.0
+        ],
+        [
+          1118.0,
+          166.0
+        ],
+        [
+          1118.0,
+          318.0
+        ],
+        [
+          138.0,
+          318.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "8.3.5.3.39 SignedInstallationDataType",
+      "block_bbox": [
+        137,
+        341,
+        537,
+        369
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          137.0,
+          341.0
+        ],
+        [
+          537.0,
+          341.0
+        ],
+        [
+          537.0,
+          369.0
+        ],
+        [
+          137.0,
+          369.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "[V2G20-1878]",
+      "block_bbox": [
+        139,
+        389,
+        287,
+        418
+      ],
+      "block_id": 3,
+      "block_order": null,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          139.0,
+          389.0
+        ],
+        [
+          287.0,
+          389.0
+        ],
+        [
+          287.0,
+          418.0
+        ],
+        [
+          139.0,
+          418.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The SECC and the EVCC shall implement this type as defined in Figure 136 and Table 133.",
+      "block_bbox": [
+        313,
+        390,
+        1119,
+        442
+      ],
+      "block_id": 4,
+      "block_order": 1,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          313.0,
+          390.0
+        ],
+        [
+          1119.0,
+          390.0
+        ],
+        [
+          1119.0,
+          442.0
+        ],
+        [
+          313.0,
+          442.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram details the composition of SignedInstallationDataType, a critical data structure in ISO 15118-20 for secure EV charging sessions. It includes attributes like 'id' and nested elements such as ContractCertificateChain, ECDHCurve, DHPublicKey, and encrypted private keys (SECP521_EncryptedPrivateKey, X448_EncryptedPrivateKey, TPM_EncryptedPrivateKey). This structure supports secure key exchange and certificate handling between EVCC and SECC during session establishment.",
+      "diagram_type": "certificate_structure",
+      "summary_short": "Schema diagram illustrating the structure of SignedInstallationDataType used in ISO 15118-20 for secure EV charging communications.",
+      "caption": "8.3.5.3.39 SignedInstallationDataType | [V2G20-1878] | Figure 136 — Schema diagram - SignedInstallationDataType | Table 133 — Semantics and type definition for SignedInstallationDataType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_247_470_1008_861.jpg",
+      "entities": [
+        "SignedInstallationDataType",
+        "ContractCertificateChain",
+        "ECDHCurve",
+        "DHPublicKey",
+        "SECP521_EncryptedPrivateKey",
+        "X448_EncryptedPrivateKey",
+        "TPM_EncryptedPrivateKey"
+      ],
+      "relations": [
+        "SignedInstallationDataType contains ContractCertificateChain, ECDHCurve, DHPublicKey, and encrypted private keys.",
+        "Encrypted private keys are variants under the DHPublicKey element."
+      ],
+      "protocol_elements": [
+        "ContractCertificateChain",
+        "ECDHCurve",
+        "DHPublicKey",
+        "SECP521_EncryptedPrivateKey",
+        "X448_EncryptedPrivateKey",
+        "TPM_EncryptedPrivateKey",
+        "attributes",
+        "id"
+      ],
+      "security_observations": [
+        "The inclusion of encrypted private keys suggests strong protection mechanisms for private key storage.",
+        "The presence of a contract certificate chain indicates a focus on establishing trust and verifying identities in EV charging sessions."
+      ],
+      "attack_surface_hints": [
+        "Potential vulnerabilities may exist in the encryption methods used for private keys.",
+        "Interception or tampering risks could arise if the certificate chain is not properly validated."
+      ],
+      "protocol_relevance": [
+        "Understanding this data structure is crucial for implementing secure key exchange protocols in EV charging systems.",
+        "The schema ensures consistent and secure data representation across different EVCC and SECC implementations."
+      ],
+      "visible_text": [
+        "SignedInstallationDataType",
+        "attributes",
+        "id",
+        "ContractCertificateChain",
+        "ECDHCurve",
+        "DHPublicKey",
+        "SECP521_EncryptedPrivateKey",
+        "X448_EncryptedPrivateKey",
+        "TPM_EncryptedPrivateKey"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 5,
+        "block_bbox": [
+          247,
+          470,
+          1008,
+          861
+        ],
+        "group_id": 5,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 136 — Schema diagram - SignedInstallationDataType",
+      "block_bbox": [
+        318,
+        897,
+        940,
+        924
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          318.0,
+          897.0
+        ],
+        [
+          940.0,
+          897.0
+        ],
+        [
+          940.0,
+          924.0
+        ],
+        [
+          318.0,
+          924.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 133.",
+      "block_bbox": [
+        136,
+        934,
+        731,
+        961
+      ],
+      "block_id": 7,
+      "block_order": 2,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          136.0,
+          934.0
+        ],
+        [
+          731.0,
+          934.0
+        ],
+        [
+          731.0,
+          961.0
+        ],
+        [
+          136.0,
+          961.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 133 — Semantics and type definition for SignedInstallationDataType",
+      "block_bbox": [
+        246,
+        982,
+        1010,
+        1009
+      ],
+      "block_id": 8,
+      "block_order": null,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          246.0,
+          982.0
+        ],
+        [
+          1010.0,
+          982.0
+        ],
+        [
+          1010.0,
+          1009.0
+        ],
+        [
+          246.0,
+          1009.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element name</td><td>Type</td><td>Semantics</td></tr><tr><td>ContractCertificateChain</td><td>complexType:ContractCertificateChainTyperefer 8.3.5.3.5</td><td>The certificate chain to be used for authorization of the service(s) being utilized at the EVSE.</td></tr><tr><td>ECDHCurve</td><td>simpleType:ECDHCurveTyperefer to Annex A for the type definition</td><td>Parameter indicating which (elliptic curve) EC the eMSP wants to use for generating the session key (seed) used to encrypt the contract certificate private key.</td></tr><tr><td>DHPublicKey</td><td>simpleType:dhKeyTyperefer to Annex A for the type definition</td><td>Diffie Hellman public key from the SA for generating the session key at the EVCC in order to encrypt the contract signature private key at the SA and decrypt it a the EVCC. Refer to 7.9.2.5.4 for details.</td></tr></table>",
+      "block_bbox": [
+        138,
+        1014,
+        1118,
+        1436
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          138.0,
+          1014.0
+        ],
+        [
+          1118.0,
+          1014.0
+        ],
+        [
+          1118.0,
+          1436.0
+        ],
+        [
+          138.0,
+          1436.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "275",
+      "block_bbox": [
+        1077,
+        1624,
+        1120,
+        1646
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          1077.0,
+          1624.0
+        ],
+        [
+          1119.0,
+          1624.0
+        ],
+        [
+          1119.0,
+          1645.0
+        ],
+        [
+          1077.0,
+          1645.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1095,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1639
+        ],
+        [
+          1071,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8811135292053223,
+        "coordinate": [
+          865,
+          68,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            68.0
+          ],
+          [
+            1119.0,
+            68.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            865.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9520626664161682,
+        "coordinate": [
+          138,
+          166,
+          1118,
+          318
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            138.0,
+            166.0
+          ],
+          [
+            1118.0,
+            166.0
+          ],
+          [
+            1118.0,
+            318.0
+          ],
+          [
+            138.0,
+            318.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.6703575849533081,
+        "coordinate": [
+          137,
+          341,
+          537,
+          369
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            137.0,
+            341.0
+          ],
+          [
+            537.0,
+            341.0
+          ],
+          [
+            537.0,
+            369.0
+          ],
+          [
+            137.0,
+            369.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.3911016583442688,
+        "coordinate": [
+          139,
+          389,
+          287,
+          418
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            139.0,
+            389.0
+          ],
+          [
+            287.0,
+            389.0
+          ],
+          [
+            287.0,
+            418.0
+          ],
+          [
+            139.0,
+            418.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8381028771400452,
+        "coordinate": [
+          313,
+          390,
+          1119,
+          442
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            313.0,
+            390.0
+          ],
+          [
+            1119.0,
+            390.0
+          ],
+          [
+            1119.0,
+            442.0
+          ],
+          [
+            313.0,
+            442.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9645423889160156,
+        "coordinate": [
+          247,
+          470,
+          1008,
+          861
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            247.0,
+            470.0
+          ],
+          [
+            1008.0,
+            470.0
+          ],
+          [
+            1008.0,
+            861.0
+          ],
+          [
+            247.0,
+            861.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8714573979377747,
+        "coordinate": [
+          318,
+          897,
+          940,
+          924
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            318.0,
+            897.0
+          ],
+          [
+            940.0,
+            897.0
+          ],
+          [
+            940.0,
+            924.0
+          ],
+          [
+            318.0,
+            924.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.6163973808288574,
+        "coordinate": [
+          136,
+          934,
+          731,
+          961
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            136.0,
+            934.0
+          ],
+          [
+            731.0,
+            934.0
+          ],
+          [
+            731.0,
+            961.0
+          ],
+          [
+            136.0,
+            961.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8693521022796631,
+        "coordinate": [
+          246,
+          982,
+          1010,
+          1009
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            246.0,
+            982.0
+          ],
+          [
+            1010.0,
+            982.0
+          ],
+          [
+            1010.0,
+            1009.0
+          ],
+          [
+            246.0,
+            1009.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.975197970867157,
+        "coordinate": [
+          138,
+          1014,
+          1118,
+          1436
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            138.0,
+            1014.0
+          ],
+          [
+            1118.0,
+            1014.0
+          ],
+          [
+            1118.0,
+            1436.0
+          ],
+          [
+            138.0,
+            1436.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7644011974334717,
+        "coordinate": [
+          1077,
+          1624,
+          1120,
+          1646
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            1077.0,
+            1624.0
+          ],
+          [
+            1119.0,
+            1624.0
+          ],
+          [
+            1119.0,
+            1645.0
+          ],
+          [
+            1077.0,
+            1645.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8601673245429993,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1095,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1639
+          ],
+          [
+            1071,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

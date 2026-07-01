@@ -1,0 +1,1254 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 143,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        322,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          322.0,
+          68.0
+        ],
+        [
+          322.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1534] The value of the TimeStamp element of the common MessageHeaderType shall always be in SECC time and encoded at microseconds resolution.",
+      "block_bbox": [
+        71,
+        167,
+        1052,
+        222
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          71.0,
+          167.0
+        ],
+        [
+          1052.0,
+          167.0
+        ],
+        [
+          1052.0,
+          222.0
+        ],
+        [
+          71.0,
+          222.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 1 The use of microseconds in a 64 bit unsigned long integer has the benefit of preventing the year 2038 problem, allowing for precise synchronization with other high resolution clocks (e.g. as used in smart meters) and allowing precise calculations of clock drift and data transmission or processing latencies in cases where this might be helpful to trace down technical problems.",
+      "block_bbox": [
+        68,
+        242,
+        1053,
+        340
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          68.0,
+          242.0
+        ],
+        [
+          1053.0,
+          242.0
+        ],
+        [
+          1053.0,
+          340.0
+        ],
+        [
+          68.0,
+          340.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 While even the EVCC is required to use TimeStamps in SECC time this does not require that it changes its internal hardware clock. The EVCC will only need to calculate its clock offset to SECC time and always apply this delta appropriately. Due to the nature of clock drift that delta can change over time and the EVCC monitors its delta and adjust it continuously.",
+      "block_bbox": [
+        69,
+        360,
+        1053,
+        458
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          69.0,
+          360.0
+        ],
+        [
+          1053.0,
+          360.0
+        ],
+        [
+          1053.0,
+          458.0
+        ],
+        [
+          69.0,
+          458.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "[V2G20-1535]",
+      "block_bbox": [
+        71,
+        479,
+        219,
+        506
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          71.0,
+          479.0
+        ],
+        [
+          219.0,
+          479.0
+        ],
+        [
+          219.0,
+          506.0
+        ],
+        [
+          71.0,
+          506.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The value of the TimeStamp element of the common MessageHeaderType sent by the EVCC during the initial SessionSetupReq message shall be its best effort guess of the present SECC time stamp, assuming the SECC time is synchronized to UTC. If the EVCC has no knowledge of the present UTC time than it shall indicate this by sending \"zero\" as the initial TimeStamp.",
+      "block_bbox": [
+        248,
+        479,
+        1053,
+        608
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          248.0,
+          479.0
+        ],
+        [
+          1053.0,
+          479.0
+        ],
+        [
+          1053.0,
+          608.0
+        ],
+        [
+          248.0,
+          608.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 In cases where the SECC does not have any means to synchronize its clock to external sources (e.g. due to lack of internet connectivity, etc.), the above requirement allows the SECC to decide if it wants to join the EVCC's world view of time.",
+      "block_bbox": [
+        68,
+        631,
+        1054,
+        704
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          68.0,
+          631.0
+        ],
+        [
+          1054.0,
+          631.0
+        ],
+        [
+          1054.0,
+          704.0
+        ],
+        [
+          68.0,
+          704.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "[V2G20-1536]",
+      "block_bbox": [
+        71,
+        726,
+        219,
+        753
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          71.0,
+          726.0
+        ],
+        [
+          219.0,
+          726.0
+        ],
+        [
+          219.0,
+          753.0
+        ],
+        [
+          71.0,
+          753.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The value of the TimeStamp element of the common MessageHeaderType sent by the SECC during the SessionSetupRes message shall define the initial SECC time stamp, which serves as the reference for all future message exchanges.",
+      "block_bbox": [
+        246,
+        725,
+        1052,
+        805
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          246.0,
+          725.0
+        ],
+        [
+          1052.0,
+          725.0
+        ],
+        [
+          1052.0,
+          805.0
+        ],
+        [
+          246.0,
+          805.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 4 The EVCC might not have any means to synchronize its clock to external sources. [V2G20-1533] discourages the use of SECC time for security related purposes. If the EVCC, in lack of better options, wants to utilize SECC time as a source for the synchronization of its internal real time clock, it can try to ensure that the conditions of [V2G20-1531] are met, where UTC time alignment is assured.",
+      "block_bbox": [
+        67,
+        826,
+        1054,
+        924
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          67.0,
+          826.0
+        ],
+        [
+          1054.0,
+          826.0
+        ],
+        [
+          1054.0,
+          924.0
+        ],
+        [
+          67.0,
+          924.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1537] The value of the TimeStamp element of the common MessageHeaderType sent by the SECC or the EVCC shall always increase with each message and according to the progress of time.",
+      "block_bbox": [
+        68,
+        945,
+        1052,
+        1023
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          68.0,
+          945.0
+        ],
+        [
+          1052.0,
+          945.0
+        ],
+        [
+          1052.0,
+          1023.0
+        ],
+        [
+          68.0,
+          1023.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1538] The previous requirement [V2G20-1537] shall not apply to the first (SessionSetupReq) and the second (ServiceDiscoveryReq) message which is being sent by the EVCC within a newly established charging session.",
+      "block_bbox": [
+        69,
+        1047,
+        1053,
+        1128
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          69.0,
+          1047.0
+        ],
+        [
+          1053.0,
+          1047.0
+        ],
+        [
+          1053.0,
+          1128.0
+        ],
+        [
+          69.0,
+          1128.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 5 The always increasing time stamps allow \"ordering\" of messages (linearization) which can be helpful in situations where multiple multiplexed sequences are taking place and where internal processing queue prioritization can result in out of order processing that might need detection in some applications.",
+      "block_bbox": [
+        67,
+        1146,
+        1053,
+        1221
+      ],
+      "block_id": 12,
+      "block_order": 12,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          67.0,
+          1146.0
+        ],
+        [
+          1053.0,
+          1146.0
+        ],
+        [
+          1053.0,
+          1221.0
+        ],
+        [
+          67.0,
+          1221.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4 Request and response definitions",
+      "block_bbox": [
+        139,
+        1240,
+        558,
+        1267
+      ],
+      "block_id": 13,
+      "block_order": 13,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          139.0,
+          1240.0
+        ],
+        [
+          558.0,
+          1240.0
+        ],
+        [
+          558.0,
+          1267.0
+        ],
+        [
+          139.0,
+          1267.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.1 V2G session handling",
+      "block_bbox": [
+        149,
+        1286,
+        483,
+        1314
+      ],
+      "block_id": 14,
+      "block_order": 14,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          149.0,
+          1286.0
+        ],
+        [
+          483.0,
+          1286.0
+        ],
+        [
+          483.0,
+          1314.0
+        ],
+        [
+          149.0,
+          1314.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Messages defined as common messages in the following clause and its subclauses can be applied to the message sequence in any charging mode.",
+      "block_bbox": [
+        68,
+        1337,
+        1052,
+        1392
+      ],
+      "block_id": 15,
+      "block_order": 15,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          68.0,
+          1337.0
+        ],
+        [
+          1052.0,
+          1337.0
+        ],
+        [
+          1052.0,
+          1392.0
+        ],
+        [
+          68.0,
+          1392.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Additionally, this subclause and the subclauses within it, will provide specific and separate requirements for the private SECC and the SECC. Thus, unless otherwise specified for this subclause or any subclause within it, private SECC and SECC are not considered interchangeable.",
+      "block_bbox": [
+        68,
+        1412,
+        1054,
+        1492
+      ],
+      "block_id": 16,
+      "block_order": 16,
+      "group_id": 16,
+      "block_polygon_points": [
+        [
+          68.0,
+          1412.0
+        ],
+        [
+          1054.0,
+          1412.0
+        ],
+        [
+          1054.0,
+          1492.0
+        ],
+        [
+          68.0,
+          1492.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.1.1 General",
+      "block_bbox": [
+        69,
+        1511,
+        265,
+        1537
+      ],
+      "block_id": 17,
+      "block_order": 17,
+      "group_id": 17,
+      "block_polygon_points": [
+        [
+          69.0,
+          1511.0
+        ],
+        [
+          265.0,
+          1511.0
+        ],
+        [
+          265.0,
+          1537.0
+        ],
+        [
+          69.0,
+          1537.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "138",
+      "block_bbox": [
+        71,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 18,
+      "block_order": 18,
+      "group_id": 18,
+      "block_polygon_points": [
+        [
+          71.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          71.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1636,
+        1119,
+        1682
+      ],
+      "block_id": 19,
+      "block_order": 19,
+      "group_id": 19,
+      "block_polygon_points": [
+        [
+          60.7199821472168,
+          1644.002197265625
+        ],
+        [
+          1118.0,
+          1636.0
+        ],
+        [
+          1118.336181640625,
+          1680.41455078125
+        ],
+        [
+          61.05615234375,
+          1688.416748046875
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.863738477230072,
+        "coordinate": [
+          70,
+          68,
+          322,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            322.0,
+            68.0
+          ],
+          [
+            322.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.4799201190471649,
+        "coordinate": [
+          71,
+          167,
+          1052,
+          222
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            71.0,
+            167.0
+          ],
+          [
+            1052.0,
+            167.0
+          ],
+          [
+            1052.0,
+            222.0
+          ],
+          [
+            71.0,
+            222.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9419244527816772,
+        "coordinate": [
+          68,
+          242,
+          1053,
+          340
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            68.0,
+            242.0
+          ],
+          [
+            1053.0,
+            242.0
+          ],
+          [
+            1053.0,
+            340.0
+          ],
+          [
+            68.0,
+            340.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9345481395721436,
+        "coordinate": [
+          69,
+          360,
+          1053,
+          458
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            69.0,
+            360.0
+          ],
+          [
+            1053.0,
+            360.0
+          ],
+          [
+            1053.0,
+            458.0
+          ],
+          [
+            69.0,
+            458.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.3461768627166748,
+        "coordinate": [
+          71,
+          479,
+          219,
+          506
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            71.0,
+            479.0
+          ],
+          [
+            219.0,
+            479.0
+          ],
+          [
+            219.0,
+            506.0
+          ],
+          [
+            71.0,
+            506.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8645647168159485,
+        "coordinate": [
+          248,
+          479,
+          1053,
+          608
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            248.0,
+            479.0
+          ],
+          [
+            1053.0,
+            479.0
+          ],
+          [
+            1053.0,
+            608.0
+          ],
+          [
+            248.0,
+            608.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9335243701934814,
+        "coordinate": [
+          68,
+          631,
+          1054,
+          704
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            68.0,
+            631.0
+          ],
+          [
+            1054.0,
+            631.0
+          ],
+          [
+            1054.0,
+            704.0
+          ],
+          [
+            68.0,
+            704.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.3587661385536194,
+        "coordinate": [
+          71,
+          726,
+          219,
+          753
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            71.0,
+            726.0
+          ],
+          [
+            219.0,
+            726.0
+          ],
+          [
+            219.0,
+            753.0
+          ],
+          [
+            71.0,
+            753.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.819627583026886,
+        "coordinate": [
+          246,
+          725,
+          1052,
+          805
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            246.0,
+            725.0
+          ],
+          [
+            1052.0,
+            725.0
+          ],
+          [
+            1052.0,
+            805.0
+          ],
+          [
+            246.0,
+            805.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9423250555992126,
+        "coordinate": [
+          67,
+          826,
+          1054,
+          924
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            67.0,
+            826.0
+          ],
+          [
+            1054.0,
+            826.0
+          ],
+          [
+            1054.0,
+            924.0
+          ],
+          [
+            67.0,
+            924.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9213730692863464,
+        "coordinate": [
+          68,
+          945,
+          1052,
+          1023
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            68.0,
+            945.0
+          ],
+          [
+            1052.0,
+            945.0
+          ],
+          [
+            1052.0,
+            1023.0
+          ],
+          [
+            68.0,
+            1023.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9141345620155334,
+        "coordinate": [
+          69,
+          1047,
+          1053,
+          1128
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            69.0,
+            1047.0
+          ],
+          [
+            1053.0,
+            1047.0
+          ],
+          [
+            1053.0,
+            1128.0
+          ],
+          [
+            69.0,
+            1128.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.938048779964447,
+        "coordinate": [
+          67,
+          1146,
+          1053,
+          1221
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            67.0,
+            1146.0
+          ],
+          [
+            1053.0,
+            1146.0
+          ],
+          [
+            1053.0,
+            1221.0
+          ],
+          [
+            67.0,
+            1221.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8068006634712219,
+        "coordinate": [
+          139,
+          1240,
+          558,
+          1267
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            139.0,
+            1240.0
+          ],
+          [
+            558.0,
+            1240.0
+          ],
+          [
+            558.0,
+            1267.0
+          ],
+          [
+            139.0,
+            1267.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8257037997245789,
+        "coordinate": [
+          149,
+          1286,
+          483,
+          1314
+        ],
+        "order": 14,
+        "polygon_points": [
+          [
+            149.0,
+            1286.0
+          ],
+          [
+            483.0,
+            1286.0
+          ],
+          [
+            483.0,
+            1314.0
+          ],
+          [
+            149.0,
+            1314.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9300787448883057,
+        "coordinate": [
+          68,
+          1337,
+          1052,
+          1392
+        ],
+        "order": 15,
+        "polygon_points": [
+          [
+            68.0,
+            1337.0
+          ],
+          [
+            1052.0,
+            1337.0
+          ],
+          [
+            1052.0,
+            1392.0
+          ],
+          [
+            68.0,
+            1392.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9452849626541138,
+        "coordinate": [
+          68,
+          1412,
+          1054,
+          1492
+        ],
+        "order": 16,
+        "polygon_points": [
+          [
+            68.0,
+            1412.0
+          ],
+          [
+            1054.0,
+            1412.0
+          ],
+          [
+            1054.0,
+            1492.0
+          ],
+          [
+            68.0,
+            1492.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8222548961639404,
+        "coordinate": [
+          69,
+          1511,
+          265,
+          1537
+        ],
+        "order": 17,
+        "polygon_points": [
+          [
+            69.0,
+            1511.0
+          ],
+          [
+            265.0,
+            1511.0
+          ],
+          [
+            265.0,
+            1537.0
+          ],
+          [
+            69.0,
+            1537.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.3836839199066162,
+        "coordinate": [
+          71,
+          1614,
+          116,
+          1636
+        ],
+        "order": 18,
+        "polygon_points": [
+          [
+            71.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            71.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5073811411857605,
+        "coordinate": [
+          61,
+          1636,
+          1119,
+          1682
+        ],
+        "order": 19,
+        "polygon_points": [
+          [
+            60.7199821472168,
+            1644.002197265625
+          ],
+          [
+            1118.0,
+            1636.0
+          ],
+          [
+            1118.336181640625,
+            1680.41455078125
+          ],
+          [
+            61.05615234375,
+            1688.416748046875
+          ]
+        ]
+      }
+    ]
+  }
+}

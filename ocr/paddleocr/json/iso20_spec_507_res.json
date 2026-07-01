@@ -1,0 +1,774 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 507,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        322,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          322.0,
+          68.0
+        ],
+        [
+          322.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "<EVCCID> = <WMI> <S> <ID Type> <S> <OEM's own unique ID> <S>\n<Check Digit>\n<WMI> = 3 (ALPHA / DIGIT)\n; Three alphanumeric characters for the World\nManufacturer Identifier (WMI) code, as per\nISO 3780\n<ID Type> = \"V\"\n; one character \"V\" indicating that this ID\nrepresents a reference to an EVCCID\n<OEM's own unique ID> = Minimum 15 (ALPHA / DIGIT)\nMaximum 250 (ALPHA / DIGIT)\n; OEM's own unique ID for clearly identifying\na single vehicle made by the manufacturer\n<Check Digit> = *1 (ALPHA / DIGIT)\n; Used to verify valid EVCCID, see sub-clause\nC.6 for its computation\nALPHA = %x41-5A / %x61-7A\n; according to IETF RFC 5234 (7-Bit ASCII), case-\ninsensitive (IETF RFC 7405)\nDIGIT = %x30-39\n; according to IETF RFC 5234 (7-Bit ASCII)\n<S> = *1 (\"-\" )\n; optional separator, but advised not to use it between\nIT systems and only for visibility purposes",
+      "block_bbox": [
+        302,
+        160,
+        1055,
+        1083
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          302.0,
+          160.0
+        ],
+        [
+          1055.0,
+          160.0
+        ],
+        [
+          1055.0,
+          1083.0
+        ],
+        [
+          302.0,
+          1083.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "C.5.2 EVCCID semantics",
+      "block_bbox": [
+        69,
+        1102,
+        323,
+        1130
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          69.0,
+          1102.0
+        ],
+        [
+          323.0,
+          1102.0
+        ],
+        [
+          323.0,
+          1130.0
+        ],
+        [
+          69.0,
+          1130.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "The <EVCCID> shall be interpreted as case-insensitive, i.e. \"DE8-V-AA0000453C4D58Y-2\" is exactly the same ID as \"de8-V-aA0000453C4d58y-2\".",
+      "block_bbox": [
+        245,
+        1153,
+        1049,
+        1206
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          245.0,
+          1153.0
+        ],
+        [
+          1049.0,
+          1153.0
+        ],
+        [
+          1049.0,
+          1206.0
+        ],
+        [
+          245.0,
+          1206.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The hyphen (\"-\") is simply used as a separator between the elements <WMI>, <ID Type>, <OEM's own unique ID> and <Check Digit>.",
+      "block_bbox": [
+        69,
+        1229,
+        1053,
+        1282
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          69.0,
+          1229.0
+        ],
+        [
+          1053.0,
+          1229.0
+        ],
+        [
+          1053.0,
+          1282.0
+        ],
+        [
+          69.0,
+          1282.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "C.6 Calculation of the check digit",
+      "block_bbox": [
+        69,
+        1307,
+        444,
+        1335
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          69.0,
+          1307.0
+        ],
+        [
+          444.0,
+          1307.0
+        ],
+        [
+          444.0,
+          1335.0
+        ],
+        [
+          69.0,
+          1335.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "A check digit is a unique value calculated for an alphanumeric character sequence, as used in the EMAID, PCID, SECCID and EVCCID. The <Check Digit> is placed at the last position of the corresponding ID.",
+      "block_bbox": [
+        68,
+        1358,
+        1053,
+        1412
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          67.67294311523438,
+          1365.0023193359375
+        ],
+        [
+          1052.0001220703125,
+          1358.0001220703125
+        ],
+        [
+          1052.3272705078125,
+          1403.9976806640625
+        ],
+        [
+          68.0001220703125,
+          1410.9998779296875
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The <Check Digit> is calculated on the entire ID (excluding the check digit itself).",
+      "block_bbox": [
+        68,
+        1433,
+        831,
+        1462
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          68.0,
+          1433.0
+        ],
+        [
+          831.0,
+          1433.0
+        ],
+        [
+          831.0,
+          1462.0
+        ],
+        [
+          68.0,
+          1462.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2095]\nCalculation of the <Check Digit> shall be performed according to the following algorithm:",
+      "block_bbox": [
+        71,
+        1483,
+        218,
+        1511
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          71.0,
+          1483.0
+        ],
+        [
+          218.0,
+          1483.0
+        ],
+        [
+          218.0,
+          1511.0
+        ],
+        [
+          71.0,
+          1511.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        257,
+        1484,
+        1052,
+        1536
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          257.0,
+          1484.0
+        ],
+        [
+          1052.0,
+          1484.0
+        ],
+        [
+          1052.0,
+          1536.0
+        ],
+        [
+          257.0,
+          1536.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "502",
+      "block_bbox": [
+        71,
+        1613,
+        115,
+        1637
+      ],
+      "block_id": 10,
+      "block_order": null,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          71.0,
+          1613.0
+        ],
+        [
+          114.0,
+          1613.0
+        ],
+        [
+          114.0,
+          1636.0
+        ],
+        [
+          71.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        64,
+        1623,
+        1120,
+        1683
+      ],
+      "block_id": 11,
+      "block_order": 10,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          64,
+          1632
+        ],
+        [
+          64,
+          1682
+        ],
+        [
+          1078,
+          1682
+        ],
+        [
+          1119,
+          1665
+        ],
+        [
+          1119,
+          1623
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8830990195274353,
+        "coordinate": [
+          70,
+          68,
+          322,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            322.0,
+            68.0
+          ],
+          [
+            322.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.9465570449829102,
+        "coordinate": [
+          302,
+          160,
+          1055,
+          1083
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            302.0,
+            160.0
+          ],
+          [
+            1055.0,
+            160.0
+          ],
+          [
+            1055.0,
+            1083.0
+          ],
+          [
+            302.0,
+            1083.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8305842876434326,
+        "coordinate": [
+          69,
+          1102,
+          323,
+          1130
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            69.0,
+            1102.0
+          ],
+          [
+            323.0,
+            1102.0
+          ],
+          [
+            323.0,
+            1130.0
+          ],
+          [
+            69.0,
+            1130.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.7698808312416077,
+        "coordinate": [
+          245,
+          1153,
+          1049,
+          1206
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            245.0,
+            1153.0
+          ],
+          [
+            1049.0,
+            1153.0
+          ],
+          [
+            1049.0,
+            1206.0
+          ],
+          [
+            245.0,
+            1206.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9061474800109863,
+        "coordinate": [
+          69,
+          1229,
+          1053,
+          1282
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            69.0,
+            1229.0
+          ],
+          [
+            1053.0,
+            1229.0
+          ],
+          [
+            1053.0,
+            1282.0
+          ],
+          [
+            69.0,
+            1282.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8593920469284058,
+        "coordinate": [
+          69,
+          1307,
+          444,
+          1335
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            69.0,
+            1307.0
+          ],
+          [
+            444.0,
+            1307.0
+          ],
+          [
+            444.0,
+            1335.0
+          ],
+          [
+            69.0,
+            1335.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.921688437461853,
+        "coordinate": [
+          68,
+          1358,
+          1053,
+          1412
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            67.67294311523438,
+            1365.0023193359375
+          ],
+          [
+            1052.0001220703125,
+            1358.0001220703125
+          ],
+          [
+            1052.3272705078125,
+            1403.9976806640625
+          ],
+          [
+            68.0001220703125,
+            1410.9998779296875
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.861484944820404,
+        "coordinate": [
+          68,
+          1433,
+          831,
+          1462
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            68.0,
+            1433.0
+          ],
+          [
+            831.0,
+            1433.0
+          ],
+          [
+            831.0,
+            1462.0
+          ],
+          [
+            68.0,
+            1462.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.41866663098335266,
+        "coordinate": [
+          71,
+          1483,
+          218,
+          1511
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            71.0,
+            1483.0
+          ],
+          [
+            218.0,
+            1483.0
+          ],
+          [
+            218.0,
+            1511.0
+          ],
+          [
+            71.0,
+            1511.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8543129563331604,
+        "coordinate": [
+          257,
+          1484,
+          1052,
+          1536
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            257.0,
+            1484.0
+          ],
+          [
+            1052.0,
+            1484.0
+          ],
+          [
+            1052.0,
+            1536.0
+          ],
+          [
+            257.0,
+            1536.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.37101465463638306,
+        "coordinate": [
+          71,
+          1613,
+          115,
+          1637
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            71.0,
+            1613.0
+          ],
+          [
+            114.0,
+            1613.0
+          ],
+          [
+            114.0,
+            1636.0
+          ],
+          [
+            71.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.3054320216178894,
+        "coordinate": [
+          64,
+          1623,
+          1120,
+          1683
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            64,
+            1632
+          ],
+          [
+            64,
+            1682
+          ],
+          [
+            1078,
+            1682
+          ],
+          [
+            1119,
+            1665
+          ],
+          [
+            1119,
+            1623
+          ]
+        ]
+      }
+    ]
+  }
+}

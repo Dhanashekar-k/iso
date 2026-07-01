@@ -1,0 +1,1064 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 146,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1118,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1118.0,
+          69.0
+        ],
+        [
+          1118.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 2 When pausing a V2G communication session, the EVCC turns OFF its transport layer connection which induces a phase of no active communication and no power transfer, therefore no value added services are usable during a pause either.",
+      "block_bbox": [
+        137,
+        168,
+        1120,
+        241
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          137.0,
+          168.0
+        ],
+        [
+          1120.0,
+          168.0
+        ],
+        [
+          1120.0,
+          241.0
+        ],
+        [
+          137.0,
+          241.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2099]\nDuring a pause period with conductive charging and communication via PLC, the physical connection shall be maintained throughout the entire service session.",
+      "block_bbox": [
+        139,
+        262,
+        287,
+        288
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          139.0,
+          262.0
+        ],
+        [
+          287.0,
+          262.0
+        ],
+        [
+          287.0,
+          288.0
+        ],
+        [
+          139.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        318,
+        262,
+        1119,
+        316
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          318.0,
+          262.0
+        ],
+        [
+          1119.0,
+          262.0
+        ],
+        [
+          1119.0,
+          316.0
+        ],
+        [
+          318.0,
+          316.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 Any physical disconnection, for example, removal of the connector, will result in abortion of the service session.",
+      "block_bbox": [
+        136,
+        338,
+        1120,
+        386
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          136.0,
+          338.0
+        ],
+        [
+          1120.0,
+          338.0
+        ],
+        [
+          1120.0,
+          386.0
+        ],
+        [
+          136.0,
+          386.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "8.3.4.1.4 V2G session resumption",
+      "block_bbox": [
+        136,
+        406,
+        497,
+        433
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          136.0,
+          406.0
+        ],
+        [
+          497.0,
+          406.0
+        ],
+        [
+          497.0,
+          433.0
+        ],
+        [
+          136.0,
+          433.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-1199] In scheduled control mode, the EVCC shall ensure it is resuming the communication session according to [V2G20-1541], while the applied EVPowerProfileEntry is still equal to 0 kW.",
+      "block_bbox": [
+        138,
+        455,
+        1119,
+        534
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          138,
+          455
+        ],
+        [
+          138,
+          533
+        ],
+        [
+          1118,
+          533
+        ],
+        [
+          1118,
+          455
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "During V2G communication session resumption, the SECC compares the SessionID (received in the current SessionSetupReq) and the vehicle certificate (received during the TLS handshake for the currently active TLS session in which the SessionSetupReq for V2G communication session resumption is received) with the SessionID and the vehicle certificate data that was stored when the corresponding V2G communication session was initially setup. If the data does not match, V2G communication session resumption will fail. For example, if the vehicle certificate provided during initial V2G communication session setup is different than the vehicle certificate provided during V2G communication session resumption because the vehicle certificate was updated as it was about to expire, the SECC will detect this as a request to initiate a new V2G communication session, not to resume the previously paused V2G communication session.",
+      "block_bbox": [
+        134,
+        558,
+        1123,
+        817
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          134.0,
+          558.0
+        ],
+        [
+          1123.0,
+          558.0
+        ],
+        [
+          1123.0,
+          817.0
+        ],
+        [
+          134.0,
+          817.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Similarly, during V2G communication session resumption, the EVCC compares the SessionID (received in the current SessionSetupRes) and the SECC certificate (received during the TLS handshake for the currently active TLS session in which the SessionSetupRes for V2G communication session resumption is received) with the SessionID and the SECC certificate data that was stored when the corresponding V2G communication session was initially setup. If the data does not match, V2G communication session resumption will fail. For example, if the SECC certificate provided during initial V2G communication session setup is different than the SECC certificate provided during V2G communication session resumption because the SECC certificate was updated as it was about to expire, the EVCC will detect this as an issue and terminate the V2G communication session. It will then setup a new V2G communication session.",
+      "block_bbox": [
+        134,
+        839,
+        1123,
+        1099
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          134.0,
+          839.0
+        ],
+        [
+          1123.0,
+          839.0
+        ],
+        [
+          1123.0,
+          1099.0
+        ],
+        [
+          134.0,
+          1099.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Since setting up a new V2G communication session (i.e. a V2G communication session with new SessionID) means that the previous authorizations are no longer valid. This requires the EVCC requesting authorization of the session once again. This can become an issue, especially in cases where user interaction is required for authorization (e.g. in EIM). Hence, the EVCC should be careful about pausing the V2G session close to SECC certificate's expiration and its own vehicle certificate's expiration.",
+      "block_bbox": [
+        134,
+        1122,
+        1123,
+        1253
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          134.0,
+          1122.0
+        ],
+        [
+          1123.0,
+          1122.0
+        ],
+        [
+          1123.0,
+          1253.0
+        ],
+        [
+          134.0,
+          1253.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The EVCC receives the SECC certificate in the TLS handshake and can get the SECC certificate’s expiration date/time stamp from the SECC certificate. The EVCC contains its own vehicle certificate and can get the vehicle certificate’s expiration date/time stamp from the vehicle certificate.",
+      "block_bbox": [
+        134,
+        1274,
+        1123,
+        1355
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          134.0,
+          1274.0
+        ],
+        [
+          1123.0,
+          1274.0
+        ],
+        [
+          1123.0,
+          1355.0
+        ],
+        [
+          134.0,
+          1355.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Before EVCC can resume a paused V2G session, it needs to start a new TLS session.",
+      "block_bbox": [
+        137,
+        1375,
+        919,
+        1402
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          137.0,
+          1375.0
+        ],
+        [
+          919.0,
+          1375.0
+        ],
+        [
+          919.0,
+          1402.0
+        ],
+        [
+          137.0,
+          1402.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2073]\nWhen the EVCC wants to resume the previously paused V2G communication session, the EVCC shall follow 7.7.3.3, 7.7.3.4 and 7.7.3.5 to set up a new TLS session that can be used for V2G session resumption.",
+      "block_bbox": [
+        139,
+        1425,
+        288,
+        1453
+      ],
+      "block_id": 12,
+      "block_order": 12,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          139.0,
+          1425.0
+        ],
+        [
+          288.0,
+          1425.0
+        ],
+        [
+          288.0,
+          1453.0
+        ],
+        [
+          139.0,
+          1453.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "",
+      "block_bbox": [
+        323,
+        1425,
+        1122,
+        1504
+      ],
+      "block_id": 13,
+      "block_order": 13,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          323.0,
+          1425.0
+        ],
+        [
+          1122.0,
+          1425.0
+        ],
+        [
+          1122.0,
+          1504.0
+        ],
+        [
+          323.0,
+          1504.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "141",
+      "block_bbox": [
+        1079,
+        1624,
+        1118,
+        1645
+      ],
+      "block_id": 14,
+      "block_order": null,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          1079.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1624.0
+        ],
+        [
+          1117.0,
+          1644.0
+        ],
+        [
+          1079.0,
+          1644.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1631,
+        1119,
+        1682
+      ],
+      "block_id": 15,
+      "block_order": null,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          61,
+          1631
+        ],
+        [
+          61,
+          1681
+        ],
+        [
+          1089,
+          1681
+        ],
+        [
+          1118,
+          1664
+        ],
+        [
+          1118,
+          1640
+        ],
+        [
+          1083,
+          1631
+        ],
+        [
+          1077,
+          1640
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8698152899742126,
+        "coordinate": [
+          866,
+          69,
+          1118,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1118.0,
+            69.0
+          ],
+          [
+            1118.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8710500001907349,
+        "coordinate": [
+          137,
+          168,
+          1120,
+          241
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            168.0
+          ],
+          [
+            1120.0,
+            168.0
+          ],
+          [
+            1120.0,
+            241.0
+          ],
+          [
+            137.0,
+            241.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.36859190464019775,
+        "coordinate": [
+          139,
+          262,
+          287,
+          288
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            139.0,
+            262.0
+          ],
+          [
+            287.0,
+            262.0
+          ],
+          [
+            287.0,
+            288.0
+          ],
+          [
+            139.0,
+            288.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7898221015930176,
+        "coordinate": [
+          318,
+          262,
+          1119,
+          316
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            318.0,
+            262.0
+          ],
+          [
+            1119.0,
+            262.0
+          ],
+          [
+            1119.0,
+            316.0
+          ],
+          [
+            318.0,
+            316.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8816149830818176,
+        "coordinate": [
+          136,
+          338,
+          1120,
+          386
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            136.0,
+            338.0
+          ],
+          [
+            1120.0,
+            338.0
+          ],
+          [
+            1120.0,
+            386.0
+          ],
+          [
+            136.0,
+            386.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8493895530700684,
+        "coordinate": [
+          136,
+          406,
+          497,
+          433
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            136.0,
+            406.0
+          ],
+          [
+            497.0,
+            406.0
+          ],
+          [
+            497.0,
+            433.0
+          ],
+          [
+            136.0,
+            433.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.3012228012084961,
+        "coordinate": [
+          139,
+          456,
+          288,
+          483
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            139.0,
+            456.0
+          ],
+          [
+            288.0,
+            456.0
+          ],
+          [
+            288.0,
+            483.0
+          ],
+          [
+            139.0,
+            483.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8841389417648315,
+        "coordinate": [
+          138,
+          455,
+          1119,
+          534
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            138,
+            455
+          ],
+          [
+            138,
+            533
+          ],
+          [
+            1118,
+            533
+          ],
+          [
+            1118,
+            455
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.962108850479126,
+        "coordinate": [
+          134,
+          558,
+          1123,
+          817
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            134.0,
+            558.0
+          ],
+          [
+            1123.0,
+            558.0
+          ],
+          [
+            1123.0,
+            817.0
+          ],
+          [
+            134.0,
+            817.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.963789701461792,
+        "coordinate": [
+          134,
+          839,
+          1123,
+          1099
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            134.0,
+            839.0
+          ],
+          [
+            1123.0,
+            839.0
+          ],
+          [
+            1123.0,
+            1099.0
+          ],
+          [
+            134.0,
+            1099.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9557927846908569,
+        "coordinate": [
+          134,
+          1122,
+          1123,
+          1253
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            134.0,
+            1122.0
+          ],
+          [
+            1123.0,
+            1122.0
+          ],
+          [
+            1123.0,
+            1253.0
+          ],
+          [
+            134.0,
+            1253.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9428147077560425,
+        "coordinate": [
+          134,
+          1274,
+          1123,
+          1355
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            134.0,
+            1274.0
+          ],
+          [
+            1123.0,
+            1274.0
+          ],
+          [
+            1123.0,
+            1355.0
+          ],
+          [
+            134.0,
+            1355.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8681493997573853,
+        "coordinate": [
+          137,
+          1375,
+          919,
+          1402
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            137.0,
+            1375.0
+          ],
+          [
+            919.0,
+            1375.0
+          ],
+          [
+            919.0,
+            1402.0
+          ],
+          [
+            137.0,
+            1402.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.38860616087913513,
+        "coordinate": [
+          139,
+          1425,
+          288,
+          1453
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            139.0,
+            1425.0
+          ],
+          [
+            288.0,
+            1425.0
+          ],
+          [
+            288.0,
+            1453.0
+          ],
+          [
+            139.0,
+            1453.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.916670024394989,
+        "coordinate": [
+          323,
+          1425,
+          1122,
+          1504
+        ],
+        "order": 14,
+        "polygon_points": [
+          [
+            323.0,
+            1425.0
+          ],
+          [
+            1122.0,
+            1425.0
+          ],
+          [
+            1122.0,
+            1504.0
+          ],
+          [
+            323.0,
+            1504.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7437803745269775,
+        "coordinate": [
+          1079,
+          1624,
+          1118,
+          1645
+        ],
+        "order": 15,
+        "polygon_points": [
+          [
+            1079.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1624.0
+          ],
+          [
+            1117.0,
+            1644.0
+          ],
+          [
+            1079.0,
+            1644.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8325129747390747,
+        "coordinate": [
+          61,
+          1631,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1631
+          ],
+          [
+            61,
+            1681
+          ],
+          [
+            1089,
+            1681
+          ],
+          [
+            1118,
+            1664
+          ],
+          [
+            1118,
+            1640
+          ],
+          [
+            1083,
+            1631
+          ],
+          [
+            1077,
+            1640
+          ]
+        ]
+      }
+    ]
+  }
+}

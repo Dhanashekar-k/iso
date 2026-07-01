@@ -1,0 +1,1193 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 541,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        70,
+        68,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          70.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          70.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "maintain other trust anchors used in PE. This will remove some of the disadvantages/challenges associated with each of these challenges.",
+      "block_bbox": [
+        67,
+        168,
+        1052,
+        222
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          67.0,
+          168.0
+        ],
+        [
+          1052.0,
+          168.0
+        ],
+        [
+          1052.0,
+          222.0
+        ],
+        [
+          67.0,
+          222.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "When possible EVs could use their knowledge of a GPS coordinate to implement plausibility checks based on \"geolocation fencing\" algorithms to check if a presented PE private root CA certificates is plausible in a given location and ask for confirmation from the driver in uncertain cases.",
+      "block_bbox": [
+        68,
+        242,
+        1054,
+        324
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          68.0,
+          242.0
+        ],
+        [
+          1054.0,
+          242.0
+        ],
+        [
+          1054.0,
+          324.0
+        ],
+        [
+          68.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.2.2.4 Charging in a private environment",
+      "block_bbox": [
+        69,
+        343,
+        515,
+        369
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          69.0,
+          343.0
+        ],
+        [
+          515.0,
+          343.0
+        ],
+        [
+          515.0,
+          369.0
+        ],
+        [
+          69.0,
+          369.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "From the perspective of the EV, charging in a private environment is exactly the same as in a non-private environment. This is important, in case that the EV does not know where it is currently located. In a private environment, the private SECC transmits its PE certificate chain to the EVCC. The EVCC checks (as always) whether the certificate is still valid and whether it is derived from one of the root certificates stored in the EV. Thereby, V2G root CA certificates as well as PE private root CA certificates are recognized.",
+      "block_bbox": [
+        67,
+        393,
+        1054,
+        549
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          67.0,
+          393.0
+        ],
+        [
+          1054.0,
+          393.0
+        ],
+        [
+          1054.0,
+          549.0
+        ],
+        [
+          67.0,
+          549.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.2.2.5 Compromised certificate of a private SECC",
+      "block_bbox": [
+        68,
+        568,
+        589,
+        595
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          68.0,
+          568.0
+        ],
+        [
+          589.0,
+          568.0
+        ],
+        [
+          589.0,
+          595.0
+        ],
+        [
+          68.0,
+          595.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "A PE certificate of a private SECC can get compromised; e.g. when it was stolen. Each EVCC that belongs to this private environment (i.e. possessing the corresponding PE private root CA certificate) can be attacked with this stolen leaf certificate by a man in the middle attack (all EVs that do not belong to this private environment are still safe). This attack is possible at each EVSE, even outside of the private environment. Therefore, in that case, it is the responsibility of the owner of the private environment to disable the PE private root CA certificate in all EVs of that particular private environment. To reinstate the charging functionality, the operator will then deploy a completely new certificate structure starting from a new PE private root CA certificate.",
+      "block_bbox": [
+        67,
+        617,
+        1054,
+        827
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          67.0,
+          617.0
+        ],
+        [
+          1054.0,
+          617.0
+        ],
+        [
+          1054.0,
+          827.0
+        ],
+        [
+          67.0,
+          827.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "As the description of the process shows, two aspects are crucial in this scenario:",
+      "block_bbox": [
+        67,
+        848,
+        826,
+        875
+      ],
+      "block_id": 7,
+      "block_order": 7,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          67.0,
+          848.0
+        ],
+        [
+          826.0,
+          848.0
+        ],
+        [
+          826.0,
+          875.0
+        ],
+        [
+          67.0,
+          875.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "– the PE certificates in the private SECCs are either secured safely or their theft is detected reliably;",
+      "block_bbox": [
+        137,
+        881,
+        1052,
+        932
+      ],
+      "block_id": 8,
+      "block_order": 8,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          137.0,
+          881.0
+        ],
+        [
+          1052.0,
+          881.0
+        ],
+        [
+          1052.0,
+          932.0
+        ],
+        [
+          137.0,
+          932.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "AND",
+      "block_bbox": [
+        105,
+        937,
+        159,
+        962
+      ],
+      "block_id": 9,
+      "block_order": 9,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          105.0,
+          937.0
+        ],
+        [
+          158.0,
+          937.0
+        ],
+        [
+          158.0,
+          961.0
+        ],
+        [
+          105.0,
+          961.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "– the effort that results in case of a theft from exchanging the PE private root CA certificates of all EVCCs and all private SECCs of this environment is acceptable.",
+      "block_bbox": [
+        138,
+        969,
+        1054,
+        1023
+      ],
+      "block_id": 10,
+      "block_order": 10,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          138.0,
+          969.0
+        ],
+        [
+          1054.0,
+          969.0
+        ],
+        [
+          1054.0,
+          1023.0
+        ],
+        [
+          138.0,
+          1023.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Therefore, the described solution is only suitable for closed and small environments; i.e. a small number of EVs and a small number of EVSEs in a private environment or an environment of a small organizational unit.",
+      "block_bbox": [
+        67,
+        1045,
+        1054,
+        1122
+      ],
+      "block_id": 11,
+      "block_order": 11,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          67.0,
+          1045.0
+        ],
+        [
+          1054.0,
+          1045.0
+        ],
+        [
+          1054.0,
+          1122.0
+        ],
+        [
+          67.0,
+          1122.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "H.2.3 Security considerations of using private environment credentials",
+      "block_bbox": [
+        67,
+        1145,
+        799,
+        1172
+      ],
+      "block_id": 12,
+      "block_order": 12,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          67.0,
+          1145.0
+        ],
+        [
+          799.0,
+          1145.0
+        ],
+        [
+          799.0,
+          1172.0
+        ],
+        [
+          67.0,
+          1172.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "Since the whole idea behind PE is to simplify the certificate chain with increased validity period, it sacrifices some of the security offered by the certificate chains in the public certificates like the certificates arising from V2G root CA. CAs acting as V2G root CAs or CAs operating below the V2G root CAs follow more stringent security and governance structure for their certificates.",
+      "block_bbox": [
+        67,
+        1195,
+        1055,
+        1302
+      ],
+      "block_id": 13,
+      "block_order": 13,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          67.0,
+          1195.0
+        ],
+        [
+          1055.0,
+          1195.0
+        ],
+        [
+          1055.0,
+          1302.0
+        ],
+        [
+          67.0,
+          1302.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "For example, a CA operating in public environment will ensure the identity of the entity to which the certificate is being issued while the CA operating in private environment is not required to do so. Similarly, the CA operating in public environment will ensure that the entity to whom the certificate is being issued follows best practices to keep the private keys secure while the CA operating in private environment is not required to do so.",
+      "block_bbox": [
+        67,
+        1322,
+        1057,
+        1454
+      ],
+      "block_id": 14,
+      "block_order": 14,
+      "group_id": 14,
+      "block_polygon_points": [
+        [
+          67.0,
+          1322.0
+        ],
+        [
+          1057.0,
+          1322.0
+        ],
+        [
+          1057.0,
+          1454.0
+        ],
+        [
+          67.0,
+          1454.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "End-entities in public environment are required to protect the leaf certificate private key against loss/theft of the said private key. End entities in private environment are not required to do so.",
+      "block_bbox": [
+        69,
+        1475,
+        1055,
+        1530
+      ],
+      "block_id": 15,
+      "block_order": 15,
+      "group_id": 15,
+      "block_polygon_points": [
+        [
+          69.0,
+          1475.0
+        ],
+        [
+          1055.0,
+          1475.0
+        ],
+        [
+          1055.0,
+          1530.0
+        ],
+        [
+          69.0,
+          1530.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "536",
+      "block_bbox": [
+        71,
+        1614,
+        116,
+        1636
+      ],
+      "block_id": 16,
+      "block_order": null,
+      "group_id": 16,
+      "block_polygon_points": [
+        [
+          71.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1614.0
+        ],
+        [
+          115.0,
+          1635.0
+        ],
+        [
+          71.0,
+          1635.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved",
+      "block_bbox": [
+        797,
+        1616,
+        1054,
+        1637
+      ],
+      "block_id": 17,
+      "block_order": null,
+      "group_id": 17,
+      "block_polygon_points": [
+        [
+          797.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1616.0
+        ],
+        [
+          1053.0,
+          1636.0
+        ],
+        [
+          797.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "Copied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program. Copying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1636,
+        1119,
+        1682
+      ],
+      "block_id": 18,
+      "block_order": null,
+      "group_id": 18,
+      "block_polygon_points": [
+        [
+          59.72044372558594,
+          1644.0025634765625
+        ],
+        [
+          1118.0001220703125,
+          1636.0003662109375
+        ],
+        [
+          1118.333251953125,
+          1680.0601806640625
+        ],
+        [
+          60.0535888671875,
+          1688.0623779296875
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8800779581069946,
+        "coordinate": [
+          70,
+          68,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            70.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            70.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9145859479904175,
+        "coordinate": [
+          67,
+          168,
+          1052,
+          222
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            67.0,
+            168.0
+          ],
+          [
+            1052.0,
+            168.0
+          ],
+          [
+            1052.0,
+            222.0
+          ],
+          [
+            67.0,
+            222.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9384788274765015,
+        "coordinate": [
+          68,
+          242,
+          1054,
+          324
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            68.0,
+            242.0
+          ],
+          [
+            1054.0,
+            242.0
+          ],
+          [
+            1054.0,
+            324.0
+          ],
+          [
+            68.0,
+            324.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.855804443359375,
+        "coordinate": [
+          69,
+          343,
+          515,
+          369
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            69.0,
+            343.0
+          ],
+          [
+            515.0,
+            343.0
+          ],
+          [
+            515.0,
+            369.0
+          ],
+          [
+            69.0,
+            369.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.954646646976471,
+        "coordinate": [
+          67,
+          393,
+          1054,
+          549
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            67.0,
+            393.0
+          ],
+          [
+            1054.0,
+            393.0
+          ],
+          [
+            1054.0,
+            549.0
+          ],
+          [
+            67.0,
+            549.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8655407428741455,
+        "coordinate": [
+          68,
+          568,
+          589,
+          595
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            68.0,
+            568.0
+          ],
+          [
+            589.0,
+            568.0
+          ],
+          [
+            589.0,
+            595.0
+          ],
+          [
+            68.0,
+            595.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.964866578578949,
+        "coordinate": [
+          67,
+          617,
+          1054,
+          827
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            67.0,
+            617.0
+          ],
+          [
+            1054.0,
+            617.0
+          ],
+          [
+            1054.0,
+            827.0
+          ],
+          [
+            67.0,
+            827.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8599247336387634,
+        "coordinate": [
+          67,
+          848,
+          826,
+          875
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            67.0,
+            848.0
+          ],
+          [
+            826.0,
+            848.0
+          ],
+          [
+            826.0,
+            875.0
+          ],
+          [
+            67.0,
+            875.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8899826407432556,
+        "coordinate": [
+          137,
+          881,
+          1052,
+          932
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            137.0,
+            881.0
+          ],
+          [
+            1052.0,
+            881.0
+          ],
+          [
+            1052.0,
+            932.0
+          ],
+          [
+            137.0,
+            932.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.43589675426483154,
+        "coordinate": [
+          105,
+          937,
+          159,
+          962
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            105.0,
+            937.0
+          ],
+          [
+            158.0,
+            937.0
+          ],
+          [
+            158.0,
+            961.0
+          ],
+          [
+            105.0,
+            961.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9080670475959778,
+        "coordinate": [
+          138,
+          969,
+          1054,
+          1023
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            138.0,
+            969.0
+          ],
+          [
+            1054.0,
+            969.0
+          ],
+          [
+            1054.0,
+            1023.0
+          ],
+          [
+            138.0,
+            1023.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9376920461654663,
+        "coordinate": [
+          67,
+          1045,
+          1054,
+          1122
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            67.0,
+            1045.0
+          ],
+          [
+            1054.0,
+            1045.0
+          ],
+          [
+            1054.0,
+            1122.0
+          ],
+          [
+            67.0,
+            1122.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.8711591958999634,
+        "coordinate": [
+          67,
+          1145,
+          799,
+          1172
+        ],
+        "order": 12,
+        "polygon_points": [
+          [
+            67.0,
+            1145.0
+          ],
+          [
+            799.0,
+            1145.0
+          ],
+          [
+            799.0,
+            1172.0
+          ],
+          [
+            67.0,
+            1172.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9541494250297546,
+        "coordinate": [
+          67,
+          1195,
+          1055,
+          1302
+        ],
+        "order": 13,
+        "polygon_points": [
+          [
+            67.0,
+            1195.0
+          ],
+          [
+            1055.0,
+            1195.0
+          ],
+          [
+            1055.0,
+            1302.0
+          ],
+          [
+            67.0,
+            1302.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9634155035018921,
+        "coordinate": [
+          67,
+          1322,
+          1057,
+          1454
+        ],
+        "order": 14,
+        "polygon_points": [
+          [
+            67.0,
+            1322.0
+          ],
+          [
+            1057.0,
+            1322.0
+          ],
+          [
+            1057.0,
+            1454.0
+          ],
+          [
+            67.0,
+            1454.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9308624267578125,
+        "coordinate": [
+          69,
+          1475,
+          1055,
+          1530
+        ],
+        "order": 15,
+        "polygon_points": [
+          [
+            69.0,
+            1475.0
+          ],
+          [
+            1055.0,
+            1475.0
+          ],
+          [
+            1055.0,
+            1530.0
+          ],
+          [
+            69.0,
+            1530.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7522944211959839,
+        "coordinate": [
+          71,
+          1614,
+          116,
+          1636
+        ],
+        "order": 16,
+        "polygon_points": [
+          [
+            71.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1614.0
+          ],
+          [
+            115.0,
+            1635.0
+          ],
+          [
+            71.0,
+            1635.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6728341579437256,
+        "coordinate": [
+          797,
+          1616,
+          1054,
+          1637
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            797.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1616.0
+          ],
+          [
+            1053.0,
+            1636.0
+          ],
+          [
+            797.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.6546846628189087,
+        "coordinate": [
+          60,
+          1636,
+          1119,
+          1682
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            59.72044372558594,
+            1644.0025634765625
+          ],
+          [
+            1118.0001220703125,
+            1636.0003662109375
+          ],
+          [
+            1118.333251953125,
+            1680.0601806640625
+          ],
+          [
+            60.0535888671875,
+            1688.0623779296875
+          ]
+        ]
+      }
+    ]
+  }
+}

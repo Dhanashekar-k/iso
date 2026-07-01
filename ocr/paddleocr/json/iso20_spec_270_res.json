@@ -1,0 +1,952 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 270,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        866,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          866.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          866.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram represents the structure of ParameterType, which is a key component in defining parameters within the ISO 15118-20 protocol. It shows that ParameterType includes an attribute 'Name' and various value types such as boolValue, byteValue, shortValue, intValue, rationalNumber, and finiteString. This structure is crucial for the EVCC and SECC to correctly interpret and exchange parameter data during communication sessions.",
+      "diagram_type": "generic_technical_figure",
+      "summary_short": "A schema diagram illustrating the structure of ParameterType used in ISO 15118-20 for EVCC and SECC implementations.",
+      "caption": "Figure 120 — Schema diagram - ParameterType | Table 117 — Semantics and type definition for ParameterType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_400_169_860_565.jpg",
+      "entities": [
+        "ParameterType",
+        "attributes",
+        "Name",
+        "boolValue",
+        "byteValue",
+        "shortValue",
+        "intValue",
+        "rationalNumber",
+        "finiteString"
+      ],
+      "relations": [
+        "ParameterType contains an attribute 'Name'",
+        "ParameterType includes multiple value types"
+      ],
+      "protocol_elements": [
+        "ParameterType",
+        "attributes",
+        "value types"
+      ],
+      "security_observations": [
+        "The structure ensures clear definition of parameter types, reducing ambiguity and potential misinterpretation in secure communications."
+      ],
+      "attack_surface_hints": [
+        "No direct attack surface is implied by this schema alone, but incorrect implementation could lead to data interpretation vulnerabilities."
+      ],
+      "protocol_relevance": [
+        "This figure is essential for understanding how parameters are structured and exchanged between EVCC and SECC.",
+        "Correct implementation of ParameterType ensures interoperability and security in EV charging communications."
+      ],
+      "visible_text": [
+        "ParameterType",
+        "attributes",
+        "Name",
+        "boolValue",
+        "byteValue",
+        "shortValue",
+        "intValue",
+        "rationalNumber",
+        "finiteString"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 1,
+        "block_bbox": [
+          400,
+          169,
+          860,
+          565
+        ],
+        "group_id": 1,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 120 — Schema diagram - ParameterType",
+      "block_bbox": [
+        380,
+        600,
+        879,
+        628
+      ],
+      "block_id": 2,
+      "block_order": null,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          380.0,
+          600.0
+        ],
+        [
+          879.0,
+          600.0
+        ],
+        [
+          879.0,
+          628.0
+        ],
+        [
+          380.0,
+          628.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 117.",
+      "block_bbox": [
+        137,
+        648,
+        731,
+        675
+      ],
+      "block_id": 3,
+      "block_order": 1,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          137.0,
+          648.0
+        ],
+        [
+          731.0,
+          648.0
+        ],
+        [
+          731.0,
+          675.0
+        ],
+        [
+          137.0,
+          675.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 117 — Semantics and type definition for ParameterType",
+      "block_bbox": [
+        309,
+        695,
+        949,
+        723
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          309.0,
+          695.0
+        ],
+        [
+          949.0,
+          695.0
+        ],
+        [
+          949.0,
+          723.0
+        ],
+        [
+          309.0,
+          723.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Element Name</td><td>Type</td><td>Semantics</td></tr><tr><td>Name</td><td>simpleType:nameTyperefer to Annex A for the type definition</td><td>This element is used to indicate the name of the parameter.</td></tr><tr><td>One of the elements: - boolValue - byteValue - shortValue - intValue - rationalNumber - finiteString</td><td>xs:boolean (boolValue)xs:byte (byteValue)xs:short (shortValue)xs:int (intValue)nameType (finiteString)refer to Annex A for the type definitionRationalNumberType (rationalNumber)refer to 8.3.5.3.8</td><td>This element is used to indicate the value for the parameter indicated by the element Name.A choice of 6 different element types. Only one for each parameter can be selected.</td></tr></table>",
+      "block_bbox": [
+        138,
+        728,
+        1117,
+        1180
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          138.0,
+          728.0
+        ],
+        [
+          1117.0,
+          728.0
+        ],
+        [
+          1117.0,
+          1180.0
+        ],
+        [
+          138.0,
+          1180.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "8.3.5.3.24 SelectedServiceListType",
+      "block_bbox": [
+        137,
+        1202,
+        501,
+        1228
+      ],
+      "block_id": 6,
+      "block_order": null,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          137.0,
+          1202.0
+        ],
+        [
+          501.0,
+          1202.0
+        ],
+        [
+          501.0,
+          1228.0
+        ],
+        [
+          137.0,
+          1228.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The EVCC and the SECC shall implement this type as defined in Table 118 and Figure 121.",
+      "block_bbox": [
+        313,
+        1250,
+        1121,
+        1304
+      ],
+      "block_id": 7,
+      "block_order": 2,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          313.0,
+          1250.0
+        ],
+        [
+          1121.0,
+          1250.0
+        ],
+        [
+          1121.0,
+          1304.0
+        ],
+        [
+          313.0,
+          1304.0
+        ]
+      ]
+    },
+    {
+      "block_label": "image_description",
+      "block_content": "This schema diagram illustrates the structure of SelectedServiceListType within the ISO 15118-20 protocol. It shows that SelectedServiceListType contains multiple instances of SelectedService, with a cardinality of 1 to 16. This relationship is crucial for defining the services selected during the EV charging session setup process between the EVCC and SECC.",
+      "diagram_type": "schema_diagram",
+      "summary_short": "Schema representation of SelectedServiceListType showing its relationship with SelectedService.",
+      "caption": "Table 117 — Semantics and type definition for ParameterType | 8.3.5.3.24 SelectedServiceListType | Figure 121 — Schema diagram - SelectedServiceListType | Table 118 — Semantics and type definition for SelectedServiceListType",
+      "clause_context": "",
+      "source_image_path": "OCR_output_1.5/markdown/imgs/img_in_image_box_386_1327_868_1394.jpg",
+      "entities": [
+        "SelectedServiceListType",
+        "SelectedService"
+      ],
+      "relations": [
+        "SelectedServiceListType contains 1 to 16 instances of SelectedService"
+      ],
+      "protocol_elements": [
+        "SelectedServiceListType",
+        "SelectedService",
+        "cardinality"
+      ],
+      "security_observations": [
+        "The structure ensures a defined limit on the number of services, which may help prevent certain types of data overflow attacks."
+      ],
+      "attack_surface_hints": [
+        "Potential risk if the cardinality constraints are not enforced, leading to possible injection of excessive service entries."
+      ],
+      "protocol_relevance": [
+        "This figure is essential for understanding how services are selected and communicated between the EVCC and SECC.",
+        "It provides insight into the data structure required for implementing the SelectedServiceListType as per ISO 15118-20."
+      ],
+      "visible_text": [
+        "SelectedServiceListType",
+        "SelectedService",
+        "1..16"
+      ],
+      "normative_status": "normative",
+      "original_block": {
+        "block_id": 8,
+        "block_bbox": [
+          386,
+          1327,
+          868,
+          1394
+        ],
+        "group_id": 8,
+        "block_order": null
+      }
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Figure 121 — Schema diagram - SelectedServiceListType",
+      "block_bbox": [
+        336,
+        1423,
+        922,
+        1451
+      ],
+      "block_id": 9,
+      "block_order": null,
+      "group_id": 9,
+      "block_polygon_points": [
+        [
+          336.0,
+          1423.0
+        ],
+        [
+          922.0,
+          1423.0
+        ],
+        [
+          922.0,
+          1451.0
+        ],
+        [
+          336.0,
+          1451.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "The elements of this message are used according to Table 118.",
+      "block_bbox": [
+        137,
+        1471,
+        732,
+        1498
+      ],
+      "block_id": 10,
+      "block_order": 3,
+      "group_id": 10,
+      "block_polygon_points": [
+        [
+          137.0,
+          1471.0
+        ],
+        [
+          732.0,
+          1471.0
+        ],
+        [
+          732.0,
+          1498.0
+        ],
+        [
+          137.0,
+          1498.0
+        ]
+      ]
+    },
+    {
+      "block_label": "figure_title",
+      "block_content": "Table 118 — Semantics and type definition for SelectedServiceListType",
+      "block_bbox": [
+        264,
+        1519,
+        992,
+        1547
+      ],
+      "block_id": 11,
+      "block_order": null,
+      "group_id": 11,
+      "block_polygon_points": [
+        [
+          264.0,
+          1519.0
+        ],
+        [
+          992.0,
+          1519.0
+        ],
+        [
+          992.0,
+          1547.0
+        ],
+        [
+          264.0,
+          1547.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "265",
+      "block_bbox": [
+        1077,
+        1624,
+        1119,
+        1645
+      ],
+      "block_id": 12,
+      "block_order": null,
+      "group_id": 12,
+      "block_polygon_points": [
+        [
+          1076.9998779296875,
+          1624.0
+        ],
+        [
+          1117.9998779296875,
+          1624.0
+        ],
+        [
+          1117.9998779296875,
+          1644.0
+        ],
+        [
+          1076.9998779296875,
+          1644.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        61,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 13,
+      "block_order": null,
+      "group_id": 13,
+      "block_polygon_points": [
+        [
+          61,
+          1630
+        ],
+        [
+          61,
+          1682
+        ],
+        [
+          1089,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1639
+        ],
+        [
+          1071,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8713628053665161,
+        "coordinate": [
+          866,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            866.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            866.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9593916535377502,
+        "coordinate": [
+          400,
+          169,
+          860,
+          565
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            400.0,
+            169.0
+          ],
+          [
+            860.0,
+            169.0
+          ],
+          [
+            860.0,
+            565.0
+          ],
+          [
+            400.0,
+            565.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8701246380805969,
+        "coordinate": [
+          380,
+          600,
+          879,
+          628
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            380.0,
+            600.0
+          ],
+          [
+            879.0,
+            600.0
+          ],
+          [
+            879.0,
+            628.0
+          ],
+          [
+            380.0,
+            628.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7392563819885254,
+        "coordinate": [
+          137,
+          648,
+          731,
+          675
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            137.0,
+            648.0
+          ],
+          [
+            731.0,
+            648.0
+          ],
+          [
+            731.0,
+            675.0
+          ],
+          [
+            137.0,
+            675.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.881491482257843,
+        "coordinate": [
+          309,
+          695,
+          949,
+          723
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            309.0,
+            695.0
+          ],
+          [
+            949.0,
+            695.0
+          ],
+          [
+            949.0,
+            723.0
+          ],
+          [
+            309.0,
+            723.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.9665519595146179,
+        "coordinate": [
+          138,
+          728,
+          1117,
+          1180
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            138.0,
+            728.0
+          ],
+          [
+            1117.0,
+            728.0
+          ],
+          [
+            1117.0,
+            1180.0
+          ],
+          [
+            138.0,
+            1180.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.7771406769752502,
+        "coordinate": [
+          137,
+          1202,
+          501,
+          1228
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            137.0,
+            1202.0
+          ],
+          [
+            501.0,
+            1202.0
+          ],
+          [
+            501.0,
+            1228.0
+          ],
+          [
+            137.0,
+            1228.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8410811424255371,
+        "coordinate": [
+          313,
+          1250,
+          1121,
+          1304
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            313.0,
+            1250.0
+          ],
+          [
+            1121.0,
+            1250.0
+          ],
+          [
+            1121.0,
+            1304.0
+          ],
+          [
+            313.0,
+            1304.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 14,
+        "label": "image",
+        "score": 0.9089263677597046,
+        "coordinate": [
+          386,
+          1327,
+          868,
+          1394
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            386.0,
+            1327.0
+          ],
+          [
+            868.0,
+            1327.0
+          ],
+          [
+            868.0,
+            1394.0
+          ],
+          [
+            386.0,
+            1394.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.8512183427810669,
+        "coordinate": [
+          336,
+          1423,
+          922,
+          1451
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            336.0,
+            1423.0
+          ],
+          [
+            922.0,
+            1423.0
+          ],
+          [
+            922.0,
+            1451.0
+          ],
+          [
+            336.0,
+            1451.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.5681061148643494,
+        "coordinate": [
+          137,
+          1471,
+          732,
+          1498
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            137.0,
+            1471.0
+          ],
+          [
+            732.0,
+            1471.0
+          ],
+          [
+            732.0,
+            1498.0
+          ],
+          [
+            137.0,
+            1498.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 7,
+        "label": "figure_title",
+        "score": 0.6938117146492004,
+        "coordinate": [
+          264,
+          1519,
+          992,
+          1547
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            264.0,
+            1519.0
+          ],
+          [
+            992.0,
+            1519.0
+          ],
+          [
+            992.0,
+            1547.0
+          ],
+          [
+            264.0,
+            1547.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.7487886548042297,
+        "coordinate": [
+          1077,
+          1624,
+          1119,
+          1645
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            1076.9998779296875,
+            1624.0
+          ],
+          [
+            1117.9998779296875,
+            1624.0
+          ],
+          [
+            1117.9998779296875,
+            1644.0
+          ],
+          [
+            1076.9998779296875,
+            1644.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8510552048683167,
+        "coordinate": [
+          61,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            61,
+            1630
+          ],
+          [
+            61,
+            1682
+          ],
+          [
+            1089,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1639
+          ],
+          [
+            1071,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,599 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 505,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        69,
+        68,
+        323,
+        95
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          69.0,
+          68.0
+        ],
+        [
+          323.0,
+          68.0
+        ],
+        [
+          323.0,
+          95.0
+        ],
+        [
+          69.0,
+          95.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2127] SECCID shall be an alphanumeric string with a length of minimum 39 and maximum 255 characters (i.e. A..Z, a..z, 0..9), including a check digit at the end.",
+      "block_bbox": [
+        69,
+        168,
+        1051,
+        222
+      ],
+      "block_id": 1,
+      "block_order": 1,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          69.0,
+          168.0
+        ],
+        [
+          1051.0,
+          168.0
+        ],
+        [
+          1051.0,
+          222.0
+        ],
+        [
+          69.0,
+          222.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2128] Characters restricted for usage in WMI by ISO 3780 shall not be used in SECCID.",
+      "block_bbox": [
+        69,
+        242,
+        1011,
+        270
+      ],
+      "block_id": 2,
+      "block_order": 2,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          69.0,
+          242.0
+        ],
+        [
+          1011.0,
+          242.0
+        ],
+        [
+          1011.0,
+          270.0
+        ],
+        [
+          69.0,
+          270.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE This enhances the user readability of the SECCID.",
+      "block_bbox": [
+        70,
+        291,
+        590,
+        318
+      ],
+      "block_id": 3,
+      "block_order": 3,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          70.0,
+          291.0
+        ],
+        [
+          590.0,
+          291.0
+        ],
+        [
+          590.0,
+          318.0
+        ],
+        [
+          70.0,
+          318.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "[V2G20-2083] The SECCID shall match the following structure (the notation corresponds to the augmented Backus-Naur Form (ABNF) as defined in IETF RFC 5234 and IETF RFC 7405):",
+      "block_bbox": [
+        69,
+        340,
+        1051,
+        415
+      ],
+      "block_id": 4,
+      "block_order": 4,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          69.0,
+          340.0
+        ],
+        [
+          1051.0,
+          340.0
+        ],
+        [
+          1051.0,
+          415.0
+        ],
+        [
+          69.0,
+          415.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "<SECCID> = <Country Code> <S> <EVSE Operator ID> <S> <ID Type>\n<S> <ControllerID> <S> <Check Digit>\n\n<Country Code> = 2 ALPHA\n\n; two character country code according to ISO 3166-1 (Alpha-2-Code)\n\n<EVSE Operator ID> = 3 (ALPHA / DIGIT)\n\n; three alphanumeric characters, referring to the EVSE Operator\n\n<ID Type> = \"S\"\n\n; one character \"S\" indicating that this ID represents a reference to a \"Supply Equipment\"\n\n<ControllerID> = Minimum 32 (ALPHA / DIGIT)\nMaximum 248 (ALPHA / DIGIT)\n\n; Alphanumeric characters referring to the specific communication controller\n\n<Check Digit> = *1 (ALPHA / DIGIT)\n\n; Used to verify valid SECCID, see sub-clause C.6 for its computation\n\nALPHA = %x41-5A / %x61-7A\n\n; according to IETF RFC 5234 (7-Bit ASCII), case-insensitive (IETF RFC 7405)\n\nDIGIT = %x30-39\n\n; according to IETF RFC 5234 (7-Bit ASCII)\n\n<S> = *1 (\"-\" )\n\n; optional separator, but advised not to use it between IT systems and only for visibility purposes",
+      "block_bbox": [
+        280,
+        429,
+        1057,
+        1455
+      ],
+      "block_id": 5,
+      "block_order": 5,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          280.0,
+          429.0
+        ],
+        [
+          1057.0,
+          429.0
+        ],
+        [
+          1057.0,
+          1455.0
+        ],
+        [
+          280.0,
+          1455.0
+        ]
+      ]
+    },
+    {
+      "block_label": "paragraph_title",
+      "block_content": "C.3.2 SECCID semantics",
+      "block_bbox": [
+        70,
+        1470,
+        321,
+        1496
+      ],
+      "block_id": 6,
+      "block_order": 6,
+      "group_id": 6,
+      "block_polygon_points": [
+        [
+          70.0,
+          1470.0
+        ],
+        [
+          321.0,
+          1470.0
+        ],
+        [
+          321.0,
+          1496.0
+        ],
+        [
+          70.0,
+          1496.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "500",
+      "block_bbox": [
+        71,
+        1613,
+        115,
+        1637
+      ],
+      "block_id": 7,
+      "block_order": null,
+      "group_id": 7,
+      "block_polygon_points": [
+        [
+          71.0,
+          1613.0
+        ],
+        [
+          114.0,
+          1613.0
+        ],
+        [
+          114.0,
+          1636.0
+        ],
+        [
+          71.0,
+          1636.0
+        ]
+      ]
+    },
+    {
+      "block_label": "algorithm",
+      "block_content": "© ISO 2022 – All rights reserved\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        63,
+        1616,
+        1120,
+        1683
+      ],
+      "block_id": 8,
+      "block_order": 7,
+      "group_id": 8,
+      "block_polygon_points": [
+        [
+          63,
+          1633
+        ],
+        [
+          63,
+          1682
+        ],
+        [
+          1084,
+          1682
+        ],
+        [
+          1119,
+          1666
+        ],
+        [
+          1119,
+          1616
+        ],
+        [
+          123,
+          1616
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8576624989509583,
+        "coordinate": [
+          69,
+          68,
+          323,
+          95
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            69.0,
+            68.0
+          ],
+          [
+            323.0,
+            68.0
+          ],
+          [
+            323.0,
+            95.0
+          ],
+          [
+            69.0,
+            95.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8627959489822388,
+        "coordinate": [
+          69,
+          168,
+          1051,
+          222
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            69.0,
+            168.0
+          ],
+          [
+            1051.0,
+            168.0
+          ],
+          [
+            1051.0,
+            222.0
+          ],
+          [
+            69.0,
+            222.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8214686512947083,
+        "coordinate": [
+          69,
+          242,
+          1011,
+          270
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            69.0,
+            242.0
+          ],
+          [
+            1011.0,
+            242.0
+          ],
+          [
+            1011.0,
+            270.0
+          ],
+          [
+            69.0,
+            270.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8105137348175049,
+        "coordinate": [
+          70,
+          291,
+          590,
+          318
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            70.0,
+            291.0
+          ],
+          [
+            590.0,
+            291.0
+          ],
+          [
+            590.0,
+            318.0
+          ],
+          [
+            70.0,
+            318.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8653449416160583,
+        "coordinate": [
+          69,
+          340,
+          1051,
+          415
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            69.0,
+            340.0
+          ],
+          [
+            1051.0,
+            340.0
+          ],
+          [
+            1051.0,
+            415.0
+          ],
+          [
+            69.0,
+            415.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.9116863012313843,
+        "coordinate": [
+          280,
+          429,
+          1057,
+          1455
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            280.0,
+            429.0
+          ],
+          [
+            1057.0,
+            429.0
+          ],
+          [
+            1057.0,
+            1455.0
+          ],
+          [
+            280.0,
+            1455.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 17,
+        "label": "paragraph_title",
+        "score": 0.844432532787323,
+        "coordinate": [
+          70,
+          1470,
+          321,
+          1496
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            70.0,
+            1470.0
+          ],
+          [
+            321.0,
+            1470.0
+          ],
+          [
+            321.0,
+            1496.0
+          ],
+          [
+            70.0,
+            1496.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.5283655524253845,
+        "coordinate": [
+          71,
+          1613,
+          115,
+          1637
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            71.0,
+            1613.0
+          ],
+          [
+            114.0,
+            1613.0
+          ],
+          [
+            114.0,
+            1636.0
+          ],
+          [
+            71.0,
+            1636.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 1,
+        "label": "algorithm",
+        "score": 0.3976360559463501,
+        "coordinate": [
+          63,
+          1616,
+          1120,
+          1683
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            63,
+            1633
+          ],
+          [
+            63,
+            1682
+          ],
+          [
+            1084,
+            1682
+          ],
+          [
+            1119,
+            1666
+          ],
+          [
+            1119,
+            1616
+          ],
+          [
+            123,
+            1616
+          ]
+        ]
+      }
+    ]
+  }
+}

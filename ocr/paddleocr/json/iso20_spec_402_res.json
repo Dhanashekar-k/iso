@@ -1,0 +1,656 @@
+{
+  "input_path": "iso/iso20_spec.pdf",
+  "page_index": 402,
+  "page_count": 568,
+  "width": 1191,
+  "height": 1684,
+  "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+      "number",
+      "footnote",
+      "header",
+      "header_image",
+      "footer",
+      "footer_image",
+      "aside_text"
+    ],
+    "return_layout_polygon_points": true
+  },
+  "parsing_res_list": [
+    {
+      "block_label": "header",
+      "block_content": "ISO 15118-20:2022(E)",
+      "block_bbox": [
+        865,
+        69,
+        1119,
+        96
+      ],
+      "block_id": 0,
+      "block_order": null,
+      "group_id": 0,
+      "block_polygon_points": [
+        [
+          865.0,
+          69.0
+        ],
+        [
+          1119.0,
+          69.0
+        ],
+        [
+          1119.0,
+          96.0
+        ],
+        [
+          865.0,
+          96.0
+        ]
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>[V2G20-463]</td><td>The message &quot;SessionSetupRes&quot; shall contain the specific ResponseCode &quot;OK_OldSessionJoined&quot; if processing of the SessionSetupReq message was successful and the same SessionID as used in the request message is contained in the response message.</td></tr><tr><td>[V2G20-464]</td><td>The message &quot;ServiceDetailRes&quot; shall contain the ResponseCode &quot;FAILED_ServiceIDInvalid&quot; if the ServiceID contained in the ServiceDetailReq message was not part of the offered EnergyTransferServiceList or VASList during ServiceDiscovery.</td></tr><tr><td>[V2G20-467]</td><td>The message &quot;ServiceSelectionRes&quot; shall contain the ResponseCode &quot;FAILED_ServiceSelectionInvalid&quot; if the SelectedServiceList contained in the ServiceSelectionReq message contains a ServiceID which was not contained in the offered EnergyTransferServiceList or VASList of ServiceDiscoveryRes.</td></tr><tr><td>[V2G20-1618]</td><td>The message &quot;ServiceSelectionRes&quot; shall contain the ResponseCode &quot;FAILED_NoEnergyTransferServiceSelected&quot; if the SelectedServiceList contained in the ServiceSelectionReq message does not contain a ServiceID value equal to one which was offered by the SECC with the parameter ChargeService or BPT service in the ServiceDiscoveryRes.</td></tr><tr><td>[V2G20-2203]</td><td>The message &quot;CertificateInstallationRes&quot; shall contain the ResponseCode &quot;WARNING_CertificateExpired&quot; if the SECC (or SA) deduces that one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message has expired. This includes any cross certificates (if applicable).</td></tr><tr><td>[V2G20-2204]</td><td>The message CertificateInstallationRes shall contain the ResponseCode &quot;WARNING_CertificateNotYetValid&quot; if the SECC (or SA) deduces that one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message is not yet valid. This includes any cross certificates (if applicable).</td></tr><tr><td>[V2G20-1412]</td><td>The message &quot;CertificateInstallationRes&quot; shall contain the ResponseCode &quot;WARNING_CertificateRevoked&quot; if the SECC (or SA) deduces (using OCSP responses or CRL) that one (or more) of the certificates in the OEMProvisioningCertificate chain it received in CertificateInstallationReq message is revoked. This includes any cross certificates (if applicable).</td></tr><tr><td>[V2G20-2205]</td><td>The message &quot;CertificateInstallationRes&quot; shall contain the ResponseCode &quot;WARNING_CertificateValidationError&quot; if certificate validation of one (or more) of the certificates in the OEMProvisioningCertificate chain it received in the CertificateInstallationReq message fails due to any issue other than those identified by [V2G20-2203], [V2G20-1412] and [V2G20-2204]. This includes any cross certificates (if applicable).</td></tr></table>",
+      "block_bbox": [
+        134,
+        193,
+        1125,
+        1430
+      ],
+      "block_id": 1,
+      "block_order": null,
+      "group_id": 1,
+      "block_polygon_points": [
+        [
+          134.0,
+          193.0
+        ],
+        [
+          1125.0,
+          193.0
+        ],
+        [
+          1125.0,
+          1430.0
+        ],
+        [
+          134.0,
+          1430.0
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "successful and a different SessionID is contained in the response message than the SessionID in the request message.",
+      "block_bbox": [
+        319,
+        167,
+        1121,
+        223
+      ],
+      "block_id": 2,
+      "block_order": 1,
+      "group_id": 2,
+      "block_polygon_points": [
+        [
+          319,
+          167
+        ],
+        [
+          319,
+          222
+        ],
+        [
+          1120,
+          222
+        ],
+        [
+          1120,
+          167
+        ]
+      ]
+    },
+    {
+      "block_label": "text",
+      "block_content": "NOTE 3 ResponseCode \"WARNING_CertificateValidationError\" for message \"CertificateInstallationRes\" is a catch-all response code for cases that are not covered by the specific certificate validation error response codes defined in other requirements for \"CertificateInstallationRes\" message. This includes cases where certificate validation fails due to a mismatch in the curves in the OEM provisioning certificate received in \"CertificateInstallationReq\" message and the curves the SECC/SA is allowed to process per the configuration parameter as defined by [V2G20-2320]. For example, in case the SECC/SA is unable to validate the OEM provisioning",
+      "block_bbox": [
+        134,
+        1415,
+        1124,
+        1561
+      ],
+      "block_id": 3,
+      "block_order": 2,
+      "group_id": 3,
+      "block_polygon_points": [
+        [
+          134.0,
+          1415.0
+        ],
+        [
+          1124.0,
+          1415.0
+        ],
+        [
+          1124.0,
+          1561.0
+        ],
+        [
+          134.0,
+          1561.0
+        ]
+      ]
+    },
+    {
+      "block_label": "number",
+      "block_content": "397",
+      "block_bbox": [
+        1077,
+        1623,
+        1119,
+        1644
+      ],
+      "block_id": 4,
+      "block_order": null,
+      "group_id": 4,
+      "block_polygon_points": [
+        [
+          1076.9998779296875,
+          1623.0
+        ],
+        [
+          1117.9998779296875,
+          1623.0
+        ],
+        [
+          1117.9998779296875,
+          1643.0
+        ],
+        [
+          1076.9998779296875,
+          1643.0
+        ]
+      ]
+    },
+    {
+      "block_label": "footer",
+      "block_content": "© ISO 2022 – All rights reserved.\nCopied with the permission of ANSI on behalf of ISO in connection with USDOT National Electric Vehicle Infrastructure (NEVI) Formula Program.\nCopying not permitted. ©ISO. All rights reserved.",
+      "block_bbox": [
+        60,
+        1630,
+        1119,
+        1683
+      ],
+      "block_id": 5,
+      "block_order": null,
+      "group_id": 5,
+      "block_polygon_points": [
+        [
+          60,
+          1630
+        ],
+        [
+          60,
+          1682
+        ],
+        [
+          1095,
+          1682
+        ],
+        [
+          1118,
+          1665
+        ],
+        [
+          1118,
+          1639
+        ],
+        [
+          1083,
+          1630
+        ]
+      ]
+    }
+  ],
+  "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+      {
+        "cls_id": 12,
+        "label": "header",
+        "score": 0.8689279556274414,
+        "coordinate": [
+          865,
+          69,
+          1119,
+          96
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            865.0,
+            69.0
+          ],
+          [
+            1119.0,
+            69.0
+          ],
+          [
+            1119.0,
+            96.0
+          ],
+          [
+            865.0,
+            96.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 21,
+        "label": "table",
+        "score": 0.44005104899406433,
+        "coordinate": [
+          134,
+          193,
+          1125,
+          1430
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            134.0,
+            193.0
+          ],
+          [
+            1125.0,
+            193.0
+          ],
+          [
+            1125.0,
+            1430.0
+          ],
+          [
+            134.0,
+            1430.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.7795050740242004,
+        "coordinate": [
+          319,
+          167,
+          1121,
+          223
+        ],
+        "order": 1,
+        "polygon_points": [
+          [
+            319,
+            167
+          ],
+          [
+            319,
+            222
+          ],
+          [
+            1120,
+            222
+          ],
+          [
+            1120,
+            167
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8794875144958496,
+        "coordinate": [
+          135,
+          240,
+          1122,
+          348
+        ],
+        "order": 2,
+        "polygon_points": [
+          [
+            135.0,
+            240.0
+          ],
+          [
+            1122.0,
+            240.0
+          ],
+          [
+            1122.0,
+            348.0
+          ],
+          [
+            135.0,
+            348.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8702683448791504,
+        "coordinate": [
+          136,
+          369,
+          1123,
+          475
+        ],
+        "order": 3,
+        "polygon_points": [
+          [
+            136.0,
+            369.0
+          ],
+          [
+            1123.0,
+            369.0
+          ],
+          [
+            1123.0,
+            475.0
+          ],
+          [
+            136.0,
+            475.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8857576847076416,
+        "coordinate": [
+          137,
+          496,
+          1123,
+          604
+        ],
+        "order": 4,
+        "polygon_points": [
+          [
+            137.0,
+            496.0
+          ],
+          [
+            1123.0,
+            496.0
+          ],
+          [
+            1123.0,
+            604.0
+          ],
+          [
+            137.0,
+            604.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9034634828567505,
+        "coordinate": [
+          136,
+          624,
+          1123,
+          755
+        ],
+        "order": 5,
+        "polygon_points": [
+          [
+            136.0,
+            624.0
+          ],
+          [
+            1123.0,
+            624.0
+          ],
+          [
+            1123.0,
+            755.0
+          ],
+          [
+            136.0,
+            755.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9049879908561707,
+        "coordinate": [
+          136,
+          777,
+          1123,
+          909
+        ],
+        "order": 6,
+        "polygon_points": [
+          [
+            134.93719482421875,
+            777.0086669921875
+          ],
+          [
+            1120.9371337890625,
+            769.0086669921875
+          ],
+          [
+            1122.0,
+            900.0
+          ],
+          [
+            136.0,
+            908.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9172058701515198,
+        "coordinate": [
+          136,
+          930,
+          1122,
+          1062
+        ],
+        "order": 7,
+        "polygon_points": [
+          [
+            136.0,
+            930.0
+          ],
+          [
+            1122.0,
+            930.0
+          ],
+          [
+            1122.0,
+            1062.0
+          ],
+          [
+            136.0,
+            1062.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9339154362678528,
+        "coordinate": [
+          136,
+          1083,
+          1122,
+          1215
+        ],
+        "order": 8,
+        "polygon_points": [
+          [
+            136.0,
+            1083.0
+          ],
+          [
+            1122.0,
+            1083.0
+          ],
+          [
+            1122.0,
+            1215.0
+          ],
+          [
+            136.0,
+            1215.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.9363842010498047,
+        "coordinate": [
+          137,
+          1236,
+          1123,
+          1393
+        ],
+        "order": 9,
+        "polygon_points": [
+          [
+            137.0,
+            1236.0
+          ],
+          [
+            1123.0,
+            1236.0
+          ],
+          [
+            1123.0,
+            1393.0
+          ],
+          [
+            137.0,
+            1393.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 22,
+        "label": "text",
+        "score": 0.8838222622871399,
+        "coordinate": [
+          134,
+          1415,
+          1124,
+          1561
+        ],
+        "order": 10,
+        "polygon_points": [
+          [
+            134.0,
+            1415.0
+          ],
+          [
+            1124.0,
+            1415.0
+          ],
+          [
+            1124.0,
+            1561.0
+          ],
+          [
+            134.0,
+            1561.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 16,
+        "label": "number",
+        "score": 0.75653475522995,
+        "coordinate": [
+          1077,
+          1623,
+          1119,
+          1644
+        ],
+        "order": 11,
+        "polygon_points": [
+          [
+            1076.9998779296875,
+            1623.0
+          ],
+          [
+            1117.9998779296875,
+            1623.0
+          ],
+          [
+            1117.9998779296875,
+            1643.0
+          ],
+          [
+            1076.9998779296875,
+            1643.0
+          ]
+        ]
+      },
+      {
+        "cls_id": 8,
+        "label": "footer",
+        "score": 0.8793327212333679,
+        "coordinate": [
+          60,
+          1630,
+          1119,
+          1683
+        ],
+        "order": null,
+        "polygon_points": [
+          [
+            60,
+            1630
+          ],
+          [
+            60,
+            1682
+          ],
+          [
+            1095,
+            1682
+          ],
+          [
+            1118,
+            1665
+          ],
+          [
+            1118,
+            1639
+          ],
+          [
+            1083,
+            1630
+          ]
+        ]
+      }
+    ]
+  }
+}
