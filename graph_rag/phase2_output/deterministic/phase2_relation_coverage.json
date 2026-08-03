@@ -1,0 +1,306 @@
+{
+ "coverage_version": "p2-coverage-1",
+ "deferred_relation_names": [
+  "CONFLICTS_WITH",
+  "DEPENDS_ON",
+  "GUARDED_BY",
+  "PRODUCES_POSTCONDITION",
+  "REQUIRES_PRECONDITION",
+  "TRIGGERED_BY"
+ ],
+ "entity_types_deferred": {
+  "condition": "minted only on resolution failure in Pass 2; capped by a gate"
+ },
+ "pass": 1,
+ "pass1_relation_names": [
+  "BELONGS_TO_STAGE",
+  "CITES",
+  "DEFINED_IN",
+  "EXPANDS_TO",
+  "FIELD_HAS_TYPE",
+  "FROM_STATE",
+  "GOVERNS",
+  "HAS_FIELD",
+  "HAS_RESPONSE_CODE",
+  "HAS_STATE",
+  "HAS_TRANSITION",
+  "MENTIONS",
+  "PART_OF_MODE_ROUTE",
+  "PRECEDES",
+  "RECEIVED_BY",
+  "RESPONSE_TO",
+  "SENT_BY",
+  "TO_STATE",
+  "USES_TIMER"
+ ],
+ "rejected_edge_count": 0,
+ "rejected_relations": {
+  "APPLIES_TO": "applicability is a per-dimension property; an Applicability node is a hub pathology that destroys traversal",
+  "EVIDENCED_BY": "evidence is the evidence[] list on every node and edge; as an edge it would double the graph and split provenance",
+  "FOLLOWS": "exact inverse of PRECEDES; store one direction, traverse both",
+  "RELATED_TO": "untyped; a parse-time validation_failure",
+  "REQUEST_OF": "exact inverse of RESPONSE_TO; same rule",
+  "TRANSITIONS_TO": "redundant once `transition` is a node with FROM_STATE/TO_STATE; the state->state shortcut loses the guard, actor and governing requirements that are the FSM layer's entire contribution"
+ },
+ "relations": {
+  "BELONGS_TO_STAGE": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 1200,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "BELONGS_TO_STAGE",
+   "requires_independent_verification": false,
+   "traversal_class": "recall_bearing"
+  },
+  "CITES": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 3805,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "CITES",
+   "requires_independent_verification": false,
+   "traversal_class": "citation"
+  },
+  "CONFLICTS_WITH": {
+   "candidate_space": "not_constructed",
+   "deferred_to": "pass2",
+   "derivation": "llm",
+   "edges_emitted": 0,
+   "pass1_state": "not_evaluated",
+   "relation": "CONFLICTS_WITH",
+   "requires_independent_verification": true,
+   "traversal_class": "recall_bearing"
+  },
+  "DEFINED_IN": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 3950,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "DEFINED_IN",
+   "requires_independent_verification": false,
+   "traversal_class": "citation"
+  },
+  "DEPENDS_ON": {
+   "candidate_space": "not_constructed",
+   "deferred_to": "pass2",
+   "derivation": "llm",
+   "edges_emitted": 0,
+   "pass1_state": "not_evaluated",
+   "relation": "DEPENDS_ON",
+   "requires_independent_verification": true,
+   "traversal_class": "recall_bearing"
+  },
+  "EXPANDS_TO": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 21,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "EXPANDS_TO",
+   "requires_independent_verification": false,
+   "traversal_class": "reference"
+  },
+  "FIELD_HAS_TYPE": {
+   "candidate_space": "510_candidates",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 800,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "FIELD_HAS_TYPE",
+   "requires_independent_verification": false,
+   "traversal_class": "recall_bearing"
+  },
+  "FROM_STATE": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 177,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "FROM_STATE",
+   "requires_independent_verification": false,
+   "traversal_class": "recall_bearing"
+  },
+  "GOVERNS": {
+   "candidate_space": "177_candidates",
+   "deferred_to": null,
+   "derivation": "deterministic_where_evidenced",
+   "edges_emitted": 493,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "GOVERNS",
+   "requires_independent_verification": true,
+   "traversal_class": "recall_bearing"
+  },
+  "GUARDED_BY": {
+   "candidate_space": "not_constructed",
+   "deferred_to": "pass2",
+   "derivation": "llm",
+   "edges_emitted": 0,
+   "pass1_state": "not_evaluated",
+   "relation": "GUARDED_BY",
+   "requires_independent_verification": true,
+   "traversal_class": "recall_bearing"
+  },
+  "HAS_FIELD": {
+   "candidate_space": "803_candidates",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 803,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "HAS_FIELD",
+   "requires_independent_verification": false,
+   "traversal_class": "recall_bearing"
+  },
+  "HAS_RESPONSE_CODE": {
+   "candidate_space": "160_candidates",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 160,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "HAS_RESPONSE_CODE",
+   "requires_independent_verification": false,
+   "traversal_class": "recall_bearing"
+  },
+  "HAS_STATE": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 64,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "HAS_STATE",
+   "requires_independent_verification": false,
+   "traversal_class": "structural"
+  },
+  "HAS_TRANSITION": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 177,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "HAS_TRANSITION",
+   "requires_independent_verification": false,
+   "traversal_class": "structural"
+  },
+  "MENTIONS": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 5520,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "MENTIONS",
+   "requires_independent_verification": false,
+   "traversal_class": "evidence_only"
+  },
+  "PART_OF_MODE_ROUTE": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 116,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "PART_OF_MODE_ROUTE",
+   "requires_independent_verification": false,
+   "traversal_class": "structural"
+  },
+  "PRECEDES": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 129,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "PRECEDES",
+   "requires_independent_verification": false,
+   "traversal_class": "recall_bearing"
+  },
+  "PRODUCES_POSTCONDITION": {
+   "candidate_space": "not_constructed",
+   "deferred_to": "pass2",
+   "derivation": "llm",
+   "edges_emitted": 0,
+   "pass1_state": "not_evaluated",
+   "relation": "PRODUCES_POSTCONDITION",
+   "requires_independent_verification": true,
+   "traversal_class": "recall_bearing"
+  },
+  "RECEIVED_BY": {
+   "candidate_space": "requirement_bodies_scanned_for_explicit_send_receive_spans; 8_edges_evidenced. The FSM evcc_refs/secc_refs lists were NOT used: they are requirement-governance lists, not direction fields.",
+   "deferred_to": null,
+   "derivation": "deterministic_where_evidenced",
+   "edges_emitted": 8,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "RECEIVED_BY",
+   "requires_independent_verification": true,
+   "traversal_class": "expansion_limited"
+  },
+  "REQUIRES_PRECONDITION": {
+   "candidate_space": "not_constructed",
+   "deferred_to": "pass2",
+   "derivation": "llm",
+   "edges_emitted": 0,
+   "pass1_state": "not_evaluated",
+   "relation": "REQUIRES_PRECONDITION",
+   "requires_independent_verification": true,
+   "traversal_class": "recall_bearing"
+  },
+  "RESPONSE_TO": {
+   "candidate_space": "31_candidates",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 31,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "RESPONSE_TO",
+   "requires_independent_verification": false,
+   "traversal_class": "recall_bearing"
+  },
+  "SENT_BY": {
+   "candidate_space": "requirement_bodies_scanned_for_explicit_send_receive_spans; 29_edges_evidenced. The FSM evcc_refs/secc_refs lists were NOT used: they are requirement-governance lists, not direction fields.",
+   "deferred_to": null,
+   "derivation": "deterministic_where_evidenced",
+   "edges_emitted": 29,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "SENT_BY",
+   "requires_independent_verification": true,
+   "traversal_class": "expansion_limited"
+  },
+  "TO_STATE": {
+   "candidate_space": "structural_enumeration",
+   "deferred_to": null,
+   "derivation": "deterministic",
+   "edges_emitted": 177,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "TO_STATE",
+   "requires_independent_verification": false,
+   "traversal_class": "recall_bearing"
+  },
+  "TRIGGERED_BY": {
+   "candidate_space": "not_constructed",
+   "deferred_to": "pass2",
+   "derivation": "llm",
+   "edges_emitted": 0,
+   "pass1_state": "not_evaluated",
+   "relation": "TRIGGERED_BY",
+   "requires_independent_verification": true,
+   "traversal_class": "recall_bearing"
+  },
+  "USES_TIMER": {
+   "candidate_space": "60_candidates",
+   "deferred_to": null,
+   "derivation": "deterministic_where_evidenced",
+   "edges_emitted": 180,
+   "pass1_state": "evaluated_deterministically",
+   "relation": "USES_TIMER",
+   "requires_independent_verification": true,
+   "traversal_class": "recall_bearing"
+  }
+ },
+ "semantics": {
+  "conflicting_evidence": "conflict_status=conflict plus conflicts[]",
+  "genuinely_absent": "candidate space constructed and non-empty, generation ran, nothing survived — NOT achievable in Pass 1 for any llm-derived relation",
+  "missing_evidence": "abstentions[] on an envelope (Pass 2 only)",
+  "not_applicable": "resolution_status=not_applicable with an empty value",
+  "unprocessed_candidate_space": "candidate_space=not_constructed here",
+  "unresolved_extraction": "validation_status=unresolved|quarantined plus the verbatim token"
+ },
+ "unresolved_record_count": 151
+}
