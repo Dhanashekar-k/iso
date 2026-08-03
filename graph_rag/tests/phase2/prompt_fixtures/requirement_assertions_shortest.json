@@ -1,0 +1,180 @@
+{
+ "case": "a one-clause normative unit, where ONE assertion is the correct answer",
+ "content_digest": "8c9af5bb36e13a69",
+ "excluded_context": [],
+ "extra": {},
+ "family": "requirement_assertions",
+ "family_version": "1",
+ "fixture_id": "requirement_assertions_shortest",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "requirement:V2G20-1894"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 1200,
+   "linked_max_chars": 2500,
+   "neighbour_max_chars": 2000,
+   "primary_max_chars": 9000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 18000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 5176,
+  "estimated_tokens_including_reserved_output": 7224,
+  "estimated_total_tokens": 0,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 0,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 18633,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 3286,
+  "rendered_user_chars": 15347,
+  "rendering_overhead_chars": 18633,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 0
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "applicability_cues": {
+    "connection": {
+     "status": "not_computed",
+     "value": []
+    },
+    "control": {
+     "status": "not_computed",
+     "value": []
+    },
+    "directionality": {
+     "status": "not_computed",
+     "value": []
+    },
+    "mode": {
+     "status": "unknown",
+     "value": []
+    },
+    "service_variant": {
+     "status": "not_computed",
+     "value": []
+    },
+    "transfer_family": {
+     "status": "unknown",
+     "value": []
+    }
+   },
+   "authority_class": "normative",
+   "clause_path": null,
+   "deterministic_applicability": {
+    "connection": {
+     "status": "not_computed",
+     "value": []
+    },
+    "control": {
+     "status": "not_computed",
+     "value": []
+    },
+    "directionality": {
+     "status": "not_computed",
+     "value": []
+    },
+    "mode": {
+     "status": "unknown",
+     "value": []
+    },
+    "service_variant": {
+     "status": "not_computed",
+     "value": []
+    },
+    "transfer_family": {
+     "status": "unknown",
+     "value": []
+    }
+   },
+   "discourse_role": "normative",
+   "fsm_referenced": false,
+   "modes": [],
+   "normative_completeness": "duplicate_conflict",
+   "ownership_status": "unresolved_conflict",
+   "packet_shared_reason": "both families read the SAME normative unit. Identical evidence is what makes their outputs comparable: a difference in admissible context would let one family find a condition the other cannot, for a reason unrelated to the decomposition",
+   "packet_shared_with": "requirement_semantics",
+   "requirement_id": "V2G20-1894",
+   "requirement_marker_policy": "the leading `[V2G20-XXXX]` marker is removed from the MODEL-FACING body only; Phase 1's `normative_text` keeps it verbatim, and the id is here in metadata, where a claim can never ground",
+   "requirement_marker_removed_from_body": "",
+   "section_id": null,
+   "section_source": "unresolved",
+   "section_title": null,
+   "source_artifact_id": null,
+   "source_artifact_kind": null,
+   "source_unit_id": "requirement:V2G20-1894",
+   "unit_id": "requirement:V2G20-1894"
+  },
+  "primary_evidence": [
+   {
+    "id": "requirement:V2G20-1894",
+    "kind": "normative_unit",
+    "leading_marker_removed": false,
+    "requirement_id": "V2G20-1894",
+    "text": ""
+   }
+  ],
+  "unit_id": "requirement:V2G20-1894",
+  "unit_type": "requirement"
+ },
+ "packet_status": "primary_evidence_empty",
+ "prompt_id": "pid_da390c0b891ff1d77973d2cf",
+ "request_digest": "9df522c2be27b16f67f75c60ccb5cfc3e699b225755241922c92002b97bea2e8",
+ "response_schema": "requirement_assertions/1",
+ "selector": "normative unit with the fewest characters of normative_text",
+ "unit_id": "requirement:V2G20-1894"
+}

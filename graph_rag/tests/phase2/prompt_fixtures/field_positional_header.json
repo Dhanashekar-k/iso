@@ -1,0 +1,348 @@
+{
+ "case": "field from a table Phase 1 marked positional — header recovered by exact in-band literal match",
+ "content_digest": "1b1851cd7d5125cb",
+ "excluded_context": [],
+ "extra": {},
+ "family": "field_semantics",
+ "family_version": "2",
+ "fixture_id": "field_positional_header",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "table:33"
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [
+   "table:33:row:3#type",
+   "table:33:row:3#other_cells"
+  ],
+  "primary_evidence": [
+   "table:33:row:3#semantics"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 400,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 28000,
+   "primary_max_chars": 6000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 4401,
+  "estimated_tokens_including_reserved_output": 6449,
+  "estimated_total_tokens": 1611,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 402,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 5163,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 235,
+  "protected_neighbours_rendered_in_full": [
+   "table:33"
+  ],
+  "rendered_input_chars": 15843,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1601,
+  "rendered_user_chars": 14242,
+  "rendering_overhead_chars": 10043,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 5800
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "complete_table": true,
+    "extract_for_this_row_only": "table:33:row:3",
+    "id": "table:33",
+    "kind": "complete_owning_table",
+    "label": "owning_table",
+    "record": {
+     "caption": "Table 33 — Semantics and type definition for SessionSetupRes",
+     "caption_number": "Table 33",
+     "clause_path": [
+      "8 Application layer messages",
+      "8.3 V2G message definition",
+      "8.3.4 Request and response definitions",
+      "8.3.4.3 Common messages",
+      "8.3.4.3.1 SessionSetupReq/Res",
+      "8.3.4.3.1.2 SessionSetupRes"
+     ],
+     "clause_path_text": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.3 Common messages > 8.3.4.3.1 SessionSetupReq/Res > 8.3.4.3.1.2 SessionSetupRes",
+     "column_order": [
+      "col_0",
+      "col_1",
+      "col_2"
+     ],
+     "column_order_note": "the COMPLETE resolved header string for each column, in order. A row's `cells` map to these BY POSITION: cells[i] is the value of column_order[i]. A row that carries `cells_by_header` instead could not be encoded positionally without loss and states why in `verbose_because`. When `column_order_source` is `derived_from_the_row_mappings_header_unresolved` the column NAMES are Phase 1 placeholders and carry no meaning — `header_resolution_status` and `header_rows_raw` are the authority on what the columns actually are.",
+     "column_order_source": "derived_from_the_row_mappings_header_unresolved",
+     "completeness": {
+      "batched": false,
+      "column_indexed_rows": 4,
+      "duplicated_primary_row_ids": [],
+      "included_row_count": 4,
+      "missing_row_ids": [],
+      "row_roles": [
+       "data",
+       "unresolved"
+      ],
+      "rows_carrying_raw_cells": 0,
+      "sampled": false,
+      "source_row_count": 4,
+      "truncated": false,
+      "verbose_rows": 0
+     },
+     "delivery_contract": "This table is COMPLETE: every row Phase 1 parsed is present, in source order, with its row id. No row was sampled, batched, truncated or replaced by a summary, and no cell text was shortened. Columns are named once in `column_order`; a row's `cells` map to them by position. Exactly one row carries `is_target_row: true`; it is the ONLY row you are extracting semantics for. Every other row is context for resolving the header and the column meanings.",
+     "fragment_block_ids": [
+      "block:02144",
+      "block:02145"
+     ],
+     "header_confidence": "unresolved",
+     "header_levels": 0,
+     "header_resolution_status": "positional",
+     "header_rows_raw": [],
+     "header_width": 0,
+     "ignored_rows_raw": [],
+     "is_multi_fragment": true,
+     "merge_status": "merged",
+     "provenance": {
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:02144",
+       "block:02145"
+      ],
+      "source_line_no": 5743
+     },
+     "record_kind": "complete_table_with_marked_target_row",
+     "row_accounting": {
+      "data": 3,
+      "emitted": 4,
+      "header": 0,
+      "ignored": 0,
+      "parsed": 4,
+      "unresolved": 1
+     },
+     "row_field_defaults": {},
+     "row_field_defaults_note": "these values hold for EVERY row and are stated once instead of on each row; a row that differed would carry its own value inline. No row was omitted.",
+     "row_representation": {
+      "column_indexed_rows": 4,
+      "note": "every column-indexed row was checked by reconstructing cells_by_header from column_order + cells and requiring exact equality with the original mapping",
+      "round_trip_verified": true,
+      "verbose_reasons": {},
+      "verbose_rows": 0
+     },
+     "rows": [
+      {
+       "cells": [
+        "Element Name",
+        "Type",
+        "Semantics"
+       ],
+       "fragment_id": "block:02144",
+       "header_resolution_status": "unresolved",
+       "is_target_row": false,
+       "row_id": "table:33:row:0",
+       "row_role": "unresolved",
+       "row_role_reason": "single_row_table_role_ambiguous",
+       "source_block_id": "block:02144"
+      },
+      {
+       "cells": [
+        "Header",
+        "complexType:\\nMessageHeaderType\\nRefer to 8.3.3",
+        "Contains general information, used for all messages."
+       ],
+       "fragment_id": "block:02145",
+       "header_resolution_status": "positional",
+       "is_target_row": false,
+       "row_id": "table:33:row:1",
+       "row_role": "data",
+       "row_role_reason": "no_header_resolved",
+       "source_block_id": "block:02145"
+      },
+      {
+       "cells": [
+        "ResponseCode",
+        "simpleType:\\nresponseCode\\ntype\\nenumeration\\nrefer to Annex A for the type definition",
+        "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC."
+       ],
+       "fragment_id": "block:02145",
+       "header_resolution_status": "positional",
+       "is_target_row": false,
+       "row_id": "table:33:row:2",
+       "row_role": "data",
+       "row_role_reason": "no_header_resolved",
+       "source_block_id": "block:02145"
+      },
+      {
+       "cells": [
+        "EVSEID",
+        "simpleType:\\nidentifierType\\nrefer to Annex A for the type definition",
+        "Any ID that uniquely identifies the EVSE and the power outlet the EV is connected to. The format of this message element is defined in Annex C. If an SECC cannot provide such ID data, the value of the EVSEID is set to zero (\"ZZ00000\")."
+       ],
+       "fragment_id": "block:02145",
+       "header_resolution_status": "positional",
+       "is_target_row": true,
+       "row_id": "table:33:row:3",
+       "row_role": "data",
+       "row_role_reason": "no_header_resolved",
+       "source_block_id": "block:02145"
+      }
+     ],
+     "section_id": "section:8.3.4.3.1.2",
+     "section_title": "SessionSetupRes",
+     "source_row_count": 4,
+     "table_id": "table:33",
+     "target_row_id": "table:33:row:3"
+    },
+    "same_section": true,
+    "target_row_id": "table:33:row:3"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [
+   {
+    "can_ground_a_claim_about_this_field": true,
+    "evidence_category": "target_row_type",
+    "id": "table:33:row:3#type",
+    "kind": "target_row_type",
+    "label": "owning_table",
+    "note": "the TARGET row's own Type cell, verbatim",
+    "text": "simpleType:\\nidentifierType\\nrefer to Annex A for the type definition"
+   },
+   {
+    "can_ground_a_claim_about_this_field": true,
+    "evidence_category": "target_row_other_cells",
+    "id": "table:33:row:3#other_cells",
+    "kind": "target_row_other_cells",
+    "label": "owning_table",
+    "note": "other cells of the TARGET row only",
+    "text": "col_0: EVSEID\ncol_1: simpleType:\\nidentifierType\\nrefer to Annex A for the type definition\ncol_2: Any ID that uniquely identifies the EVSE and the power outlet the EV is connected to. The format of this message element is defined in Annex C. If an SECC cannot provide such ID data, the value of the EVSEID is set to zero (\"ZZ00000\")."
+   }
+  ],
+  "metadata": {
+   "authoritative_evidence_categories": {
+    "deterministic_type_metadata": "METADATA — what Phase 2 already parsed; not quotable and not a claim about this row",
+    "linked_normative_evidence": "LINKED — an explicitly linked requirement/annex",
+    "owning_table_caption": "NEIGHBOURING — caption and resolved header; explains the columns, says nothing about this row",
+    "target_row_other_cells": "LINKED — other cells of the target row",
+    "target_row_semantics": "PRIMARY EVIDENCE — the target row's Semantics cell",
+    "target_row_type": "LINKED — the target row's own Type cell, verbatim"
+   },
+   "categories_that_can_ground_a_claim": [
+    "target_row_semantics",
+    "target_row_type",
+    "target_row_other_cells",
+    "linked_normative_evidence"
+   ],
+   "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.3 Common messages > 8.3.4.3.1 SessionSetupReq/Res > 8.3.4.3.1.2 SessionSetupRes",
+   "declared_kind": "simpleType",
+   "field_name": "EVSEID",
+   "field_name_status": "caption_literal",
+   "field_name_verbatim": "EVSEID",
+   "header_resolution_status": "positional",
+   "header_source": "phase2_in_band_literal_header",
+   "is_enumeration": false,
+   "modes": [],
+   "owner_name": "SessionSetupRes",
+   "owner_node_id": "message:SessionSetupRes",
+   "owning_table_completeness": {
+    "batched": false,
+    "column_indexed_rows": 4,
+    "duplicated_primary_row_ids": [],
+    "included_row_count": 4,
+    "missing_row_ids": [],
+    "row_roles": [
+     "data",
+     "unresolved"
+    ],
+    "rows_carrying_raw_cells": 0,
+    "sampled": false,
+    "source_row_count": 4,
+    "truncated": false,
+    "verbose_rows": 0
+   },
+   "owning_table_is_complete": true,
+   "parsed_type_cell": {
+    "annex_ref": "A",
+    "clause_ref": null,
+    "declared_kind": "simpleType",
+    "is_enumeration": false,
+    "name_remainder": null,
+    "name_status": "literal",
+    "raw": "simpleType:\\nidentifierType\\nrefer to Annex A for the type definition",
+    "type_name": "identifierType"
+   },
+   "resolved_header": [],
+   "row_index": 3,
+   "section_id": "section:8.3.4.3.1.2",
+   "section_title": "SessionSetupRes",
+   "table_caption": "Table 33 — Semantics and type definition for SessionSetupRes",
+   "table_id": "table:33",
+   "target_row_id": "table:33:row:3",
+   "target_row_index": 3,
+   "type_name": "identifierType",
+   "unit_id": "field:SessionSetupRes.EVSEID"
+  },
+  "primary_evidence": [
+   {
+    "can_ground_a_claim_about_this_field": true,
+    "evidence_category": "target_row_semantics",
+    "id": "table:33:row:3#semantics",
+    "kind": "target_row_semantics",
+    "text": "Any ID that uniquely identifies the EVSE and the power outlet the EV is connected to. The format of this message element is defined in Annex C. If an SECC cannot provide such ID data, the value of the EVSEID is set to zero (\"ZZ00000\")."
+   }
+  ],
+  "unit_id": "field:SessionSetupRes.EVSEID",
+  "unit_type": "field"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_cb5f71e7cf33aa169dd38305",
+ "request_digest": "5f51ac6b976d96654fc7d5179d031af458c9290c7c273771f5995734ac732708",
+ "response_schema": "field_semantics/2",
+ "selector": "first field whose header_source is phase2_in_band_literal_header",
+ "unit_id": "field:SessionSetupRes.EVSEID"
+}

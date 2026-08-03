@@ -1,0 +1,248 @@
+{
+ "case": "requirement with several grounded mentions — an explicitly supportable relation",
+ "content_digest": "e2e0fb14f06d907b",
+ "excluded_context": [],
+ "extra": {},
+ "family": "relation_generate",
+ "family_version": "2",
+ "fixture_id": "rel_gen_supported",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [
+   "timer:V2G_SECC_CommunicationSetup_Performance_Time",
+   "timer:V2G_SECC_CommunicationSetup_Timer"
+  ],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "requirement:V2G20-029"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 4000,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 1200,
+   "linked_max_chars": 2000,
+   "neighbour_max_chars": 1200,
+   "primary_max_chars": 9000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 18000
+  },
+  "candidate_context_chars": 368,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 2783,
+  "estimated_tokens_including_reserved_output": 4831,
+  "estimated_total_tokens": 151,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 174,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 10019,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1444,
+  "rendered_user_chars": 8575,
+  "rendering_overhead_chars": 9477,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 542
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [
+   {
+    "how_this_candidate_was_found": [
+     "verbatim_mention_in_body"
+    ],
+    "id": "timer:V2G_SECC_CommunicationSetup_Performance_Time",
+    "name": "V2G_SECC_CommunicationSetup_Performance_Time",
+    "type": "timer"
+   },
+   {
+    "how_this_candidate_was_found": [
+     "verbatim_mention_in_body"
+    ],
+    "id": "timer:V2G_SECC_CommunicationSetup_Timer",
+    "name": "V2G_SECC_CommunicationSetup_Timer",
+    "type": "timer"
+   }
+  ],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "candidate_count": 2,
+   "candidate_sources": [
+    "verbatim_mentions_in_the_body",
+    "phase1_requirement_refs",
+    "phase1_clause_reference_targets",
+    "fsm_transitions_that_reference_this_requirement",
+    "fields_of_any_message_the_body_names"
+   ],
+   "candidates_dropped_as_unreachable": [],
+   "clause_path": "7 Basic requirements for V2G communication > 7.4 V2G communication states and data link handling",
+   "legal_relation_endpoint_types": {
+    "CONFLICTS_WITH": {
+     "dst_types": [
+      "requirement"
+     ],
+     "src_types": [
+      "requirement"
+     ]
+    },
+    "DEPENDS_ON": {
+     "dst_types": [
+      "requirement"
+     ],
+     "src_types": [
+      "requirement"
+     ]
+    },
+    "GOVERNS": {
+     "dst_types": [
+      "transition",
+      "message",
+      "field",
+      "timer",
+      "stage",
+      "state"
+     ],
+     "src_types": [
+      "requirement"
+     ]
+    },
+    "GUARDED_BY": {
+     "dst_types": [
+      "condition",
+      "response_code",
+      "field"
+     ],
+     "src_types": [
+      "transition"
+     ]
+    },
+    "PRODUCES_POSTCONDITION": {
+     "dst_types": [
+      "state",
+      "condition",
+      "field"
+     ],
+     "src_types": [
+      "requirement",
+      "transition",
+      "stage"
+     ]
+    },
+    "RECEIVED_BY": {
+     "dst_types": [
+      "actor_role"
+     ],
+     "src_types": [
+      "message"
+     ]
+    },
+    "REQUIRES_PRECONDITION": {
+     "dst_types": [
+      "state",
+      "message",
+      "condition",
+      "field"
+     ],
+     "src_types": [
+      "requirement",
+      "transition",
+      "stage"
+     ]
+    },
+    "SENT_BY": {
+     "dst_types": [
+      "actor_role"
+     ],
+     "src_types": [
+      "message"
+     ]
+    },
+    "TRIGGERED_BY": {
+     "dst_types": [
+      "message",
+      "response_code",
+      "timer",
+      "condition"
+     ],
+     "src_types": [
+      "transition",
+      "message"
+     ]
+    },
+    "USES_TIMER": {
+     "dst_types": [
+      "timer"
+     ],
+     "src_types": [
+      "message",
+      "stage",
+      "requirement",
+      "transition"
+     ]
+    }
+   },
+   "section_id": "section:7.4",
+   "section_title": "V2G communication states and data link handling",
+   "src_node_id": "requirement:V2G20-029",
+   "unit_id": "requirement:V2G20-029",
+   "unit_type": "requirement",
+   "unresolved_verbatim_mentions": []
+  },
+  "primary_evidence": [
+   {
+    "id": "requirement:V2G20-029",
+    "kind": "normative_unit",
+    "text": "[V2G20-029] The SECC may stop the IP address assignment mechanism when V2G_SECC_CommunicationSetup_Timer is equal or larger than V2G_SECC_CommunicationSetup_Performance_Time."
+   }
+  ],
+  "unit_id": "requirement:V2G20-029",
+  "unit_type": "requirement"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_15f15250ccb97dbd4354ec3a",
+ "request_digest": "6685f92e6ccb1acd2716abc1a6629cab1f9278b1006c26b221af8c08c236ccb6",
+ "response_schema": "relation_generate/2",
+ "selector": "first requirement with 2 or more outgoing MENTIONS edges",
+ "unit_id": "requirement:V2G20-029"
+}

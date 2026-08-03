@@ -1,0 +1,138 @@
+{
+ "case": "a co-mention presented as if it were a dependency — must be rejected",
+ "content_digest": "357e7b3617e96258",
+ "excluded_context": [],
+ "extra": {
+  "dst": "state:AC:AuthorizationSetup",
+  "relation": "MENTIONS",
+  "source_passage_id": "su:definition_entry:7c9d8f7d7b70",
+  "src": "su:definition_entry:7c9d8f7d7b70"
+ },
+ "family": "relation_verify",
+ "family_version": "1",
+ "fixture_id": "verify_comention_only",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "su:definition_entry:7c9d8f7d7b70"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 4000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 5500
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 1978,
+  "estimated_tokens_including_reserved_output": 4026,
+  "estimated_total_tokens": 557,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 2004,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 7121,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1207,
+  "rendered_user_chars": 5914,
+  "rendering_overhead_chars": 5117,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 2004
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "dst_name": "AuthorizationSetup",
+   "dst_node_id": "state:AC:AuthorizationSetup",
+   "dst_type": "state",
+   "generation_reasoning_withheld": true,
+   "legal_endpoint_types": {
+    "dst_types": [
+     "*"
+    ],
+    "src_types": [
+     "block",
+     "table_row",
+     "figure",
+     "section",
+     "table",
+     "source_unit"
+    ]
+   },
+   "proposed_evidence_quote": "The abbreviations given in ISO 15118-1 and the following apply.\n\nAC alternating current\n\nACDP automatic connection devic",
+   "relation": "MENTIONS",
+   "relation_reads_as": "su:definition_entry:7c9d8f7d7b70 MENTIONS AuthorizationSetup",
+   "source_passage_id": "su:definition_entry:7c9d8f7d7b70",
+   "source_passage_resolved": true,
+   "src_name": "su:definition_entry:7c9d8f7d7b70",
+   "src_node_id": "su:definition_entry:7c9d8f7d7b70",
+   "src_type": "source_unit",
+   "unit_id": "su:definition_entry:7c9d8f7d7b70|MENTIONS|state:AC:AuthorizationSetup"
+  },
+  "primary_evidence": [
+   {
+    "id": "su:definition_entry:7c9d8f7d7b70",
+    "kind": "source_passage",
+    "text": "The abbreviations given in ISO 15118-1 and the following apply.\n\nAC alternating current\n\nACDP automatic connection device pantograph\n\nCPDA DC_ChargeParameterDiscovery\n\nAKI authority key identifier\n\nAP ___ access point\n\nAPOS ACDP_VehiclePositioning\n\nASUP AuthorizationSetup\n\nAUTH authorization\n\nBEV battery electric vehicle\n\nBPT bidirectional power transfer\n\nCA certificate authority\n\nCC ___ CableCheck\n\nCINS CertificateInstallation\n\nCONA ACDP Connect\n\nCPM4PE certificate provisioning mode for private environment\n\nCPS certificate provisioning service\n\nCRL certificate revocation list\n\nCSO charging station operator\n\nDC direct current\n\nDCCL DC_ChargeLoop\n\nDH Diffie Hellman\n\nDER distinguished encoding rules\n\nDISA DisconnetACDP\n\nEAP extensible authentication protocol\n\nECDSA elliptic curve digital signature algorithm\n\nEdDSA Edwards-curve digital signature algorithm\n\nEMA e-mobility account\n\nEMAID e-mobility account identifier\n\nEMOCH e-mobility operator clearing house\n\neMSP eMobility service provider\n\nESDW emergency shut down\n\nelectric vehicle\n\nEVCC electric vehicle communication controller\n\nEVRESS electric vehicle rechargeable energy storage system\n\nEVSE electric vehicle supply equipment\n\nEVSEID electric vehicle supply equipment identification\n\nEXI efficient XML interchange\n\nHLC-C high level communication charging\n\ninitialization vector\n\nMCON MeteringConfirmation\n\nNACK negative acknowledgement\n\nOCSP online certificate status protocol\n\nOEM original equipment manufacturer\n\nOID object identifier\n\nPC PreCharge\n\nPD(Start) PowerDelivery(Start)\n\nPD(Stop) PowerDelivery(Stop)\n\nPDU protocol data unit\n\n'E' private environment\n\nPHEV plug-in hybrid electric vehicle\n\nPKI public key infrastructure\n\nPLC power line communication\n\nPMF protected management frames\n\nPnC park and charge\n\nPPD pairing and positioning device\n\nRFC request for comments(IETF)\n\nsecondary actor\n\nSAID secondary actor ID\n\nSAP SupportedAppProtocol\n\nServiceDetails\n\nServiceDiscovery\n\nSDP SECC discovery protocol\n\nSDU service data unit"
+   }
+  ],
+  "unit_id": "su:definition_entry:7c9d8f7d7b70|MENTIONS|state:AC:AuthorizationSetup",
+  "unit_type": "relation_candidate"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_6277b260422126b0a38505ce",
+ "request_digest": "3d1a906ddb81e6586c3fb2cf63f99762d5571ea26ef7d6b391ac0cf919a0b384",
+ "response_schema": "relation_verify/1",
+ "selector": "first MENTIONS edge from a source unit",
+ "unit_id": "state:AC:AuthorizationSetup"
+}

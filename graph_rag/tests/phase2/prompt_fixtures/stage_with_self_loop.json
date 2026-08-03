@@ -1,0 +1,393 @@
+{
+ "case": "stage with a self-loop",
+ "content_digest": "0e90ef1b0a0e7858",
+ "excluded_context": [],
+ "extra": {},
+ "family": "stage_narrative",
+ "family_version": "1",
+ "fixture_id": "stage_with_self_loop",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "stage:AC:AC_ChargeLoop"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 32000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 3877,
+  "estimated_tokens_including_reserved_output": 5925,
+  "estimated_total_tokens": 1619,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 5827,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 13956,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1779,
+  "rendered_user_chars": 12177,
+  "rendering_overhead_chars": 8129,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 5827
+ },
+ "mode_tag": "AC",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "actor_roles": [
+    "EVCC",
+    "SECC"
+   ],
+   "all_field_ids_present": true,
+   "authority": "derived_model_abstraction",
+   "coverage_gaps": [],
+   "entry_transition_ids": [
+    "transition:AC:20",
+    "transition:AC:22"
+   ],
+   "exit_transition_ids": [
+    "transition:AC:21",
+    "transition:AC:22"
+   ],
+   "field_id_total": 17,
+   "fields_by_owning_message": [
+    {
+     "field_count": 7,
+     "field_ids": [
+      "field:AC_ChargeLoopReq.BPT_Dynamic_AC_CLReqControlMode",
+      "field:AC_ChargeLoopReq.BPT_Scheduled_AC_CLReqControlMode",
+      "field:AC_ChargeLoopReq.DisplayParameters",
+      "field:AC_ChargeLoopReq.Dynamic_AC_CLReqControlMode",
+      "field:AC_ChargeLoopReq.Header",
+      "field:AC_ChargeLoopReq.MeterInfoRequested",
+      "field:AC_ChargeLoopReq.Scheduled_AC_CLReqControlMode"
+     ],
+     "owning_message": "message:AC_ChargeLoopReq"
+    },
+    {
+     "field_count": 10,
+     "field_ids": [
+      "field:AC_ChargeLoopRes.BPT_Dynamic_AC_CLResControlMode",
+      "field:AC_ChargeLoopRes.BPT_Scheduled_AC_CLResControlMode",
+      "field:AC_ChargeLoopRes.Dynamic_AC_CLResControlMode",
+      "field:AC_ChargeLoopRes.EVSEStatus",
+      "field:AC_ChargeLoopRes.EVSETargetFrequency",
+      "field:AC_ChargeLoopRes.Header",
+      "field:AC_ChargeLoopRes.MeterInfo",
+      "field:AC_ChargeLoopRes.Receipt",
+      "field:AC_ChargeLoopRes.ResponseCode",
+      "field:AC_ChargeLoopRes.Scheduled_AC_CLResControlMode"
+     ],
+     "owning_message": "message:AC_ChargeLoopRes"
+    }
+   ],
+   "fsm_id": "Figure 215",
+   "governing_requirement_ids": [
+    "requirement:V2G20-1437",
+    "requirement:V2G20-1440",
+    "requirement:V2G20-1443",
+    "requirement:V2G20-1642",
+    "requirement:V2G20-1969",
+    "requirement:V2G20-2009",
+    "requirement:V2G20-2012",
+    "requirement:V2G20-2192",
+    "requirement:V2G20-2193"
+   ],
+   "input_schema": "stage_card",
+   "message_ids": [
+    "message:AC_ChargeLoopReq",
+    "message:AC_ChargeLoopRes"
+   ],
+   "mode": "AC",
+   "output_view": "routing_text (never source_text)",
+   "predecessor_stage_ids": [
+    "stage:AC:PowerDelivery"
+   ],
+   "record_kind": "stage",
+   "response_code_ids": [
+    "response_code:FAILED",
+    "response_code:FAILED_EVPowerProfileViolatio",
+    "response_code:FAILED_ScheduleRenegotiation",
+    "response_code:FAILED_SequenceError",
+    "response_code:FAILED_UnknownSession",
+    "response_code:OK",
+    "response_code:WARNING_EVPowerProfileViola",
+    "response_code:WARNING_ScheduleRenegotiati"
+   ],
+   "stage_id": "stage:AC:AC_ChargeLoop",
+   "state_label": "AC_ChargeLoop",
+   "successor_stage_ids": [
+    "stage:AC:PowerDelivery"
+   ],
+   "timer_ids": [
+    "timer:V2G_EVCC_Msg_Timeout",
+    "timer:V2G_EVCC_Sequence_Performance_Time",
+    "timer:V2G_SECC_Msg_Performance_Time",
+    "timer:V2G_SECC_Sequence_Timeout"
+   ],
+   "unit_id": "stage:AC:AC_ChargeLoop"
+  },
+  "primary_evidence": [
+   {
+    "id": "stage:AC:AC_ChargeLoop",
+    "kind": "stage_card",
+    "record": {
+     "actor_roles": [
+      "EVCC",
+      "SECC"
+     ],
+     "all_field_ids_present": true,
+     "applicability": {
+      "applicability_scope": "EXPLICIT",
+      "connection": [],
+      "connection_status": "not_computed",
+      "control": [],
+      "control_status": "not_computed",
+      "directionality": [],
+      "directionality_status": "not_computed",
+      "mode": [
+       "AC"
+      ],
+      "mode_status": "explicit",
+      "modes": [
+       "AC"
+      ],
+      "service_variant": [],
+      "service_variant_status": "not_computed",
+      "transfer_family": [
+       "AC"
+      ],
+      "transfer_family_status": "explicit"
+     },
+     "authority": "derived_model_abstraction",
+     "branch_transition_ids": [
+      "transition:AC:21",
+      "transition:AC:22"
+     ],
+     "coverage_gaps": [],
+     "entry_transition_ids": [
+      "transition:AC:20",
+      "transition:AC:22"
+     ],
+     "evidence": [
+      {
+       "digest": "sha256:21db64a5996362715a38a70aa249210f4d5cc3d625434052901eadc57af18a6d",
+       "quote": "state ST12: AC_ChargeLoop",
+       "source_type": "fsm",
+       "source_unit_id": "ac_sequence.json"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1437"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1440"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1443"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1642"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1969"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2009"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2012"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2192"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.2",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2193"
+      }
+     ],
+     "exit_transition_ids": [
+      "transition:AC:21",
+      "transition:AC:22"
+     ],
+     "field_id_total": 17,
+     "fields_by_owning_message": [
+      {
+       "field_count": 7,
+       "field_ids": [
+        "field:AC_ChargeLoopReq.BPT_Dynamic_AC_CLReqControlMode",
+        "field:AC_ChargeLoopReq.BPT_Scheduled_AC_CLReqControlMode",
+        "field:AC_ChargeLoopReq.DisplayParameters",
+        "field:AC_ChargeLoopReq.Dynamic_AC_CLReqControlMode",
+        "field:AC_ChargeLoopReq.Header",
+        "field:AC_ChargeLoopReq.MeterInfoRequested",
+        "field:AC_ChargeLoopReq.Scheduled_AC_CLReqControlMode"
+       ],
+       "owning_message": "message:AC_ChargeLoopReq"
+      },
+      {
+       "field_count": 10,
+       "field_ids": [
+        "field:AC_ChargeLoopRes.BPT_Dynamic_AC_CLResControlMode",
+        "field:AC_ChargeLoopRes.BPT_Scheduled_AC_CLResControlMode",
+        "field:AC_ChargeLoopRes.Dynamic_AC_CLResControlMode",
+        "field:AC_ChargeLoopRes.EVSEStatus",
+        "field:AC_ChargeLoopRes.EVSETargetFrequency",
+        "field:AC_ChargeLoopRes.Header",
+        "field:AC_ChargeLoopRes.MeterInfo",
+        "field:AC_ChargeLoopRes.Receipt",
+        "field:AC_ChargeLoopRes.ResponseCode",
+        "field:AC_ChargeLoopRes.Scheduled_AC_CLResControlMode"
+       ],
+       "owning_message": "message:AC_ChargeLoopRes"
+      }
+     ],
+     "fields_with_no_resolvable_owner": [],
+     "fsm_id": "Figure 215",
+     "governing_requirement_ids": [
+      "requirement:V2G20-1437",
+      "requirement:V2G20-1440",
+      "requirement:V2G20-1443",
+      "requirement:V2G20-1642",
+      "requirement:V2G20-1969",
+      "requirement:V2G20-2009",
+      "requirement:V2G20-2012",
+      "requirement:V2G20-2192",
+      "requirement:V2G20-2193"
+     ],
+     "governing_requirements_by_actor": {
+      "EVCC": [
+       "requirement:V2G20-1437",
+       "requirement:V2G20-1440",
+       "requirement:V2G20-1443",
+       "requirement:V2G20-1969",
+       "requirement:V2G20-2193"
+      ],
+      "SECC": [
+       "requirement:V2G20-1642",
+       "requirement:V2G20-2009",
+       "requirement:V2G20-2012",
+       "requirement:V2G20-2192"
+      ]
+     },
+     "is_entry": false,
+     "is_exit": false,
+     "message_ids": [
+      "message:AC_ChargeLoopReq",
+      "message:AC_ChargeLoopRes"
+     ],
+     "mode": "AC",
+     "narrative_status": "not_evaluated",
+     "note": "grouped by owner for readability; NO field id was dropped, sampled or summarised — field_id_total equals the stage's field count",
+     "parallel_features": [],
+     "predecessor_stage_ids": [
+      "stage:AC:PowerDelivery"
+     ],
+     "process_text": "Stage AC_ChargeLoop in the AC charging process (Figure 215).\nState: state:AC:AC_ChargeLoop.\nMessages: message:AC_ChargeLoopReq, message:AC_ChargeLoopRes.\nActors with governing requirements: EVCC, SECC.\nEntry transitions: 2; exit transitions: 2; self-loops: 1; branching exits: 2.\nGoverning requirements: 9.\nResponse codes reachable via its messages: 8.\nTimers named for its messages: timer:V2G_EVCC_Msg_Timeout, timer:V2G_EVCC_Sequence_Performance_Time, timer:V2G_SECC_Msg_Performance_Time, timer:V2G_SECC_Sequence_Timeout.\nPredecessor stages: stage:AC:PowerDelivery.\nSuccessor stages: stage:AC:PowerDelivery.",
+     "response_code_ids": [
+      "response_code:FAILED",
+      "response_code:FAILED_EVPowerProfileViolatio",
+      "response_code:FAILED_ScheduleRenegotiation",
+      "response_code:FAILED_SequenceError",
+      "response_code:FAILED_UnknownSession",
+      "response_code:OK",
+      "response_code:WARNING_EVPowerProfileViola",
+      "response_code:WARNING_ScheduleRenegotiati"
+     ],
+     "self_loop_transition_ids": [
+      "transition:AC:22"
+     ],
+     "stage_id": "stage:AC:AC_ChargeLoop",
+     "state_id": "state:AC:AC_ChargeLoop",
+     "state_label": "AC_ChargeLoop",
+     "successor_stage_ids": [
+      "stage:AC:PowerDelivery"
+     ],
+     "timer_ids": [
+      "timer:V2G_EVCC_Msg_Timeout",
+      "timer:V2G_EVCC_Sequence_Performance_Time",
+      "timer:V2G_SECC_Msg_Performance_Time",
+      "timer:V2G_SECC_Sequence_Timeout"
+     ]
+    }
+   }
+  ],
+  "unit_id": "stage:AC:AC_ChargeLoop",
+  "unit_type": "stage"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_7d4e5609309862bedb7c9c1c",
+ "request_digest": "d5ca8533218b51287fbdfd22c7073eb66cfe282f7938a474e4326696dd11eee7",
+ "response_schema": "stage_narrative/1",
+ "selector": "first stage with a self-loop transition",
+ "unit_id": "stage:AC:AC_ChargeLoop"
+}

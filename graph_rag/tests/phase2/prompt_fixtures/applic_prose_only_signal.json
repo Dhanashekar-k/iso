@@ -1,0 +1,151 @@
+{
+ "case": "a mode named only in the body, never by the structure — a CANDIDATE for Pass 2, never a Pass 1 value",
+ "content_digest": "15bee11ea6768991",
+ "excluded_context": [],
+ "extra": {},
+ "family": "applicability_cue",
+ "family_version": "4",
+ "fixture_id": "applic_prose_only_signal",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:8.2"
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "requirement:V2G20-1039"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 400,
+   "primary_max_chars": 2500,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 3500
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 2476,
+  "estimated_tokens_including_reserved_output": 4524,
+  "estimated_total_tokens": 92,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 29,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 301,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 8914,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1824,
+  "rendered_user_chars": 7090,
+  "rendering_overhead_chars": 8584,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 330
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:8.2",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "Protocol handshake definition"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "allowed_values_per_dimension": {
+    "transfer_family": [
+     "AC",
+     "DC",
+     "WPT"
+    ]
+   },
+   "already_resolved_dimensions": {
+    "connection": [],
+    "control": [],
+    "directionality": [],
+    "service_variant": []
+   },
+   "clause_path": "8 Application layer messages > 8.2 Protocol handshake definition > 8.2.1 Handshake sequence",
+   "deterministic_sources_already_tried": [
+    "local_text",
+    "section_title",
+    "linked_table",
+    "fsm",
+    "ancestor_title"
+   ],
+   "section_id": "section:8.2.1",
+   "section_title": "Handshake sequence",
+   "unit_id": "requirement:V2G20-1039",
+   "unit_type": "requirement",
+   "unresolved_dimensions": [
+    "transfer_family"
+   ],
+   "withheld_dimensions": [
+    {
+     "dimension": "mode",
+     "reason": "deterministic_authority_never_inferred"
+    }
+   ]
+  },
+  "primary_evidence": [
+   {
+    "id": "requirement:V2G20-1039",
+    "kind": "passage",
+    "text": "[V2G20-1039] If an EVCC supports the service AC and intends to offer it for this V2G communication session, it shall add an AppProtocol element to the supportedAppProtocolReq with ProtocolNamespace set to \"urn:iso:std:iso:15118:-20:AC\", VersionNumberMajor set to \"1\" and VersionNumberMinor set to \"0\"."
+   }
+  ],
+  "unit_id": "requirement:V2G20-1039",
+  "unit_type": "requirement"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_aa279dfcf61245bf032377b4",
+ "request_digest": "ae77ea78d6083a31f84e717897f9e68156533bf9094880fe5c4c22199c8d65f0",
+ "response_schema": "applicability_cue/3",
+ "selector": "first requirement carrying an applicability_prose_signal unresolved record",
+ "unit_id": "requirement:V2G20-1039"
+}

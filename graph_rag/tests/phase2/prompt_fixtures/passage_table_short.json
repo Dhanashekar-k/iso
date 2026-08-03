@@ -1,0 +1,273 @@
+{
+ "case": "short table — all rows fit",
+ "content_digest": "5c08db3b7567ce84",
+ "excluded_context": [],
+ "extra": {},
+ "family": "passage_enrichment",
+ "family_version": "1",
+ "fixture_id": "passage_table_short",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:7.8"
+  ],
+  "candidate_entities": [],
+  "derived_context": [
+   "table:10#phase1_narrative_summary"
+  ],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "table:10"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 1200,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 1200,
+   "primary_max_chars": 34000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 179,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 2950,
+  "estimated_tokens_including_reserved_output": 4998,
+  "estimated_total_tokens": 1102,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 21,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 3768,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 10621,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1787,
+  "rendered_user_chars": 8834,
+  "rendering_overhead_chars": 6653,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 3968
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:7.8",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "V2G transfer protocol"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [
+   {
+    "id": "table:10#phase1_narrative_summary",
+    "kind": "phase1_narrative_summary",
+    "text": "Defines TCP port names and numbers for V2GTP communication, covering the dynamic-range source port (V2G_SRC_TCP_DATA) at the EVCC and the SECC destination port (V2G_DST_TCP_DATA)."
+   }
+  ],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "clause_path": "7 Basic requirements for V2G communication > 7.8 V2G transfer protocol > 7.8.2 Supported ports",
+   "discourse_role": "table",
+   "header_resolution_status": "resolved",
+   "included_row_count": 2,
+   "input_schema": "table",
+   "modes": [],
+   "resolved_header": [
+    "Name",
+    "Protocol",
+    "Port number",
+    "Description"
+   ],
+   "row_delivery": "complete_table_every_row_in_source_order",
+   "section_id": "section:7.8.2",
+   "section_title": "Supported ports",
+   "source_artifact_id": "table:10",
+   "source_artifact_kind": "phase1_table",
+   "source_row_count": 2,
+   "table_completeness": {
+    "batched": false,
+    "column_indexed_rows": 2,
+    "duplicated_primary_row_ids": [],
+    "included_row_count": 2,
+    "missing_row_ids": [],
+    "row_roles": [
+     "data"
+    ],
+    "rows_carrying_raw_cells": 0,
+    "sampled": false,
+    "source_row_count": 2,
+    "truncated": false,
+    "verbose_rows": 0
+   },
+   "table_id": "table:10",
+   "unit_id": "table:10",
+   "unit_type": "table"
+  },
+  "primary_evidence": [
+   {
+    "complete_table": true,
+    "id": "table:10",
+    "included_row_count": 2,
+    "kind": "table",
+    "record": {
+     "caption": "Table 10 — Supported TCP ports for V2GTP",
+     "caption_number": "Table 10",
+     "clause_path": [
+      "7 Basic requirements for V2G communication",
+      "7.8 V2G transfer protocol",
+      "7.8.2 Supported ports"
+     ],
+     "clause_path_text": "7 Basic requirements for V2G communication > 7.8 V2G transfer protocol > 7.8.2 Supported ports",
+     "column_order": [
+      "Name",
+      "Protocol",
+      "Port number",
+      "Description"
+     ],
+     "column_order_note": "the COMPLETE resolved header string for each column, in order. A row's `cells` map to these BY POSITION: cells[i] is the value of column_order[i]. A row that carries `cells_by_header` instead could not be encoded positionally without loss and states why in `verbose_because`. When `column_order_source` is `derived_from_the_row_mappings_header_unresolved` the column NAMES are Phase 1 placeholders and carry no meaning — `header_resolution_status` and `header_rows_raw` are the authority on what the columns actually are.",
+     "column_order_source": "phase1_resolved_header_keys",
+     "completeness": {
+      "batched": false,
+      "column_indexed_rows": 2,
+      "duplicated_primary_row_ids": [],
+      "included_row_count": 2,
+      "missing_row_ids": [],
+      "row_roles": [
+       "data"
+      ],
+      "rows_carrying_raw_cells": 0,
+      "sampled": false,
+      "source_row_count": 2,
+      "truncated": false,
+      "verbose_rows": 0
+     },
+     "delivery_contract": "This table is COMPLETE: every row Phase 1 parsed is present, in source order, with its row id. No row was sampled, batched, truncated or replaced by a summary, and no cell text was shortened. Columns are named once in `column_order`; a row's `cells` map to them by position.",
+     "fragment_block_ids": [
+      "block:01365"
+     ],
+     "header_confidence": "inferred_single",
+     "header_levels": 1,
+     "header_resolution_status": "resolved",
+     "header_rows_raw": [
+      [
+       "Name",
+       "Protocol",
+       "Port number",
+       "Description"
+      ]
+     ],
+     "header_width": 4,
+     "ignored_rows_raw": [],
+     "is_multi_fragment": false,
+     "merge_status": "single_fragment",
+     "provenance": {
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:01365"
+      ],
+      "source_line_no": 3136
+     },
+     "record_kind": "complete_table",
+     "row_accounting": {
+      "data": 2,
+      "emitted": 2,
+      "header": 1,
+      "ignored": 0,
+      "parsed": 3,
+      "unresolved": 0
+     },
+     "row_field_defaults": {
+      "fragment_id": "block:01365",
+      "header_resolution_status": "resolved",
+      "row_role": "data",
+      "row_role_reason": "header_resolved",
+      "source_block_id": "block:01365"
+     },
+     "row_field_defaults_note": "these values hold for EVERY row and are stated once instead of on each row; a row that differed would carry its own value inline. No row was omitted.",
+     "row_representation": {
+      "column_indexed_rows": 2,
+      "note": "every column-indexed row was checked by reconstructing cells_by_header from column_order + cells and requiring exact equality with the original mapping",
+      "round_trip_verified": true,
+      "verbose_reasons": {},
+      "verbose_rows": 0
+     },
+     "rows": [
+      {
+       "cells": [
+        "V2G_SRC_TCP_DATA",
+        "TCP(unicast)",
+        "Port number in the range of Dynamic Ports (49152-65535) as defined in IETF RFC 6335.",
+        "V2GTP source port at a Primary Actor (e.g. EVCC) that implements the V2GTP protocol."
+       ],
+       "row_id": "table:10:row:0"
+      },
+      {
+       "cells": [
+        "V2G_DST_TCP_DATA",
+        "TCP (unicast)",
+        "Port number at V2GTP entity providing a V2GTP destination port number in the range of Dynamic Ports (49152-65535) as defined in IETF RFC 6335. For an SECC it will be dynamically assigned by the SDP mechanism (see 7.10.1)",
+        "V2GTP destination port at a Primary Actor (e.g. SECC)"
+       ],
+       "row_id": "table:10:row:1"
+      }
+     ],
+     "section_id": "section:7.8.2",
+     "section_title": "Supported ports",
+     "source_row_count": 2,
+     "table_id": "table:10"
+    },
+    "source_row_count": 2
+   }
+  ],
+  "unit_id": "table:10",
+  "unit_type": "table"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_ec87a4e527befcf273d0bb17",
+ "request_digest": "e84d0f10f164f84e3fb2524874898c3658ae8821612d095558c5cedf4b6bf762",
+ "response_schema": "passage_enrichment/1",
+ "selector": "first table with 1..3 rows",
+ "unit_id": "table:10"
+}

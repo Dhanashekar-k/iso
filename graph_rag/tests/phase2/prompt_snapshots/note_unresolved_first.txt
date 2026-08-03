@@ -1,0 +1,450 @@
+# prompt_contract_version: p2-prompt-8
+# family: note_semantics@1
+# response_schema: note_semantics/1
+# prompt_id: pid_390e4b4ba342bc785642320f
+# content_digest: 57c70047044c9dbc
+# request_digest: 542d02d2eb11a8cdabfbb696e02f410bee6b67fe216025468166c4700ae14dcf
+# unit_id: su:note_unresolved:233903fab2f5
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["su:note:33112c73fb8a", "section:7.7.1"], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["su:note_unresolved:233903fab2f5"]}
+# evidence_zones: {"CONTEXT": ["su:note:33112c73fb8a", "section:7.7.1"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["su:note_unresolved:233903fab2f5"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "542d02d2eb11a8cdabfbb696e02f410bee6b67fe216025468166c4700ae14dcf", "packet_id": "pid_390e4b4ba342bc785642320f", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "note_semantics/1", "section_id": "section:7.7.1.2", "source_entity_id": "su:note_unresolved:233903fab2f5", "structural_markers": [], "token_count": {"estimated_input_tokens": 4696, "estimated_tokens_including_reserved_output": 6744, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 4696, "estimated_tokens_including_reserved_output": 6744, "estimated_total_tokens": 81, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 150, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 140, "rendered_input_chars": 16907, "reserved_output_tokens": 2048, "total_context_chars": 290}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one NOTE. A NOTE IS INFORMATIVE. It explains, motivates, warns or clarifies; it never creates an obligation, and neither does anything you extract from it.
+This is enforced, not requested. Every item you return is stamped with this unit's authority class — `informative` — and the validator admits only `informative` and `non_normative_or_unspecified` modalities under it. An item you return with `shall` is not published as a weaker claim; it is REJECTED and recorded, and the useful information in it is lost. So when the NOTE says 'the EVCC shall then retry', extract that as what the note SAYS ABOUT the requirement — an explanation, with the requirement named in `annotated_targets` — not as an obligation of your own.
+If the metadata's `note_association_status` says the association is UNRESOLVED, Phase 1 could not decide which requirement this NOTE belongs to and neither should you: extract what the note says and leave `annotated_targets` empty rather than picking the nearest requirement.
+The material the NOTE annotates is enriched by its own family against its own complete record. You are not re-extracting it.
+HOW YOUR OUTPUT IS JUDGED (this is Package F's contract, and it is not a formality):
+- Every list you return is judged ITEM BY ITEM. One malformed or ungrounded item is dropped WITH ITS REASON RECORDED; its valid siblings publish. You are therefore never trading a weak item against a strong one, and withholding a good item to keep a response 'clean' loses information for nothing.
+- Return EVERY distinct item the evidence supports. One item from a passage that states four things is the characteristic failure of this contract, not a conservative answer.
+- `quote` is always VERBATIM from the AUTHORITATIVE SOURCE EVIDENCE, copied character for character. Do not tidy, join, elide or re-punctuate it.
+- Do NOT return a `grounding_class`. Which evidence zone your quote came from is resolved by the validator, not asserted by you.
+- Vocabularies that are OPEN are genuinely open: write the actor, action, object, entity, concept and applicability dimension AS THE SOURCE NAMES THEM. Do not map a term onto a nearby one you have seen before, and do not drop a term because it is not one you recognise.
+===== USER =====
+Extract what this NOTE contributes.
+- `note_function`: what the note is DOING — explaining a mechanism, giving a rationale, warning of a consequence, clarifying an ambiguity, describing an exception, or giving implementation guidance. Use the source's own emphasis, and return one item per distinct function; a NOTE that both explains and warns has two.
+- `explanations`: each thing the note asserts about the annotated material, with its verbatim quote. State it as the note states it.
+- `implementation_guidance`: advice to an implementer, where the note gives it. This is guidance, not a requirement, however imperative the wording.
+- `annotated_targets`: the requirement ids, message names, tables, figures or section topics this note is ABOUT, each with the quote naming it. Leave empty when the note does not name its subject.
+- `entity_mentions`: every protocol entity the note names.
+- `relation_proposals`: propose a relation ONLY where the quote states or necessarily implies it. Endpoints are SURFACES in the source's own words, not ids — you are not given the id registry and inventing an id is worse than naming the surface. `relation` must be one of ['CONFLICTS_WITH', 'DEPENDS_ON', 'GOVERNS', 'GUARDED_BY', 'PRODUCES_POSTCONDITION', 'RECEIVED_BY', 'REQUIRES_PRECONDITION', 'SENT_BY', 'TRIGGERED_BY', 'USES_TIMER']. `support_type=co_mention` is a legal, useful answer for two entities that merely appear together; it is recorded and never published as an edge, so use it instead of upgrading a co-occurrence into a relation.
+- `applicability_candidates`: when the evidence itself says WHICH SITUATIONS this material applies to, return one item per statement. `dimension` and `value` are OPEN — name the dimension the source implies (energy transfer family, connection type, control mode, authorisation mode, environment, participant role, certificate context, protocol stage, directionality, service variant, or anything else the source actually distinguishes) in the source's own words. `source_surface` is the phrase you read the dimension OFF; `quote` is the verbatim sentence. These publish as CANDIDATES that never override a deterministic value — if the metadata already carries a deterministic value you believe the text contradicts, say so in `conflicts_with_deterministic_value` rather than returning the value you prefer.
+- `hierarchy_candidates`: propose a grouping ONLY where the evidence supports it. These are candidates for a later phase, never a hierarchy — do not force every item into one, and do not invent a parent to make a tree.
+- `summary` is routing text: not grounded, never citable.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "annotates": [],
+  "authority_class": "informative",
+  "authority_rule": "every item extracted from this unit inherits this authority class; `open_semantics.AUTHORITY_MODALITY_DOMAIN` decides which modalities are admissible under it, and the validator enforces that after the call",
+  "authority_status": "source",
+  "block_ids": [
+    "block:00927"
+  ],
+  "citable": true,
+  "clause_path": "7 Basic requirements for V2G communication > 7.7 Transport layer > 7.7.1 Transmission control protocol (TCP) > 7.7.1.2 Applicable RFCs, limitations and protocol parameter settings",
+  "deterministic_applicability": {
+    "mode": {
+      "value": [],
+      "status": "unknown"
+    },
+    "transfer_family": {
+      "value": [],
+      "status": "unknown"
+    },
+    "connection": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "directionality": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "control": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "service_variant": {
+      "value": [],
+      "status": "not_computed"
+    }
+  },
+  "discourse_role": "note_unresolved",
+  "input_schema": "note_unresolved",
+  "merge_operation": "none",
+  "modes": [],
+  "note_association_rule": "Phase 1 Pass 2 assigns a NOTE continuation only on positive per-pair evidence; an undecidable case becomes `note_unresolved` and belongs to neither population. Adjacency is NOT an association: 68 corpus blocks directly follow a NOTE and only 5 are continuations",
+  "note_association_status": "unresolved",
+  "part_count": 1,
+  "part_index": 0,
+  "section_id": "section:7.7.1.2",
+  "section_title": "Applicable RFCs, limitations and protocol parameter settings",
+  "source_order": 236,
+  "source_unit_id": "su:note_unresolved:233903fab2f5",
+  "split_operation": "none",
+  "unit_id": "su:note_unresolved:233903fab2f5"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "su:note_unresolved:233903fab2f5",
+    "kind": "note_unresolved",
+    "source_unit_id": "su:note_unresolved:233903fab2f5",
+    "discourse_role": "note_unresolved",
+    "text": "– IETF RFC 1122 has been updated by IETF RFC 2474, IETF RFC 5884, IETF RFC 6093, IETF RFC 6298, IETF RFC 6633, IETF RFC 6864 and IETF RFC 6;"
+  }
+]
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+[
+  {
+    "id": "su:note:33112c73fb8a",
+    "label": "previous_same_section",
+    "kind": "source_unit",
+    "same_section": true,
+    "text": "NOTE\n\nIETF RFC 793 has been updated by IETF RFC 1122, IETF RFC 3168, IETF RFC 6093 and IETF RFC 6528. Additionally:"
+  },
+  {
+    "id": "section:7.7.1",
+    "label": "parent_section",
+    "kind": "section_title",
+    "same_section": true,
+    "text": "Transmission control protocol (TCP)"
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "note_semantics/1",
+  "required": {
+    "explanations": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "note_function": [
+      {
+        "function": "<function>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "summary": "<summary>"
+  },
+  "optional": {
+    "annotated_targets": [
+      {
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "applicability_candidates": [
+      {
+        "dimension": "<dimension>",
+        "value": "<value>",
+        "source_surface": "<source_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "entity_mentions": [
+      {
+        "surface": "<surface>"
+      }
+    ],
+    "exception_explanations": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "hierarchy_candidates": [
+      {
+        "candidate_type": "concept",
+        "source_label": "<source_label>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "implementation_guidance": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "query_intents": [
+      "<value>"
+    ],
+    "relation_proposals": [
+      {
+        "source_surface": "<source_surface>",
+        "relation": "CONFLICTS_WITH",
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "support_type": "explicit_statement"
+      }
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "note_semantics/1",
+  "required": {
+    "explanations": "list",
+    "note_function": "list",
+    "summary": "str"
+  },
+  "optional": {
+    "annotated_targets": "list",
+    "applicability_candidates": "list",
+    "entity_mentions": "list",
+    "exception_explanations": "list",
+    "hierarchy_candidates": "list",
+    "implementation_guidance": "list",
+    "query_intents": "list",
+    "relation_proposals": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "entity_mentions": {
+      "required": {
+        "surface": "str"
+      },
+      "optional": {
+        "kind": "str",
+        "role_in_unit": "str",
+        "quote": "str",
+        "note": "str"
+      }
+    },
+    "applicability_candidates": {
+      "required": {
+        "dimension": "str",
+        "value": "str",
+        "source_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "evidential_status": "str",
+        "confidence": "str",
+        "conflicts_with_deterministic_value": "str",
+        "note": "str"
+      }
+    },
+    "relation_proposals": {
+      "required": {
+        "source_surface": "str",
+        "relation": "str",
+        "target_surface": "str",
+        "quote": "str",
+        "support_type": "str"
+      },
+      "optional": {
+        "direction_note": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "hierarchy_candidates": {
+      "required": {
+        "candidate_type": "str",
+        "source_label": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "proposed_normalized_label": "str",
+        "parent_source_label": "str",
+        "supporting_entity_surfaces": "list",
+        "ordinal": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "note_function": {
+      "required": {
+        "function": "str",
+        "quote": "str"
+      }
+    },
+    "explanations": {
+      "required": {
+        "text": "str",
+        "quote": "str"
+      }
+    },
+    "implementation_guidance": {
+      "required": {
+        "text": "str",
+        "quote": "str"
+      }
+    },
+    "exception_explanations": {
+      "required": {
+        "text": "str",
+        "quote": "str"
+      }
+    },
+    "annotated_targets": {
+      "required": {
+        "target_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "target_kind": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "annotated_targets": {
+      "target_kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "applicability_candidates": {
+      "confidence": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "entity_mentions": {
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "hierarchy_candidates": {
+      "candidate_type": [
+        "concept",
+        "mechanism",
+        "process",
+        "stage",
+        "sub_stage",
+        "dimension",
+        "membership",
+        "part_of",
+        "stage_order",
+        "alias",
+        "process_evidence_link",
+        "stage_message_link",
+        "stage_requirement_link",
+        "stage_fsm_link"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "relation_proposals": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "relation": [
+        "CONFLICTS_WITH",
+        "DEPENDS_ON",
+        "GOVERNS",
+        "GUARDED_BY",
+        "PRODUCES_POSTCONDITION",
+        "RECEIVED_BY",
+        "REQUIRES_PRECONDITION",
+        "SENT_BY",
+        "TRIGGERED_BY",
+        "USES_TIMER"
+      ],
+      "support_type": [
+        "explicit_statement",
+        "necessary_inference",
+        "structural_link",
+        "co_mention"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "note_function",
+    "explanations",
+    "implementation_guidance",
+    "annotated_targets",
+    "entity_mentions",
+    "applicability_candidates",
+    "relation_proposals",
+    "hierarchy_candidates",
+    "exception_explanations"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+A NOTE that only cross-references ('NOTE  See 8.3.5.') returns an empty `explanations`, the reference in `annotated_targets`, and the categories in `abstentions`.
+

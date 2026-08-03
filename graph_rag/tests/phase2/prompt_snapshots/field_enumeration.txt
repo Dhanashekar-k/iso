@@ -1,0 +1,467 @@
+# prompt_contract_version: p2-prompt-8
+# family: field_semantics@2
+# response_schema: field_semantics/2
+# prompt_id: pid_cd554d1f3f718e15a5b3fb46
+# content_digest: 1b1851cd7d5125cb
+# request_digest: 2d00ed15f62c03b9b6727659c710a55d12d39bf30932ff471bf392c7834c9af3
+# unit_id: field:AC_ChargeLoopRes.ResponseCode
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["table:57"], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": ["table:57:row:1#type", "table:57:row:1#other_cells"], "primary_evidence": ["table:57:row:1#semantics"]}
+# evidence_zones: {"CONTEXT": ["table:57"], "LINKED_EVIDENCE": ["table:57:row:1#type", "table:57:row:1#other_cells"], "PRIMARY_EVIDENCE": ["table:57:row:1#semantics"]}
+# packet_identity: {"family_version": "2", "model_id": null, "packet_digest": "2d00ed15f62c03b9b6727659c710a55d12d39bf30932ff471bf392c7834c9af3", "packet_id": "pid_cd554d1f3f718e15a5b3fb46", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "field_semantics/2", "section_id": "section:8.3.4.4.3.3", "source_entity_id": "field:AC_ChargeLoopRes.ResponseCode", "structural_markers": [], "token_count": {"estimated_input_tokens": 4847, "estimated_tokens_including_reserved_output": 6895, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 4847, "estimated_tokens_including_reserved_output": 6895, "estimated_total_tokens": 2040, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 110, "neighbour_context_chars": 7137, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 98, "rendered_input_chars": 17450, "reserved_output_tokens": 2048, "total_context_chars": 7345}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: the `Semantics` cell of ONE field row.
+The COMPLETE owning table travels with this packet as SUPPORTING context so you can resolve the header and see what the columns mean. Exactly one row carries `is_target_row: true` and its id is in `target_row_id`. Extract semantics for THAT ROW ONLY. A constraint stated in a sibling row belongs to the sibling row; attributing it here is the specific wrong-ownership error this packet shape risks, and it is worse than an abstention.
+The field's name, its datatype, the simpleType/complexType distinction, its enumeration marker and its clause reference are ALREADY PARSED from the `Type` cell and are given to you as metadata. Do not re-derive them and do not contradict them: if the cell text disagrees with the parsed type, say so in `abstentions` rather than overwriting the parse.
+===== USER =====
+Extract the typed constraints this field row states.
+- The AUTHORITATIVE EVIDENCE is labelled by category. Every claim you make must name the category it came from in `grounding_sources`, as `{"field": <output field>, "category": <one of the listed categories>}`.
+- `target_row_semantics`, `target_row_type`, `target_row_other_cells` and `linked_normative_evidence` can support a claim about this field. `owning_table_caption` and `deterministic_type_metadata` explain what the columns MEAN; they say nothing about this row and cannot support a claim. A sibling row says nothing about the target field at all.
+- `allowed_values` entries must be verbatim tokens from the target row's own `Semantics` or `Type` cell, or from linked annex evidence when it is supplied.
+- `cardinality` is `conditional` only when the cell states the condition; put that condition in `condition_of_presence`.
+- A numeric limit belongs in `value_constraints` with its verbatim quote.
+- Quote only from the TARGET row's `Semantics` or `Type` cell. The other rows are there to explain the columns, not to be extracted.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "authoritative_evidence_categories": {
+    "target_row_semantics": "PRIMARY EVIDENCE — the target row's Semantics cell",
+    "target_row_type": "LINKED — the target row's own Type cell, verbatim",
+    "target_row_other_cells": "LINKED — other cells of the target row",
+    "owning_table_caption": "NEIGHBOURING — caption and resolved header; explains the columns, says nothing about this row",
+    "deterministic_type_metadata": "METADATA — what Phase 2 already parsed; not quotable and not a claim about this row",
+    "linked_normative_evidence": "LINKED — an explicitly linked requirement/annex"
+  },
+  "categories_that_can_ground_a_claim": [
+    "target_row_semantics",
+    "target_row_type",
+    "target_row_other_cells",
+    "linked_normative_evidence"
+  ],
+  "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.4 AC messages > 8.3.4.4.3 AC_ChargeLoopReq/Res > 8.3.4.4.3.3 AC_ChargeLoopRes",
+  "declared_kind": "simpleType",
+  "field_name": "ResponseCode",
+  "field_name_status": "caption_literal",
+  "field_name_verbatim": "ResponseCode",
+  "header_resolution_status": "resolved",
+  "header_source": "phase1_resolved",
+  "is_enumeration": true,
+  "modes": [
+    "AC"
+  ],
+  "owner_name": "AC_ChargeLoopRes",
+  "owner_node_id": "message:AC_ChargeLoopRes",
+  "owning_table_completeness": {
+    "included_row_count": 10,
+    "source_row_count": 10,
+    "missing_row_ids": [],
+    "duplicated_primary_row_ids": [],
+    "rows_carrying_raw_cells": 0,
+    "column_indexed_rows": 10,
+    "verbose_rows": 0,
+    "row_roles": [
+      "data"
+    ],
+    "batched": false,
+    "sampled": false,
+    "truncated": false
+  },
+  "owning_table_is_complete": true,
+  "parsed_type_cell": {
+    "raw": "simpleType:\\nresponseCodeType\\nenumeration\\nrefer to Annex A for the type definition",
+    "declared_kind": "simpleType",
+    "type_name": "responseCodeType",
+    "is_enumeration": true,
+    "clause_ref": null,
+    "annex_ref": "A",
+    "name_status": "literal",
+    "name_remainder": null
+  },
+  "resolved_header": [
+    "Element Name",
+    "Type",
+    "Semantics"
+  ],
+  "row_index": 1,
+  "section_id": "section:8.3.4.4.3.3",
+  "section_title": "AC_ChargeLoopRes",
+  "table_caption": "Table 57 — Semantics and type definition for AC_ChargeLoopRes",
+  "table_id": "table:57",
+  "target_row_id": "table:57:row:1",
+  "target_row_index": 1,
+  "type_name": "responseCodeType",
+  "unit_id": "field:AC_ChargeLoopRes.ResponseCode"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "table:57:row:1#semantics",
+    "kind": "target_row_semantics",
+    "evidence_category": "target_row_semantics",
+    "can_ground_a_claim_about_this_field": true,
+    "text": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC."
+  }
+]
+
+=== LINKED EVIDENCE (records the primary evidence explicitly references; authoritative source text, quotable where this family allows it) ===
+[
+  {
+    "id": "table:57:row:1#type",
+    "label": "owning_table",
+    "kind": "target_row_type",
+    "evidence_category": "target_row_type",
+    "can_ground_a_claim_about_this_field": true,
+    "note": "the TARGET row's own Type cell, verbatim",
+    "text": "simpleType:\\nresponseCodeType\\nenumeration\\nrefer to Annex A for the type definition"
+  },
+  {
+    "id": "table:57:row:1#other_cells",
+    "label": "owning_table",
+    "kind": "target_row_other_cells",
+    "evidence_category": "target_row_other_cells",
+    "can_ground_a_claim_about_this_field": true,
+    "note": "other cells of the TARGET row only",
+    "text": "Element Name: ResponseCode"
+  }
+]
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+--- STRUCTURED RECORD {"complete_table": true, "extract_for_this_row_only": "table:57:row:1", "id": "table:57", "kind": "complete_owning_table", "label": "owning_table", "same_section": true, "target_row_id": "table:57:row:1"} ---
+{
+ "record_kind": "complete_table_with_marked_target_row",
+ "table_id": "table:57",
+ "caption_number": "Table 57",
+ "caption": "Table 57 — Semantics and type definition for AC_ChargeLoopRes",
+ "section_id": "section:8.3.4.4.3.3",
+ "section_title": "AC_ChargeLoopRes",
+ "clause_path": [
+  "8 Application layer messages",
+  "8.3 V2G message definition",
+  "8.3.4 Request and response definitions",
+  "8.3.4.4 AC messages",
+  "8.3.4.4.3 AC_ChargeLoopReq/Res",
+  "8.3.4.4.3.3 AC_ChargeLoopRes"
+ ],
+ "clause_path_text": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.4 AC messages > 8.3.4.4.3 AC_ChargeLoopReq/Res > 8.3.4.4.3.3 AC_ChargeLoopRes",
+ "column_order": [
+  "Element Name",
+  "Type",
+  "Semantics"
+ ],
+ "column_order_source": "phase1_resolved_header_keys",
+ "column_order_note": "the COMPLETE resolved header string for each column, in order. A row's `cells` map to these BY POSITION: cells[i] is the value of column_order[i]. A row that carries `cells_by_header` instead could not be encoded positionally without loss and states why in `verbose_because`. When `column_order_source` is `derived_from_the_row_mappings_header_unresolved` the column NAMES are Phase 1 placeholders and carry no meaning — `header_resolution_status` and `header_rows_raw` are the authority on what the columns actually are.",
+ "header_resolution_status": "resolved",
+ "header_confidence": "inferred_single",
+ "header_levels": 1,
+ "header_width": 3,
+ "header_rows_raw": [
+  [
+   "Element Name",
+   "Type",
+   "Semantics"
+  ],
+  [
+   "Element Name",
+   "Type",
+   "Semantics"
+  ],
+  [
+   "Element Name",
+   "Type",
+   "Semantics"
+  ]
+ ],
+ "ignored_rows_raw": [],
+ "row_accounting": {
+  "parsed": 13,
+  "header": 3,
+  "data": 10,
+  "unresolved": 0,
+  "ignored": 0,
+  "emitted": 10
+ },
+ "merge_status": "merged",
+ "is_multi_fragment": true,
+ "fragment_block_ids": [
+  "block:02507",
+  "block:02508",
+  "block:02512"
+ ],
+ "provenance": {
+  "source_block_ids": [
+   "block:02507",
+   "block:02508",
+   "block:02512"
+  ],
+  "source_line_no": 7068,
+  "page_indices": [
+   1
+  ],
+  "physical_page": null
+ },
+ "row_field_defaults": {
+  "row_role": "data",
+  "row_role_reason": "header_resolved",
+  "header_resolution_status": "resolved"
+ },
+ "row_field_defaults_note": "these values hold for EVERY row and are stated once instead of on each row; a row that differed would carry its own value inline. No row was omitted.",
+ "row_representation": {
+  "column_indexed_rows": 10,
+  "verbose_rows": 0,
+  "verbose_reasons": {},
+  "round_trip_verified": true,
+  "note": "every column-indexed row was checked by reconstructing cells_by_header from column_order + cells and requiring exact equality with the original mapping"
+ },
+ "source_row_count": 10,
+ "rows": [
+  {
+   "row_id": "table:57:row:0",
+   "cells": [
+    "Header",
+    "complexType:\\nMessageHeaderType\\nRefer to 8.3.3",
+    "Contains general information, used for all messages."
+   ],
+   "fragment_id": "block:02507",
+   "source_block_id": "block:02507",
+   "is_target_row": false
+  },
+  {
+   "row_id": "table:57:row:1",
+   "cells": [
+    "ResponseCode",
+    "simpleType:\\nresponseCodeType\\nenumeration\\nrefer to Annex A for the type definition",
+    "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC."
+   ],
+   "fragment_id": "block:02507",
+   "source_block_id": "block:02507",
+   "is_target_row": true
+  },
+  {
+   "row_id": "table:57:row:2",
+   "cells": [
+    "EVSEStatus",
+    "complexType:\\nEVSEStatusType refer to 8.3.5.3.26",
+    "Optional:\\nThis element is used by the SECC for indicating the EVSE status and for signaling an event the SECC expects the EVCC to react to."
+   ],
+   "fragment_id": "block:02508",
+   "source_block_id": "block:02508",
+   "is_target_row": false
+  },
+  {
+   "row_id": "table:57:row:3",
+   "cells": [
+    "MeterInfo",
+    "complexType:\\nMeterInfoType refer to 8.3.5.3.6",
+    "Optional:\\nIncludes the energy charged during this service session and other meter relevant data."
+   ],
+   "fragment_id": "block:02508",
+   "source_block_id": "block:02508",
+   "is_target_row": false
+  },
+  {
+   "row_id": "table:57:row:4",
+   "cells": [
+    "Receipt",
+    "complexType:\\nReceiptType Refer to 8.3.5.3.59",
+    "Optional:\\nReceipt related information."
+   ],
+   "fragment_id": "block:02508",
+   "source_block_id": "block:02508",
+   "is_target_row": false
+  },
+  {
+   "row_id": "table:57:row:5",
+   "cells": [
+    "EVSETargetFrequency",
+    "complexType:\\nRationalNumberType refer to 8.3.5.3.8",
+    "Optional:\\nTarget frequency requested by the EVSE"
+   ],
+   "fragment_id": "block:02508",
+   "source_block_id": "block:02508",
+   "is_target_row": false
+  },
+  {
+   "row_id": "table:57:row:6",
+   "cells": [
+    "Dynamic_AC_CLResControlMode",
+    "complexType:\\nDynamic_AC_CLResControlModeType refer to 8.3.5.4.5",
+    "This element is used by the SECC for offering and setting parameters for dynamic control mode energy transfer."
+   ],
+   "fragment_id": "block:02508",
+   "source_block_id": "block:02508",
+   "is_target_row": false
+  },
+  {
+   "row_id": "table:57:row:7",
+   "cells": [
+    "BPT_Dynamic_AC_CLResControlMode",
+    "complexType:\\nBPT_Dynamic_AC_CLResControlModeType refer to 8.3.5.4.7.5",
+    "This element is used by the SECC for offering and setting parameters for dynamic control mode charging and discharging."
+   ],
+   "fragment_id": "block:02508",
+   "source_block_id": "block:02508",
+   "is_target_row": false
+  },
+  {
+   "row_id": "table:57:row:8",
+   "cells": [
+    "Scheduled_AC_CLResControlMode",
+    "complexType:\\nScheduled_AC_CLResControlModeType refer to 8.3.5.4.6",
+    "This element is used by the SECC for offering and setting parameters for scheduled control mode energy transfer."
+   ],
+   "fragment_id": "block:02508",
+   "source_block_id": "block:02508",
+   "is_target_row": false
+  },
+  {
+   "row_id": "table:57:row:9",
+   "cells": [
+    "BPT_Scheduled_AC_CLResControlMode",
+    "complexType:\\nBPT_Scheduled_AC_CLResControlMode\\nrefer to 8.3.5.4.7.5",
+    "This element is used by the SECC for offering and setting parameters for scheduled control mode charging and discharging."
+   ],
+   "fragment_id": "block:02512",
+   "source_block_id": "block:02512",
+   "is_target_row": false
+  }
+ ],
+ "completeness": {
+  "included_row_count": 10,
+  "source_row_count": 10,
+  "missing_row_ids": [],
+  "duplicated_primary_row_ids": [],
+  "rows_carrying_raw_cells": 0,
+  "column_indexed_rows": 10,
+  "verbose_rows": 0,
+  "row_roles": [
+   "data"
+  ],
+  "batched": false,
+  "sampled": false,
+  "truncated": false
+ },
+ "delivery_contract": "This table is COMPLETE: every row Phase 1 parsed is present, in source order, with its row id. No row was sampled, batched, truncated or replaced by a summary, and no cell text was shortened. Columns are named once in `column_order`; a row's `cells` map to them by position. Exactly one row carries `is_target_row: true`; it is the ONLY row you are extracting semantics for. Every other row is context for resolving the header and the column meanings.",
+ "target_row_id": "table:57:row:1"
+}
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "field_semantics/2",
+  "required": {
+    "allowed_values": [
+      "<value>"
+    ],
+    "cardinality": "mandatory",
+    "value_constraints": [
+      {
+        "constraint": "<constraint>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ]
+  },
+  "optional": {
+    "absence_semantics": "<absence_semantics>",
+    "applicability_cues": [
+      "<value>"
+    ],
+    "condition_of_presence": "<condition_of_presence>",
+    "default_semantics": "<default_semantics>",
+    "grounding_sources": [
+      {
+        "field": "<field>",
+        "category": "target_row_semantics"
+      }
+    ],
+    "references_clause": [
+      "<value>"
+    ],
+    "references_type": [
+      "<value>"
+    ],
+    "unit": "<unit>"
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "field_semantics/2",
+  "required": {
+    "allowed_values": "list",
+    "cardinality": "str",
+    "value_constraints": "list"
+  },
+  "optional": {
+    "absence_semantics": "str",
+    "applicability_cues": "list",
+    "condition_of_presence": "str",
+    "default_semantics": "str",
+    "grounding_sources": "list",
+    "references_clause": "list",
+    "references_type": "list",
+    "unit": "str"
+  },
+  "allowed_values": {
+    "cardinality": [
+      "mandatory",
+      "optional",
+      "conditional",
+      "unknown"
+    ]
+  },
+  "item_schemas": {
+    "value_constraints": {
+      "required": {
+        "constraint": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "unit": "str"
+      }
+    },
+    "grounding_sources": {
+      "required": {
+        "field": "str",
+        "category": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "grounding_sources": {
+      "category": [
+        "target_row_semantics",
+        "target_row_type",
+        "target_row_other_cells",
+        "owning_table_caption",
+        "deterministic_type_metadata",
+        "linked_normative_evidence"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "allowed_values",
+    "value_constraints",
+    "unit",
+    "condition_of_presence",
+    "absence_semantics"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+A stub cell yields `cardinality=unknown`, empty lists, and the categories named in `abstentions`. An empty result is correct here far more often than not.
+

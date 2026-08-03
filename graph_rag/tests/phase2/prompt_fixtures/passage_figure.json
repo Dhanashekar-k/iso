@@ -1,0 +1,166 @@
+{
+ "case": "figure description",
+ "content_digest": "5c08db3b7567ce84",
+ "excluded_context": [],
+ "extra": {},
+ "family": "passage_enrichment",
+ "family_version": "1",
+ "fixture_id": "passage_figure",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "figure:1"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 1200,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 1200,
+   "primary_max_chars": 34000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 2590,
+  "estimated_tokens_including_reserved_output": 4638,
+  "estimated_total_tokens": 1009,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 3631,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 9323,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1787,
+  "rendered_user_chars": 7536,
+  "rendering_overhead_chars": 5692,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 3631
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "clause_path": "1 Scope",
+   "detailed_description_present": true,
+   "discourse_role": "caption",
+   "figure_id": "figure:1",
+   "figure_record_completeness": {
+    "associated_source_blocks": 1,
+    "caption_cropped": false,
+    "detailed_description_cropped": false,
+    "linked_requirement_ids": 0,
+    "replaced_by_short_summary": false
+   },
+   "input_schema": "figure",
+   "modes": [],
+   "section_id": "section:1",
+   "section_title": "Scope",
+   "source_artifact_id": "figure:1",
+   "source_artifact_kind": "phase1_figure",
+   "unit_id": "figure:1",
+   "unit_type": "figure"
+  },
+  "primary_evidence": [
+   {
+    "complete_figure_record": true,
+    "detailed_description_chars": 1260,
+    "id": "figure:1",
+    "kind": "figure",
+    "record": {
+     "associated_source_text_by_block": {
+      "block:00007": "Figure 1 defines the communication relationship among three entities: the Electric vehicle communication controller (EVCC), the Supply equipment communication controller (SECC), and the Secondary actor (SA). The EVCC is the vehicle-side communication controller. The SECC is the supply-equipment-side communication controller. The SA is an external secondary actor that may participate indirectly through SECC-related use cases. The figure shows a direct communication relationship from EVCC to SECC, marked with identifier 1. The key defines 1 as the scope of this document, meaning ISO 15118-20 directly specifies the communication between EVCC and SECC. This relationship is the primary standardized interface for detecting a vehicle in a communication network and enabling IP-based communication between the EVCC and SECC. The figure also shows a separate relationship from SECC to SA, marked with identifier 2. This relationship is shown as distinct from the EVCC-SECC scope. The key defines 2 as “message definition considers use cases defined for communication between SECC to SA.” Therefore, the document’s message definitions may account for SECC-to-SA use cases, but the figure indicates that the SA is outside the main EVCC-SECC communication scope."
+     },
+     "caption": "Figure 1 — Communication relationship among the EVCC, SECC and SA",
+     "caption_number": "Figure 1",
+     "clause_context": "section:1",
+     "clause_path": "1 Scope",
+     "delivery_contract": "This figure record is COMPLETE: the caption and the detailed description are uncropped, every associated source block is included, and no shortened summary has been substituted for the description.",
+     "detailed_description": "Figure 1 defines the communication relationship among three entities: the Electric vehicle communication controller (EVCC), the Supply equipment communication controller (SECC), and the Secondary actor (SA). The EVCC is the vehicle-side communication controller. The SECC is the supply-equipment-side communication controller. The SA is an external secondary actor that may participate indirectly through SECC-related use cases. The figure shows a direct communication relationship from EVCC to SECC, marked with identifier 1. The key defines 1 as the scope of this document, meaning ISO 15118-20 directly specifies the communication between EVCC and SECC. This relationship is the primary standardized interface for detecting a vehicle in a communication network and enabling IP-based communication between the EVCC and SECC. The figure also shows a separate relationship from SECC to SA, marked with identifier 2. This relationship is shown as distinct from the EVCC-SECC scope. The key defines 2 as “message definition considers use cases defined for communication between SECC to SA.” Therefore, the document’s message definitions may account for SECC-to-SA use cases, but the figure indicates that the SA is outside the main EVCC-SECC communication scope.",
+     "detailed_description_chars": 1260,
+     "detailed_description_present": true,
+     "figure_id": "figure:1",
+     "from_image_description": true,
+     "linked_block_ids": [
+      "block:00007"
+     ],
+     "linked_requirement_ids": [],
+     "provenance": {
+      "bbox": null,
+      "caption_block_id": "block:00007",
+      "end_page_index": 1,
+      "image_block_id": "block:00007",
+      "image_path": "",
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:00007"
+      ],
+      "source_line_no": 13,
+      "start_page_index": 1
+     },
+     "record_kind": "complete_figure",
+     "section_id": "section:1",
+     "section_title": "Scope",
+     "summary_short": null
+    }
+   }
+  ],
+  "unit_id": "figure:1",
+  "unit_type": "figure"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_8de9cebc9b4e077855a70ab0",
+ "request_digest": "cf1a6ce94d00535b9e85888a60b7d96026e2599806f072152b28605a341ce945",
+ "response_schema": "passage_enrichment/1",
+ "selector": "first figure whose detailed_description exceeds 200 chars",
+ "unit_id": "figure:1"
+}

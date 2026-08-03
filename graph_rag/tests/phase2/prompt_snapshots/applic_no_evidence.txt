@@ -1,0 +1,193 @@
+# prompt_contract_version: p2-prompt-8
+# family: applicability_cue@4
+# response_schema: applicability_cue/3
+# prompt_id: pid_2e31d324c64772abc58b61e9
+# content_digest: 15bee11ea6768991
+# request_digest: 8afb6f22492633d6c8beaa3c7fe1c1eef25baa957158f1c8996e2645e6ea2b98
+# unit_id: requirement:V2G20-014
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["section:7"], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["requirement:V2G20-014"]}
+# evidence_zones: {"CONTEXT": ["section:7"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["requirement:V2G20-014"]}
+# packet_identity: {"family_version": "4", "model_id": null, "packet_digest": "8afb6f22492633d6c8beaa3c7fe1c1eef25baa957158f1c8996e2645e6ea2b98", "packet_id": "pid_2e31d324c64772abc58b61e9", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "applicability_cue/3", "section_id": "section:7.4", "source_entity_id": "requirement:V2G20-014", "structural_markers": [], "token_count": {"estimated_input_tokens": 2461, "estimated_tokens_including_reserved_output": 4509, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 2461, "estimated_tokens_including_reserved_output": 4509, "estimated_total_tokens": 71, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 40, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 215, "rendered_input_chars": 8861, "reserved_output_tokens": 2048, "total_context_chars": 255}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: applicability cues for the listed UNRESOLVED dimensions only.
+You are the LAST resort. Local text, the section title, the linked table, FSM membership and every ancestor title have already been tried and were silent. Dimensions already resolved are shown to you so you do not contradict them; do NOT return a value for any of them.
+You do NOT arbitrate. A deterministic resolver decides the final value and will record your proposal as `inferred`, the weakest source. You therefore return no resolution status and no confidence — asking you for a verdict the code discards would invite you to assert authority you do not have.
+ABSTAINING IS THE NORMAL ANSWER. Most units that reach you carry no applicability statement at all. Returning nothing is a correct, expected result and costs you nothing. A wrong label is far more expensive than a missing one, because it is published as a graph fact.
+Absence of a cue means the dimension stays UNKNOWN. Never return COMMON, UNIDIRECTIONAL or CONDUCTIVE as a default, and never return every value at once.
+===== USER =====
+For each unresolved dimension where the PRIMARY EVIDENCE explicitly STATES that this unit applies to a value, return the dimension, its value(s) from the allowed list, and the exact verbatim quote that states it. Omit any dimension without such a statement — do not return it with an empty value.
+
+WHAT COUNTS AS AN APPLICABILITY STATEMENT. The quote must say that this material applies to, is used for, is restricted to, or is specific to that value. Examples that DO count: "This message is only used for AC charging"; "applies to WPT only"; "in the case of DC bidirectional power transfer, the EVCC shall..."; "[this clause] shall not apply to ACDP".
+
+THE FOLLOWING NEVER ESTABLISH APPLICABILITY. Each of these produced a wrong label in the previous run:
+1. SUBSTRINGS. `ACDP`, `AC_BPT`, `DC_ACDP` and `ACD-U` are their own values. Finding the letters 'AC' inside `ACDP`, inside a namespace like `urn:iso:std:iso:15118:-20:ACDP`, or inside any identifier, is NOT evidence of AC. Match whole tokens, never fragments.
+2. "conductive" ALONE. Conductive power transfer covers both AC and DC and includes ACDP. It never by itself implies AC.
+3. "wireless communication", "wireless connection" or a reference to ISO 15118-8. Wireless COMMUNICATION is not wireless POWER TRANSFER. Only an explicit statement about wireless power transfer supports WPT.
+4. ENUMERATIONS, abbreviation lists, tables of allowed values, and type definitions. A row that DEFINES `0x10 = WPT` is telling you the code for WPT; it is not telling you this unit applies to WPT. Listing is not asserting.
+5. CONTEXT-ONLY MATERIAL. A clause path, section heading, parent title, figure caption or any metadata field may help you DISAMBIGUATE a statement you found in the primary evidence, but it can never be the quote. The quote must be verbatim text from the PRIMARY EVIDENCE section.
+6. A single letter or code fragment (`"P"`, `PCID`) that happens to appear in a value's name.
+7. Protocol, security or transport requirements with no stated power-transfer scope. A TLS version requirement is not an AC requirement.
+
+MULTI-VALUE ANSWERS ARE ALLOWED AND SOMETIMES CORRECT: if the evidence states the unit applies to both AC and DC, return both. But return more than one value only when the evidence states more than one — never as a hedge, and never all of them.
+Do not force a value. If nothing in the primary evidence states applicability, return no dimensions.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "allowed_values_per_dimension": {
+    "transfer_family": [
+      "AC",
+      "DC",
+      "WPT"
+    ]
+  },
+  "already_resolved_dimensions": {
+    "connection": [],
+    "directionality": [],
+    "control": [],
+    "service_variant": []
+  },
+  "clause_path": "7 Basic requirements for V2G communication > 7.4 V2G communication states and data link handling",
+  "deterministic_sources_already_tried": [
+    "local_text",
+    "section_title",
+    "linked_table",
+    "fsm",
+    "ancestor_title"
+  ],
+  "section_id": "section:7.4",
+  "section_title": "V2G communication states and data link handling",
+  "unit_id": "requirement:V2G20-014",
+  "unit_type": "requirement",
+  "unresolved_dimensions": [
+    "transfer_family"
+  ],
+  "withheld_dimensions": [
+    {
+      "dimension": "mode",
+      "reason": "deterministic_authority_never_inferred"
+    }
+  ]
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "requirement:V2G20-014",
+    "kind": "passage",
+    "text": "[V2G20-014] After the data link layer connection is established (D-LINK_READY.indication(DLINKSTATUS=Link established)), the EVCC shall initiate the IP address assignment mechanism as defined in 7.6.3.2 and 7.6.3.3."
+  }
+]
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+[
+  {
+    "id": "section:7",
+    "label": "parent_section",
+    "kind": "section_title",
+    "same_section": true,
+    "text": "Basic requirements for V2G communication"
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "applicability_cue/3",
+  "required": {
+    "dimensions": [
+      {
+        "dimension": "transfer_family",
+        "value": [
+          "DC"
+        ],
+        "quote": "<exact verbatim sentence from PRIMARY EVIDENCE that STATES this unit applies to DC>",
+        "evidential_status": "explicitly_stated"
+      }
+    ]
+  },
+  "optional": {},
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "applicability_cue/3",
+  "required": {
+    "dimensions": "list"
+  },
+  "optional": {},
+  "allowed_values": {},
+  "item_schemas": {
+    "dimensions": {
+      "required": {
+        "dimension": "str",
+        "value": "list",
+        "quote": "str"
+      },
+      "optional": {
+        "evidential_status": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "dimensions": {
+      "dimension": [
+        "connection",
+        "control",
+        "directionality",
+        "service_variant",
+        "transfer_family"
+      ],
+      "evidential_status": [
+        "explicitly_stated",
+        "inferred"
+      ],
+      "value": [
+        "AC",
+        "ACDP",
+        "AC_BPT",
+        "BPT",
+        "CONDUCTIVE",
+        "DC",
+        "DC_ACDP",
+        "DC_ACDP_BPT",
+        "DC_BPT",
+        "DYNAMIC",
+        "Internet",
+        "MeteringConfirmation",
+        "ParkingStatus",
+        "SCHEDULED",
+        "SystemStatus",
+        "UNIDIRECTIONAL",
+        "VAS",
+        "WIRELESS",
+        "WPT"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "connection",
+    "control",
+    "directionality",
+    "service_variant",
+    "transfer_family"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+Omit the dimension entirely, or name it in `abstentions`. A dimension returned with an empty value is a validation failure: absence is not a value.
+

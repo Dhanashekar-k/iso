@@ -1,0 +1,426 @@
+# prompt_contract_version: p2-prompt-8
+# family: example_semantics@1
+# response_schema: example_semantics/1
+# prompt_id: pid_999c4b5ed6ffcf9f3cb32cde
+# content_digest: 91ac743d40ee9eaf
+# request_digest: 87faa316c66d74e7b002c1b96120fb72bfa80ac2163866330c051344a7da7b57
+# unit_id: su:example:1b28820ffc77
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["section:H.1"], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["su:example:1b28820ffc77"]}
+# evidence_zones: {"CONTEXT": ["section:H.1"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["su:example:1b28820ffc77"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "87faa316c66d74e7b002c1b96120fb72bfa80ac2163866330c051344a7da7b57", "packet_id": "pid_999c4b5ed6ffcf9f3cb32cde", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "example_semantics/1", "section_id": "section:H.1.6", "source_entity_id": "su:example:1b28820ffc77", "structural_markers": [], "token_count": {"estimated_input_tokens": 4349, "estimated_tokens_including_reserved_output": 6397, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: [{"id": "su:example:5fbec20213a4", "reason": "label_not_allowed_for_family:next_same_section", "section": "bounded_neighbouring_context"}]
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 4349, "estimated_tokens_including_reserved_output": 6397, "estimated_total_tokens": 73, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 19, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 245, "rendered_input_chars": 15657, "reserved_output_tokens": 2048, "total_context_chars": 264}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one EXAMPLE. An EXAMPLE IS ILLUSTRATIVE. It shows ONE case. It is not a rule, it is not exhaustive, and the values in it are that case's values — not defaults, not limits, and not the only permitted ones.
+GENERALISING IS THE FAILURE THIS FAMILY EXISTS TO AVOID. 'EXAMPLE  If the EVCC requests 200 A ...' does not license a claim that the EVCC requests 200 A, that 200 A is a maximum, or that this branch is what happens generally. This schema has NO field for a general rule, and that is deliberate: there is nowhere to put one. If you find yourself wanting to state the underlying rule, put a pointer to it in `illustrated_source_claim` instead — the rule itself is stated somewhere normative, and that passage is enriched by its own family.
+Every item you return is stamped `illustrative` authority and the validator admits no obligation modality under it.
+HOW YOUR OUTPUT IS JUDGED (this is Package F's contract, and it is not a formality):
+- Every list you return is judged ITEM BY ITEM. One malformed or ungrounded item is dropped WITH ITS REASON RECORDED; its valid siblings publish. You are therefore never trading a weak item against a strong one, and withholding a good item to keep a response 'clean' loses information for nothing.
+- Return EVERY distinct item the evidence supports. One item from a passage that states four things is the characteristic failure of this contract, not a conservative answer.
+- `quote` is always VERBATIM from the AUTHORITATIVE SOURCE EVIDENCE, copied character for character. Do not tidy, join, elide or re-punctuate it.
+- Do NOT return a `grounding_class`. Which evidence zone your quote came from is resolved by the validator, not asserted by you.
+- Vocabularies that are OPEN are genuinely open: write the actor, action, object, entity, concept and applicability dimension AS THE SOURCE NAMES THEM. Do not map a term onto a nearby one you have seen before, and do not drop a term because it is not one you recognise.
+===== USER =====
+Describe the scenario this EXAMPLE walks through.
+- `illustrated_source_claim`: what the example is an example OF, with the quote that connects them. If the example does not say what it illustrates, leave this empty and name the category in `abstentions` — do not guess from the section.
+- `participants`: the actors and components taking part, as the example names them.
+- `scenario_steps`: what happens, in order, one item per step, each with its quote. Keep the example's own ordering.
+- `scenario_inputs` / `scenario_outputs`: the concrete values, messages or states the example starts from and arrives at. Record each value VERBATIM including its unit. Never round, convert or normalise it — a value you rewrite stops matching the source and the numeric gate will reject it.
+- `entity_mentions`: every protocol entity the example names.
+- `relation_proposals`: propose a relation ONLY where the quote states or necessarily implies it. Endpoints are SURFACES in the source's own words, not ids — you are not given the id registry and inventing an id is worse than naming the surface. `relation` must be one of ['CONFLICTS_WITH', 'DEPENDS_ON', 'GOVERNS', 'GUARDED_BY', 'PRODUCES_POSTCONDITION', 'RECEIVED_BY', 'REQUIRES_PRECONDITION', 'SENT_BY', 'TRIGGERED_BY', 'USES_TIMER']. `support_type=co_mention` is a legal, useful answer for two entities that merely appear together; it is recorded and never published as an edge, so use it instead of upgrading a co-occurrence into a relation.
+- `applicability_candidates`: when the evidence itself says WHICH SITUATIONS this material applies to, return one item per statement. `dimension` and `value` are OPEN — name the dimension the source implies (energy transfer family, connection type, control mode, authorisation mode, environment, participant role, certificate context, protocol stage, directionality, service variant, or anything else the source actually distinguishes) in the source's own words. `source_surface` is the phrase you read the dimension OFF; `quote` is the verbatim sentence. These publish as CANDIDATES that never override a deterministic value — if the metadata already carries a deterministic value you believe the text contradicts, say so in `conflicts_with_deterministic_value` rather than returning the value you prefer.
+- `hierarchy_candidates`: propose a grouping ONLY where the evidence supports it. These are candidates for a later phase, never a hierarchy — do not force every item into one, and do not invent a parent to make a tree.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "authority_class": "illustrative",
+  "authority_rule": "every item extracted from this unit inherits this authority class; `open_semantics.AUTHORITY_MODALITY_DOMAIN` decides which modalities are admissible under it, and the validator enforces that after the call",
+  "authority_status": "source",
+  "block_ids": [
+    "block:05634"
+  ],
+  "citable": true,
+  "clause_path": "Annex H (informative) > H.1 General information > H.1.6 Examples of the resulting certificate structure",
+  "deterministic_applicability": {
+    "mode": {
+      "value": [],
+      "status": "unknown"
+    },
+    "transfer_family": {
+      "value": [],
+      "status": "unknown"
+    },
+    "connection": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "directionality": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "control": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "service_variant": {
+      "value": [],
+      "status": "not_computed"
+    }
+  },
+  "discourse_role": "example",
+  "input_schema": "example",
+  "merge_operation": "none",
+  "modes": [],
+  "part_count": 1,
+  "part_index": 0,
+  "section_id": "section:H.1.6",
+  "section_title": "Examples of the resulting certificate structure",
+  "source_order": 986,
+  "source_unit_id": "su:example:1b28820ffc77",
+  "split_operation": "none",
+  "unit_id": "su:example:1b28820ffc77"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "su:example:1b28820ffc77",
+    "kind": "example",
+    "source_unit_id": "su:example:1b28820ffc77",
+    "discourse_role": "example",
+    "text": "Example 4 in Figure H.8 shows two separate vehicle sub-CA2 certificates; one is signed by the OEM root CA certificate chain while the other is signed by the V2G root CA certificate chain. Both of them have the same exact public/private key pair."
+  }
+]
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+[
+  {
+    "id": "section:H.1",
+    "label": "parent_section",
+    "kind": "section_title",
+    "same_section": true,
+    "text": "General information"
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "example_semantics/1",
+  "required": {
+    "scenario_steps": [
+      {
+        "step": "<step>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "summary": "<summary>"
+  },
+  "optional": {
+    "applicability_candidates": [
+      {
+        "dimension": "<dimension>",
+        "value": "<value>",
+        "source_surface": "<source_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "entity_mentions": [
+      {
+        "surface": "<surface>"
+      }
+    ],
+    "hierarchy_candidates": [
+      {
+        "candidate_type": "concept",
+        "source_label": "<source_label>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "illustrated_source_claim": [
+      {
+        "claim_surface": "<claim_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "participants": [
+      {
+        "surface": "<surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "query_intents": [
+      "<value>"
+    ],
+    "relation_proposals": [
+      {
+        "source_surface": "<source_surface>",
+        "relation": "CONFLICTS_WITH",
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "support_type": "explicit_statement"
+      }
+    ],
+    "scenario_inputs": [
+      {
+        "name": "<name>",
+        "value": "<value>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "scenario_outputs": [
+      {
+        "name": "<name>",
+        "value": "<value>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "example_semantics/1",
+  "required": {
+    "scenario_steps": "list",
+    "summary": "str"
+  },
+  "optional": {
+    "applicability_candidates": "list",
+    "entity_mentions": "list",
+    "hierarchy_candidates": "list",
+    "illustrated_source_claim": "list",
+    "participants": "list",
+    "query_intents": "list",
+    "relation_proposals": "list",
+    "scenario_inputs": "list",
+    "scenario_outputs": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "entity_mentions": {
+      "required": {
+        "surface": "str"
+      },
+      "optional": {
+        "kind": "str",
+        "role_in_unit": "str",
+        "quote": "str",
+        "note": "str"
+      }
+    },
+    "applicability_candidates": {
+      "required": {
+        "dimension": "str",
+        "value": "str",
+        "source_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "evidential_status": "str",
+        "confidence": "str",
+        "conflicts_with_deterministic_value": "str",
+        "note": "str"
+      }
+    },
+    "relation_proposals": {
+      "required": {
+        "source_surface": "str",
+        "relation": "str",
+        "target_surface": "str",
+        "quote": "str",
+        "support_type": "str"
+      },
+      "optional": {
+        "direction_note": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "hierarchy_candidates": {
+      "required": {
+        "candidate_type": "str",
+        "source_label": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "proposed_normalized_label": "str",
+        "parent_source_label": "str",
+        "supporting_entity_surfaces": "list",
+        "ordinal": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "illustrated_source_claim": {
+      "required": {
+        "claim_surface": "str",
+        "quote": "str"
+      }
+    },
+    "participants": {
+      "required": {
+        "surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "role": "str"
+      }
+    },
+    "scenario_steps": {
+      "required": {
+        "step": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "ordinal": "str",
+        "actor": "str"
+      }
+    },
+    "scenario_inputs": {
+      "required": {
+        "name": "str",
+        "value": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "unit": "str"
+      }
+    },
+    "scenario_outputs": {
+      "required": {
+        "name": "str",
+        "value": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "unit": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "applicability_candidates": {
+      "confidence": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "entity_mentions": {
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "hierarchy_candidates": {
+      "candidate_type": [
+        "concept",
+        "mechanism",
+        "process",
+        "stage",
+        "sub_stage",
+        "dimension",
+        "membership",
+        "part_of",
+        "stage_order",
+        "alias",
+        "process_evidence_link",
+        "stage_message_link",
+        "stage_requirement_link",
+        "stage_fsm_link"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "relation_proposals": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "relation": [
+        "CONFLICTS_WITH",
+        "DEPENDS_ON",
+        "GOVERNS",
+        "GUARDED_BY",
+        "PRODUCES_POSTCONDITION",
+        "RECEIVED_BY",
+        "REQUIRES_PRECONDITION",
+        "SENT_BY",
+        "TRIGGERED_BY",
+        "USES_TIMER"
+      ],
+      "support_type": [
+        "explicit_statement",
+        "necessary_inference",
+        "structural_link",
+        "co_mention"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "illustrated_source_claim",
+    "participants",
+    "scenario_steps",
+    "scenario_inputs",
+    "scenario_outputs",
+    "entity_mentions",
+    "applicability_candidates",
+    "relation_proposals",
+    "hierarchy_candidates"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+An EXAMPLE that names no participants and no values returns its steps and names the rest in `abstentions`. Inventing a general rule is not an alternative to abstaining; it is the one output this family treats as a defect.
+

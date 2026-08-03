@@ -1,0 +1,532 @@
+# prompt_contract_version: p2-prompt-8
+# family: requirement_assertions@1
+# response_schema: requirement_assertions/1
+# prompt_id: pid_34858723b462db4b59df965d
+# content_digest: 8c9af5bb36e13a69
+# request_digest: 9c955a121a35ae06b99f515eeb56dd479a593944eb573f8c3e3551ab18d5fb4f
+# unit_id: requirement:V2G20-1199
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["section:8.3.4.1", "su:note:0aabace69328"], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["requirement:V2G20-1199"]}
+# evidence_zones: {"CONTEXT": ["section:8.3.4.1", "su:note:0aabace69328"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["requirement:V2G20-1199"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "9c955a121a35ae06b99f515eeb56dd479a593944eb573f8c3e3551ab18d5fb4f", "packet_id": "pid_34858723b462db4b59df965d", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "requirement_assertions/1", "section_id": "section:8.3.4.1.4", "source_entity_id": "requirement:V2G20-1199", "structural_markers": [], "token_count": {"estimated_input_tokens": 6126, "estimated_tokens_including_reserved_output": 8174, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 6126, "estimated_tokens_including_reserved_output": 8174, "estimated_total_tokens": 825, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 83, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 2886, "rendered_input_chars": 22053, "reserved_output_tokens": 2048, "total_context_chars": 2969}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one complete normative unit, decomposed into ATOMIC assertions.
+ONE ASSERTION PER OBLIGATION, NOT ONE PER REQUIREMENT. Split wherever the unit contains an independent subject, action, object, obligation, alternative, condition, exception, temporal constraint, permission or prohibition. A requirement of three sentences with an exception typically yields three to six assertions; returning one is the characteristic failure of this contract and is worse than returning a rough decomposition.
+DO NOT SUMMARISE. Each assertion is a structured reading of a span of the unit, and every one carries the span it came from. A single generic sentence covering the whole unit is not a decomposition.
+MODALITY IS THE UNIT'S OWN AUXILIARY VERB, per assertion, not your judgement of importance and not the unit's overall force. A unit whose first sentence says `shall` and whose second says `may` has assertions with both. Where a span carries no auxiliary verb at all, use `non_normative_or_unspecified`; do not supply the modal you think was meant.
+ACTOR IS OPEN. Write the obligation holder AS THE UNIT NAMES IT — 'the EVCC', 'each V2G entity', 'the CSO', 'the issuing CA', 'the SDP client'. Do not map a third party onto EVCC or SECC, and do not drop it because it is neither.
+The leading `[V2G20-XXXX]` marker has been removed from the body you are shown. The id is in the metadata; a quote can never ground in it.
+HOW YOUR OUTPUT IS JUDGED (this is Package F's contract, and it is not a formality):
+- Every list you return is judged ITEM BY ITEM. One malformed or ungrounded item is dropped WITH ITS REASON RECORDED; its valid siblings publish. You are therefore never trading a weak item against a strong one, and withholding a good item to keep a response 'clean' loses information for nothing.
+- Return EVERY distinct item the evidence supports. One item from a passage that states four things is the characteristic failure of this contract, not a conservative answer.
+- `quote` is always VERBATIM from the AUTHORITATIVE SOURCE EVIDENCE, copied character for character. Do not tidy, join, elide or re-punctuate it.
+- Do NOT return a `grounding_class`. Which evidence zone your quote came from is resolved by the validator, not asserted by you.
+- Vocabularies that are OPEN are genuinely open: write the actor, action, object, entity, concept and applicability dimension AS THE SOURCE NAMES THEM. Do not map a term onto a nearby one you have seen before, and do not drop a term because it is not one you recognise.
+===== USER =====
+Decompose this normative unit.
+- `assertions`: one item per atomic obligation, permission, prohibition or statement. `action` is required and open; `actor` and `object` are open. `quote` is the verbatim span the assertion reads. `polarity` records negation separately from modality, so 'shall not' is `modality=shall_not` AND `polarity=negative`.
+- `conditions`: one item per condition, precondition, guard, exception or postcondition, with `scope` saying which. `original_text` and `quote` are required and are always the source's own words. Decompose into `subject`/`operator`/`value` WHERE YOU CAN; where you cannot, set `kind=unresolved_expression` and keep the text. A recorded condition you could not decompose is a success. A dropped one is not.
+- Conjunction, disjunction and negation: give the conditions that combine a shared `group_id` and set `group_operator` to `all_of`, `any_of` or `none_of`. Reference the group from the assertion it qualifies via `condition_group_ids`. A condition with no group qualifies nothing on its own.
+- `alternatives`: where the unit offers a choice ('either ... or', 'otherwise'), one item per branch, each naming the assertions it selects between.
+- `entity_mentions`: every message, field, timer, state and response code the unit names, verbatim.
+- `applicability_candidates`: when the evidence itself says WHICH SITUATIONS this material applies to, return one item per statement. `dimension` and `value` are OPEN — name the dimension the source implies (energy transfer family, connection type, control mode, authorisation mode, environment, participant role, certificate context, protocol stage, directionality, service variant, or anything else the source actually distinguishes) in the source's own words. `source_surface` is the phrase you read the dimension OFF; `quote` is the verbatim sentence. These publish as CANDIDATES that never override a deterministic value — if the metadata already carries a deterministic value you believe the text contradicts, say so in `conflicts_with_deterministic_value` rather than returning the value you prefer.
+- `relation_proposals`: propose a relation ONLY where the quote states or necessarily implies it. Endpoints are SURFACES in the source's own words, not ids — you are not given the id registry and inventing an id is worse than naming the surface. `relation` must be one of ['CONFLICTS_WITH', 'DEPENDS_ON', 'GOVERNS', 'GUARDED_BY', 'PRODUCES_POSTCONDITION', 'RECEIVED_BY', 'REQUIRES_PRECONDITION', 'SENT_BY', 'TRIGGERED_BY', 'USES_TIMER']. `support_type=co_mention` is a legal, useful answer for two entities that merely appear together; it is recorded and never published as an edge, so use it instead of upgrading a co-occurrence into a relation.
+- `hierarchy_candidates`: propose a grouping ONLY where the evidence supports it. These are candidates for a later phase, never a hierarchy — do not force every item into one, and do not invent a parent to make a tree.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "applicability_cues": {
+    "mode": {
+      "value": [],
+      "status": "unknown"
+    },
+    "transfer_family": {
+      "value": [],
+      "status": "unknown"
+    },
+    "connection": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "directionality": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "control": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "service_variant": {
+      "value": [],
+      "status": "not_computed"
+    }
+  },
+  "authority_class": "normative",
+  "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.1 V2G session handling > 8.3.4.1.4 V2G session resumption",
+  "deterministic_applicability": {
+    "mode": {
+      "value": [],
+      "status": "unknown"
+    },
+    "transfer_family": {
+      "value": [],
+      "status": "unknown"
+    },
+    "connection": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "directionality": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "control": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "service_variant": {
+      "value": [],
+      "status": "not_computed"
+    }
+  },
+  "discourse_role": "normative",
+  "fsm_referenced": false,
+  "modes": [],
+  "normative_completeness": "assembled",
+  "ownership_status": "owned",
+  "packet_shared_reason": "both families read the SAME normative unit. Identical evidence is what makes their outputs comparable: a difference in admissible context would let one family find a condition the other cannot, for a reason unrelated to the decomposition",
+  "packet_shared_with": "requirement_semantics",
+  "requirement_id": "V2G20-1199",
+  "requirement_marker_policy": "the leading `[V2G20-XXXX]` marker is removed from the MODEL-FACING body only; Phase 1's `normative_text` keeps it verbatim, and the id is here in metadata, where a claim can never ground",
+  "requirement_marker_removed_from_body": "[V2G20-1199] ",
+  "section_id": "section:8.3.4.1.4",
+  "section_source": "phase1_normative_unit",
+  "section_title": "V2G session resumption",
+  "source_artifact_id": "block:02034",
+  "source_artifact_kind": "block",
+  "source_unit_id": "requirement:V2G20-1199",
+  "unit_id": "requirement:V2G20-1199"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "requirement:V2G20-1199",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-1199",
+    "leading_marker_removed": true,
+    "text": "In scheduled control mode, the EVCC shall ensure it is resuming the communication session according to [V2G20-1541], while the applied EVPowerProfileEntry is still equal to 0 kW. During V2G communication session resumption, the SECC compares the SessionID (received in the current SessionSetupReq) and the vehicle certificate (received during the TLS handshake for the currently active TLS session in which the SessionSetupReq for V2G communication session resumption is received) with the SessionID and the vehicle certificate data that was stored when the corresponding V2G communication session was initially setup. If the data does not match, V2G communication session resumption will fail. For example, if the vehicle certificate provided during initial V2G communication session setup is different than the vehicle certificate provided during V2G communication session resumption because the vehicle certificate was updated as it was about to expire, the SECC will detect this as a request to initiate a new V2G communication session, not to resume the previously paused V2G communication session. Similarly, during V2G communication session resumption, the EVCC compares the SessionID (received in the current SessionSetupRes) and the SECC certificate (received during the TLS handshake for the currently active TLS session in which the SessionSetupRes for V2G communication session resumption is received) with the SessionID and the SECC certificate data that was stored when the corresponding V2G communication session was initially set up. If the data does not match, V2G communication session resumption will fail. For example, if the SECC certificate provided during initial V2G communication session setup is different than the SECC certificate provided during V2G communication session resumption because the SECC certificate was updated as it was about to expire, the EVCC will detect this as an issue and terminate the V2G communication session. It will then setup a new V2G communication session. Since setting up a new V2G communication session (i.e. a V2G communication session with new SessionID) means that the previous authorizations are no longer valid. This requires the EVCC requesting authorization of the session once again. This can become an issue, especially in cases where user interaction is required for authorization (e.g. in EIM). Hence, the EVCC should be careful about pausing the V2G session close to SECC certificate's expiration and its own vehicle certificate's expiration. The EVCC receives the SECC certificate in the TLS handshake and can get the SECC certificate's expiration date/time stamp from the SECC certificate. The EVCC contains its own vehicle certificate and can get the vehicle certificate's expiration date/time stamp from the vehicle certificate. Before EVCC can resume a paused V2G session, it needs to start a new TLS session."
+  }
+]
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+[
+  {
+    "id": "section:8.3.4.1",
+    "label": "parent_section",
+    "kind": "section_title",
+    "same_section": true,
+    "text": "V2G session handling"
+  },
+  {
+    "id": "su:note:0aabace69328",
+    "label": "parent_section",
+    "kind": "section_intro",
+    "same_section": true,
+    "text": "NOTE 8 An example of this methodology is provided in 8.3.4.1.1."
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "requirement_assertions/1",
+  "required": {
+    "assertions": [
+      {
+        "action": "<action>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ]
+  },
+  "optional": {
+    "alternatives": [
+      {
+        "description": "<description>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "applicability_candidates": [
+      {
+        "dimension": "<dimension>",
+        "value": "<value>",
+        "source_surface": "<source_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "conditions": [
+      {
+        "original_text": "<original_text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "decomposition_note": "<decomposition_note>",
+    "entity_mentions": [
+      {
+        "surface": "<surface>"
+      }
+    ],
+    "hierarchy_candidates": [
+      {
+        "candidate_type": "concept",
+        "source_label": "<source_label>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "relation_proposals": [
+      {
+        "source_surface": "<source_surface>",
+        "relation": "CONFLICTS_WITH",
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "support_type": "explicit_statement"
+      }
+    ],
+    "unit_summary": "<unit_summary>"
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "requirement_assertions/1",
+  "required": {
+    "assertions": "list"
+  },
+  "optional": {
+    "alternatives": "list",
+    "applicability_candidates": "list",
+    "conditions": "list",
+    "decomposition_note": "str",
+    "entity_mentions": "list",
+    "hierarchy_candidates": "list",
+    "relation_proposals": "list",
+    "unit_summary": "str"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "assertions": {
+      "required": {
+        "action": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "actor": "str",
+        "object": "str",
+        "modality": "str",
+        "polarity": "str",
+        "condition_group_ids": "list",
+        "temporal_relation": "str",
+        "ordinal": "str",
+        "evidential_status": "str",
+        "extraction_confidence": "str",
+        "note": "str"
+      }
+    },
+    "conditions": {
+      "required": {
+        "original_text": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "subject": "str",
+        "operator": "str",
+        "value": "str",
+        "value_type": "str",
+        "unit": "str",
+        "polarity": "str",
+        "scope": "str",
+        "kind": "str",
+        "group_id": "str",
+        "group_operator": "str",
+        "evidential_status": "str"
+      }
+    },
+    "entity_mentions": {
+      "required": {
+        "surface": "str"
+      },
+      "optional": {
+        "kind": "str",
+        "role_in_unit": "str",
+        "quote": "str",
+        "note": "str"
+      }
+    },
+    "applicability_candidates": {
+      "required": {
+        "dimension": "str",
+        "value": "str",
+        "source_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "evidential_status": "str",
+        "confidence": "str",
+        "conflicts_with_deterministic_value": "str",
+        "note": "str"
+      }
+    },
+    "relation_proposals": {
+      "required": {
+        "source_surface": "str",
+        "relation": "str",
+        "target_surface": "str",
+        "quote": "str",
+        "support_type": "str"
+      },
+      "optional": {
+        "direction_note": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "hierarchy_candidates": {
+      "required": {
+        "candidate_type": "str",
+        "source_label": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "proposed_normalized_label": "str",
+        "parent_source_label": "str",
+        "supporting_entity_surfaces": "list",
+        "ordinal": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "alternatives": {
+      "required": {
+        "description": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "selects_between": "list"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "applicability_candidates": {
+      "confidence": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "assertions": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "extraction_confidence": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "modality": [
+        "shall",
+        "shall_not",
+        "should",
+        "should_not",
+        "may",
+        "may_not",
+        "informative",
+        "non_normative_or_unspecified"
+      ],
+      "polarity": [
+        "affirmative",
+        "negative"
+      ]
+    },
+    "conditions": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "group_operator": [
+        "all_of",
+        "any_of",
+        "none_of"
+      ],
+      "kind": [
+        "comparison",
+        "membership",
+        "existence",
+        "temporal",
+        "event_prerequisite",
+        "exception",
+        "state_predicate",
+        "unresolved_expression"
+      ],
+      "operator": [
+        "equals",
+        "not_equals",
+        "greater_than",
+        "less_than",
+        "gte",
+        "lte",
+        "in",
+        "not_in",
+        "exists",
+        "not_exists",
+        "is_true",
+        "is_false",
+        "matches",
+        "unresolved"
+      ],
+      "polarity": [
+        "affirmative",
+        "negative"
+      ],
+      "scope": [
+        "precondition",
+        "guard",
+        "exception",
+        "postcondition",
+        "applicability"
+      ],
+      "value_type": [
+        "enum_member",
+        "number",
+        "boolean",
+        "entity_ref",
+        "duration",
+        "free_text",
+        "unresolved"
+      ]
+    },
+    "entity_mentions": {
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "hierarchy_candidates": {
+      "candidate_type": [
+        "concept",
+        "mechanism",
+        "process",
+        "stage",
+        "sub_stage",
+        "dimension",
+        "membership",
+        "part_of",
+        "stage_order",
+        "alias",
+        "process_evidence_link",
+        "stage_message_link",
+        "stage_requirement_link",
+        "stage_fsm_link"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "relation_proposals": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "relation": [
+        "CONFLICTS_WITH",
+        "DEPENDS_ON",
+        "GOVERNS",
+        "GUARDED_BY",
+        "PRODUCES_POSTCONDITION",
+        "RECEIVED_BY",
+        "REQUIRES_PRECONDITION",
+        "SENT_BY",
+        "TRIGGERED_BY",
+        "USES_TIMER"
+      ],
+      "support_type": [
+        "explicit_statement",
+        "necessary_inference",
+        "structural_link",
+        "co_mention"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "assertions",
+    "conditions",
+    "alternatives",
+    "entity_mentions",
+    "applicability_candidates",
+    "relation_proposals",
+    "hierarchy_candidates"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+A one-clause requirement yields ONE assertion and empty condition/alternative lists with the categories named. That is a correct decomposition of a simple unit — the failure is one assertion for a COMPOUND unit, which the accounting reports as a mean assertions-per-requirement figure rather than per call.
+

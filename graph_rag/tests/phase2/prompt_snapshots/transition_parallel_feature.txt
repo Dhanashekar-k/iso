@@ -1,0 +1,238 @@
+# prompt_contract_version: p2-prompt-8
+# family: transition_semantics@1
+# response_schema: transition_semantics/1
+# prompt_id: pid_db7f563988d71b3912bada6f
+# content_digest: 6642b69e33e0a7b7
+# request_digest: 62d51c3e7ad237225236fac5b956a854e37759da590f20314c028976552a44e9
+# unit_id: parallel_feature:AC:MultiplexedCommunication
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": [], "derived_context": [], "fsm_authority": ["parallel_feature:AC:MultiplexedCommunication#topology"], "linked_evidence": ["requirement:V2G20-1591", "requirement:V2G20-1592", "requirement:V2G20-1984", "requirement:V2G20-1985"], "primary_evidence": ["parallel_feature:AC:MultiplexedCommunication"]}
+# evidence_zones: {"CONTEXT": ["parallel_feature:AC:MultiplexedCommunication#topology"], "LINKED_EVIDENCE": ["requirement:V2G20-1591", "requirement:V2G20-1592", "requirement:V2G20-1984", "requirement:V2G20-1985"], "PRIMARY_EVIDENCE": ["parallel_feature:AC:MultiplexedCommunication"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "62d51c3e7ad237225236fac5b956a854e37759da590f20314c028976552a44e9", "packet_id": "pid_db7f563988d71b3912bada6f", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "transition_semantics/1", "section_id": null, "source_entity_id": "parallel_feature:AC:MultiplexedCommunication", "structural_markers": [], "token_count": {"estimated_input_tokens": 2730, "estimated_tokens_including_reserved_output": 4778, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 2730, "estimated_tokens_including_reserved_output": 4778, "estimated_total_tokens": 503, "fsm_context_chars": 309, "input_token_allowance": 16384, "linked_context_chars": 947, "neighbour_context_chars": 0, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 555, "rendered_input_chars": 9827, "reserved_output_tokens": 2048, "total_context_chars": 1811}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one FSM transition.
+THE FSM TOPOLOGY IS AUTHORITATIVE AND FIXED. You may not invent a state or a transition, and you may not name a target state other than the given `to_state_label`; if the requirement text implies a different target, that is a CONFLICT to report, not a correction to apply.
+The FSM files contain NO guard, action, condition or branch kind. Everything you emit must come out of the referenced requirement BODIES, which are supplied in full and labelled with the actor whose reference list named them.
+The full list of sibling transitions out of the same state is given so you can tell a branch from the normal path. A single outgoing transition is not a branch.
+===== USER =====
+Determine this transition's guard, action and branch kind.
+- Every guard and every action needs a verbatim `quote` FROM A REFERENCED REQUIREMENT BODY. A quote that is only a requirement id is rejected.
+- `branch_kind` must be consistent with the given topology: `self_loop` only when `is_self_loop` is true; `terminal` only when the target is the exit state; and `optional_parallel` when the metadata says `record_kind: optional_parallel_feature` — that record is not a sequential transition, it has no from/to state, and `optional_parallel` is then the only correct value.
+- If the referenced bodies state no condition, return empty `guards` and name the category in `abstentions`. An unguarded transition is a real finding.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "evcc_refs": [
+    "V2G20-1591",
+    "V2G20-1592"
+  ],
+  "from_state_label": "ServiceSelection",
+  "fsm_id": "Figure 215",
+  "is_entry": false,
+  "is_exit": false,
+  "is_self_loop": false,
+  "is_transition": false,
+  "local_id": "33",
+  "mode": "AC",
+  "record_kind": "optional_parallel_feature",
+  "secc_refs": [
+    "V2G20-1984",
+    "V2G20-1985"
+  ],
+  "services": [
+    "VAS",
+    "Internet",
+    "SystemStatus",
+    "ParkingStatus"
+  ],
+  "sibling_transition_ids": [],
+  "source_artifact_kind": "fsm_json",
+  "to_state_label": "ServiceSelection",
+  "unit_id": "parallel_feature:AC:MultiplexedCommunication"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "parallel_feature:AC:MultiplexedCommunication",
+    "kind": "fsm_parallel_feature",
+    "text": "{\n \"evcc_refs\": [\n  \"V2G20-1591\",\n  \"V2G20-1592\"\n ],\n \"feature_id\": \"parallel_feature:AC:MultiplexedCommunication\",\n \"is_transition\": false,\n \"label\": \"MultiplexedCommunication\",\n \"local_id\": \"33\",\n \"may_start_after\": \"ServiceSelection\",\n \"note\": \"This is an optional parallel/multiplexed communication capability, not a mandatory sequential transition in the main charging FSM.\",\n \"record_kind\": \"optional_parallel_feature\",\n \"secc_refs\": [\n  \"V2G20-1984\",\n  \"V2G20-1985\"\n ],\n \"services\": [\n  \"VAS\",\n  \"Internet\",\n  \"SystemStatus\",\n  \"ParkingStatus\"\n ]\n}"
+  }
+]
+
+=== LINKED EVIDENCE (records the primary evidence explicitly references; authoritative source text, quotable where this family allows it) ===
+[
+  {
+    "id": "requirement:V2G20-1591",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-1591",
+    "complete_body": true,
+    "text": "[V2G20-1591] After receiving the ServiceSelectionRes with \"ResponseCode = OK\", the EVCC may start Internet_Service or ParkingStatus_Service as listed in Table 204."
+  },
+  {
+    "id": "requirement:V2G20-1592",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-1592",
+    "complete_body": true,
+    "text": "[V2G20-1592] After receiving the ServiceSelectionRes with \"ResponseCode = OK\", if there are already existing services, i.e. Internet_Service or ParkingStatus_Service as listed in Table 204, which have not been stopped earlier, these services shall be stopped."
+  },
+  {
+    "id": "requirement:V2G20-1984",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-1984",
+    "complete_body": true,
+    "text": "[V2G20-1984] After sending the ServiceSelectionRes with ResponseCode = \"OK\", the SECC shall be ready to offer any of the value added services it may support, i.e. Internet_Service, ParkingStatus_Service, and/or ACDP_SystemStatus_Service as listed in Table 204."
+  },
+  {
+    "id": "requirement:V2G20-1985",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-1985",
+    "complete_body": true,
+    "text": "[V2G20-1985] After receiving the ServiceSelectionReq, if there are already existing services, i.e. Internet_Service, ParkingStatus_Service, and/or ACDP_SystemStatus_Service as listed in Table 204 which have not been stopped earlier, these services shall be stopped."
+  }
+]
+
+=== FSM AUTHORITY (authoritative process topology; FIXED. Do not invent a state or a transition and do not name a different target state. This is topology, not normative text: it may not be quoted as ISO wording) ===
+[
+  {
+    "id": "parallel_feature:AC:MultiplexedCommunication#topology",
+    "kind": "fsm_parallel_feature_topology",
+    "text": "{\n \"has_from_or_to_state\": false,\n \"is_not_a_sequential_transition\": true,\n \"may_start_after_state\": \"ServiceSelection\",\n \"note\": \"This is an optional parallel/multiplexed communication capability, not a mandatory sequential transition in the main charging FSM.\",\n \"record_kind\": \"optional_parallel_feature\"\n}"
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "transition_semantics/1",
+  "required": {
+    "actions": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "requirement_id": "<requirement_id>"
+      }
+    ],
+    "branch_kind": "normal",
+    "guards": [
+      {
+        "kind": "response_code",
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "requirement_id": "<requirement_id>"
+      }
+    ]
+  },
+  "optional": {
+    "conflicts": [
+      {
+        "description": "<description>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "entry_semantics": "<entry_semantics>",
+    "exit_semantics": "<exit_semantics>",
+    "trigger_message": "<trigger_message>"
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "transition_semantics/1",
+  "required": {
+    "actions": "list",
+    "branch_kind": "str",
+    "guards": "list"
+  },
+  "optional": {
+    "conflicts": "list",
+    "entry_semantics": "str",
+    "exit_semantics": "str",
+    "trigger_message": "str"
+  },
+  "allowed_values": {
+    "branch_kind": [
+      "normal",
+      "alternative",
+      "error",
+      "retry",
+      "self_loop",
+      "terminal",
+      "optional_parallel"
+    ]
+  },
+  "item_schemas": {
+    "guards": {
+      "required": {
+        "kind": "str",
+        "text": "str",
+        "quote": "str",
+        "requirement_id": "str"
+      }
+    },
+    "actions": {
+      "required": {
+        "text": "str",
+        "quote": "str",
+        "requirement_id": "str"
+      },
+      "optional": {
+        "actor": "str"
+      }
+    },
+    "conflicts": {
+      "required": {
+        "description": "str",
+        "quote": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "actions": {
+      "actor": [
+        "EVCC",
+        "SECC",
+        "not_stated"
+      ]
+    },
+    "guards": {
+      "kind": [
+        "response_code",
+        "timer_expiry",
+        "field_value",
+        "capability",
+        "authorization_state",
+        "other"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "guards",
+    "actions",
+    "trigger_message",
+    "entry_semantics",
+    "exit_semantics"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+Empty `guards`/`actions` plus the category in `abstentions`. A guard whose quote is a bare requirement id is a validation failure, not an abstention.
+

@@ -1,0 +1,117 @@
+# prompt_contract_version: p2-prompt-8
+# family: relation_verify@1
+# response_schema: relation_verify/1
+# prompt_id: pid_589efb902df37c4d34ffa0ed
+# content_digest: 357e7b3617e96258
+# request_digest: 06b29e599b9d56e8b504efe9087ed989c6f9da004c5f31a315ed0a204b889b6f
+# unit_id: transition:ACDP:29|GOVERNS|requirement:V2G20-1032
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["requirement:V2G20-1032"]}
+# evidence_zones: {"CONTEXT": [], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["requirement:V2G20-1032"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "06b29e599b9d56e8b504efe9087ed989c6f9da004c5f31a315ed0a204b889b6f", "packet_id": "pid_589efb902df37c4d34ffa0ed", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "relation_verify/1", "section_id": null, "source_entity_id": "transition:ACDP:29|GOVERNS|requirement:V2G20-1032", "structural_markers": [], "token_count": {"estimated_input_tokens": 1433, "estimated_tokens_including_reserved_output": 3481, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 1433, "estimated_tokens_including_reserved_output": 3481, "estimated_total_tokens": 92, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 0, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 333, "rendered_input_chars": 5160, "reserved_output_tokens": 2048, "total_context_chars": 333}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: verification of one edge. You did NOT generate this candidate and you are not shown the reasoning that produced it. Judge only the edge, its quote, its two endpoints and the surrounding source passage.
+Generation may not self-approve, which is why this is a separate call: agreeing with a proposal is not verification.
+Rejecting is expected and healthy. A run in which nothing is rejected is evidence that this step is not working.
+===== USER =====
+Decide whether the evidence semantically supports this exact relation and direction.
+- `support_status=explicit` — the passage states it.
+- `implicit` — it follows necessarily from the passage.
+- `insufficient` — the passage does not establish it (co-mention only).
+- `contradicted` — the passage states something incompatible.
+- `ambiguous` — the passage could support either direction or either endpoint.
+Also report whether the direction and the endpoint types are correct, and give one sentence of reason.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "dst_name": "V2G20-1032",
+  "dst_node_id": "requirement:V2G20-1032",
+  "dst_type": "requirement",
+  "generation_reasoning_withheld": true,
+  "legal_endpoint_types": {
+    "src_types": [
+      "requirement"
+    ],
+    "dst_types": [
+      "transition",
+      "message",
+      "field",
+      "timer",
+      "stage",
+      "state"
+    ]
+  },
+  "proposed_evidence_quote": "",
+  "relation": "GOVERNS",
+  "relation_reads_as": "ACDP:SessionSetup->DC_ChargeParameterDiscovery GOVERNS V2G20-1032",
+  "source_passage_id": "requirement:V2G20-1032",
+  "source_passage_resolved": true,
+  "src_name": "ACDP:SessionSetup->DC_ChargeParameterDiscovery",
+  "src_node_id": "transition:ACDP:29",
+  "src_type": "transition",
+  "unit_id": "transition:ACDP:29|GOVERNS|requirement:V2G20-1032"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "requirement:V2G20-1032",
+    "kind": "source_passage",
+    "text": "[V2G20-1032] After resuming a previously paused V2G communication session, following a SessionSetupReq, the SECC shall respond with a SessionSetupRes within V2G_SECC_Msg_Performance_Time according to Table 215. The allowed next request shall be ChargeParameterDiscoveryReq within the V2G_SECC_Sequence_Timeout according to Table 215."
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "relation_verify/1",
+  "required": {
+    "direction_ok": true,
+    "endpoint_types_ok": true,
+    "reason": "<reason>",
+    "support_status": "explicit"
+  },
+  "optional": {},
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "relation_verify/1",
+  "required": {
+    "direction_ok": "bool",
+    "endpoint_types_ok": "bool",
+    "reason": "str",
+    "support_status": "str"
+  },
+  "optional": {},
+  "allowed_values": {
+    "support_status": [
+      "explicit",
+      "implicit",
+      "insufficient",
+      "contradicted",
+      "ambiguous"
+    ]
+  },
+  "item_schemas": {},
+  "item_allowed_values": {},
+  "abstention_field": "abstentions",
+  "abstention_categories": [],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+`insufficient` is the abstention for this family. `explicit`/`implicit` are accepted; `insufficient`/`contradicted` are a semantic rejection; `ambiguous` is quarantined. Nothing is dropped.
+

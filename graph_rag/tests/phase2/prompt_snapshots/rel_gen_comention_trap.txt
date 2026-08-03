@@ -1,0 +1,296 @@
+# prompt_contract_version: p2-prompt-8
+# family: relation_generate@2
+# response_schema: relation_generate/2
+# prompt_id: pid_fe94db03822d9473cb4ff37e
+# content_digest: e2e0fb14f06d907b
+# request_digest: 9c32c22b978fa90e7a7dfe479da645ffe610503729f29091edae5614f2c11092
+# unit_id: requirement:V2G20-1059
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": ["state:AC:Authorization", "state:ACDP:Authorization", "state:DC:Authorization", "state:WPT:Authorization"], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["requirement:V2G20-1059"]}
+# evidence_zones: {"CONTEXT": ["state:AC:Authorization", "state:ACDP:Authorization", "state:DC:Authorization", "state:WPT:Authorization"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["requirement:V2G20-1059"]}
+# packet_identity: {"family_version": "2", "model_id": null, "packet_digest": "9c32c22b978fa90e7a7dfe479da645ffe610503729f29091edae5614f2c11092", "packet_id": "pid_fe94db03822d9473cb4ff37e", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "relation_generate/2", "section_id": "section:8.3.4.1.2", "source_entity_id": "requirement:V2G20-1059", "structural_markers": [], "token_count": {"estimated_input_tokens": 2855, "estimated_tokens_including_reserved_output": 4903, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 547, "derived_context_chars": 0, "estimated_input_tokens": 2855, "estimated_tokens_including_reserved_output": 4903, "estimated_total_tokens": 187, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 0, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 125, "rendered_input_chars": 10279, "reserved_output_tokens": 2048, "total_context_chars": 672}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: relation candidates for ONE unit.
+`src` is supplied by the caller and is NOT yours to choose — echo it unchanged. `dst` must be an id from the CANDIDATE ENTITIES list; an id that is not in that list is a validation failure, not a new entity.
+Co-mention is NOT a relationship. A quote that merely contains both names does not support an edge.
+The legal (src_type, dst_type) pairs for every relation are given. An edge whose endpoint types are illegal for its relation is rejected, and so is any relation outside the list — including `RELATED_TO`.
+If the correct entity is absent from the candidate list, do NOT substitute the nearest one: name the gap in `abstentions`.
+===== USER =====
+Propose the typed relations the unit body supports.
+- Each edge needs `src` (echoed), `relation` (from the list), `dst` (a candidate id), a verbatim `evidence_quote` from the unit body, and `support`.
+- `support=explicit` only when the quote states the relation; otherwise `implicit`.
+- EMITTING NOTHING IS A VALID AND COMMON ANSWER. Most units support no new relation at all. An empty `edges` list is a correct result, not a failure, and you are never scored down for it. You ARE scored down for an edge the quote does not state.
+
+PER-RELATION RULES. Each of the following was violated in the previous run and each violation published a false graph edge:
+- `USES_TIMER` requires an actual TIMER or explicit temporal mechanism as `dst` — a named timeout, a performance time, a defined interval. A certificate validity period, an expiry date, a server, an endpoint, a responder, a distribution point or a device is NOT a timer. `public key USES_TIMER validity period` and `SECC USES_TIMER OCSP responder` are both wrong.
+- `SENT_BY` / `RECEIVED_BY` apply to a MESSAGE, datagram or artifact with an explicitly named sender or receiver, and the direction must match the text. Do not use them for a generic communication relationship, and do not use them when the actor is not named in the quote. `conductive energy transfer RECEIVED_BY EV` is wrong: energy transfer is not a message.
+- `CONFLICTS_WITH` requires a stated INCOMPATIBILITY or contradiction — 'shall not be used together with', 'is mutually exclusive with'. Two things having different scope, different applicability or different names is not a conflict. `EVCC CONFLICTS_WITH SA` is wrong.
+- `GOVERNS` requires an explicit governing or controlling relation — one thing constrains, controls or determines the other. Co-mention is not governance, and an entity does not govern itself under another surface form: `issuer GOVERNS Issuer` is wrong.
+- `TRIGGERED_BY` requires the quote to state that one thing CAUSES or initiates the other. A sequence of two sentences is not a trigger.
+- `src` and `dst` must be different entities. If they resolve to the same surface, there is no edge.
+- Co-mention alone NEVER justifies any edge. If the only support you have is that both names appear in the same sentence, do not emit the edge.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "candidate_count": 4,
+  "candidate_sources": [
+    "verbatim_mentions_in_the_body",
+    "phase1_requirement_refs",
+    "phase1_clause_reference_targets",
+    "fsm_transitions_that_reference_this_requirement",
+    "fields_of_any_message_the_body_names"
+  ],
+  "candidates_dropped_as_unreachable": [],
+  "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.1 V2G session handling > 8.3.4.1.2 Initial V2G session setup",
+  "legal_relation_endpoint_types": {
+    "CONFLICTS_WITH": {
+      "src_types": [
+        "requirement"
+      ],
+      "dst_types": [
+        "requirement"
+      ]
+    },
+    "DEPENDS_ON": {
+      "src_types": [
+        "requirement"
+      ],
+      "dst_types": [
+        "requirement"
+      ]
+    },
+    "GOVERNS": {
+      "src_types": [
+        "requirement"
+      ],
+      "dst_types": [
+        "transition",
+        "message",
+        "field",
+        "timer",
+        "stage",
+        "state"
+      ]
+    },
+    "GUARDED_BY": {
+      "src_types": [
+        "transition"
+      ],
+      "dst_types": [
+        "condition",
+        "response_code",
+        "field"
+      ]
+    },
+    "PRODUCES_POSTCONDITION": {
+      "src_types": [
+        "requirement",
+        "transition",
+        "stage"
+      ],
+      "dst_types": [
+        "state",
+        "condition",
+        "field"
+      ]
+    },
+    "RECEIVED_BY": {
+      "src_types": [
+        "message"
+      ],
+      "dst_types": [
+        "actor_role"
+      ]
+    },
+    "REQUIRES_PRECONDITION": {
+      "src_types": [
+        "requirement",
+        "transition",
+        "stage"
+      ],
+      "dst_types": [
+        "state",
+        "message",
+        "condition",
+        "field"
+      ]
+    },
+    "SENT_BY": {
+      "src_types": [
+        "message"
+      ],
+      "dst_types": [
+        "actor_role"
+      ]
+    },
+    "TRIGGERED_BY": {
+      "src_types": [
+        "transition",
+        "message"
+      ],
+      "dst_types": [
+        "message",
+        "response_code",
+        "timer",
+        "condition"
+      ]
+    },
+    "USES_TIMER": {
+      "src_types": [
+        "message",
+        "stage",
+        "requirement",
+        "transition"
+      ],
+      "dst_types": [
+        "timer"
+      ]
+    }
+  },
+  "section_id": "section:8.3.4.1.2",
+  "section_title": "Initial V2G session setup",
+  "src_node_id": "requirement:V2G20-1059",
+  "unit_id": "requirement:V2G20-1059",
+  "unit_type": "requirement",
+  "unresolved_verbatim_mentions": []
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "requirement:V2G20-1059",
+    "kind": "normative_unit",
+    "text": "[V2G20-1059] The EVCC and SECC shall cache the relevant authorization data for the duration of the V2G communication session."
+  }
+]
+
+=== CANDIDATE ENTITIES (ids to choose among for resolution only; choosing one is NOT evidence and does not create an entity) ===
+[
+  {
+    "id": "state:AC:Authorization",
+    "type": "state",
+    "name": "Authorization",
+    "how_this_candidate_was_found": [
+      "verbatim_mention_in_body"
+    ]
+  },
+  {
+    "id": "state:ACDP:Authorization",
+    "type": "state",
+    "name": "Authorization",
+    "how_this_candidate_was_found": [
+      "verbatim_mention_in_body"
+    ]
+  },
+  {
+    "id": "state:DC:Authorization",
+    "type": "state",
+    "name": "Authorization",
+    "how_this_candidate_was_found": [
+      "verbatim_mention_in_body"
+    ]
+  },
+  {
+    "id": "state:WPT:Authorization",
+    "type": "state",
+    "name": "Authorization",
+    "how_this_candidate_was_found": [
+      "verbatim_mention_in_body"
+    ]
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "relation_generate/2",
+  "required": {
+    "edges": [
+      {
+        "src": "<src>",
+        "relation": "CONFLICTS_WITH",
+        "dst": "<dst>",
+        "evidence_quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "support": "explicit"
+      }
+    ]
+  },
+  "optional": {
+    "missing_candidates": [
+      "<value>"
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "relation_generate/2",
+  "required": {
+    "edges": "list"
+  },
+  "optional": {
+    "missing_candidates": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "edges": {
+      "required": {
+        "src": "str",
+        "relation": "str",
+        "dst": "str",
+        "evidence_quote": "str",
+        "support": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "edges": {
+      "relation": [
+        "CONFLICTS_WITH",
+        "DEPENDS_ON",
+        "GOVERNS",
+        "GUARDED_BY",
+        "PRODUCES_POSTCONDITION",
+        "RECEIVED_BY",
+        "REQUIRES_PRECONDITION",
+        "SENT_BY",
+        "TRIGGERED_BY",
+        "USES_TIMER"
+      ],
+      "support": [
+        "explicit",
+        "implicit"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "CONFLICTS_WITH",
+    "DEPENDS_ON",
+    "GOVERNS",
+    "GUARDED_BY",
+    "PRODUCES_POSTCONDITION",
+    "RECEIVED_BY",
+    "REQUIRES_PRECONDITION",
+    "SENT_BY",
+    "TRIGGERED_BY",
+    "USES_TIMER"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+An empty `edges` list plus the relation names in `abstentions`. For every relation the caller constructed a candidate space for, the coverage record marks the result `genuinely_absent`; for the rest it stays `not_evaluated`.
+

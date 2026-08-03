@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+phase1_output/
+phase1_output.previous/
+phase2_output/
+output_2/
+*.tgz
+*.gitbundle
+
+# --- added 2026-07-31: superseded / rebuildable output trees ---
+# These are stale or archived builds. They are rebuildable from source and are
+# never authoritative; CLAUDE.md forbids reading an output tree you did not just
+# produce, so tracking them would only make a stale tree look blessed.
+phase1_output.pre_d_20260731/
+phase2_output.pre_d_20260731/
+phase2_output.previous/
+phase2_output.staging-*/
+phase2_output_v2/
+phase3_v2_out/
+phase2_pass2_smoke_claude/
+
+# --- delivery / scratch directories, not the working tree ---
+# graph_rag_CDE_20260731/ is the unextracted delivery directory whose contents a
+# prior session reported as committed; it is kept as evidence, not as source.
+graph_rag_CDE_20260731/
+_to_delete/
+delete/
+ignore/
+
+# --- added 2026-08-02 (Phase 3 ABC): local runtime settings ---
+# `.env` holds machine-specific worker/thread counts only. It changes no
+# canonical byte and is never committed; `.env.example` documents the contract.
+.env
+!.env.example
+
+# Phase 3 output is rebuildable from the frozen upstream by
+# `python -m phase3 build-abc`, and two builds are byte-identical.
+phase3_output/

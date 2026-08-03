@@ -1,0 +1,542 @@
+# prompt_contract_version: p2-prompt-8
+# family: figure_semantics@1
+# response_schema: figure_semantics/1
+# prompt_id: pid_449c85a27a24f4c84ddfe1ea
+# content_digest: cabe4fccaa2f3ef4
+# request_digest: 3fd8c1905efdcc47633e0c3be0576472389e1d32e9bbc20100311b767d544478
+# unit_id: figure:H.12
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["section:H.2.2"], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["figure:H.12"]}
+# evidence_zones: {"CONTEXT": ["section:H.2.2"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["figure:H.12"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "3fd8c1905efdcc47633e0c3be0576472389e1d32e9bbc20100311b767d544478", "packet_id": "pid_449c85a27a24f4c84ddfe1ea", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "figure_semantics/1", "section_id": "section:H.2.2.3", "source_entity_id": "figure:H.12", "structural_markers": [], "token_count": {"estimated_input_tokens": 10060, "estimated_tokens_including_reserved_output": 12108, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 10060, "estimated_tokens_including_reserved_output": 12108, "estimated_total_tokens": 5181, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 33, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 18620, "rendered_input_chars": 36215, "reserved_output_tokens": 2048, "total_context_chars": 18653}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one complete figure record. THERE IS NO IMAGE. What you have is the caption, the associated source blocks, and — where present — a DETAILED DESCRIPTION.
+THE THREE PARTS DO NOT HAVE THE SAME AUTHORITY, and every item you return must say which part it came from in `evidence_part`:
+  `caption`               ISO source text. Authoritative.
+  `source_prose`          ISO source text from the associated blocks. Authoritative.
+  `detailed_description`  DERIVED. It was produced from the image by a model, not written by ISO. It may be wrong, and it is never quotable as specification text.
+A claim whose only support is the detailed description is still worth recording — it is how the figure's content enters the graph at all — but it is recorded as a DERIVED claim, and saying so is your job, not the validator's guess. A confident sentence in a generated description is not evidence that the figure contains what it says.
+WHERE THE PARTS DISAGREE, REPORT THE DISAGREEMENT in `unresolved_ambiguity`. Do not silently prefer one.
+HOW YOUR OUTPUT IS JUDGED (this is Package F's contract, and it is not a formality):
+- Every list you return is judged ITEM BY ITEM. One malformed or ungrounded item is dropped WITH ITS REASON RECORDED; its valid siblings publish. You are therefore never trading a weak item against a strong one, and withholding a good item to keep a response 'clean' loses information for nothing.
+- Return EVERY distinct item the evidence supports. One item from a passage that states four things is the characteristic failure of this contract, not a conservative answer.
+- `quote` is always VERBATIM from the AUTHORITATIVE SOURCE EVIDENCE, copied character for character. Do not tidy, join, elide or re-punctuate it.
+- Do NOT return a `grounding_class`. Which evidence zone your quote came from is resolved by the validator, not asserted by you.
+- Vocabularies that are OPEN are genuinely open: write the actor, action, object, entity, concept and applicability dimension AS THE SOURCE NAMES THEM. Do not map a term onto a nearby one you have seen before, and do not drop a term because it is not one you recognise.
+===== USER =====
+Extract what this figure depicts.
+- `depicted_entities`: one item per entity, actor, component or message shown. `evidence_part` is required on each.
+- `depicted_relationships`: one item per relationship BETWEEN depicted entities, with both surfaces and `evidence_part`.
+- `flow_steps`: where the figure shows a sequence, one item per step in order, with `ordinal` and `evidence_part`.
+- `branches`: where the figure shows a decision or an alternative path, one item per branch with the condition as the figure states it.
+- `corresponds_to`: explicit correspondences with a requirement, an FSM transition or a message the figure NAMES. The linked requirement ids are in the metadata; naming one is only a correspondence if the figure's own text supports it.
+- `unresolved_ambiguity`: anything the record cannot settle — an unlabelled arrow, a contradiction between caption and description, a step whose actor is not identified. This field is a finding, not an apology.
+- `applicability_candidates`: when the evidence itself says WHICH SITUATIONS this material applies to, return one item per statement. `dimension` and `value` are OPEN — name the dimension the source implies (energy transfer family, connection type, control mode, authorisation mode, environment, participant role, certificate context, protocol stage, directionality, service variant, or anything else the source actually distinguishes) in the source's own words. `source_surface` is the phrase you read the dimension OFF; `quote` is the verbatim sentence. These publish as CANDIDATES that never override a deterministic value — if the metadata already carries a deterministic value you believe the text contradicts, say so in `conflicts_with_deterministic_value` rather than returning the value you prefer.
+- `relation_proposals`: propose a relation ONLY where the quote states or necessarily implies it. Endpoints are SURFACES in the source's own words, not ids — you are not given the id registry and inventing an id is worse than naming the surface. `relation` must be one of ['CONFLICTS_WITH', 'DEPENDS_ON', 'GOVERNS', 'GUARDED_BY', 'PRODUCES_POSTCONDITION', 'RECEIVED_BY', 'REQUIRES_PRECONDITION', 'SENT_BY', 'TRIGGERED_BY', 'USES_TIMER']. `support_type=co_mention` is a legal, useful answer for two entities that merely appear together; it is recorded and never published as an edge, so use it instead of upgrading a co-occurrence into a relation.
+- `hierarchy_candidates`: propose a grouping ONLY where the evidence supports it. These are candidates for a later phase, never a hierarchy — do not force every item into one, and do not invent a parent to make a tree.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "authority_class": "structural",
+  "caption_authority": "iso_source_text",
+  "clause_path": "Annex H (informative) > H.2 Simplified certificate management in private environment > H.2.2 Solution for private environments > H.2.2.3 Installation of root CA certificates in the private SECC/EVCC",
+  "detailed_description_authority": "derived_model_description_of_the_image_never_iso_source_text",
+  "detailed_description_present": true,
+  "discourse_role": "figure",
+  "figure_id": "figure:H.12",
+  "figure_record_completeness": {
+    "detailed_description_cropped": false,
+    "caption_cropped": false,
+    "replaced_by_short_summary": false,
+    "associated_source_blocks": 1,
+    "linked_requirement_ids": 0
+  },
+  "input_schema": "figure",
+  "linked_requirement_ids": [],
+  "modes": [],
+  "section_id": "section:H.2.2.3",
+  "section_title": "Installation of root CA certificates in the private SECC/EVCC",
+  "source_prose_authority": "iso_source_text",
+  "source_unit_id": "figure:H.12",
+  "unit_id": "figure:H.12"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+--- STRUCTURED RECORD {"complete_figure_record": true, "detailed_description_chars": 8605, "id": "figure:H.12", "kind": "figure"} ---
+{
+ "record_kind": "complete_figure",
+ "figure_id": "figure:H.12",
+ "caption_number": "Figure H.12",
+ "caption": "Figure H.12 — A detailed example of installing trust anchors for mutual authentication in CPM4PE",
+ "detailed_description": "The figure is a UML-style sequence diagram titled sd A detailed example of installing missing trust anchors for mutual authentication in CPM4PE (Challenge 2). It shows how a user enables CPM4PE on both the EVCC and the PrivateSECC, how the EVCC and PrivateSECC establish a connection, and how missing trust anchors are exchanged and stored for mutual authentication. The diagram contains three lifelines from left to right: User1: User, shown as an actor. id1: EVCC. id2: PrivateSECC. Each lifeline descends vertically. Activation bars appear on the EVCC and PrivateSECC lifelines during self-calls, TLS communication, validation, trust-store updates, and mode changes. The top-left yellow note gives the preconditions for provisioning mode CPM4PE or Challenge 2. It states that the manufacturer’s CA shall issue a leaf certificate for each device and initialize the trust store of the devices with the related CA certificates. It also states that the manufacturers have not installed the foreign root CA certificates necessary for mutual authentication in the devices, because this may not be necessary, or the foreign root CA certificates may be invalid or may have been deleted. The top-right yellow note contrasts this with Challenge 1. It states that, in Challenge 1, the manufacturer automatically ensures that valid certificates are always installed, whereas in Challenge 2 the user is responsible for installing and renewing the certificates. The first sequence frame is labeled seq Pre-Conditions. Inside seq Pre-Conditions: EVCC performs a self-call labeled setProvisioningMode(OFF). PrivateSECC performs a self-call labeled setProvisioningMode(OFF). The explanatory text aligned with this frame states: The EVCC shall have initially switched “off” the CPM4PE. The Private SECC shall have initially switched “off” the CPM4PE. The next sequence frame is labeled seq Switch mode CPM4PE on. Inside seq Switch mode CPM4PE on, the visible messages and self-actions are: User1: User sends push(PrivSeButton) to PrivateSECC. PrivateSECC performs a self-call labeled setProvisioningMode(ON). PrivateSECC performs a self-call labeled setPairingCountdownInSeconds(120). User1: User sends push(EvButton) to EVCC. EVCC performs a self-call labeled setProvisioningMode(ON). EVCC performs a self-call labeled setPairingCountdownInSeconds(120). User1: User sends plugInThePlug to EVCC. A yellow note connected to this frame states that the user should press the buttons on both sides before charging starts and within CountdownSeconds. Otherwise, it is assumed that the trust anchors have already been installed and the handshake must continue without additional transmission of them. The explanatory text aligned with the Switch mode CPM4PE on frame states: An authorized user shall interactively press a button on his Private SECC or in the Private SECC app to switch the “CPM4PE” mode “on”. After detecting the push of a button, the Private SECC shall store the status. The Private SECC shall set its countdown. An authorized user shall interactively press a button on his EVCC or in the EVCC app to switch the “CPM4PE” mode “on”. After detecting the push of a button, the EV shall store the status. The EVCC shall set its countdown. An authorized user inserts the plug. The next large frame is labeled seq communication in CPM4PE. Inside it, the first nested frame is labeled seq build a connection. Inside seq build a connection, the visible messages and self-actions are: EVCC sends establishIPv6BasedConnection() to PrivateSECC. PrivateSECC performs a self-call labeled checkProvisioningMode(): PairingMode. EVCC performs a self-call labeled checkProvisioningMode(): PairingMode. EVCC sends clientHello() to PrivateSECC. The explanatory text aligned with the connection-building frame states: The EVCC shall establish a SDP and then a TCP / IP connection to the Private SECC. The Private SECC shall determine its current state of CPM4PE to calculate the next following activity. The EVCC shall determine its current state of CPM4PE to calculate the next following activity. The EVCC sends the TLS request (clientHello) to the Private SECC as usual for public charging. The next nested combined fragment is labeled alt PairingMode (on both sides). The first branch condition is [PairingMode==OFF]. Inside the [PairingMode==OFF] branch: PrivateSECC sends serverHello() to EVCC. EVCC performs a self-call labeled validate(). EVCC sends certificate() to PrivateSECC. PrivateSECC performs a self-call labeled validate(). The explanatory text aligned with the [PairingMode==OFF] branch states: If CPM4PE is not switched on, the Private SECC shall only send its PE Sub CA Cert chain and PE Cert, without the PE Root CA Cert, in the response serverHello to the EVCC, as normally intended for public charging, but without an OCSP response because this is optional in PE. The EVCC shall validate the PE Certificate up to the installed PE Root CA Certificate in order to authenticate the Private SECC and recognize that this is a PE. If CPM4PE is not switched on, the EVCC shall only send its Vehicle Sub CA Cert chain and Vehicle Cert, without an OEM Root CA Cert, in the response to the PrivateSECC, as normally intended for public charging. The Private SECC shall validate the Vehicle Certificate up to the installed OEM Root CA Certificate in order to authenticate the EVCC. The second branch condition is [PairingMode==ON]. Inside the [PairingMode==ON] branch, a nested alternative frame is labeled alt PairingTimeInSeconds (on both sides). Inside that nested frame, the visible condition is [setPairingCountdownInSeconds>0]. Under [setPairingCountdownInSeconds>0], the visible messages and self-actions are: PrivateSECC sends serverHello(PE Root CA Certification) to EVCC. EVCC performs a self-call labeled validateAndSetTrustStore(PE Root CA Certification): retVal. EVCC sends certificate(Vehicle Root CA certificate) to PrivateSECC. PrivateSECC performs a self-call labeled validateAndSetTrustStore(OEM Root Certificate): retVal. The explanatory text aligned with the [PairingMode==ON] branch states: In CPM4PE, the Private SECC shall put its own PE Root CA Certificate in the PE CA Certificate chain and shall send its PE Sub CA Cert chain and PE Leaf Cert with its PE Root CA Cert in the response serverHello to the EVCC, but without OCSP response because it is optional in a PE. The EV shall validate the PE Root CA Certificate and store it securely against manipulation and separately from the V2G Root CA Certificates for public charging, in a separate part of memory. In CPM4PE, the EV shall insert its own OEM Root CA Cert for mutual authentication in the Vehicle CA Cert chain and then send this as a complete certificate chain to the Private SECC. The Private SECC shall validate the OEM Root Certificate and store it securely against manipulation. After the certificate and trust-store exchange in the PairingMode==ON path: EVCC performs a self-call labeled setProvisioningMode(OFF). PrivateSECC performs a self-call labeled setProvisioningMode(OFF). The explanatory text for these final mode changes states: The EVCC shall have switched the pairing mode “off”. The Private SECC shall have switched the pairing mode “off”. The final combined fragment is labeled alt Post-Condition. Inside alt Post-Condition, the first branch condition is [retVal==SUCCESS]. Under [retVal==SUCCESS]: EVCC sends supportedAppProtocol() to PrivateSECC. The explanatory text for this success branch states: After successful mutual authentication the EV shall start the V2G communication. The second branch condition is [else]. Under [else]: EVCC sends tcp(RST) to PrivateSECC. PrivateSECC sends tcp(RST) to EVCC. The explanatory text for the error branch states: The EV should terminate communication if an error occurs. The Private SECC could terminate communication if an error occurs. The complete visible flow is: CPM4PE initially OFF on both devices → user enables CPM4PE on PrivateSECC → PrivateSECC starts a 120-second pairing countdown → user enables CPM4PE on EVCC → EVCC starts a 120-second pairing countdown → user plugs in the plug → EVCC establishes IPv6-based connection to PrivateSECC → both sides check provisioning mode → EVCC sends clientHello → either normal non-pairing TLS certificate exchange occurs when pairing mode is OFF, or CPM4PE certificate-root exchange occurs when pairing mode is ON and countdown remains above zero → EVCC and PrivateSECC switch provisioning mode OFF → if validation succeeds, supportedAppProtocol() starts V2G communication; otherwise one or both sides send tcp(RST).",
+ "detailed_description_present": true,
+ "detailed_description_chars": 8605,
+ "summary_short": null,
+ "from_image_description": true,
+ "section_id": "section:H.2.2.3",
+ "section_title": "Installation of root CA certificates in the private SECC/EVCC",
+ "clause_path": "Annex H (informative) > H.2 Simplified certificate management in private environment > H.2.2 Solution for private environments > H.2.2.3 Installation of root CA certificates in the private SECC/EVCC",
+ "clause_context": "section:H.2.2.3",
+ "associated_source_text_by_block": {
+  "block:05697": "The figure is a UML-style sequence diagram titled sd A detailed example of installing missing trust anchors for mutual authentication in CPM4PE (Challenge 2). It shows how a user enables CPM4PE on both the EVCC and the PrivateSECC, how the EVCC and PrivateSECC establish a connection, and how missing trust anchors are exchanged and stored for mutual authentication. The diagram contains three lifelines from left to right: User1: User, shown as an actor. id1: EVCC. id2: PrivateSECC. Each lifeline descends vertically. Activation bars appear on the EVCC and PrivateSECC lifelines during self-calls, TLS communication, validation, trust-store updates, and mode changes. The top-left yellow note gives the preconditions for provisioning mode CPM4PE or Challenge 2. It states that the manufacturer’s CA shall issue a leaf certificate for each device and initialize the trust store of the devices with the related CA certificates. It also states that the manufacturers have not installed the foreign root CA certificates necessary for mutual authentication in the devices, because this may not be necessary, or the foreign root CA certificates may be invalid or may have been deleted. The top-right yellow note contrasts this with Challenge 1. It states that, in Challenge 1, the manufacturer automatically ensures that valid certificates are always installed, whereas in Challenge 2 the user is responsible for installing and renewing the certificates. The first sequence frame is labeled seq Pre-Conditions. Inside seq Pre-Conditions: EVCC performs a self-call labeled setProvisioningMode(OFF). PrivateSECC performs a self-call labeled setProvisioningMode(OFF). The explanatory text aligned with this frame states: The EVCC shall have initially switched “off” the CPM4PE. The Private SECC shall have initially switched “off” the CPM4PE. The next sequence frame is labeled seq Switch mode CPM4PE on. Inside seq Switch mode CPM4PE on, the visible messages and self-actions are: User1: User sends push(PrivSeButton) to PrivateSECC. PrivateSECC performs a self-call labeled setProvisioningMode(ON). PrivateSECC performs a self-call labeled setPairingCountdownInSeconds(120). User1: User sends push(EvButton) to EVCC. EVCC performs a self-call labeled setProvisioningMode(ON). EVCC performs a self-call labeled setPairingCountdownInSeconds(120). User1: User sends plugInThePlug to EVCC. A yellow note connected to this frame states that the user should press the buttons on both sides before charging starts and within CountdownSeconds. Otherwise, it is assumed that the trust anchors have already been installed and the handshake must continue without additional transmission of them. The explanatory text aligned with the Switch mode CPM4PE on frame states: An authorized user shall interactively press a button on his Private SECC or in the Private SECC app to switch the “CPM4PE” mode “on”. After detecting the push of a button, the Private SECC shall store the status. The Private SECC shall set its countdown. An authorized user shall interactively press a button on his EVCC or in the EVCC app to switch the “CPM4PE” mode “on”. After detecting the push of a button, the EV shall store the status. The EVCC shall set its countdown. An authorized user inserts the plug. The next large frame is labeled seq communication in CPM4PE. Inside it, the first nested frame is labeled seq build a connection. Inside seq build a connection, the visible messages and self-actions are: EVCC sends establishIPv6BasedConnection() to PrivateSECC. PrivateSECC performs a self-call labeled checkProvisioningMode(): PairingMode. EVCC performs a self-call labeled checkProvisioningMode(): PairingMode. EVCC sends clientHello() to PrivateSECC. The explanatory text aligned with the connection-building frame states: The EVCC shall establish a SDP and then a TCP / IP connection to the Private SECC. The Private SECC shall determine its current state of CPM4PE to calculate the next following activity. The EVCC shall determine its current state of CPM4PE to calculate the next following activity. The EVCC sends the TLS request (clientHello) to the Private SECC as usual for public charging. The next nested combined fragment is labeled alt PairingMode (on both sides). The first branch condition is [PairingMode==OFF]. Inside the [PairingMode==OFF] branch: PrivateSECC sends serverHello() to EVCC. EVCC performs a self-call labeled validate(). EVCC sends certificate() to PrivateSECC. PrivateSECC performs a self-call labeled validate(). The explanatory text aligned with the [PairingMode==OFF] branch states: If CPM4PE is not switched on, the Private SECC shall only send its PE Sub CA Cert chain and PE Cert, without the PE Root CA Cert, in the response serverHello to the EVCC, as normally intended for public charging, but without an OCSP response because this is optional in PE. The EVCC shall validate the PE Certificate up to the installed PE Root CA Certificate in order to authenticate the Private SECC and recognize that this is a PE. If CPM4PE is not switched on, the EVCC shall only send its Vehicle Sub CA Cert chain and Vehicle Cert, without an OEM Root CA Cert, in the response to the PrivateSECC, as normally intended for public charging. The Private SECC shall validate the Vehicle Certificate up to the installed OEM Root CA Certificate in order to authenticate the EVCC. The second branch condition is [PairingMode==ON]. Inside the [PairingMode==ON] branch, a nested alternative frame is labeled alt PairingTimeInSeconds (on both sides). Inside that nested frame, the visible condition is [setPairingCountdownInSeconds>0]. Under [setPairingCountdownInSeconds>0], the visible messages and self-actions are: PrivateSECC sends serverHello(PE Root CA Certification) to EVCC. EVCC performs a self-call labeled validateAndSetTrustStore(PE Root CA Certification): retVal. EVCC sends certificate(Vehicle Root CA certificate) to PrivateSECC. PrivateSECC performs a self-call labeled validateAndSetTrustStore(OEM Root Certificate): retVal. The explanatory text aligned with the [PairingMode==ON] branch states: In CPM4PE, the Private SECC shall put its own PE Root CA Certificate in the PE CA Certificate chain and shall send its PE Sub CA Cert chain and PE Leaf Cert with its PE Root CA Cert in the response serverHello to the EVCC, but without OCSP response because it is optional in a PE. The EV shall validate the PE Root CA Certificate and store it securely against manipulation and separately from the V2G Root CA Certificates for public charging, in a separate part of memory. In CPM4PE, the EV shall insert its own OEM Root CA Cert for mutual authentication in the Vehicle CA Cert chain and then send this as a complete certificate chain to the Private SECC. The Private SECC shall validate the OEM Root Certificate and store it securely against manipulation. After the certificate and trust-store exchange in the PairingMode==ON path: EVCC performs a self-call labeled setProvisioningMode(OFF). PrivateSECC performs a self-call labeled setProvisioningMode(OFF). The explanatory text for these final mode changes states: The EVCC shall have switched the pairing mode “off”. The Private SECC shall have switched the pairing mode “off”. The final combined fragment is labeled alt Post-Condition. Inside alt Post-Condition, the first branch condition is [retVal==SUCCESS]. Under [retVal==SUCCESS]: EVCC sends supportedAppProtocol() to PrivateSECC. The explanatory text for this success branch states: After successful mutual authentication the EV shall start the V2G communication. The second branch condition is [else]. Under [else]: EVCC sends tcp(RST) to PrivateSECC. PrivateSECC sends tcp(RST) to EVCC. The explanatory text for the error branch states: The EV should terminate communication if an error occurs. The Private SECC could terminate communication if an error occurs. The complete visible flow is: CPM4PE initially OFF on both devices → user enables CPM4PE on PrivateSECC → PrivateSECC starts a 120-second pairing countdown → user enables CPM4PE on EVCC → EVCC starts a 120-second pairing countdown → user plugs in the plug → EVCC establishes IPv6-based connection to PrivateSECC → both sides check provisioning mode → EVCC sends clientHello → either normal non-pairing TLS certificate exchange occurs when pairing mode is OFF, or CPM4PE certificate-root exchange occurs when pairing mode is ON and countdown remains above zero → EVCC and PrivateSECC switch provisioning mode OFF → if validation succeeds, supportedAppProtocol() starts V2G communication; otherwise one or both sides send tcp(RST)."
+ },
+ "linked_requirement_ids": [],
+ "linked_block_ids": [
+  "block:05697"
+ ],
+ "provenance": {
+  "source_block_ids": [
+   "block:05697"
+  ],
+  "caption_block_id": "block:05697",
+  "image_block_id": "block:05697",
+  "image_path": "",
+  "source_line_no": 18538,
+  "page_indices": [
+   1
+  ],
+  "start_page_index": 1,
+  "end_page_index": 1,
+  "physical_page": null,
+  "bbox": null
+ },
+ "delivery_contract": "This figure record is COMPLETE: the caption and the detailed description are uncropped, every associated source block is included, and no shortened summary has been substituted for the description."
+}
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+[
+  {
+    "id": "section:H.2.2",
+    "label": "parent_section",
+    "kind": "section_title",
+    "same_section": true,
+    "text": "Solution for private environments"
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "figure_semantics/1",
+  "required": {
+    "depicted_entities": [
+      {
+        "surface": "<surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ]
+  },
+  "optional": {
+    "applicability_candidates": [
+      {
+        "dimension": "<dimension>",
+        "value": "<value>",
+        "source_surface": "<source_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "branches": [
+      {
+        "condition": "<condition>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ],
+    "corresponds_to": [
+      {
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ],
+    "depicted_relationships": [
+      {
+        "source_surface": "<source_surface>",
+        "target_surface": "<target_surface>",
+        "relationship": "<relationship>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ],
+    "entity_mentions": [
+      {
+        "surface": "<surface>"
+      }
+    ],
+    "flow_steps": [
+      {
+        "step": "<step>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ],
+    "hierarchy_candidates": [
+      {
+        "candidate_type": "concept",
+        "source_label": "<source_label>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "relation_proposals": [
+      {
+        "source_surface": "<source_surface>",
+        "relation": "CONFLICTS_WITH",
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "support_type": "explicit_statement"
+      }
+    ],
+    "summary": "<summary>",
+    "unresolved_ambiguity": [
+      {
+        "description": "<description>"
+      }
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "figure_semantics/1",
+  "required": {
+    "depicted_entities": "list"
+  },
+  "optional": {
+    "applicability_candidates": "list",
+    "branches": "list",
+    "corresponds_to": "list",
+    "depicted_relationships": "list",
+    "entity_mentions": "list",
+    "flow_steps": "list",
+    "hierarchy_candidates": "list",
+    "relation_proposals": "list",
+    "summary": "str",
+    "unresolved_ambiguity": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "entity_mentions": {
+      "required": {
+        "surface": "str"
+      },
+      "optional": {
+        "kind": "str",
+        "role_in_unit": "str",
+        "quote": "str",
+        "note": "str"
+      }
+    },
+    "applicability_candidates": {
+      "required": {
+        "dimension": "str",
+        "value": "str",
+        "source_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "evidential_status": "str",
+        "confidence": "str",
+        "conflicts_with_deterministic_value": "str",
+        "note": "str"
+      }
+    },
+    "relation_proposals": {
+      "required": {
+        "source_surface": "str",
+        "relation": "str",
+        "target_surface": "str",
+        "quote": "str",
+        "support_type": "str"
+      },
+      "optional": {
+        "direction_note": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "hierarchy_candidates": {
+      "required": {
+        "candidate_type": "str",
+        "source_label": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "proposed_normalized_label": "str",
+        "parent_source_label": "str",
+        "supporting_entity_surfaces": "list",
+        "ordinal": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "depicted_entities": {
+      "required": {
+        "surface": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      },
+      "optional": {
+        "kind": "str"
+      }
+    },
+    "depicted_relationships": {
+      "required": {
+        "source_surface": "str",
+        "target_surface": "str",
+        "relationship": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      }
+    },
+    "flow_steps": {
+      "required": {
+        "step": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      },
+      "optional": {
+        "ordinal": "str",
+        "actor": "str"
+      }
+    },
+    "branches": {
+      "required": {
+        "condition": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      },
+      "optional": {
+        "leads_to": "str"
+      }
+    },
+    "corresponds_to": {
+      "required": {
+        "target_surface": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      },
+      "optional": {
+        "target_kind": "str"
+      }
+    },
+    "unresolved_ambiguity": {
+      "required": {
+        "description": "str"
+      },
+      "optional": {
+        "quote": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "applicability_candidates": {
+      "confidence": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "branches": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ]
+    },
+    "corresponds_to": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ],
+      "target_kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "depicted_entities": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ],
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "depicted_relationships": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ]
+    },
+    "entity_mentions": {
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "flow_steps": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ]
+    },
+    "hierarchy_candidates": {
+      "candidate_type": [
+        "concept",
+        "mechanism",
+        "process",
+        "stage",
+        "sub_stage",
+        "dimension",
+        "membership",
+        "part_of",
+        "stage_order",
+        "alias",
+        "process_evidence_link",
+        "stage_message_link",
+        "stage_requirement_link",
+        "stage_fsm_link"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "relation_proposals": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "relation": [
+        "CONFLICTS_WITH",
+        "DEPENDS_ON",
+        "GOVERNS",
+        "GUARDED_BY",
+        "PRODUCES_POSTCONDITION",
+        "RECEIVED_BY",
+        "REQUIRES_PRECONDITION",
+        "SENT_BY",
+        "TRIGGERED_BY",
+        "USES_TIMER"
+      ],
+      "support_type": [
+        "explicit_statement",
+        "necessary_inference",
+        "structural_link",
+        "co_mention"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "depicted_entities",
+    "depicted_relationships",
+    "flow_steps",
+    "branches",
+    "corresponds_to",
+    "unresolved_ambiguity",
+    "entity_mentions",
+    "applicability_candidates",
+    "relation_proposals",
+    "hierarchy_candidates"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+A figure with a caption and no description returns whatever the caption supports and names the rest. `unresolved_ambiguity` carrying 'no description available' is the correct, informative answer — not an empty response.
+

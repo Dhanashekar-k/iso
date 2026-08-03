@@ -1,0 +1,360 @@
+{
+ "case": "stage with a declared coverage gap — the gap must be reported, not papered over",
+ "content_digest": "0e90ef1b0a0e7858",
+ "excluded_context": [],
+ "extra": {},
+ "family": "stage_narrative",
+ "family_version": "1",
+ "fixture_id": "stage_with_gap",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "stage:ACDP:ACDP_Connect"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 32000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 3454,
+  "estimated_tokens_including_reserved_output": 5502,
+  "estimated_total_tokens": 1401,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 5044,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 12433,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1779,
+  "rendered_user_chars": 10654,
+  "rendering_overhead_chars": 7389,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 5044
+ },
+ "mode_tag": "ACDP",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "actor_roles": [
+    "EVCC",
+    "SECC"
+   ],
+   "all_field_ids_present": true,
+   "authority": "derived_model_abstraction",
+   "coverage_gaps": [
+    "source declares best-effort transcription for Figure 218"
+   ],
+   "entry_transition_ids": [
+    "transition:ACDP:17",
+    "transition:ACDP:18"
+   ],
+   "exit_transition_ids": [
+    "transition:ACDP:18",
+    "transition:ACDP:19",
+    "transition:ACDP:30"
+   ],
+   "field_id_total": 7,
+   "fields_by_owning_message": [
+    {
+     "field_count": 2,
+     "field_ids": [
+      "field:ACDP_ConnectReq.EVElectricalChargingDeviceStatus",
+      "field:ACDP_ConnectReq.Header"
+     ],
+     "owning_message": "message:ACDP_ConnectReq"
+    },
+    {
+     "field_count": 5,
+     "field_ids": [
+      "field:ACDP_ConnectRes.EVSEElectricalChargingDeviceStatus",
+      "field:ACDP_ConnectRes.EVSEMechanicalChargingDeviceStatus",
+      "field:ACDP_ConnectRes.EVSEProcessing",
+      "field:ACDP_ConnectRes.Header",
+      "field:ACDP_ConnectRes.ResponseCode"
+     ],
+     "owning_message": "message:ACDP_ConnectRes"
+    }
+   ],
+   "fsm_id": "Figure 218",
+   "governing_requirement_ids": [
+    "requirement:V2G20-4039",
+    "requirement:V2G20-4050",
+    "requirement:V2G20-4051",
+    "requirement:V2G20-4052",
+    "requirement:V2G20-4061",
+    "requirement:V2G20-4070",
+    "requirement:V2G20-4071",
+    "requirement:V2G20-4072"
+   ],
+   "input_schema": "stage_card",
+   "message_ids": [
+    "message:ACDP_ConnectReq",
+    "message:ACDP_ConnectRes"
+   ],
+   "mode": "ACDP",
+   "output_view": "routing_text (never source_text)",
+   "predecessor_stage_ids": [
+    "stage:ACDP:ScheduleExchange"
+   ],
+   "record_kind": "stage",
+   "response_code_ids": [
+    "response_code:FAILED",
+    "response_code:FAILED_SequenceError",
+    "response_code:FAILED_UnknownSession",
+    "response_code:OK"
+   ],
+   "stage_id": "stage:ACDP:ACDP_Connect",
+   "state_label": "ACDP_Connect",
+   "successor_stage_ids": [
+    "stage:ACDP:ACDP_Disconnect",
+    "stage:ACDP:DC_CableCheck"
+   ],
+   "timer_ids": [
+    "timer:V2G_EVCC_Msg_Timeout",
+    "timer:V2G_SECC_Msg_Performance_Time"
+   ],
+   "unit_id": "stage:ACDP:ACDP_Connect"
+  },
+  "primary_evidence": [
+   {
+    "id": "stage:ACDP:ACDP_Connect",
+    "kind": "stage_card",
+    "record": {
+     "actor_roles": [
+      "EVCC",
+      "SECC"
+     ],
+     "all_field_ids_present": true,
+     "applicability": {
+      "applicability_scope": "EXPLICIT",
+      "connection": [],
+      "connection_status": "not_computed",
+      "control": [],
+      "control_status": "not_computed",
+      "directionality": [],
+      "directionality_status": "not_computed",
+      "mode": [
+       "ACDP"
+      ],
+      "mode_status": "explicit",
+      "modes": [
+       "ACDP"
+      ],
+      "service_variant": [],
+      "service_variant_status": "not_computed",
+      "transfer_family": [],
+      "transfer_family_status": "not_computed"
+     },
+     "authority": "derived_model_abstraction",
+     "branch_transition_ids": [
+      "transition:ACDP:18",
+      "transition:ACDP:19",
+      "transition:ACDP:30"
+     ],
+     "coverage_gaps": [
+      "source declares best-effort transcription for Figure 218"
+     ],
+     "entry_transition_ids": [
+      "transition:ACDP:17",
+      "transition:ACDP:18"
+     ],
+     "evidence": [
+      {
+       "digest": "sha256:20479d880ca52b56b2fca589c828b3f602b14fbf363b651c3e52bdbb854fb138",
+       "quote": "state ST12: ACDP_Connect",
+       "source_type": "fsm",
+       "source_unit_id": "acdp_sequence.json"
+      },
+      {
+       "section_id": "section:8.6.4.5.2.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-4039"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.5",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-4050"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.5",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-4051"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.5",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-4052"
+      },
+      {
+       "section_id": "section:8.6.4.6.2.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-4061"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.5",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-4070"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.5",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-4071"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.5",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-4072"
+      }
+     ],
+     "exit_transition_ids": [
+      "transition:ACDP:18",
+      "transition:ACDP:19",
+      "transition:ACDP:30"
+     ],
+     "field_id_total": 7,
+     "fields_by_owning_message": [
+      {
+       "field_count": 2,
+       "field_ids": [
+        "field:ACDP_ConnectReq.EVElectricalChargingDeviceStatus",
+        "field:ACDP_ConnectReq.Header"
+       ],
+       "owning_message": "message:ACDP_ConnectReq"
+      },
+      {
+       "field_count": 5,
+       "field_ids": [
+        "field:ACDP_ConnectRes.EVSEElectricalChargingDeviceStatus",
+        "field:ACDP_ConnectRes.EVSEMechanicalChargingDeviceStatus",
+        "field:ACDP_ConnectRes.EVSEProcessing",
+        "field:ACDP_ConnectRes.Header",
+        "field:ACDP_ConnectRes.ResponseCode"
+       ],
+       "owning_message": "message:ACDP_ConnectRes"
+      }
+     ],
+     "fields_with_no_resolvable_owner": [],
+     "fsm_id": "Figure 218",
+     "governing_requirement_ids": [
+      "requirement:V2G20-4039",
+      "requirement:V2G20-4050",
+      "requirement:V2G20-4051",
+      "requirement:V2G20-4052",
+      "requirement:V2G20-4061",
+      "requirement:V2G20-4070",
+      "requirement:V2G20-4071",
+      "requirement:V2G20-4072"
+     ],
+     "governing_requirements_by_actor": {
+      "EVCC": [
+       "requirement:V2G20-4039",
+       "requirement:V2G20-4050",
+       "requirement:V2G20-4051",
+       "requirement:V2G20-4052"
+      ],
+      "SECC": [
+       "requirement:V2G20-4061",
+       "requirement:V2G20-4070",
+       "requirement:V2G20-4071",
+       "requirement:V2G20-4072"
+      ]
+     },
+     "is_entry": false,
+     "is_exit": false,
+     "message_ids": [
+      "message:ACDP_ConnectReq",
+      "message:ACDP_ConnectRes"
+     ],
+     "mode": "ACDP",
+     "narrative_status": "not_evaluated",
+     "note": "grouped by owner for readability; NO field id was dropped, sampled or summarised — field_id_total equals the stage's field count",
+     "parallel_features": [],
+     "predecessor_stage_ids": [
+      "stage:ACDP:ScheduleExchange"
+     ],
+     "process_text": "Stage ACDP_Connect in the ACDP charging process (Figure 218).\nState: state:ACDP:ACDP_Connect.\nMessages: message:ACDP_ConnectReq, message:ACDP_ConnectRes.\nActors with governing requirements: EVCC, SECC.\nEntry transitions: 2; exit transitions: 3; self-loops: 1; branching exits: 3.\nGoverning requirements: 8.\nResponse codes reachable via its messages: 4.\nTimers named for its messages: timer:V2G_EVCC_Msg_Timeout, timer:V2G_SECC_Msg_Performance_Time.\nPredecessor stages: stage:ACDP:ScheduleExchange.\nSuccessor stages: stage:ACDP:ACDP_Disconnect, stage:ACDP:DC_CableCheck.\nDeclared coverage gaps: source declares best-effort transcription for Figure 218.",
+     "response_code_ids": [
+      "response_code:FAILED",
+      "response_code:FAILED_SequenceError",
+      "response_code:FAILED_UnknownSession",
+      "response_code:OK"
+     ],
+     "self_loop_transition_ids": [
+      "transition:ACDP:18"
+     ],
+     "stage_id": "stage:ACDP:ACDP_Connect",
+     "state_id": "state:ACDP:ACDP_Connect",
+     "state_label": "ACDP_Connect",
+     "successor_stage_ids": [
+      "stage:ACDP:ACDP_Disconnect",
+      "stage:ACDP:DC_CableCheck"
+     ],
+     "timer_ids": [
+      "timer:V2G_EVCC_Msg_Timeout",
+      "timer:V2G_SECC_Msg_Performance_Time"
+     ]
+    }
+   }
+  ],
+  "unit_id": "stage:ACDP:ACDP_Connect",
+  "unit_type": "stage"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_2079d855a90a3cebc20e2242",
+ "request_digest": "0ba786d5668256845891ba700e4192dda4e97071ccc08d005b02c97ccee736ad",
+ "response_schema": "stage_narrative/1",
+ "selector": "first stage with a non-empty coverage_gaps list",
+ "unit_id": "stage:ACDP:ACDP_Connect"
+}

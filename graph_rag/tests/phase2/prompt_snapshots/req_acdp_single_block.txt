@@ -1,0 +1,297 @@
+# prompt_contract_version: p2-prompt-8
+# family: requirement_semantics@2
+# response_schema: requirement_semantics/2
+# prompt_id: pid_b89c4a6cf2930acfbeb00e76
+# content_digest: c690928e2e72030c
+# request_digest: db4b31e37f24f6d71bd5ded1037a3d540f5893851a0477eb3dbad52ba8f0d6ef
+# unit_id: requirement:V2G20-4011
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["section:8.3.5.7", "su:note:15c2a5c98066"], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["requirement:V2G20-4011"]}
+# evidence_zones: {"CONTEXT": ["section:8.3.5.7", "su:note:15c2a5c98066"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["requirement:V2G20-4011"]}
+# packet_identity: {"family_version": "2", "model_id": null, "packet_digest": "db4b31e37f24f6d71bd5ded1037a3d540f5893851a0477eb3dbad52ba8f0d6ef", "packet_id": "pid_b89c4a6cf2930acfbeb00e76", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "requirement_semantics/2", "section_id": "section:8.3.5.7.1", "source_entity_id": "requirement:V2G20-4011", "structural_markers": [], "token_count": {"estimated_input_tokens": 2641, "estimated_tokens_including_reserved_output": 4689, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 2641, "estimated_tokens_including_reserved_output": 4689, "estimated_total_tokens": 133, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 241, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 237, "rendered_input_chars": 9507, "reserved_output_tokens": 2048, "total_context_chars": 478}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one complete normative unit. All of its ordered segments belong to the SAME requirement; treat them as one body, not as separate statements.
+The deterministic layer already knows this requirement's id, section, clause path and the FSM transitions that reference it. Do not restate them as findings.
+===== USER =====
+Read the complete normative unit and emit its typed obligation semantics.
+- `modality` is the unit's own auxiliary verb, not your judgement of importance. If the unit contains NO auxiliary verb at all — a discretion statement, a definition, a structural rule — return `non_normative_or_unspecified`. Do not pick the modal you think was meant.
+- `actor` is the obligation holder AS THE UNIT NAMES IT. If the holder is not the EVCC or the SECC — 'each V2G entity', 'the CSO', 'the OEM', 'the issuing CA' — return `not_stated`. Naming the third party is not an option and neither is picking whichever of EVCC/SECC seems closer.
+- Every `referenced_*` entry must be a verbatim token from the unit body.
+- `preconditions`, `postconditions`, `exceptions` and `trigger` each need a verbatim `quote` from the unit body.
+- `summary` and `query_intents` are routing text. They are NOT grounded and are never citable; keep them short and factual.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "applicability_cues": {
+    "mode": {
+      "value": [
+        "ACDP"
+      ],
+      "status": "inherited"
+    },
+    "transfer_family": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "connection": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "directionality": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "control": {
+      "value": [],
+      "status": "not_computed"
+    },
+    "service_variant": {
+      "value": [],
+      "status": "not_computed"
+    }
+  },
+  "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.5 Complex data types > 8.3.5.7 ACDP > 8.3.5.7.1 EVTechnicalStatusType",
+  "discourse_role": "normative",
+  "fsm_referenced": false,
+  "modes": [
+    "ACDP"
+  ],
+  "normative_completeness": "assembled",
+  "ownership_status": "owned",
+  "requirement_id": "V2G20-4011",
+  "requirement_marker_policy": "the leading `[V2G20-XXXX]` marker is removed from the MODEL-FACING body only; Phase 1's `normative_text` keeps it verbatim, and the id is here in metadata, where a claim can never ground",
+  "requirement_marker_removed_from_body": "[V2G20-4011] ",
+  "section_id": "section:8.3.5.7.1",
+  "section_source": "phase1_normative_unit",
+  "section_title": "EVTechnicalStatusType",
+  "source_artifact_id": "block:04086",
+  "source_artifact_kind": "block",
+  "unit_id": "requirement:V2G20-4011"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "requirement:V2G20-4011",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4011",
+    "leading_marker_removed": true,
+    "text": "The EVCC and the SECC shall implement the message elements as defined in Figure 211 and Table 202. The elements of this message are used according to Table 202. Table 203 below lists the EV errorCodeType related to the ACDP_SystemStatus."
+  }
+]
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+[
+  {
+    "id": "section:8.3.5.7",
+    "label": "parent_section",
+    "kind": "section_title",
+    "same_section": true,
+    "text": "ACDP"
+  },
+  {
+    "id": "su:note:15c2a5c98066",
+    "label": "parent_section",
+    "kind": "section_intro",
+    "same_section": true,
+    "text": "NOTE The EVImmobilizationRequest element provides information whether the charging process was aborted due to an error or otherwise intentionally by the driver releasing the hand brake. This information is important for remote diagnosis."
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "requirement_semantics/2",
+  "required": {
+    "action": [
+      "<value>"
+    ],
+    "actor": [
+      "EVCC"
+    ],
+    "modality": "shall",
+    "referenced_fields": [
+      "<value>"
+    ],
+    "referenced_messages": [
+      "<value>"
+    ],
+    "referenced_response_codes": [
+      "<value>"
+    ],
+    "referenced_states": [
+      "<value>"
+    ],
+    "referenced_timers": [
+      "<value>"
+    ],
+    "summary": "<summary>"
+  },
+  "optional": {
+    "applicability_cues": [
+      "<value>"
+    ],
+    "dependency_candidates": [
+      {
+        "requirement_id": "<requirement_id>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "error_behaviour": [
+      "<value>"
+    ],
+    "exceptions": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "object": [
+      "<value>"
+    ],
+    "postconditions": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "preconditions": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "query_intents": [
+      "<value>"
+    ],
+    "timing_constraints": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "trigger": [
+      {
+        "text": "<text>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "requirement_semantics/2",
+  "required": {
+    "action": "list",
+    "actor": "list",
+    "modality": "str",
+    "referenced_fields": "list",
+    "referenced_messages": "list",
+    "referenced_response_codes": "list",
+    "referenced_states": "list",
+    "referenced_timers": "list",
+    "summary": "str"
+  },
+  "optional": {
+    "applicability_cues": "list",
+    "dependency_candidates": "list",
+    "error_behaviour": "list",
+    "exceptions": "list",
+    "object": "list",
+    "postconditions": "list",
+    "preconditions": "list",
+    "query_intents": "list",
+    "timing_constraints": "list",
+    "trigger": "list"
+  },
+  "allowed_values": {
+    "actor": [
+      "EVCC",
+      "SECC",
+      "not_stated"
+    ],
+    "modality": [
+      "shall",
+      "shall_not",
+      "should",
+      "should_not",
+      "may",
+      "may_not",
+      "informative",
+      "non_normative_or_unspecified"
+    ]
+  },
+  "item_schemas": {
+    "trigger": {
+      "required": {
+        "text": "str",
+        "quote": "str"
+      }
+    },
+    "preconditions": {
+      "required": {
+        "text": "str",
+        "quote": "str"
+      }
+    },
+    "postconditions": {
+      "required": {
+        "text": "str",
+        "quote": "str"
+      }
+    },
+    "exceptions": {
+      "required": {
+        "text": "str",
+        "quote": "str"
+      }
+    },
+    "timing_constraints": {
+      "required": {
+        "text": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "timer": "str"
+      }
+    },
+    "dependency_candidates": {
+      "required": {
+        "requirement_id": "str",
+        "quote": "str"
+      }
+    }
+  },
+  "item_allowed_values": {},
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "trigger",
+    "preconditions",
+    "postconditions",
+    "exceptions",
+    "timing_constraints",
+    "referenced_messages",
+    "referenced_fields",
+    "referenced_timers",
+    "referenced_states",
+    "referenced_response_codes"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+Per-field: name the category in `abstentions`. If mentions were emitted and none grounds in the unit body, the whole envelope is quarantined, not dropped.
+

@@ -1,0 +1,620 @@
+{
+ "by_family": {
+  "applicability_cue": 6,
+  "definition_semantics": 1,
+  "example_semantics": 1,
+  "field_semantics": 8,
+  "figure_semantics": 2,
+  "fsm_semantics": 2,
+  "note_semantics": 2,
+  "passage_enrichment": 8,
+  "relation_generate": 4,
+  "relation_verify": 3,
+  "requirement_assertions": 2,
+  "requirement_semantics": 11,
+  "section_prose": 3,
+  "stage_narrative": 6,
+  "table_semantics": 2,
+  "transition_semantics": 8
+ },
+ "by_mode": {
+  "AC": 10,
+  "ACDP": 6,
+  "ANNEX": 9,
+  "COMMON": 40,
+  "DC": 3,
+  "WPT": 1
+ },
+ "cases": [
+  "FSM-governed requirement with a long body — implicit but supportable relations",
+  "a NOTE whose Phase 1 association is DECLARED unresolved",
+  "a NOTE — informative, must not be read as an obligation",
+  "a clause-3 definition entry",
+  "a co-mention presented as if it were a dependency — must be rejected",
+  "a figure with little or no description, where the caption is all there is",
+  "a figure with the fullest DERIVED description — the authority-split case",
+  "a mode named only in the body, never by the structure — a CANDIDATE for Pass 2, never a Pass 1 value",
+  "a one-clause normative unit, where ONE assertion is the correct answer",
+  "a real deterministic GOVERNS edge presented for independent verification",
+  "a state with no outgoing transition — a branch-free case",
+  "a whole primary process record",
+  "an EXAMPLE source unit",
+  "an EXAMPLE — informative, must not be read as an obligation",
+  "an ordinary NOTE",
+  "clear AC-only evidence",
+  "clear DC-only evidence",
+  "complete single-block requirement scoped to AC",
+  "complete single-block requirement scoped to ACDP",
+  "complete single-block requirement scoped to DC",
+  "complete single-block requirement scoped to WPT",
+  "complete table too large for the input allowance — flagged, never cut",
+  "complex-type field with type nesting",
+  "conflicting applicability evidence — Phase 2 refuses to adjudicate",
+  "enumeration field",
+  "field from a table Phase 1 marked positional — header recovered by exact in-band literal match",
+  "field whose element name needed a declared normalisation",
+  "field with a unit or a numeric limit",
+  "figure description",
+  "incomplete or conflicted requirement — the model must abstain",
+  "longest table in the corpus — every row sent, none bounded",
+  "no applicability evidence — must stay unknown, never become COMMON",
+  "normal (single-exit) transition with governing references",
+  "optional or conditional field",
+  "optional_parallel_feature record — NOT a transition, no from/to state",
+  "ordinary normative prose block",
+  "prose interrupted by typed records — structural markers at their actual source positions",
+  "requirement assembled across more than one Phase 1 block",
+  "requirement carrying a stated condition",
+  "requirement carrying an exception",
+  "requirement mentioning 4+ entities — co-mention must NOT become a relation",
+  "requirement naming a timer verbatim",
+  "requirement referenced by an FSM transition",
+  "requirement whose Phase 1 owner is a table row, not prose",
+  "requirement with an EMPTY candidate space — the gap must be declared, not filled",
+  "requirement with several grounded mentions — an explicitly supportable relation",
+  "response-code field",
+  "self-loop — a real transition that must be preserved",
+  "shared evidence across two or more transfer families",
+  "short table — all rows fit",
+  "simple-type field",
+  "stage carrying an optional parallel feature",
+  "stage touching an unresolved requirement reference",
+  "stage with a declared coverage gap — the gap must be reported, not papered over",
+  "stage with a self-loop",
+  "table inside an annex",
+  "the LONGEST normative unit — the only shape on which a singular reading is visibly wrong",
+  "the best-populated stage card in the corpus",
+  "the largest logical table by row count — where per-row extraction and the output-token budget both fail first",
+  "the largest whole-section prose packet — the §5.4 fit case",
+  "the most-branching FSM state — where branch meaning is worth recovering and where linked-body context reduction fires",
+  "the same GOVERNS edge with its endpoints swapped — direction must fail",
+  "the smallest logical table",
+  "the smallest whole-section prose packet",
+  "transition citing a requirement that does not resolve — retained verbatim",
+  "transition into the FSM exit state (terminal)",
+  "transition leaving the FSM entry state",
+  "transition out of a branching state — the model must tell branch from normal",
+  "transition with the most EVCC and SECC references in the corpus"
+ ],
+ "cases_with_no_corpus_match": [
+  {
+   "case": "an ambiguous open mention",
+   "family": "canonical_adjudicate",
+   "fixture_id": "canonical_adjudicate_record_driven",
+   "reason": "record-driven family: its input is produced by an earlier wave and does not exist as a corpus record, so a fixture would be synthetic. Covered by tests/phase2/test_fgh_contracts.py"
+  },
+  {
+   "case": "a triggered reconciliation group",
+   "family": "targeted_reconcile",
+   "fixture_id": "targeted_reconcile_record_driven",
+   "reason": "record-driven family: its input is produced by an earlier wave and does not exist as a corpus record, so a fixture would be synthetic. Covered by tests/phase2/test_fgh_contracts.py"
+  }
+ ],
+ "families_without_a_fixture": [
+  "canonical_adjudicate",
+  "targeted_reconcile"
+ ],
+ "mode_tags_missing": [],
+ "mode_tags_required": [
+  "AC",
+  "DC",
+  "WPT",
+  "ACDP",
+  "COMMON",
+  "ANNEX"
+ ],
+ "note": "each fixture is the FIRST match in sorted id order for a stated structural property, so the set is reproducible and a missing case is a visible gap rather than a silent omission",
+ "overlap_comparison": [
+  {
+   "family": "requirement_semantics",
+   "fixture_id": "req_with_condition",
+   "variants": {
+    "A": {
+     "estimated_total_tokens": 23,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-096"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 0,
+     "total_context_chars": 83
+    },
+    "B": {
+     "estimated_total_tokens": 94,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [
+       "section:7.8.3",
+       "su:ordinary_prose:007534d2b57c"
+      ],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-096"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 257,
+     "total_context_chars": 340
+    },
+    "C": {
+     "estimated_total_tokens": 94,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [
+       "section:7.8.3",
+       "su:ordinary_prose:007534d2b57c"
+      ],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-096"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 257,
+     "total_context_chars": 340
+    }
+   }
+  },
+  {
+   "family": "requirement_semantics",
+   "fixture_id": "req_fsm_referenced",
+   "variants": {
+    "A": {
+     "estimated_total_tokens": 89,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-1032"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 0,
+     "total_context_chars": 320
+    },
+    "B": {
+     "estimated_total_tokens": 112,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [
+       "section:8.3.4.1",
+       "su:note:0aabace69328"
+      ],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-1032"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 83,
+     "total_context_chars": 403
+    },
+    "C": {
+     "estimated_total_tokens": 155,
+     "excluded_count": 0,
+     "fsm_chars": 155,
+     "included": {
+      "bounded_neighbouring_context": [
+       "section:8.3.4.1",
+       "su:note:0aabace69328"
+      ],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [
+       "transition:ACDP:29"
+      ],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-1032"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 83,
+     "total_context_chars": 558
+    }
+   }
+  },
+  {
+   "family": "passage_enrichment",
+   "fixture_id": "passage_note",
+   "variants": {
+    "A": {
+     "estimated_total_tokens": 20,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "block:00081"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 0,
+     "total_context_chars": 72
+    },
+    "B": {
+     "estimated_total_tokens": 43,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [
+       "su:definition_entry:ecc791383f85",
+       "section:3"
+      ],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "block:00081"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 84,
+     "total_context_chars": 156
+    },
+    "C": {
+     "estimated_total_tokens": 43,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [
+       "su:definition_entry:ecc791383f85",
+       "section:3"
+      ],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "block:00081"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 84,
+     "total_context_chars": 156
+    }
+   }
+  },
+  {
+   "family": "field_semantics",
+   "fixture_id": "field_enumeration",
+   "variants": {
+    "A": {
+     "estimated_total_tokens": 27,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "table:57:row:1#semantics"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 0,
+     "total_context_chars": 98
+    },
+    "B": {
+     "estimated_total_tokens": 2010,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [
+       "table:57"
+      ],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "table:57:row:1#semantics"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 7137,
+     "total_context_chars": 7235
+    },
+    "C": {
+     "estimated_total_tokens": 2040,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [
+       "table:57"
+      ],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [
+       "table:57:row:1#type",
+       "table:57:row:1#other_cells"
+      ],
+      "primary_evidence": [
+       "table:57:row:1#semantics"
+      ]
+     },
+     "linked_chars": 110,
+     "neighbour_chars": 7137,
+     "total_context_chars": 7345
+    }
+   }
+  },
+  {
+   "family": "transition_semantics",
+   "fixture_id": "transition_branching",
+   "variants": {
+    "A": {
+     "reason": "transition_semantics/transition:AC:10: this family requires FSM authority context and the packet has none",
+     "refused_by_context_policy": true
+    },
+    "B": {
+     "reason": "transition_semantics/transition:AC:10: this family requires FSM authority context and the packet has none",
+     "refused_by_context_policy": true
+    },
+    "C": {
+     "estimated_total_tokens": 1090,
+     "excluded_count": 0,
+     "fsm_chars": 663,
+     "included": {
+      "bounded_neighbouring_context": [],
+      "candidate_entities": [],
+      "derived_context": [],
+      "fsm_authority": [
+       "transition:AC:10#siblings"
+      ],
+      "linked_evidence": [
+       "requirement:V2G20-1584",
+       "requirement:V2G20-1979",
+       "requirement:V2G20-2221",
+       "requirement:V2G20-2232",
+       "requirement:V2G20-2233",
+       "requirement:V2G20-2234"
+      ],
+      "primary_evidence": [
+       "transition:AC:10"
+      ]
+     },
+     "linked_chars": 3086,
+     "neighbour_chars": 0,
+     "total_context_chars": 3925
+    }
+   }
+  },
+  {
+   "family": "relation_generate",
+   "fixture_id": "rel_gen_comention_trap",
+   "variants": {
+    "A": {
+     "estimated_total_tokens": 187,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [],
+      "candidate_entities": [
+       "state:AC:Authorization",
+       "state:ACDP:Authorization",
+       "state:DC:Authorization",
+       "state:WPT:Authorization"
+      ],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-1059"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 0,
+     "total_context_chars": 672
+    },
+    "B": {
+     "estimated_total_tokens": 187,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [],
+      "candidate_entities": [
+       "state:AC:Authorization",
+       "state:ACDP:Authorization",
+       "state:DC:Authorization",
+       "state:WPT:Authorization"
+      ],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-1059"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 0,
+     "total_context_chars": 672
+    },
+    "C": {
+     "estimated_total_tokens": 187,
+     "excluded_count": 0,
+     "fsm_chars": 0,
+     "included": {
+      "bounded_neighbouring_context": [],
+      "candidate_entities": [
+       "state:AC:Authorization",
+       "state:ACDP:Authorization",
+       "state:DC:Authorization",
+       "state:WPT:Authorization"
+      ],
+      "derived_context": [],
+      "fsm_authority": [],
+      "linked_evidence": [],
+      "primary_evidence": [
+       "requirement:V2G20-1059"
+      ]
+     },
+     "linked_chars": 0,
+     "neighbour_chars": 0,
+     "total_context_chars": 672
+    }
+   }
+  }
+ ],
+ "selection_is_property_driven": true,
+ "size_statistics": {
+  "fixtures_flagged_context_too_large": [],
+  "fixtures_over_primary_budget": [
+   "fsm_semantics_terminal"
+  ],
+  "fixtures_over_total_budget": [],
+  "note": "a fixture over budget is FLAGGED, never truncated",
+  "per_family": {
+   "applicability_cue": {
+    "max_chars": 840,
+    "mean_chars": 345,
+    "min_chars": 204,
+    "n": 6
+   },
+   "definition_semantics": {
+    "max_chars": 208,
+    "mean_chars": 208,
+    "min_chars": 208,
+    "n": 1
+   },
+   "example_semantics": {
+    "max_chars": 264,
+    "mean_chars": 264,
+    "min_chars": 264,
+    "n": 1
+   },
+   "field_semantics": {
+    "max_chars": 12673,
+    "mean_chars": 6728,
+    "min_chars": 4251,
+    "n": 8
+   },
+   "figure_semantics": {
+    "max_chars": 18653,
+    "mean_chars": 10103,
+    "min_chars": 1554,
+    "n": 2
+   },
+   "fsm_semantics": {
+    "max_chars": 11093,
+    "mean_chars": 8790,
+    "min_chars": 6487,
+    "n": 2
+   },
+   "note_semantics": {
+    "max_chars": 606,
+    "mean_chars": 448,
+    "min_chars": 290,
+    "n": 2
+   },
+   "passage_enrichment": {
+    "max_chars": 21472,
+    "mean_chars": 7369,
+    "min_chars": 112,
+    "n": 8
+   },
+   "relation_generate": {
+    "max_chars": 2382,
+    "mean_chars": 952,
+    "min_chars": 215,
+    "n": 4
+   },
+   "relation_verify": {
+    "max_chars": 2004,
+    "mean_chars": 890,
+    "min_chars": 333,
+    "n": 3
+   },
+   "requirement_assertions": {
+    "max_chars": 2969,
+    "mean_chars": 1484,
+    "min_chars": 0,
+    "n": 2
+   },
+   "requirement_semantics": {
+    "max_chars": 631,
+    "mean_chars": 396,
+    "min_chars": 0,
+    "n": 11
+   },
+   "section_prose": {
+    "max_chars": 12498,
+    "mean_chars": 8171,
+    "min_chars": 90,
+    "n": 3
+   },
+   "stage_narrative": {
+    "max_chars": 9909,
+    "mean_chars": 5906,
+    "min_chars": 3612,
+    "n": 6
+   },
+   "table_semantics": {
+    "max_chars": 21472,
+    "mean_chars": 12640,
+    "min_chars": 3809,
+    "n": 2
+   },
+   "transition_semantics": {
+    "max_chars": 11711,
+    "mean_chars": 2967,
+    "min_chars": 990,
+    "n": 8
+   }
+  }
+ },
+ "total": 69
+}

@@ -1,0 +1,562 @@
+# prompt_contract_version: p2-prompt-8
+# family: stage_narrative@1
+# response_schema: stage_narrative/1
+# prompt_id: pid_84abd30f201f3e82e746029c
+# content_digest: 0e90ef1b0a0e7858
+# request_digest: 11c0c4e640cb2e9d0736efd0459a8bbaa67ec6b00604e47d5bf6d8b789263c4f
+# unit_id: stage:AC:Authorization
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["stage:AC:Authorization"]}
+# evidence_zones: {"CONTEXT": [], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["stage:AC:Authorization"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "11c0c4e640cb2e9d0736efd0459a8bbaa67ec6b00604e47d5bf6d8b789263c4f", "packet_id": "pid_84abd30f201f3e82e746029c", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "stage_narrative/1", "section_id": null, "source_entity_id": "stage:AC:Authorization", "structural_markers": [], "token_count": {"estimated_input_tokens": 5157, "estimated_tokens_including_reserved_output": 7205, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 5157, "estimated_tokens_including_reserved_output": 7205, "estimated_total_tokens": 2752, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 0, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 9909, "rendered_input_chars": 18566, "reserved_output_tokens": 2048, "total_context_chars": 9909}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: the narrative of ONE record, which is EITHER a stage card (`input_schema: stage_card`) OR a mode-route record (`input_schema: mode_route_record`). The metadata says which, and the two are not interchangeable: a stage card has a state label, messages and entry/exit transitions; a process record has an ordered list of stage ids, an entry and an exit stage, and an `order_status` that may say the order is breadth-first because the topology contains cycles. Write about the shape you were actually given.
+Your input is a STRUCTURED RECORD, not source text — this family is synthesis, not extraction.
+You may not introduce any id that is not in the supplied record. Every sentence must be reconstructible from it.
+Your output is a DERIVED MODEL ABSTRACTION written to `routing_text`. It is never written to `source_text`, is not ISO text, and can never satisfy a citation.
+The record's `coverage_gaps` are facts about what is missing. Report them; do not paper over them with plausible protocol knowledge.
+===== USER =====
+Write the stage's routing narrative from the record.
+- `summary`: two or three sentences on what happens at this stage.
+- `purpose`: why the stage exists in this process.
+- `normal_path`: the expected message exchange, using only ids from the record.
+- `error_paths`: only those the record's response codes and exit transitions support.
+- `gaps`: restate the record's coverage gaps, plus anything the record cannot answer.
+- For a stage card, the field inventory is grouped by owning message. Every field id is present — the grouping is a restructuring, not a summary — so an id you cannot find in it does not belong to this stage.
+- For a process record, `normal_path` is the ordered stage sequence, and if `order_status` says the order is breadth-first because of cycles, say so rather than presenting it as a strict sequence.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "actor_roles": [
+    "EVCC",
+    "SECC"
+  ],
+  "all_field_ids_present": true,
+  "authority": "derived_model_abstraction",
+  "coverage_gaps": [],
+  "entry_transition_ids": [
+    "transition:AC:4",
+    "transition:AC:7",
+    "transition:AC:9"
+  ],
+  "exit_transition_ids": [
+    "transition:AC:10",
+    "transition:AC:25",
+    "transition:AC:8",
+    "transition:AC:9"
+  ],
+  "field_id_total": 7,
+  "fields_by_owning_message": [
+    {
+      "owning_message": "message:AuthorizationReq",
+      "field_count": 4,
+      "field_ids": [
+        "field:AuthorizationReq.EIM_AReqAuthorizationMode",
+        "field:AuthorizationReq.Header",
+        "field:AuthorizationReq.PnC_AReqAuthorizationMode",
+        "field:AuthorizationReq.SelectedAuthorizationService"
+      ]
+    },
+    {
+      "owning_message": "message:AuthorizationRes",
+      "field_count": 3,
+      "field_ids": [
+        "field:AuthorizationRes.EVSEProcessing",
+        "field:AuthorizationRes.Header",
+        "field:AuthorizationRes.ResponseCode"
+      ]
+    }
+  ],
+  "fsm_id": "Figure 215",
+  "governing_requirement_ids": [
+    "requirement:V2G20-1577",
+    "requirement:V2G20-1579",
+    "requirement:V2G20-1580",
+    "requirement:V2G20-1581",
+    "requirement:V2G20-1582",
+    "requirement:V2G20-1583",
+    "requirement:V2G20-1584",
+    "requirement:V2G20-1970",
+    "requirement:V2G20-1971",
+    "requirement:V2G20-1973",
+    "requirement:V2G20-1975",
+    "requirement:V2G20-1976",
+    "requirement:V2G20-1977",
+    "requirement:V2G20-1978",
+    "requirement:V2G20-1979",
+    "requirement:V2G20-2131",
+    "requirement:V2G20-2221",
+    "requirement:V2G20-2223",
+    "requirement:V2G20-2224",
+    "requirement:V2G20-2225",
+    "requirement:V2G20-2226",
+    "requirement:V2G20-2227",
+    "requirement:V2G20-2228",
+    "requirement:V2G20-2229",
+    "requirement:V2G20-2230",
+    "requirement:V2G20-2231",
+    "requirement:V2G20-2232",
+    "requirement:V2G20-2233",
+    "requirement:V2G20-2234",
+    "requirement:V2G20-2644",
+    "requirement:V2G20-2645"
+  ],
+  "input_schema": "stage_card",
+  "message_ids": [
+    "message:AuthorizationReq",
+    "message:AuthorizationRes"
+  ],
+  "mode": "AC",
+  "output_view": "routing_text (never source_text)",
+  "predecessor_stage_ids": [
+    "stage:AC:AuthorizationSetup",
+    "stage:AC:CertificateInstallation"
+  ],
+  "record_kind": "stage",
+  "response_code_ids": [
+    "response_code:FAILED",
+    "response_code:FAILED_SequenceError",
+    "response_code:FAILED_SignatureError",
+    "response_code:FAILED_UnknownSession",
+    "response_code:OK",
+    "response_code:OK_CertificateExpiresSoon",
+    "response_code:WARNING_AuthorizationSelectionInvalid",
+    "response_code:WARNING_CertificateExpired",
+    "response_code:WARNING_CertificateNotYetValid",
+    "response_code:WARNING_CertificateRevoked",
+    "response_code:WARNING_CertificateValidationError",
+    "response_code:WARNING_ChallengeInvalid",
+    "response_code:WARNING_EIMAuthorizationFailure",
+    "response_code:WARNING_GeneralPnCAuthorizationError",
+    "response_code:WARNING_eMSPUnknown"
+  ],
+  "stage_id": "stage:AC:Authorization",
+  "state_label": "Authorization",
+  "successor_stage_ids": [
+    "stage:AC:CertificateInstallation",
+    "stage:AC:ServiceDiscovery",
+    "stage:AC:SessionStop"
+  ],
+  "timer_ids": [
+    "timer:V2G_EVCC_Msg_Timeout",
+    "timer:V2G_SECC_Msg_Performance_Time"
+  ],
+  "unit_id": "stage:AC:Authorization"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+--- STRUCTURED RECORD {"id": "stage:AC:Authorization", "kind": "stage_card"} ---
+{
+ "stage_id": "stage:AC:Authorization",
+ "mode": "AC",
+ "fsm_id": "Figure 215",
+ "state_id": "state:AC:Authorization",
+ "state_label": "Authorization",
+ "message_ids": [
+  "message:AuthorizationReq",
+  "message:AuthorizationRes"
+ ],
+ "response_code_ids": [
+  "response_code:FAILED",
+  "response_code:FAILED_SequenceError",
+  "response_code:FAILED_SignatureError",
+  "response_code:FAILED_UnknownSession",
+  "response_code:OK",
+  "response_code:OK_CertificateExpiresSoon",
+  "response_code:WARNING_AuthorizationSelectionInvalid",
+  "response_code:WARNING_CertificateExpired",
+  "response_code:WARNING_CertificateNotYetValid",
+  "response_code:WARNING_CertificateRevoked",
+  "response_code:WARNING_CertificateValidationError",
+  "response_code:WARNING_ChallengeInvalid",
+  "response_code:WARNING_EIMAuthorizationFailure",
+  "response_code:WARNING_GeneralPnCAuthorizationError",
+  "response_code:WARNING_eMSPUnknown"
+ ],
+ "entry_transition_ids": [
+  "transition:AC:4",
+  "transition:AC:7",
+  "transition:AC:9"
+ ],
+ "exit_transition_ids": [
+  "transition:AC:10",
+  "transition:AC:25",
+  "transition:AC:8",
+  "transition:AC:9"
+ ],
+ "governing_requirement_ids": [
+  "requirement:V2G20-1577",
+  "requirement:V2G20-1579",
+  "requirement:V2G20-1580",
+  "requirement:V2G20-1581",
+  "requirement:V2G20-1582",
+  "requirement:V2G20-1583",
+  "requirement:V2G20-1584",
+  "requirement:V2G20-1970",
+  "requirement:V2G20-1971",
+  "requirement:V2G20-1973",
+  "requirement:V2G20-1975",
+  "requirement:V2G20-1976",
+  "requirement:V2G20-1977",
+  "requirement:V2G20-1978",
+  "requirement:V2G20-1979",
+  "requirement:V2G20-2131",
+  "requirement:V2G20-2221",
+  "requirement:V2G20-2223",
+  "requirement:V2G20-2224",
+  "requirement:V2G20-2225",
+  "requirement:V2G20-2226",
+  "requirement:V2G20-2227",
+  "requirement:V2G20-2228",
+  "requirement:V2G20-2229",
+  "requirement:V2G20-2230",
+  "requirement:V2G20-2231",
+  "requirement:V2G20-2232",
+  "requirement:V2G20-2233",
+  "requirement:V2G20-2234",
+  "requirement:V2G20-2644",
+  "requirement:V2G20-2645"
+ ],
+ "governing_requirements_by_actor": {
+  "EVCC": [
+   "requirement:V2G20-1577",
+   "requirement:V2G20-1579",
+   "requirement:V2G20-1580",
+   "requirement:V2G20-1581",
+   "requirement:V2G20-1582",
+   "requirement:V2G20-1583",
+   "requirement:V2G20-1584",
+   "requirement:V2G20-2221",
+   "requirement:V2G20-2644"
+  ],
+  "SECC": [
+   "requirement:V2G20-1970",
+   "requirement:V2G20-1971",
+   "requirement:V2G20-1973",
+   "requirement:V2G20-1975",
+   "requirement:V2G20-1976",
+   "requirement:V2G20-1977",
+   "requirement:V2G20-1978",
+   "requirement:V2G20-1979",
+   "requirement:V2G20-2131",
+   "requirement:V2G20-2223",
+   "requirement:V2G20-2224",
+   "requirement:V2G20-2225",
+   "requirement:V2G20-2226",
+   "requirement:V2G20-2227",
+   "requirement:V2G20-2228",
+   "requirement:V2G20-2229",
+   "requirement:V2G20-2230",
+   "requirement:V2G20-2231",
+   "requirement:V2G20-2232",
+   "requirement:V2G20-2233",
+   "requirement:V2G20-2234",
+   "requirement:V2G20-2645"
+  ]
+ },
+ "actor_roles": [
+  "EVCC",
+  "SECC"
+ ],
+ "timer_ids": [
+  "timer:V2G_EVCC_Msg_Timeout",
+  "timer:V2G_SECC_Msg_Performance_Time"
+ ],
+ "predecessor_stage_ids": [
+  "stage:AC:AuthorizationSetup",
+  "stage:AC:CertificateInstallation"
+ ],
+ "successor_stage_ids": [
+  "stage:AC:CertificateInstallation",
+  "stage:AC:ServiceDiscovery",
+  "stage:AC:SessionStop"
+ ],
+ "self_loop_transition_ids": [
+  "transition:AC:9"
+ ],
+ "branch_transition_ids": [
+  "transition:AC:10",
+  "transition:AC:25",
+  "transition:AC:8",
+  "transition:AC:9"
+ ],
+ "parallel_features": [],
+ "is_entry": false,
+ "is_exit": false,
+ "applicability": {
+  "mode": [
+   "AC"
+  ],
+  "mode_status": "effective",
+  "transfer_family": [
+   "AC"
+  ],
+  "transfer_family_status": "effective",
+  "connection": [],
+  "connection_status": "not_computed",
+  "directionality": [],
+  "directionality_status": "not_computed",
+  "control": [],
+  "control_status": "not_computed",
+  "service_variant": [],
+  "service_variant_status": "not_computed",
+  "modes": [
+   "AC"
+  ],
+  "applicability_scope": "EFFECTIVE"
+ },
+ "evidence": [
+  {
+   "source_unit_id": "ac_sequence.json",
+   "source_type": "fsm",
+   "digest": "sha256:21db64a5996362715a38a70aa249210f4d5cc3d625434052901eadc57af18a6d",
+   "quote": "state ST4: Authorization"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1577",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1579",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1580",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1581",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1582",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1583",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1584",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1970",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1971",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1973",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1975",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1976",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1977",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1978",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1979",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2131",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2221",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2223",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2224",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2225",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2226",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2227",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2228",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2229",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2230",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2231",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2232",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2233",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2234",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2644",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2645",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.1"
+  }
+ ],
+ "coverage_gaps": [],
+ "narrative_status": "not_evaluated",
+ "authority": "derived_model_abstraction",
+ "process_text": "Stage Authorization in the AC charging process (Figure 215).\nState: state:AC:Authorization.\nMessages: message:AuthorizationReq, message:AuthorizationRes.\nActors with governing requirements: EVCC, SECC.\nEntry transitions: 3; exit transitions: 4; self-loops: 1; branching exits: 4.\nGoverning requirements: 31.\nResponse codes reachable via its messages: 15.\nTimers named for its messages: timer:V2G_EVCC_Msg_Timeout, timer:V2G_SECC_Msg_Performance_Time.\nPredecessor stages: stage:AC:AuthorizationSetup, stage:AC:CertificateInstallation.\nSuccessor stages: stage:AC:CertificateInstallation, stage:AC:ServiceDiscovery, stage:AC:SessionStop.",
+ "fields_by_owning_message": [
+  {
+   "owning_message": "message:AuthorizationReq",
+   "field_count": 4,
+   "field_ids": [
+    "field:AuthorizationReq.EIM_AReqAuthorizationMode",
+    "field:AuthorizationReq.Header",
+    "field:AuthorizationReq.PnC_AReqAuthorizationMode",
+    "field:AuthorizationReq.SelectedAuthorizationService"
+   ]
+  },
+  {
+   "owning_message": "message:AuthorizationRes",
+   "field_count": 3,
+   "field_ids": [
+    "field:AuthorizationRes.EVSEProcessing",
+    "field:AuthorizationRes.Header",
+    "field:AuthorizationRes.ResponseCode"
+   ]
+  }
+ ],
+ "fields_with_no_resolvable_owner": [],
+ "field_id_total": 7,
+ "all_field_ids_present": true,
+ "note": "grouped by owner for readability; NO field id was dropped, sampled or summarised — field_id_total equals the stage's field count"
+}
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "stage_narrative/1",
+  "required": {
+    "error_paths": [
+      "<value>"
+    ],
+    "gaps": [
+      "<value>"
+    ],
+    "normal_path": "<normal_path>",
+    "purpose": "<purpose>",
+    "summary": "<summary>"
+  },
+  "optional": {
+    "referenced_ids": [
+      "<value>"
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "stage_narrative/1",
+  "required": {
+    "error_paths": "list",
+    "gaps": "list",
+    "normal_path": "str",
+    "purpose": "str",
+    "summary": "str"
+  },
+  "optional": {
+    "referenced_ids": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {},
+  "item_allowed_values": {},
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "normal_path",
+    "error_paths"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": "every output field of this family is free prose or a list of prose. There is no categorical field to enumerate; the constraint that does the work here is the id-closure rule — `referenced_ids` must be a subset of the supplied stage record, enforced by the deterministic validator."
+}
+
+=== ABSTENTION ===
+A thin card yields a short summary and explicit `gaps`. Inventing a plausible normal path for a stage with no resolved message is the specific failure this family must not commit.
+

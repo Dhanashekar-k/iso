@@ -1,0 +1,263 @@
+{
+ "case": "a whole primary process record",
+ "content_digest": "0e90ef1b0a0e7858",
+ "excluded_context": [],
+ "extra": {},
+ "family": "stage_narrative",
+ "family_version": "1",
+ "fixture_id": "mode_route_primary",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "mode_route:AC"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 32000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 3006,
+  "estimated_tokens_including_reserved_output": 5054,
+  "estimated_total_tokens": 1003,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 3612,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 10821,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1779,
+  "rendered_user_chars": 9042,
+  "rendering_overhead_chars": 7209,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 3612
+ },
+ "mode_tag": "AC",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "actors": [
+    "EVCC",
+    "SECC"
+   ],
+   "authority": "derived_model_abstraction",
+   "coverage_gaps": [
+    "the state graph contains a cycle, so no total topological order exists; stage_ids are ordered breadth-first from the entry stage over the transition topology, and the order is NOT a total temporal order"
+   ],
+   "entry_stage": "stage:AC:SupportedAppProtocol",
+   "exit_stage": "stage:AC:SessionStop",
+   "fsm_id": "Figure 215",
+   "input_schema": "mode_route_record",
+   "kind": "primary",
+   "mode": "AC",
+   "order_status": "breadth_first_from_entry_cycles_present",
+   "output_view": "routing_text (never source_text)",
+   "record_kind": "mode_route",
+   "route_id": "mode_route:AC",
+   "sequence_order": [
+    "stage:AC:SupportedAppProtocol",
+    "stage:AC:SessionSetup",
+    "stage:AC:AC_ChargeParameterDiscovery",
+    "stage:AC:AuthorizationSetup",
+    "stage:AC:ScheduleExchange",
+    "stage:AC:SessionStop",
+    "stage:AC:Authorization",
+    "stage:AC:CertificateInstallation",
+    "stage:AC:PowerDelivery",
+    "stage:AC:ServiceDiscovery",
+    "stage:AC:AC_ChargeLoop",
+    "stage:AC:ServiceDetail",
+    "stage:AC:ServiceSelection"
+   ],
+   "shared_labels": [
+    "Authorization",
+    "AuthorizationSetup",
+    "CertificateInstallation",
+    "PowerDelivery",
+    "ScheduleExchange",
+    "ServiceDetail",
+    "ServiceDiscovery",
+    "ServiceSelection",
+    "SessionSetup",
+    "SessionStop",
+    "SupportedAppProtocol"
+   ],
+   "stage_ids": [
+    "stage:AC:AC_ChargeLoop",
+    "stage:AC:AC_ChargeParameterDiscovery",
+    "stage:AC:Authorization",
+    "stage:AC:AuthorizationSetup",
+    "stage:AC:CertificateInstallation",
+    "stage:AC:PowerDelivery",
+    "stage:AC:ScheduleExchange",
+    "stage:AC:ServiceDetail",
+    "stage:AC:ServiceDiscovery",
+    "stage:AC:ServiceSelection",
+    "stage:AC:SessionSetup",
+    "stage:AC:SessionStop",
+    "stage:AC:SupportedAppProtocol"
+   ],
+   "title": "AC message sequence diagram",
+   "unit_id": "mode_route:AC"
+  },
+  "primary_evidence": [
+   {
+    "id": "mode_route:AC",
+    "kind": "mode_route_record",
+    "record": {
+     "actors": [
+      "EVCC",
+      "SECC"
+     ],
+     "applicability": {
+      "applicability_scope": "EFFECTIVE",
+      "connection": [],
+      "connection_status": "not_computed",
+      "control": [],
+      "control_status": "not_computed",
+      "directionality": [],
+      "directionality_status": "not_computed",
+      "mode": [
+       "AC"
+      ],
+      "mode_status": "effective",
+      "modes": [
+       "AC"
+      ],
+      "service_variant": [],
+      "service_variant_status": "not_computed",
+      "transfer_family": [
+       "AC"
+      ],
+      "transfer_family_status": "effective"
+     },
+     "authority": "derived_model_abstraction",
+     "coverage_gaps": [
+      "the state graph contains a cycle, so no total topological order exists; stage_ids are ordered breadth-first from the entry stage over the transition topology, and the order is NOT a total temporal order"
+     ],
+     "entry_stage": "stage:AC:SupportedAppProtocol",
+     "exit_stage": "stage:AC:SessionStop",
+     "fsm_id": "Figure 215",
+     "kind": "primary",
+     "mode": "AC",
+     "order_status": "breadth_first_from_entry_cycles_present",
+     "provenance": {
+      "counts": {
+       "note": "Excludes the initial start marker and final end marker.",
+       "total_states": 13,
+       "total_transitions": 33
+      },
+      "fsm_file": "ac_sequence.json",
+      "fsm_file_digest": "sha256:21db64a5996362715a38a70aa249210f4d5cc3d625434052901eadc57af18a6d",
+      "transcription_caveat": "Excludes the initial start marker and final end marker."
+     },
+     "route_id": "mode_route:AC",
+     "route_text": "AC message sequence diagram (Figure 215), mode AC.\nStages (13), in transition-topology order: SupportedAppProtocol -> SessionSetup -> AC_ChargeParameterDiscovery -> AuthorizationSetup -> ScheduleExchange -> SessionStop -> Authorization -> CertificateInstallation -> PowerDelivery -> ServiceDiscovery -> AC_ChargeLoop -> ServiceDetail -> ServiceSelection.\nEntry stage: stage:AC:SupportedAppProtocol.\nExit stage: stage:AC:SessionStop.\nActors: EVCC, SECC.\nState labels shared with at least one other mode: Authorization, AuthorizationSetup, CertificateInstallation, PowerDelivery, ScheduleExchange, ServiceDetail, ServiceDiscovery, ServiceSelection, SessionSetup, SessionStop, SupportedAppProtocol.\nDeclared coverage gaps: the state graph contains a cycle, so no total topological order exists; stage_ids are ordered breadth-first from the entry stage over the transition topology, and the order is NOT a total temporal order.\nThis record is a derived model abstraction over FSM topology. It is not ISO text and may not be cited as normative.",
+     "sequence_order": [
+      "stage:AC:SupportedAppProtocol",
+      "stage:AC:SessionSetup",
+      "stage:AC:AC_ChargeParameterDiscovery",
+      "stage:AC:AuthorizationSetup",
+      "stage:AC:ScheduleExchange",
+      "stage:AC:SessionStop",
+      "stage:AC:Authorization",
+      "stage:AC:CertificateInstallation",
+      "stage:AC:PowerDelivery",
+      "stage:AC:ServiceDiscovery",
+      "stage:AC:AC_ChargeLoop",
+      "stage:AC:ServiceDetail",
+      "stage:AC:ServiceSelection"
+     ],
+     "shared_labels": [
+      "Authorization",
+      "AuthorizationSetup",
+      "CertificateInstallation",
+      "PowerDelivery",
+      "ScheduleExchange",
+      "ServiceDetail",
+      "ServiceDiscovery",
+      "ServiceSelection",
+      "SessionSetup",
+      "SessionStop",
+      "SupportedAppProtocol"
+     ],
+     "stage_ids": [
+      "stage:AC:AC_ChargeLoop",
+      "stage:AC:AC_ChargeParameterDiscovery",
+      "stage:AC:Authorization",
+      "stage:AC:AuthorizationSetup",
+      "stage:AC:CertificateInstallation",
+      "stage:AC:PowerDelivery",
+      "stage:AC:ScheduleExchange",
+      "stage:AC:ServiceDetail",
+      "stage:AC:ServiceDiscovery",
+      "stage:AC:ServiceSelection",
+      "stage:AC:SessionSetup",
+      "stage:AC:SessionStop",
+      "stage:AC:SupportedAppProtocol"
+     ],
+     "title": "AC message sequence diagram"
+    }
+   }
+  ],
+  "unit_id": "mode_route:AC",
+  "unit_type": "mode_route"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_12cfa34dd86593169e28e32a",
+ "request_digest": "449287df019b5a37b2ef006cf56cca265eea6e9d9213b857cfe537fbcb8b978a",
+ "response_schema": "stage_narrative/1",
+ "selector": "first primary process in sorted id order",
+ "unit_id": "mode_route:AC"
+}

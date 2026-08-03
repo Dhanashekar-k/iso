@@ -1,0 +1,958 @@
+# prompt_contract_version: p2-prompt-8
+# family: fsm_semantics@1
+# response_schema: fsm_semantics/1
+# prompt_id: pid_c4c6a4bf53314781f05cfdf1
+# content_digest: b89dd4099e380efb
+# request_digest: 1901b6f81cfae2b3bd425d3dc175f2cca7b45a8c2fa7515944b00aab40664aa9
+# unit_id: state:ACDP:SessionStop
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": [], "derived_context": [], "fsm_authority": ["fsm:ACDP"], "linked_evidence": ["requirement:V2G20-1957", "requirement:V2G20-2644", "requirement:V2G20-2645", "requirement:V2G20-4030", "requirement:V2G20-4031", "requirement:V2G20-4032", "requirement:V2G20-4033", "requirement:V2G20-4034", "requirement:V2G20-4035", "requirement:V2G20-4036", "requirement:V2G20-4037", "requirement:V2G20-4038", "requirement:V2G20-4044", "requirement:V2G20-4055", "requirement:V2G20-4060", "requirement:V2G20-4062", "requirement:V2G20-4075", "requirement:V2G20-4079"], "primary_evidence": ["state:ACDP:SessionStop"]}
+# evidence_zones: {"CONTEXT": ["fsm:ACDP"], "LINKED_EVIDENCE": ["requirement:V2G20-1957", "requirement:V2G20-2644", "requirement:V2G20-2645", "requirement:V2G20-4030", "requirement:V2G20-4031", "requirement:V2G20-4032", "requirement:V2G20-4033", "requirement:V2G20-4034", "requirement:V2G20-4035", "requirement:V2G20-4036", "requirement:V2G20-4037", "requirement:V2G20-4038", "requirement:V2G20-4044", "requirement:V2G20-4055", "requirement:V2G20-4060", "requirement:V2G20-4062", "requirement:V2G20-4075", "requirement:V2G20-4079"], "PRIMARY_EVIDENCE": ["state:ACDP:SessionStop"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "1901b6f81cfae2b3bd425d3dc175f2cca7b45a8c2fa7515944b00aab40664aa9", "packet_id": "pid_c4c6a4bf53314781f05cfdf1", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "fsm_semantics/1", "section_id": null, "source_entity_id": "state:ACDP:SessionStop", "structural_markers": [], "token_count": {"estimated_input_tokens": 8969, "estimated_tokens_including_reserved_output": 11017, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 8969, "estimated_tokens_including_reserved_output": 11017, "estimated_total_tokens": 3081, "fsm_context_chars": 71, "input_token_allowance": 16384, "linked_context_chars": 4074, "neighbour_context_chars": 0, "over_primary_budget": true, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 6948, "rendered_input_chars": 32289, "reserved_output_tokens": 2048, "total_context_chars": 11093}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one FSM state and its immediate neighbourhood.
+THE TOPOLOGY IS AUTHORITATIVE, DETERMINISTIC AND FIXED. The state's identity and label, every incoming and outgoing transition, every transition's source and target, the entry and exit flags, the explicit message labels, the actor legend, the explicit requirement references and the deterministic `mode` all come from `message_sequence_diagram/` and are given to you as facts. You may not invent, rename, retarget, add or remove any of them. Where the requirement text implies a structure the topology does not have, that is a CONFLICT to report in `topology_conflicts`, never a correction to apply.
+`mode` IS NOT AN ENERGY TRANSFER FAMILY. It is the FSM file this state came from. `transfer_family` is a separate, projected dimension and this family does not produce it. Do not translate one into the other.
+WHAT IS NOT IN THE FSM FILES, AND IS THEREFORE YOUR JOB: what the state is FOR, why a branch exists, how the outgoing transitions group into normal / alternative / error / retry paths, and which protocol stage this state belongs to. All of that has to come out of the referenced requirement BODIES, which are supplied in full.
+HOW YOUR OUTPUT IS JUDGED (this is Package F's contract, and it is not a formality):
+- Every list you return is judged ITEM BY ITEM. One malformed or ungrounded item is dropped WITH ITS REASON RECORDED; its valid siblings publish. You are therefore never trading a weak item against a strong one, and withholding a good item to keep a response 'clean' loses information for nothing.
+- Return EVERY distinct item the evidence supports. One item from a passage that states four things is the characteristic failure of this contract, not a conservative answer.
+- `quote` is always VERBATIM from the AUTHORITATIVE SOURCE EVIDENCE, copied character for character. Do not tidy, join, elide or re-punctuate it.
+- Do NOT return a `grounding_class`. Which evidence zone your quote came from is resolved by the validator, not asserted by you.
+- Vocabularies that are OPEN are genuinely open: write the actor, action, object, entity, concept and applicability dimension AS THE SOURCE NAMES THEM. Do not map a term onto a nearby one you have seen before, and do not drop a term because it is not one you recognise.
+===== USER =====
+Interpret this state.
+- `state_role`: what this state is FOR, in one or two sentences, grounded in a quote from a referenced requirement body. This is derived routing text and is never citable as specification.
+- `branch_meanings`: one item per outgoing transition whose purpose the requirement bodies explain. `transition_id` is required and MUST be one of the supplied outgoing transition ids. `meaning` says what taking that branch means; `branch_class` groups it.
+- `transition_purposes`: one item per transition — incoming or outgoing — whose purpose you can state from a quote. Same id rule.
+- `stage_candidates`: the protocol stage or sub-stage this state participates in, as the requirement text names it. A candidate, never an assignment.
+- `semantic_groups`: where several outgoing transitions form one logical group (all the error exits, all the retries), one item per group listing their ids.
+- `unresolved_guards`: an outgoing transition whose activating condition the supplied bodies do NOT state. This is a real finding about the corpus and is more valuable than a guessed guard.
+- `topology_conflicts`: anywhere the requirement text contradicts the given topology.
+- `applicability_candidates`: when the evidence itself says WHICH SITUATIONS this material applies to, return one item per statement. `dimension` and `value` are OPEN — name the dimension the source implies (energy transfer family, connection type, control mode, authorisation mode, environment, participant role, certificate context, protocol stage, directionality, service variant, or anything else the source actually distinguishes) in the source's own words. `source_surface` is the phrase you read the dimension OFF; `quote` is the verbatim sentence. These publish as CANDIDATES that never override a deterministic value — if the metadata already carries a deterministic value you believe the text contradicts, say so in `conflicts_with_deterministic_value` rather than returning the value you prefer.
+- `relation_proposals`: propose a relation ONLY where the quote states or necessarily implies it. Endpoints are SURFACES in the source's own words, not ids — you are not given the id registry and inventing an id is worse than naming the surface. `relation` must be one of ['CONFLICTS_WITH', 'DEPENDS_ON', 'GOVERNS', 'GUARDED_BY', 'PRODUCES_POSTCONDITION', 'RECEIVED_BY', 'REQUIRES_PRECONDITION', 'SENT_BY', 'TRIGGERED_BY', 'USES_TIMER']. `support_type=co_mention` is a legal, useful answer for two entities that merely appear together; it is recorded and never published as an edge, so use it instead of upgrading a co-occurrence into a relation.
+- `hierarchy_candidates`: propose a grouping ONLY where the evidence supports it. These are candidates for a later phase, never a hierarchy — do not force every item into one, and do not invent a parent to make a tree.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "authority_class": "structural",
+  "context_reduction_policy": "linked requirement bodies are reduced to fit, outgoing-transition references first; the FSM topology is never fragmented and every dropped body is recorded in the packet's `excluded` list",
+  "fsm_id": "Figure 218",
+  "governing_requirement_ids": [
+    "V2G20-1957",
+    "V2G20-2644",
+    "V2G20-2645",
+    "V2G20-4029",
+    "V2G20-4030",
+    "V2G20-4031",
+    "V2G20-4032",
+    "V2G20-4033",
+    "V2G20-4034",
+    "V2G20-4035",
+    "V2G20-4036",
+    "V2G20-4037",
+    "V2G20-4038",
+    "V2G20-4044",
+    "V2G20-4055",
+    "V2G20-4060",
+    "V2G20-4062",
+    "V2G20-4075",
+    "V2G20-4079"
+  ],
+  "incoming_transition_ids": [
+    "transition:ACDP:36",
+    "transition:ACDP:37",
+    "transition:ACDP:38",
+    "transition:ACDP:39",
+    "transition:ACDP:40",
+    "transition:ACDP:41",
+    "transition:ACDP:42",
+    "transition:ACDP:43",
+    "transition:ACDP:44",
+    "transition:ACDP:45",
+    "transition:ACDP:46",
+    "transition:ACDP:47",
+    "transition:ACDP:48",
+    "transition:ACDP:49",
+    "transition:ACDP:50",
+    "transition:ACDP:51",
+    "transition:ACDP:52",
+    "transition:ACDP:53",
+    "transition:ACDP:54",
+    "transition:ACDP:55",
+    "transition:ACDP:56",
+    "transition:ACDP:57",
+    "transition:ACDP:58"
+  ],
+  "input_schema": "fsm_state",
+  "is_entry": false,
+  "is_exit": true,
+  "linked_requirement_bodies_included": [
+    "requirement:V2G20-1957",
+    "requirement:V2G20-2644",
+    "requirement:V2G20-2645",
+    "requirement:V2G20-4030",
+    "requirement:V2G20-4031",
+    "requirement:V2G20-4032",
+    "requirement:V2G20-4033",
+    "requirement:V2G20-4034",
+    "requirement:V2G20-4035",
+    "requirement:V2G20-4036",
+    "requirement:V2G20-4037",
+    "requirement:V2G20-4038",
+    "requirement:V2G20-4044",
+    "requirement:V2G20-4055",
+    "requirement:V2G20-4060",
+    "requirement:V2G20-4062",
+    "requirement:V2G20-4075",
+    "requirement:V2G20-4079"
+  ],
+  "linked_requirement_bodies_reduced": 0,
+  "mode": "ACDP",
+  "modes": [
+    "ACDP"
+  ],
+  "outgoing_transition_ids": [],
+  "source_unit_id": "state:ACDP:SessionStop",
+  "stage_id": "stage:ACDP:SessionStop",
+  "state_id": "state:ACDP:SessionStop",
+  "state_label": "SessionStop",
+  "topology_is_authoritative": true,
+  "unit_id": "state:ACDP:SessionStop"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+--- STRUCTURED RECORD {"id": "state:ACDP:SessionStop", "kind": "fsm_state"} ---
+{
+ "state_id": "state:ACDP:SessionStop",
+ "state_label": "SessionStop",
+ "fsm_id": "Figure 218",
+ "mode": "ACDP",
+ "state_local_id": "ST18",
+ "is_entry": false,
+ "is_exit": true,
+ "incoming_transitions": [
+  {
+   "transition_id": "transition:ACDP:36",
+   "from_state_label": "ACDP_Disconnect",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4044",
+    "V2G20-4055"
+   ],
+   "secc_refs": [
+    "V2G20-4075"
+   ],
+   "sibling_fanout": 2
+  },
+  {
+   "transition_id": "transition:ACDP:37",
+   "from_state_label": "SupportedAppProtocol",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4029"
+   ],
+   "secc_refs": [
+    "V2G20-4062"
+   ],
+   "sibling_fanout": 2
+  },
+  {
+   "transition_id": "transition:ACDP:38",
+   "from_state_label": "SessionSetup",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4030"
+   ],
+   "secc_refs": [
+    "V2G20-4062"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:39",
+   "from_state_label": "SessionSetup",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:40",
+   "from_state_label": "ACDP_VehiclePositioning",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4031"
+   ],
+   "secc_refs": [
+    "V2G20-4060"
+   ],
+   "sibling_fanout": 3
+  },
+  {
+   "transition_id": "transition:ACDP:41",
+   "from_state_label": "AuthorizationSetup",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4035"
+   ],
+   "secc_refs": [
+    "V2G20-4060"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:42",
+   "from_state_label": "AuthorizationSetup",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:43",
+   "from_state_label": "CertificateInstallation",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4037"
+   ],
+   "secc_refs": [],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:44",
+   "from_state_label": "CertificateInstallation",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:45",
+   "from_state_label": "Authorization",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4036",
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-4060",
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:46",
+   "from_state_label": "Authorization",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:47",
+   "from_state_label": "ServiceDiscovery",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4032"
+   ],
+   "secc_refs": [
+    "V2G20-4060",
+    "V2G20-1957"
+   ],
+   "sibling_fanout": 3
+  },
+  {
+   "transition_id": "transition:ACDP:48",
+   "from_state_label": "ServiceDiscovery",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 3
+  },
+  {
+   "transition_id": "transition:ACDP:49",
+   "from_state_label": "ServiceDetail",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4033"
+   ],
+   "secc_refs": [
+    "V2G20-4060"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:50",
+   "from_state_label": "ServiceDetail",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:51",
+   "from_state_label": "ServiceSelection",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4034",
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-4060",
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 3
+  },
+  {
+   "transition_id": "transition:ACDP:52",
+   "from_state_label": "ServiceSelection",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 3
+  },
+  {
+   "transition_id": "transition:ACDP:53",
+   "from_state_label": "ScheduleExchange",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4079"
+   ],
+   "secc_refs": [
+    "V2G20-4060"
+   ],
+   "sibling_fanout": 5
+  },
+  {
+   "transition_id": "transition:ACDP:54",
+   "from_state_label": "ScheduleExchange",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 5
+  },
+  {
+   "transition_id": "transition:ACDP:55",
+   "from_state_label": "DC_ChargeParameterDiscovery",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-4038",
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-4060",
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 3
+  },
+  {
+   "transition_id": "transition:ACDP:56",
+   "from_state_label": "DC_ChargeParameterDiscovery",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 3
+  },
+  {
+   "transition_id": "transition:ACDP:57",
+   "from_state_label": "DC_CableCheck",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 4
+  },
+  {
+   "transition_id": "transition:ACDP:58",
+   "from_state_label": "DC_PreCharge",
+   "to_state_label": "SessionStop",
+   "is_self_loop": false,
+   "evcc_refs": [
+    "V2G20-2644"
+   ],
+   "secc_refs": [
+    "V2G20-2645"
+   ],
+   "sibling_fanout": 4
+  }
+ ],
+ "outgoing_transitions": [],
+ "authority": "fsm_derived_deterministic_and_fixed",
+ "mode_is_not_a_transfer_family": "`mode` names the FSM file this state came from. `transfer_family` is a separate dimension PROJECTED from the resolved mode, and this family does not produce it",
+ "stage_id": "stage:ACDP:SessionStop",
+ "stage_message_ids": [
+  "message:SessionStopReq",
+  "message:SessionStopRes"
+ ],
+ "stage_timer_ids": [
+  "timer:V2G_EVCC_Msg_Timeout",
+  "timer:V2G_SECC_Msg_Performance_Time"
+ ],
+ "stage_coverage_gaps": [
+  "source declares best-effort transcription for Figure 218"
+ ]
+}
+
+=== LINKED EVIDENCE (records the primary evidence explicitly references; authoritative source text, quotable where this family allows it) ===
+[
+  {
+    "id": "requirement:V2G20-1957",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-1957",
+    "complete_body": true,
+    "text": "[V2G20-1957] If the first ServiceDiscoveryRes of the service session had the parameter ServiceRenegotiationSupported set to \"False\" and, after waking up from a Pause, if the SECC does not offer the same ServiceIDs and parameterSetIDs that were selected previously by the EV, then EVCC shall stop the session by sending the message SessionStopReq with parameter ChargingSession equal to \"Terminate\"."
+  },
+  {
+    "id": "requirement:V2G20-2644",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-2644",
+    "complete_body": true,
+    "text": "[V2G20-2644] If the EVCC wishes to stop the session for a non-critical reason (e.g. user interaction, errors which are not emergency related) after having sent a SessionSetupReq message and before having sent a PowerDeliveryReq message with ChargeProgress = \"Start\", the EVCC shall send a SessionStopReq message with parameter \"ChargingSession\" set to \"Terminate\" and the optional EVTerminationCode within V2G_EVCC_Sequence_Performance_Timeout according to Table 215, if not otherwise specified within this document. It shall then wait for a SessionStopRes message and proceed according to [V2G20-1463], [V2G20-728] and [V2G20-025] afterwards."
+  },
+  {
+    "id": "requirement:V2G20-2645",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-2645",
+    "complete_body": true,
+    "text": "[V2G20-2645] In case the SECC receives a SessionStopReq after having sent a SessionSetupRes message and before having received a PowerDeliveryReq message with ChargeProgress = \"Start\", the SECC shall proceed according to [V2G20-1632] and [V2G20-1633]."
+  },
+  {
+    "id": "requirement:V2G20-4030",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4030",
+    "complete_body": true,
+    "text": "[V2G20-4030] The EVCC shall stop the V2G communication session when \"ResponseCode $ \\neq $ OK\" of \"SessionSetupRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4031",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4031",
+    "complete_body": true,
+    "text": "[V2G20-4031] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send SessionStopReq when the \"ResponseCode ≠ OK\" of \"ACDP_VehiclePositioningRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4032",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4032",
+    "complete_body": true,
+    "text": "[V2G20-4032] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"ServiceDiscoveryRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4033",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4033",
+    "complete_body": true,
+    "text": "[V2G20-4033] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"ServiceDetailRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4034",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4034",
+    "complete_body": true,
+    "text": "[V2G20-4034] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"ServiceSelectionRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4035",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4035",
+    "complete_body": true,
+    "text": "[V2G20-4035] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"AuthorizationSetupRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4036",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4036",
+    "complete_body": true,
+    "text": "[V2G20-4036] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq \"ResponseCode $ \\neq OK $ of \"AuthorizationRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4037",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4037",
+    "complete_body": true,
+    "text": "[V2G20-4037] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq $ OK\" of \"CertificateInstallationRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4038",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4038",
+    "complete_body": true,
+    "text": "[V2G20-4038] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"DC_ChargeParameterDiscoveryRes\"."
+  },
+  {
+    "id": "requirement:V2G20-4044",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4044",
+    "complete_body": true,
+    "text": "[V2G20-4044] If EVCC is using ServiceName = DC_ACDP in Table 204, after receiving the ACDP_DisconnectRes with \"ResponseCode $ \\neq $ OK\", the EVCC shall send a SessionStopReq."
+  },
+  {
+    "id": "requirement:V2G20-4055",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4055",
+    "complete_body": true,
+    "text": "[V2G20-4055] After receiving the ACDP_DisconnectRes with \"ResponseCode = OK\" and with parameter \"EVSEProcessing\" set to \"Finished\", the EVCC shall send a SessionStopReq while V2G_EVCC_Sequence_Timer is smaller than V2G_EVCC_Sequence_Performance_Time."
+  },
+  {
+    "id": "requirement:V2G20-4060",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4060",
+    "complete_body": true,
+    "text": "[V2G20-4060] If SECC is using ServiceName = DC_ACDP in Table 204, the SECC shall allow a SessionStopReq in case no ACDP_ConnectReq has been received."
+  },
+  {
+    "id": "requirement:V2G20-4062",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4062",
+    "complete_body": true,
+    "text": "[V2G20-4062] If SECC is using ServiceName = DC_ACDP in Table 204, after sending a message containing a \"ResponseCode = FAILED\" in SessionSetupRes or SupportedAppProtocolRes, the SECC shall behave according to the requirements defined in 7.4."
+  },
+  {
+    "id": "requirement:V2G20-4075",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4075",
+    "complete_body": true,
+    "text": "[V2G20-4075] After receiving the ACDP_DisconnectReq, the SECC shall respond with ACDP_DisconnectRes containing \"ResponseCode = OK\" and \"EVSEProcessing=Finished\" within V2G_SECC_Msg_Performance_Time according to Table 215, if the charging device is in the home position as defined in IEC 61851-23-1. The allowed next request shall be SessionStopReq and V2G_SECC_Sequence_Timeout is set according to Table 215."
+  },
+  {
+    "id": "requirement:V2G20-4079",
+    "label": "referenced_requirement",
+    "kind": "normative_unit",
+    "requirement_id": "V2G20-4079",
+    "complete_body": true,
+    "text": "[V2G20-4079] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of ScheduleExchangeRes\"."
+  }
+]
+
+=== FSM AUTHORITY (authoritative process topology; FIXED. Do not invent a state or a transition and do not name a different target state. This is topology, not normative text: it may not be quoted as ISO wording) ===
+[
+  {
+    "id": "fsm:ACDP",
+    "kind": "fsm_authority",
+    "text": "{\"fsm_id\": \"Figure 218\", \"mode\": \"ACDP\", \"state_count_in_this_fsm\": 18}"
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "fsm_semantics/1",
+  "required": {
+    "branch_meanings": [
+      {
+        "transition_id": "<transition_id>",
+        "meaning": "<meaning>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "state_role": "<state_role>"
+  },
+  "optional": {
+    "applicability_candidates": [
+      {
+        "dimension": "<dimension>",
+        "value": "<value>",
+        "source_surface": "<source_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "entity_mentions": [
+      {
+        "surface": "<surface>"
+      }
+    ],
+    "hierarchy_candidates": [
+      {
+        "candidate_type": "concept",
+        "source_label": "<source_label>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "relation_proposals": [
+      {
+        "source_surface": "<source_surface>",
+        "relation": "CONFLICTS_WITH",
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "support_type": "explicit_statement"
+      }
+    ],
+    "semantic_groups": [
+      {
+        "group_label": "<group_label>",
+        "transition_ids": [
+          "<value>"
+        ],
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "stage_candidates": [
+      {
+        "stage_label": "<stage_label>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "topology_conflicts": [
+      {
+        "description": "<description>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "transition_purposes": [
+      {
+        "transition_id": "<transition_id>",
+        "purpose": "<purpose>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "unresolved_guards": [
+      {
+        "transition_id": "<transition_id>",
+        "reason": "<reason>"
+      }
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "fsm_semantics/1",
+  "required": {
+    "branch_meanings": "list",
+    "state_role": "str"
+  },
+  "optional": {
+    "applicability_candidates": "list",
+    "entity_mentions": "list",
+    "hierarchy_candidates": "list",
+    "relation_proposals": "list",
+    "semantic_groups": "list",
+    "stage_candidates": "list",
+    "topology_conflicts": "list",
+    "transition_purposes": "list",
+    "unresolved_guards": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "entity_mentions": {
+      "required": {
+        "surface": "str"
+      },
+      "optional": {
+        "kind": "str",
+        "role_in_unit": "str",
+        "quote": "str",
+        "note": "str"
+      }
+    },
+    "applicability_candidates": {
+      "required": {
+        "dimension": "str",
+        "value": "str",
+        "source_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "evidential_status": "str",
+        "confidence": "str",
+        "conflicts_with_deterministic_value": "str",
+        "note": "str"
+      }
+    },
+    "relation_proposals": {
+      "required": {
+        "source_surface": "str",
+        "relation": "str",
+        "target_surface": "str",
+        "quote": "str",
+        "support_type": "str"
+      },
+      "optional": {
+        "direction_note": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "hierarchy_candidates": {
+      "required": {
+        "candidate_type": "str",
+        "source_label": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "proposed_normalized_label": "str",
+        "parent_source_label": "str",
+        "supporting_entity_surfaces": "list",
+        "ordinal": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "branch_meanings": {
+      "required": {
+        "transition_id": "str",
+        "meaning": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "branch_class": "str",
+        "requirement_id": "str"
+      }
+    },
+    "transition_purposes": {
+      "required": {
+        "transition_id": "str",
+        "purpose": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "requirement_id": "str"
+      }
+    },
+    "stage_candidates": {
+      "required": {
+        "stage_label": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "parent_stage_label": "str"
+      }
+    },
+    "semantic_groups": {
+      "required": {
+        "group_label": "str",
+        "transition_ids": "list",
+        "quote": "str"
+      }
+    },
+    "unresolved_guards": {
+      "required": {
+        "transition_id": "str",
+        "reason": "str"
+      }
+    },
+    "topology_conflicts": {
+      "required": {
+        "description": "str",
+        "quote": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "applicability_candidates": {
+      "confidence": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "branch_meanings": {
+      "branch_class": [
+        "normal",
+        "alternative",
+        "error",
+        "retry",
+        "self_loop",
+        "terminal",
+        "optional_parallel"
+      ]
+    },
+    "entity_mentions": {
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "hierarchy_candidates": {
+      "candidate_type": [
+        "concept",
+        "mechanism",
+        "process",
+        "stage",
+        "sub_stage",
+        "dimension",
+        "membership",
+        "part_of",
+        "stage_order",
+        "alias",
+        "process_evidence_link",
+        "stage_message_link",
+        "stage_requirement_link",
+        "stage_fsm_link"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "relation_proposals": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "relation": [
+        "CONFLICTS_WITH",
+        "DEPENDS_ON",
+        "GOVERNS",
+        "GUARDED_BY",
+        "PRODUCES_POSTCONDITION",
+        "RECEIVED_BY",
+        "REQUIRES_PRECONDITION",
+        "SENT_BY",
+        "TRIGGERED_BY",
+        "USES_TIMER"
+      ],
+      "support_type": [
+        "explicit_statement",
+        "necessary_inference",
+        "structural_link",
+        "co_mention"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "branch_meanings",
+    "transition_purposes",
+    "stage_candidates",
+    "semantic_groups",
+    "unresolved_guards",
+    "topology_conflicts",
+    "entity_mentions",
+    "applicability_candidates",
+    "relation_proposals",
+    "hierarchy_candidates"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+A state whose referenced requirements explain nothing returns the role it can support, empty branch meanings, and every outgoing transition listed in `unresolved_guards`. An unexplained branch is a corpus finding.
+

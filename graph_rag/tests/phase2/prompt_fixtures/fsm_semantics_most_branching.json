@@ -1,0 +1,411 @@
+{
+ "case": "the most-branching FSM state — where branch meaning is worth recovering and where linked-body context reduction fires",
+ "content_digest": "b89dd4099e380efb",
+ "excluded_context": [],
+ "extra": {},
+ "family": "fsm_semantics",
+ "family_version": "1",
+ "fixture_id": "fsm_semantics_most_branching",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [
+   "fsm:ACDP"
+  ],
+  "linked_evidence": [
+   "requirement:V2G20-1593",
+   "requirement:V2G20-1986",
+   "requirement:V2G20-1987",
+   "requirement:V2G20-2122",
+   "requirement:V2G20-2123",
+   "requirement:V2G20-2644",
+   "requirement:V2G20-2645",
+   "requirement:V2G20-4050",
+   "requirement:V2G20-4060",
+   "requirement:V2G20-4070",
+   "requirement:V2G20-4079",
+   "requirement:V2G20-2658",
+   "requirement:V2G20-2659"
+  ],
+  "primary_evidence": [
+   "state:ACDP:ScheduleExchange"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 1200,
+   "linked_max_chars": 8000,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 3000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 13000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 7234,
+  "estimated_tokens_including_reserved_output": 9282,
+  "estimated_total_tokens": 1802,
+  "fsm_context_chars": 71,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 3700,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 2716,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 26044,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 3061,
+  "rendered_user_chars": 22983,
+  "rendering_overhead_chars": 19557,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 6487
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [
+   {
+    "id": "fsm:ACDP",
+    "kind": "fsm_authority",
+    "text": "{\"fsm_id\": \"Figure 218\", \"mode\": \"ACDP\", \"state_count_in_this_fsm\": 18}"
+   }
+  ],
+  "linked_evidence": [
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-1593",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-1593",
+    "text": "[V2G20-1593] After receiving the ScheduleExchangeRes with \"ResponseCode = OK\" and EVSEProcessing set to \"Ongoing\", the EVCC shall send another ScheduleExchangeReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-1986",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-1986",
+    "text": "[V2G20-1986] After receiving the ScheduleExchangeReq, the SECC shall respond with a ScheduleExchangeRes with EVSEProcessing set to \"Ongoing\" within V2G_SECC_Msg_Performance_Time according to Table 215, while the process is still ongoing. The next allowed request shall be ScheduleExchangeReq and the V2G_SECC_Sequence_Timeout is set according to Table 215."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-1987",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-1987",
+    "text": "[V2G20-1987] After receiving the ScheduleExchangeReq, the SECC shall respond with a ScheduleExchangeRes with EVSEProcessing set to \"Finished\" and ResponseCode starting with \"OK\" within V2G_SECC_Msg_Performance_Time according to Table 215, if all parameters are available."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-2122",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-2122",
+    "text": "[V2G20-2122] If DC was selected as the energy transfer mode, the first PowerScheduleEntry in the ScheduleExchangeRes is set to 0W and GoToPause is set to TRUE, the EVCC shall skip DC_CableCheck and DC_PreCharge and directly send a PowerDeliveryReq with ChargeProgress set to Pause."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-2123",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-2123",
+    "text": "[V2G20-2123] If the EVCC wants to start with a pause, after having received ScheduleExchangeRes, the EVCC shall send a PowerDeliveryReq with ChargeProgress set to Stop."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-2644",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-2644",
+    "text": "[V2G20-2644] If the EVCC wishes to stop the session for a non-critical reason (e.g. user interaction, errors which are not emergency related) after having sent a SessionSetupReq message and before having sent a PowerDeliveryReq message with ChargeProgress = \"Start\", the EVCC shall send a SessionStopReq message with parameter \"ChargingSession\" set to \"Terminate\" and the optional EVTerminationCode within V2G_EVCC_Sequence_Performance_Timeout according to Table 215, if not otherwise specified within this document. It shall then wait for a SessionStopRes message and proceed according to [V2G20-1463], [V2G20-728] and [V2G20-025] afterwards."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-2645",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-2645",
+    "text": "[V2G20-2645] In case the SECC receives a SessionStopReq after having sent a SessionSetupRes message and before having received a PowerDeliveryReq message with ChargeProgress = \"Start\", the SECC shall proceed according to [V2G20-1632] and [V2G20-1633]."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4050",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4050",
+    "text": "[V2G20-4050] If EVCC is using ServiceName = DC_ACDP, in Table 204, after receiving the ScheduleExchangeRes with \"ResponseCode = OK\", and EVSEProcessing set to \"Finished\", the EVCC shall send a ACDP_ConnectReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4060",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4060",
+    "text": "[V2G20-4060] If SECC is using ServiceName = DC_ACDP in Table 204, the SECC shall allow a SessionStopReq in case no ACDP_ConnectReq has been received."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4070",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4070",
+    "text": "[V2G20-4070] After receiving the ScheduleExchangeReq, the SECC shall respond with a ScheduleExchangeRes with EVSEProcessing set to \"Finished\" within V2G_SECC_Msg_Performance_Time according to Table 196, if the charge parameter discovery process is finished. The next allowed request shall be ACDP_ConnectReq if $ ServiceName = DC\\_ACDP $, in Table 204 was selected. The V2G_SECC_Sequence_Timeout is set according to Table 215."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4079",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4079",
+    "text": "[V2G20-4079] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of ScheduleExchangeRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-2658",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-2658",
+    "text": "[V2G20-2658] After receiving the ChargeParameterDiscoveryReq, the SECC shall send an ChargeParameterDiscoveryRes within V2G_SECC_Msg_Performance_Time according to Table 215. The next allowed request shall be ScheduleExchangeReq and the V2G_SECC_Sequence_Timeout is set according to Table 215."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-2659",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-2659",
+    "text": "[V2G20-2659] After receiving the ChargeParameterDiscoveryRes with \"ResponseCode = OK\", the EVCC shall send a ScheduleExchangeReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215."
+   }
+  ],
+  "metadata": {
+   "authority_class": "structural",
+   "context_reduction_policy": "linked requirement bodies are reduced to fit, outgoing-transition references first; the FSM topology is never fragmented and every dropped body is recorded in the packet's `excluded` list",
+   "fsm_id": "Figure 218",
+   "governing_requirement_ids": [
+    "V2G20-1593",
+    "V2G20-1986",
+    "V2G20-1987",
+    "V2G20-2122",
+    "V2G20-2123",
+    "V2G20-2644",
+    "V2G20-2645",
+    "V2G20-2658",
+    "V2G20-2659",
+    "V2G20-4050",
+    "V2G20-4060",
+    "V2G20-4070",
+    "V2G20-4079"
+   ],
+   "incoming_transition_ids": [
+    "transition:ACDP:15",
+    "transition:ACDP:16"
+   ],
+   "input_schema": "fsm_state",
+   "is_entry": false,
+   "is_exit": false,
+   "linked_requirement_bodies_included": [
+    "requirement:V2G20-1593",
+    "requirement:V2G20-1986",
+    "requirement:V2G20-1987",
+    "requirement:V2G20-2122",
+    "requirement:V2G20-2123",
+    "requirement:V2G20-2644",
+    "requirement:V2G20-2645",
+    "requirement:V2G20-4050",
+    "requirement:V2G20-4060",
+    "requirement:V2G20-4070",
+    "requirement:V2G20-4079",
+    "requirement:V2G20-2658",
+    "requirement:V2G20-2659"
+   ],
+   "linked_requirement_bodies_reduced": 0,
+   "mode": "ACDP",
+   "modes": [
+    "ACDP"
+   ],
+   "outgoing_transition_ids": [
+    "transition:ACDP:16",
+    "transition:ACDP:17",
+    "transition:ACDP:28",
+    "transition:ACDP:53",
+    "transition:ACDP:54"
+   ],
+   "source_unit_id": "state:ACDP:ScheduleExchange",
+   "stage_id": "stage:ACDP:ScheduleExchange",
+   "state_id": "state:ACDP:ScheduleExchange",
+   "state_label": "ScheduleExchange",
+   "topology_is_authoritative": true,
+   "unit_id": "state:ACDP:ScheduleExchange"
+  },
+  "primary_evidence": [
+   {
+    "id": "state:ACDP:ScheduleExchange",
+    "kind": "fsm_state",
+    "record": {
+     "authority": "fsm_derived_deterministic_and_fixed",
+     "fsm_id": "Figure 218",
+     "incoming_transitions": [
+      {
+       "evcc_refs": [
+        "V2G20-2659"
+       ],
+       "from_state_label": "DC_ChargeParameterDiscovery",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2658"
+       ],
+       "sibling_fanout": 3,
+       "to_state_label": "ScheduleExchange",
+       "transition_id": "transition:ACDP:15"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-1593"
+       ],
+       "from_state_label": "ScheduleExchange",
+       "is_self_loop": true,
+       "secc_refs": [
+        "V2G20-1986",
+        "V2G20-1987"
+       ],
+       "sibling_fanout": 5,
+       "to_state_label": "ScheduleExchange",
+       "transition_id": "transition:ACDP:16"
+      }
+     ],
+     "is_entry": false,
+     "is_exit": false,
+     "mode": "ACDP",
+     "mode_is_not_a_transfer_family": "`mode` names the FSM file this state came from. `transfer_family` is a separate dimension PROJECTED from the resolved mode, and this family does not produce it",
+     "outgoing_transitions": [
+      {
+       "evcc_refs": [
+        "V2G20-1593"
+       ],
+       "from_state_label": "ScheduleExchange",
+       "is_self_loop": true,
+       "secc_refs": [
+        "V2G20-1986",
+        "V2G20-1987"
+       ],
+       "sibling_fanout": 5,
+       "to_state_label": "ScheduleExchange",
+       "transition_id": "transition:ACDP:16"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4050"
+       ],
+       "from_state_label": "ScheduleExchange",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4070"
+       ],
+       "sibling_fanout": 5,
+       "to_state_label": "ACDP_Connect",
+       "transition_id": "transition:ACDP:17"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2123"
+       ],
+       "from_state_label": "ScheduleExchange",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2122"
+       ],
+       "sibling_fanout": 5,
+       "to_state_label": "PowerDelivery",
+       "transition_id": "transition:ACDP:28"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4079"
+       ],
+       "from_state_label": "ScheduleExchange",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060"
+       ],
+       "sibling_fanout": 5,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:53"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "ScheduleExchange",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 5,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:54"
+      }
+     ],
+     "stage_coverage_gaps": [
+      "source declares best-effort transcription for Figure 218"
+     ],
+     "stage_id": "stage:ACDP:ScheduleExchange",
+     "stage_message_ids": [
+      "message:ScheduleExchangeReq",
+      "message:ScheduleExchangeRes"
+     ],
+     "stage_timer_ids": [
+      "timer:V2G_EVCC_Msg_Timeout",
+      "timer:V2G_SECC_Msg_Performance_Time"
+     ],
+     "state_id": "state:ACDP:ScheduleExchange",
+     "state_label": "ScheduleExchange",
+     "state_local_id": "ST10"
+    }
+   }
+  ],
+  "unit_id": "state:ACDP:ScheduleExchange",
+  "unit_type": "state"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_6a3bacf659b28268a659297c",
+ "request_digest": "998d5f1fcf60a0cc1f3ffa9a5936e05fb5f6c0c33fbad65c952ef942075f5fa1",
+ "response_schema": "fsm_semantics/1",
+ "selector": "state with the most outgoing transitions, ties broken by id",
+ "unit_id": "state:ACDP:ScheduleExchange"
+}

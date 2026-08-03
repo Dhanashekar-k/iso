@@ -1,257 +1,208 @@
-# ISO 15118-20 GraphRAG
+# GraphRAG over ISO 15118-20
 
-A multi-phase pipeline that turns the OCR'd ISO 15118-20 specification into a
-layered, multi-mode protocol knowledge graph.
+A research-grade GraphRAG system for answering direct, broad, multi-hop and higher-order
+questions over a large technical specification. The corpus is the OCR'd, stitched
+ISO 15118-20 document (`inputs/reference/iso_summaries.md`).
 
-- **Phase 1** — structural document graph from one stitched markdown file.
-- **Phase 2** — layered protocol graph (requirements, modes, FSM transitions,
-  and LLM-classified dependency edges).
-- **Phase 3 / 4** — hybrid retrieval and agentic loop (not yet wired to the
-  config file; see *Configuration* below).
+The objective is not "retrieve the most similar chunks". It is to identify and assemble
+**all** evidence a query needs — across prose, tables, figures, requirements, definitions
+and protocol sequences — and to keep every claim traceable to a source record. Because the
+corpus is a protocol specification, recall and completeness are prioritised over
+cleverness.
 
-All commands below are run from the repository root (`graph_rag/`).
+This is research code for a thesis, not production software.
 
----
+## The four-phase pipeline
 
-## Quick start (run order)
+| phase | scope | status |
+|---|---|---|
+| **Phase 1** | Deterministic ISO document parsing, structural extraction, source units, requirements, tables, figures, references, hierarchy, and stable provenance. | **implemented, complete, validated** |
+| **Phase 2** | Deterministic protocol structure, LLM semantic enrichment, verification, canonical adjudication, reconciliation, and FGH publication. | **implemented, complete, enriched, verified, validated** |
+| **Phase 3** | Retrieval substrate: input contract, retrieval units, a detailed graph and a protocol overview, exact index, BM25 corpus, embedding matrix. | **A–D complete and validated on CPU (30/31 gates); E–F implemented, one GPU job outstanding** |
+| **Phase 4** | Query understanding, retrieval, hybrid fusion, ranking, reranking, reasoning, answer generation, citation validation and evaluation. | **not implemented yet; the next task** |
+
+Phase 1 and Phase 2 are frozen. Phase 3 was rewritten on 2026-08-03; `phase4/` holds
+documentation only. Phase 3 stores; Phase 4 retrieves. There is no retriever, fusion,
+reranker, answer generation or retrieval evaluation anywhere in Phase 3, and three
+boundary gates — each with a planted-defect negative test — fail the build if one appears.
+
+The Phase 4 contract is `docs/PHASE4_INPUT_HANDOFF.md`. Read it first.
+
+**One outstanding step.** The embedding matrix has not been produced by the pinned model:
+this environment cannot reach `huggingface.co` or any mirror. The stage is implemented
+against the real SentenceTransformers path, refuses to run against an unpinned revision,
+and completes in one GPU job (`phase3/scripts/build_embeddings.sbatch`). Until then
+`manifest.json` reports `phase3_complete: false` and gate `P3-F6` fails — deliberately,
+rather than shipping a fixture and calling it done. See
+`phase3/PHASE3_FINAL_IMPLEMENTATION_REPORT.md` §16.
+
+## Current status
+
+Both implemented phases are frozen and their outputs are the validated final results.
+
+| | |
+|---|---|
+| Phase 1 schema | `phase1-v4` |
+| Phase 1 build id | `b1:e768ca805f0e1aeeb3f10403f1e5b1e0` |
+| Phase 1 artifact-set digest | `as1:eb60624facac427396210162c8efa245` |
+| Phase 1 validation | passed |
+| Phase 2 Pass-1 build id | `p2b1:4dd0309243aa9e314823d6ac1ca36290` (65 gates, 62 critical, 0 failing) |
+| Phase 2 completed LLM run | 9,206 stage records, 0 planned calls outstanding |
+| Phase 2 FGH build id | `fgh1:1aefcf8b64acdbceaba78d655841b7a0` |
+| Phase 2 FGH artifact-set digest | `fghas1:546aa2c56c37b3262303f3dffd490f0b` |
+| Phase 2 FGH publication | 205,902 records · 19 streams · 24 artifacts · 7/7 gates passed |
+
+## Directory structure
+
+```
+GraphRAG/
+├── phase1/                 Phase 1 implementation (frozen)
+│   ├── README.md  CLAUDE.md  docs/SCHEMA.md
+│   └── pipeline.py  parsing.py  source_units.py  validation.py  lineage.py
+├── phase1_output/          the final validated Phase 1 artifact set
+│
+├── phase2/                 Phase 2 implementation (frozen)
+│   ├── README.md  CLAUDE.md  docs/  scripts/vllm_serve.sbatch
+│   └── pipeline.py  structural.py  packets.py  prompts.py  schemas.py
+│       semantics.py  enrichment.py  publication.py  validation.py …
+├── phase2_output/
+│   ├── deterministic/      the Pass-1 protocol graph (no LLM)
+│   ├── full_run/           the completed LLM run store (raw, immutable evidence)
+│   ├── fgh/                the immutable versioned publication Phase 3 consumes
+│   └── reports/            the run reports for the completed Phase 2 run
+│
+├── phase3/                 ABC implemented (inputs, retrieval units, three graph layers)
+├── phase3_output/          manifests/ retrieval_units/ graph/ protocol_graph/ layers/
+├── phase4/                 documentation only — not implemented
+├── phase4_output/          empty
+│
+├── inputs/
+│   ├── message_sequence_diagram/   the four FSM files (authoritative topology)
+│   ├── tokenizer/                  the vendored exact tokenizer assets
+│   └── reference/                  iso_summaries.md, stitched_iso20_spec.md
+│
+├── tests/                  the one active suite (phase1/, phase2/, phase3/)
+├── docs/                   REPOSITORY_CLEANUP.md, PHASE3_INPUT_HANDOFF.md
+├── archive/                every previous implementation, output and report
+│
+├── config.yaml  settings.py  requirements.txt  pytest.ini
+└── README.md  CLAUDE.md  RUNBOOK.md
+```
+
+## Authoritative outputs
+
+| what | path |
+|---|---|
+| Phase 1 artifact set | `phase1_output/` |
+| Phase 2 deterministic graph | `phase2_output/deterministic/` |
+| Phase 2 completed LLM run store | `phase2_output/full_run/` |
+| **Phase 2 publication — the Phase 3 input** | `phase2_output/fgh/` |
+
+`phase2_output/fgh/manifest.json` is the starting point for any consumer: its
+`field_semantics` block states what each stream means *and what it may not be used for*.
+
+## Setup
 
 ```bash
-# 0. one-time: fold model-generated table summaries into the spec (already done;
-#    re-run only if you regenerate table_summaries.jsonl — always from the CLEAN base)
-python tools/inject_table_summaries.py \
-  --spec-md   stitched_iso20_spec.clean.md \
-  --tables    phase1_output/tables.jsonl \
-  --summaries table_summaries.jsonl \
-  --out-md    stitched_iso20_spec.md
-
-# 1. Phase 1 — structural graph (reads stitched_iso20_spec.md via config.yaml)
-python -m phase_1.md_pipeline
-
-# 2a. Phase 2 — full run, LLM dependency edges ON (needs the server in config.yaml [llm])
-python -m phase_2.pipeline --output-root phase2_full
-
-# 2b. Phase 2 — fast pilot, deterministic only (no server needed)
-python -m phase_2.pipeline --limit 20 --disable-llm --output-root phase2_sanity20
+python -m pip install -r requirements.txt
+python -m pip install pytest            # not in requirements.txt
 ```
 
-See **Change log** at the bottom for what changed and why.
+Python 3.10+ . Phase 1 and the deterministic half of Phase 2 need only the standard
+library plus PyYAML. The exact-tokenizer measurement path additionally uses
+`tokenizers`; without it the token counter falls back to a stdlib reader of the same
+vendored `tokenizer.json` and a small number of exact-backend tests are skipped.
 
----
+Every path comes from `config.yaml`, which resolves relative paths against **its own
+directory** (the repository root). A path given on the command line resolves against the
+working directory. Neither command needs path arguments.
 
-## Configuration
+## Validation
 
-All stable settings live in **one file: `config.yaml`** at the repo root. Secrets
-live in **`.env`** (git-ignored). You edit `config.yaml` once, then run each phase
-with little or no command-line arguments.
-
-For every setting the precedence is:
-
-```
-CLI flag  >  .env  >  config.yaml  >  built-in default
-```
-
-So a value in `config.yaml` is the default, and a command-line flag overrides it
-for a single run (e.g. a pilot output directory).
-
-### `.env` — the only secret
-
-```
-OPENAI_API_KEY=...      # the key for your LLM endpoint ("EMPTY" works for local vLLM/Ollama)
-```
-
-The model name and endpoint are **not** read from `.env` — they come from
-`config.yaml`. (The project's `.env` sets `OPENAI_MODEL=gpt-4o-mini` for other
-tooling; Phase 2 deliberately ignores it so it can't hijack your graph run.)
-
-### `config.yaml` — what each variable means
-
-Relative paths are resolved against the `config.yaml` directory, so commands work
-no matter where you launch them. Cross-phase paths are defined once with YAML
-anchors (`&name`) and reused with aliases (`*name`) — e.g. Phase 1's output is
-literally Phase 2's input, so you only change it in one place.
-
-**`paths:`** — shared roots, defined once.
-
-| Variable | Meaning | Change when… |
-| --- | --- | --- |
-| `spec_md` | Phase 1 input: the stitched spec markdown. | The source spec file is renamed/moved. |
-| `ocr_md` | Phase 2 input: OCR-only text markdown. | The OCR text file moves. |
-| `fsm_dir` | Folder of the four `*_sequence.json` message-sequence diagrams. | The diagrams move. |
-| `phase1_out` | Phase 1 output dir (also Phase 2's input). | You want a fresh Phase 1 build elsewhere. |
-| `phase2_out` | Default Phase 2 output dir. | You want a different default location. |
-| `phase3_index` | Phase 3 index dir (schema only for now). | — |
-
-**`llm:`** — the LLM endpoint used by Phase 2.
-
-| Variable | Meaning | Change when… |
-| --- | --- | --- |
-| `provider` | `server` (vLLM/TGI/Ollama) or `openai`. | Switching to the official OpenAI API. |
-| `api_base` | OpenAI-compatible endpoint URL **+ port**. | Your server's host/port changes. |
-| `model` | The served model id. | You deploy a different model. |
-| `concurrency` | Requirements classified in parallel (in-flight requests for the server to batch; sizes both the thread pool and the HTTP connection pool). | Tuning throughput — try 16–64 on a batching server, `1` for sequential. |
-| `timeout` | Per-request timeout, seconds. | Long generations time out. |
-
-**`phase1:`** — `input`, `output_root`, `no_section_text` (skip reconstructed
-section text). These default from `paths` anchors; override on the CLI for a
-one-off.
-
-**`phase2:`** — `phase1_root`, `md`, `fsm_dir`, `output_root`, and `limit`
-(`null` = all requirements; set `N` for a pilot over the first N).
-
-> **`phase3:` / `phase4:`** are present as documentation of the intended keys but
-> are **not wired** yet — those scripts still take their own CLI args.
-
----
-
-## Phase 1 — Structural build
-
-`phase_1/md_pipeline.py` builds the canonical document graph from **one stitched
-markdown file** (the OCR output of the spec). See
-`phase_1/phase1_new_format.md` for the heading-detection design.
-
-### Input assumptions (preprocessing already applied to the `.md`)
-
-- Running **headers and footers** removed.
-- **Page numbers** removed — both `## <n>` heading-form and bare numeric lines.
-- **Table of contents** removed — content starts at `1 Scope`.
-- **Images** replaced by textual `<figure id="Figure N — caption"> ... </figure>`
-  description blocks.
-
-### Run
-
-With everything in `config.yaml [phase1]`, just run:
+None of these rebuilds anything or calls a model.
 
 ```bash
-python -m phase_1.md_pipeline
+python -c "import phase1, phase2; print('imports ok')"
+python -m pytest tests --collect-only -q     # collection
+python -m pytest tests -q                    # the full suite
+python -m phase2 --validate-only             # re-digest the installed artifacts
 ```
 
-To override per run (CLI wins over the config):
+`--validate-only` re-reads every published artifact from disk and recomputes the
+artifact-set digest. Expected result:
+
+```
+pass-1 output   : phase2_output/deterministic
+  checks         : 14/14  problems=[]
+published FGH   : phase2_output/fgh
+  artifacts      : 24, mismatches=0
+  declared       : fghas1:546aa2c56c37b3262303f3dffd490f0b
+  recomputed     : fghas1:546aa2c56c37b3262303f3dffd490f0b
+  artifact set   : MATCH
+```
+
+## Rebuild commands — reference only
+
+**Do not run these without an explicit decision to do so.** Phase 1 and Phase 2 are
+complete; their outputs are the frozen deliverable, and the Phase 2 full run costs a
+multi-hour GPU deployment.
 
 ```bash
-python -m phase_1.md_pipeline \
-  --input stitched_iso20_spec.md \
-  --output-root phase1_output_md      # keep a build side-by-side
+python -m phase1                # deterministic structural build, ~6 s
+python -m phase2 --preflight    # Pass 1 + readiness gate, no model
+python -m phase2 --full         # the full LLM run. Needs a served endpoint.
 ```
 
-Options: `--config PATH` (use a non-default config), `--kb-output PATH` (explicit
-`knowledge_base.json` path), `--no-section-text` (omit reconstructed section text).
+## Phase 3 — the retrieval substrate
 
-> Note: writing to the default `phase1_output` overwrites the previous Phase 1
-> outputs. Use a different `--output-root` to keep both.
-
-### Outputs (written to the Phase 1 output dir)
-
-`sections.jsonl`, `blocks.jsonl`, `text_units.jsonl`, `figures.jsonl`,
-`tables.jsonl`, `nodes.jsonl`, `edges.jsonl`, plus derived
-`knowledge_base.json`, `reference_index.json`, `artifact_catalog.json`,
-`validation_report.json`, and `manifest.json`.
-
-### Quick verification
+Rewritten 2026-08-03. Six parts, twelve modules, one build id, one artifact-set digest.
 
 ```bash
-python -c "import json; print(json.load(open('phase1_output/manifest.json'))['stats'])"
+python -m phase3 analyze            # inspect inputs and config; builds nothing
+python -m phase3 build-cpu          # units, both graphs, exact, BM25   ~17 s, CPU only
+python -m phase3 build-embeddings   # the pinned model, matrix, rows    GPU
+python -m phase3 finalize           # validate, then manifest + report
+python -m phase3 validate           # READ-ONLY
+python -m phase3 status
 ```
 
-Expected on `stitched_iso20_spec.md`: ~561 sections, 230 figures, 366 tables,
-~1631 requirements.
+There is no `query`, `retrieve`, `search` or `evaluate` command. Phase 3 stores;
+Phase 4 retrieves. Gates `P3-BND1..3` fail the build if a retrieval entry point, a second
+upstream reader or a reranker import appears, and each has a planted-defect negative test.
 
----
+| artifact | records |
+|---|---:|
+| `units/units.jsonl` | 13,753 (13,318 directly citable) |
+| `detailed_graph/nodes.jsonl` · `edges.jsonl` | 18,743 · 63,643 |
+| `protocol_overview/nodes.jsonl` · `edges.jsonl` · `detail_links.jsonl` | 96 · 309 · 1,524 |
+| `exact/index.json` | 13,310 keys · 24,851 matches |
+| `bm25/corpus.jsonl` | 7,889 documents (detailed 7,793 + overview 96) |
+| `embeddings/embeddings.npy` | 5,351 × 2,560 |
 
-## Phase 2 — Layered protocol graph
+Five logical layers, two physical graphs. `source_topology` (30,124 edges),
+`protocol_structure` (17,840), `semantic_fact` (8,747) and `mention` (6,932) share one
+node identity space and are distinguished by `authority`, because a single multi-hop query
+crosses them. The protocol overview is separate: namespaced ids, never citable, 96 nodes
+that a broad query can load without touching 63k edges.
 
-`phase_2/pipeline.py` consumes the Phase 1 graph, the OCR markdown, and the four
-message-sequence diagrams, and produces a unified, per-mode protocol graph. It is
-deterministic-first; the LLM only **classifies** dependency edges from a fixed
-candidate list (it never invents nodes, modes, or confidence).
+Technology choices are backed by measurements on this corpus, in
+`phase3/backend_benchmark.json`: NetworkX for parallel edges and nested attributes; NumPy
+exact cosine (0.30 ms/query, recall 1.000) rather than FAISS IVF (recall 0.305) or Qdrant
+(~300× slower here); a sorted JSON dict rather than SQLite (0.028 ms vs 1.94 ms per 500
+lookups); `bm25s` over Phase 3's own tokenizer rather than FTS5, which would re-split
+`V2G20-1039`.
 
-### Run
+**Status: 30 of 31 gates pass; `phase3_complete: false`.** The failure is `P3-F6` — the
+embedding matrix was not produced by the pinned model, because this environment cannot
+reach any model host. Pin `phase3.embeddings.revision` and run
+`phase3/scripts/build_embeddings.sbatch` on a GPU. Detail:
+`phase3/PHASE3_FINAL_IMPLEMENTATION_REPORT.md` §16.
 
-With everything in `config.yaml [phase2]` + `[llm]` and the key in `.env`:
+Read `phase3/README.md` for the contract, `phase3/CLAUDE.md` before changing anything, and
+`phase3/PHASE3_FINAL_ARCHITECTURE_DECISIONS.md` before changing a technology choice.
 
-```bash
-python -m phase_2.pipeline
-```
+## Next task
 
-Pilot run over the first 50 requirements, into a separate output dir:
-
-```bash
-python -m phase_2.pipeline --limit 50 --output-root phase2_pilot50
-```
-
-Useful overrides (all optional; default from config): `--config`, `--phase1-root`,
-`--md`, `--fsm-dir`, `--output-root`, `--limit`, `--llm-concurrency`,
-`--llm-model`, `--llm-api-base`, `--disable-llm` (build the deterministic graph
-only, no LLM).
-
-### Code structure (`phase_2/`)
-
-| Module | Role |
-| --- | --- |
-| `pipeline.py` | Orchestrator + CLI. Reads `config.yaml` via `grag_config`, runs stages A–H, writes outputs. |
-| `schemas.py` | Node/edge schema, id helpers, mode logic and projection rules. |
-| `loaders.py` | `Phase1Graph` loader, `FSMStore` (parses the sequence diagrams), JSONL IO. |
-| `extract.py` | Stage B (requirements), C (mode tagging), E (protocol nodes: messages/fields/timers/response codes). |
-| `enrich.py` | Stage D (reify FSM transitions into the graph backbone) and F (dependency edges: deterministic refs + parallel LLM classification). |
-| `build.py` | Stage G (structural layer, assemble, per-mode projection) and H (validation gate). |
-| `prompts.py` | The constrained edge-classifier prompt. |
-| `llm_client.py` | OpenAI-compatible client (server or OpenAI), JSON-repair, connection pooling. |
-
-`grag_config.py` (repo root) is the shared config loader used by **both** phases.
-
-### How the sequence diagrams are used
-
-The `*_sequence.json` files are parsed **structurally, never sent to the LLM**.
-They drive three deterministic things: mode tagging of requirements (from
-`evcc_refs`/`secc_refs`), the reified transition/state backbone, and
-`GOVERNS_TRANSITION` edges. The LLM only ever sees one requirement plus a capped
-candidate-node list.
-
-### Outputs (written to the Phase 2 output dir)
-
-`phase2_unified_nodes.jsonl`, `phase2_unified_edges.jsonl`, `requirements.jsonl`,
-`quarantined_edges.jsonl`, `mention_index.json`, `phase2_validation_report.json`,
-per-mode `graph_<MODE>_nodes.jsonl` / `graph_<MODE>_edges.jsonl`, and
-`manifest.json`.
-
----
-
-## Table summaries (one-time enrichment)
-
-Each table carries a short, model-generated **summary as an attribute on its own
-`<table>` tag** — `<table caption="Table N — …" summary="…">…</table>` — so the
-summary and the table are **one entity** (mirrors the `<figure>` convention).
-This is a retrieval aid only; the rows stay authoritative.
-
-- `table_summaries.jsonl` — `{table_id, summary}`, 366 summaries (generated once).
-- `tools/inject_table_summaries.py` — folds those summaries into the `<table>`
-  tags. **Always read the clean base (`stitched_iso20_spec.clean.md`) and write
-  the spec Phase 1 consumes (`stitched_iso20_spec.md`)** — the rewrite is not
-  idempotent on an already-summarized file (the injector strips prior attrs as a
-  safety net, but the clean base is the correct input).
-- Phase 1 reads `summary`/`caption` straight off the `<table>` tag and stores
-  `summary` on the table node; Phase 2 exposes `embed_text` (= caption + summary).
-
-Files: `stitched_iso20_spec.clean.md` (pristine base), `stitched_iso20_spec.md`
-(summarized, Phase 1 input).
-
----
-
-## Change log
-
-Recent correctness + enrichment changes (deterministic-first preserved throughout):
-
-| Area | Change | Why / effect |
-| --- | --- | --- |
-| `enrich.py` | LLM dependency edge `src` is forced to the requirement's `node_id` (was trusting the model's bare `V2G20-…` id). | Bug: every LLM edge failed `src_exists` → **0 accepted**. Now they validate. |
-| `extract.py` | Requirement body stops at the next requirement, heading, **table, or figure**. | Tables/figures were being absorbed into normative text (**498 → 0**); also fixes most apparent fragmentation. |
-| `extract.py` + `enrich.py` | Requirements now record `table_refs`/`figure_refs` → `requirement → table/figure` `REFERENCES` edges. | Keeps the link to an artifact without merging its content (568 table + 192 figure edges). |
-| `extract.py` + `pipeline.py` | Requirement markers OCR-rendered as headings (`## [V2G20-…]`) are recognized as requirements (checked before `HEADING_RE`); the coverage `expected` count includes them. | Recovered **46** dropped requirements (1569 → **1615**), incl. the long multi-condition rules. |
-| `extract.py` | A `#`-line updates the section only when it's a real clause heading; OCR `#`-on-prose (`## AP`, `## certificate`) no longer wipes the current clause. Headings are still recognized only with a `#` (so body sentences like "8.5 defines…" aren't misread). | Better section attribution (heading-sourced 844 → **969**); robust to OCR hash noise. Split number/title headings (`### 3.1` + next-line title) already handled. |
-| `build.py` | New validation check `no_artifact_in_normative`; table node carries `summary` + `embed_text`. | Guards against re-absorption; makes table summaries retrievable. |
-| `phase_1/md_pipeline.py` | Reads `summary`/`caption` attributes off the `<table>` tag and folds them into the table node. | Table + summary = one entity, durable across re-runs. |
-| `config.yaml` | Portable relative paths (`../iso_ocr_only_text.md`, `../message_sequence_diagram`); `api_base http://localhost:8000/v1`; `model Qwen/Qwen2.5-72B-Instruct`; `spec_md → stitched_iso20_spec.md`. | Same config works on Mac + cluster; full run command collapses to `--output-root NAME`. |
-
-**Known source gaps (not code-fixable):** `V2G20-2194, 2016, 4029, 1589` do not
-appear anywhere in the OCR text (OCR loss); `V20G0-2645` is a malformed FSM
-reference to the existing `V2G20-2645`. These remain as flagged `fsm_ref_only`
-stubs and do not fail validation.
+Not Phase 4. First: pin the embedding revision, run the one GPU job, and `finalize`.
+Phase 4 may begin when `phase3_output/manifest.json` reports `phase3_complete: true` and
+`publishable: true`; its contract is `docs/PHASE4_INPUT_HANDOFF.md`.

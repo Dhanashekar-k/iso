@@ -1,0 +1,174 @@
+{
+ "case": "complete single-block requirement scoped to DC",
+ "content_digest": "c690928e2e72030c",
+ "excluded_context": [],
+ "extra": {},
+ "family": "requirement_semantics",
+ "family_version": "2",
+ "fixture_id": "req_dc_single_block",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:8.3.4.5.5",
+   "su:note:cc9a6df94bf6"
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "requirement:V2G20-1275"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 1200,
+   "linked_max_chars": 2500,
+   "neighbour_max_chars": 2000,
+   "primary_max_chars": 9000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 16000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 2701,
+  "estimated_tokens_including_reserved_output": 4749,
+  "estimated_total_tokens": 175,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 380,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 249,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 9724,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1074,
+  "rendered_user_chars": 8650,
+  "rendering_overhead_chars": 9095,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 629
+ },
+ "mode_tag": "DC",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:8.3.4.5.5",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "DC_ChargeLoopReq/Res"
+   },
+   {
+    "id": "su:note:cc9a6df94bf6",
+    "kind": "section_intro",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "NOTE EVSEPresentVoltage and EVSEPresentCurrent implicitly communicate the present power that is applied by the EVSE on the charging cable. This information can be used by the EVCC, for example, to validate if the target setpoints in scheduled control mode have been respected by the EVSE or how the active PriceAlgorithm needs to be applied (see 8.3.5.3.49.1)."
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "applicability_cues": {
+    "connection": {
+     "status": "not_computed",
+     "value": []
+    },
+    "control": {
+     "status": "not_computed",
+     "value": []
+    },
+    "directionality": {
+     "status": "not_computed",
+     "value": []
+    },
+    "mode": {
+     "status": "explicit",
+     "value": [
+      "DC"
+     ]
+    },
+    "service_variant": {
+     "status": "not_computed",
+     "value": []
+    },
+    "transfer_family": {
+     "status": "explicit",
+     "value": [
+      "DC"
+     ]
+    }
+   },
+   "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.5 DC messages > 8.3.4.5.5 DC_ChargeLoopReq/Res > 8.3.4.5.5.3 DC_ChargeLoopRes",
+   "discourse_role": "normative",
+   "fsm_referenced": false,
+   "modes": [
+    "DC"
+   ],
+   "normative_completeness": "single_block",
+   "ownership_status": "owned",
+   "requirement_id": "V2G20-1275",
+   "requirement_marker_policy": "the leading `[V2G20-XXXX]` marker is removed from the MODEL-FACING body only; Phase 1's `normative_text` keeps it verbatim, and the id is here in metadata, where a claim can never ground",
+   "requirement_marker_removed_from_body": "[V2G20-1275] ",
+   "section_id": "section:8.3.4.5.5.3",
+   "section_source": "phase1_normative_unit",
+   "section_title": "DC_ChargeLoopRes",
+   "source_artifact_id": "block:02624",
+   "source_artifact_kind": "block",
+   "unit_id": "requirement:V2G20-1275"
+  },
+  "primary_evidence": [
+   {
+    "id": "requirement:V2G20-1275",
+    "kind": "normative_unit",
+    "leading_marker_removed": true,
+    "requirement_id": "V2G20-1275",
+    "text": "In case EVCC selects the dynamic control mode with the service parameter MobilityNeedsMode set to \"2\", the SECC shall send a departure time in DC_ChargeLoopRes if it intends to update the DepartureTime sent in the latest ScheduleExchangeRes message."
+   }
+  ],
+  "unit_id": "requirement:V2G20-1275",
+  "unit_type": "requirement"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_a9fda77c13eb19926d14737e",
+ "request_digest": "20e2b3337bea01297e3d730f10b634543261f7e3ed37a9d1521b74e21c929c23",
+ "response_schema": "requirement_semantics/2",
+ "selector": "first requirement in sorted id order whose resolved transfer_family is DC and whose body exceeds 200 chars",
+ "unit_id": "requirement:V2G20-1275"
+}

@@ -1,0 +1,179 @@
+{
+ "case": "a figure with little or no description, where the caption is all there is",
+ "content_digest": "cabe4fccaa2f3ef4",
+ "excluded_context": [],
+ "extra": {},
+ "family": "figure_semantics",
+ "family_version": "1",
+ "fixture_id": "figure_semantics_caption_only",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:8.3.5.3"
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "figure:128"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 1200,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 1200,
+   "primary_max_chars": 32000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 5286,
+  "estimated_tokens_including_reserved_output": 7334,
+  "estimated_total_tokens": 432,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 6,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 1548,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 19030,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 2904,
+  "rendered_user_chars": 16126,
+  "rendering_overhead_chars": 17476,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 1554
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:8.3.5.3",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "Common"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "authority_class": "structural",
+   "caption_authority": "iso_source_text",
+   "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.5 Complex data types > 8.3.5.3 Common > 8.3.5.3.31 EIM_AReqAuthorizationModeType",
+   "detailed_description_authority": "derived_model_description_of_the_image_never_iso_source_text",
+   "detailed_description_present": true,
+   "discourse_role": "figure",
+   "figure_id": "figure:128",
+   "figure_record_completeness": {
+    "associated_source_blocks": 1,
+    "caption_cropped": false,
+    "detailed_description_cropped": false,
+    "linked_requirement_ids": 0,
+    "replaced_by_short_summary": false
+   },
+   "input_schema": "figure",
+   "linked_requirement_ids": [],
+   "modes": [],
+   "section_id": "section:8.3.5.3.31",
+   "section_title": "EIM_AReqAuthorizationModeType",
+   "source_prose_authority": "iso_source_text",
+   "source_unit_id": "figure:128",
+   "unit_id": "figure:128"
+  },
+  "primary_evidence": [
+   {
+    "complete_figure_record": true,
+    "detailed_description_chars": 129,
+    "id": "figure:128",
+    "kind": "figure",
+    "record": {
+     "associated_source_text_by_block": {
+      "block:03356": "The figure shows the XML schema structure for EIM_AReqAuthorizationModeType. The top-level type is EIM_AReqAuthorizationModeType."
+     },
+     "caption": "Figure 128 — Schema diagram – EIM_AReqAuthorizationModeType",
+     "caption_number": "Figure 128",
+     "clause_context": "section:8.3.5.3.31",
+     "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.5 Complex data types > 8.3.5.3 Common > 8.3.5.3.31 EIM_AReqAuthorizationModeType",
+     "delivery_contract": "This figure record is COMPLETE: the caption and the detailed description are uncropped, every associated source block is included, and no shortened summary has been substituted for the description.",
+     "detailed_description": "The figure shows the XML schema structure for EIM_AReqAuthorizationModeType. The top-level type is EIM_AReqAuthorizationModeType.",
+     "detailed_description_chars": 129,
+     "detailed_description_present": true,
+     "figure_id": "figure:128",
+     "from_image_description": true,
+     "linked_block_ids": [
+      "block:03356"
+     ],
+     "linked_requirement_ids": [],
+     "provenance": {
+      "bbox": null,
+      "caption_block_id": "block:03356",
+      "end_page_index": 1,
+      "image_block_id": "block:03356",
+      "image_path": "",
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:03356"
+      ],
+      "source_line_no": 10265,
+      "start_page_index": 1
+     },
+     "record_kind": "complete_figure",
+     "section_id": "section:8.3.5.3.31",
+     "section_title": "EIM_AReqAuthorizationModeType",
+     "summary_short": null
+    }
+   }
+  ],
+  "unit_id": "figure:128",
+  "unit_type": "figure"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_4c59a0996375e70703ffb31c",
+ "request_digest": "fd7cb78b6c79cabdda6c25ae23a9fc9ab450810e50208bed085f3ea38559ef8a",
+ "response_schema": "figure_semantics/1",
+ "selector": "figure with the shortest detailed_description",
+ "unit_id": "figure:128"
+}

@@ -1,0 +1,397 @@
+{
+ "case": "table inside an annex",
+ "content_digest": "5c08db3b7567ce84",
+ "excluded_context": [],
+ "extra": {},
+ "family": "passage_enrichment",
+ "family_version": "1",
+ "fixture_id": "passage_table_annex",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:Annex B"
+  ],
+  "candidate_entities": [],
+  "derived_context": [
+   "table:B.1#phase1_narrative_summary"
+  ],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "table:B.1"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 1200,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 1200,
+   "primary_max_chars": 34000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 203,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 4799,
+  "estimated_tokens_including_reserved_output": 6847,
+  "estimated_total_tokens": 2973,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 11,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 10490,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 17277,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1787,
+  "rendered_user_chars": 15490,
+  "rendering_overhead_chars": 6573,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 10704
+ },
+ "mode_tag": "ANNEX",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:Annex B",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "(normative)"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [
+   {
+    "id": "table:B.1#phase1_narrative_summary",
+    "kind": "phase1_narrative_summary",
+    "text": "Defines the meaning of cell content symbols (x, (x), -, c, [ ]) used in ISO 15118-20 certificate profile tables, indicating mandatory, optional, absent, critical, and CA-discretionary certificate fields."
+   }
+  ],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "clause_path": "Annex B (normative) > B.1 Overview",
+   "discourse_role": "table",
+   "header_resolution_status": "resolved",
+   "included_row_count": 15,
+   "input_schema": "table",
+   "modes": [],
+   "resolved_header": [
+    "Cell content",
+    "Description"
+   ],
+   "row_delivery": "complete_table_every_row_in_source_order",
+   "section_id": "section:B.1",
+   "section_title": "Overview",
+   "source_artifact_id": "table:B.1",
+   "source_artifact_kind": "phase1_table",
+   "source_row_count": 15,
+   "table_completeness": {
+    "batched": false,
+    "column_indexed_rows": 15,
+    "duplicated_primary_row_ids": [],
+    "included_row_count": 15,
+    "missing_row_ids": [],
+    "row_roles": [
+     "data"
+    ],
+    "rows_carrying_raw_cells": 0,
+    "sampled": false,
+    "source_row_count": 15,
+    "truncated": false,
+    "verbose_rows": 0
+   },
+   "table_id": "table:B.1",
+   "unit_id": "table:B.1",
+   "unit_type": "table"
+  },
+  "primary_evidence": [
+   {
+    "complete_table": true,
+    "id": "table:B.1",
+    "included_row_count": 15,
+    "kind": "table",
+    "record": {
+     "caption": "Table B.1 — Certificate profile cell content meaning",
+     "caption_number": "Table B.1",
+     "clause_path": [
+      "Annex B (normative)",
+      "B.1 Overview"
+     ],
+     "clause_path_text": "Annex B (normative) > B.1 Overview",
+     "column_order": [
+      "Cell content",
+      "Description"
+     ],
+     "column_order_note": "the COMPLETE resolved header string for each column, in order. A row's `cells` map to these BY POSITION: cells[i] is the value of column_order[i]. A row that carries `cells_by_header` instead could not be encoded positionally without loss and states why in `verbose_because`. When `column_order_source` is `derived_from_the_row_mappings_header_unresolved` the column NAMES are Phase 1 placeholders and carry no meaning — `header_resolution_status` and `header_rows_raw` are the authority on what the columns actually are.",
+     "column_order_source": "phase1_resolved_header_keys",
+     "completeness": {
+      "batched": false,
+      "column_indexed_rows": 15,
+      "duplicated_primary_row_ids": [],
+      "included_row_count": 15,
+      "missing_row_ids": [],
+      "row_roles": [
+       "data"
+      ],
+      "rows_carrying_raw_cells": 0,
+      "sampled": false,
+      "source_row_count": 15,
+      "truncated": false,
+      "verbose_rows": 0
+     },
+     "delivery_contract": "This table is COMPLETE: every row Phase 1 parsed is present, in source order, with its row id. No row was sampled, batched, truncated or replaced by a summary, and no cell text was shortened. Columns are named once in `column_order`; a row's `cells` map to them by position.",
+     "fragment_block_ids": [
+      "block:05024",
+      "block:05025"
+     ],
+     "header_confidence": "inferred_single",
+     "header_levels": 1,
+     "header_resolution_status": "resolved",
+     "header_rows_raw": [
+      [
+       "Cell content",
+       "Description"
+      ]
+     ],
+     "header_width": 2,
+     "ignored_rows_raw": [],
+     "is_multi_fragment": true,
+     "merge_status": "merged",
+     "provenance": {
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:05024",
+       "block:05025"
+      ],
+      "source_line_no": 15797
+     },
+     "record_kind": "complete_table",
+     "row_accounting": {
+      "data": 15,
+      "emitted": 15,
+      "header": 1,
+      "ignored": 0,
+      "parsed": 16,
+      "unresolved": 0
+     },
+     "row_field_defaults": {
+      "header_resolution_status": "resolved",
+      "row_role": "data"
+     },
+     "row_field_defaults_note": "these values hold for EVERY row and are stated once instead of on each row; a row that differed would carry its own value inline. No row was omitted.",
+     "row_representation": {
+      "column_indexed_rows": 15,
+      "note": "every column-indexed row was checked by reconstructing cells_by_header from column_order + cells and requiring exact equality with the original mapping",
+      "round_trip_verified": true,
+      "verbose_reasons": {},
+      "verbose_rows": 0
+     },
+     "rows": [
+      {
+       "cells": [
+        "x",
+        "Required/mandatory\\n– Issuing CA ensures that this extension is present.\\n– Certificate validating entity ensures that this extension is present."
+       ],
+       "fragment_id": "block:05024",
+       "row_id": "table:B.1:row:0",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05024"
+      },
+      {
+       "cells": [
+        "(x)",
+        "Optional\\n– It is up to the discretion of the issuing CA and/or certificate requester to either include or omit this extension.\\n– Certificate validating entity ignores the absence of this extension."
+       ],
+       "fragment_id": "block:05024",
+       "row_id": "table:B.1:row:1",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05024"
+      },
+      {
+       "cells": [
+        "-",
+        "Should not be present\\n– Issuing CA ensures that this extension is not present.\\n– Certificate validating entity ensures that this extension is not present."
+       ],
+       "fragment_id": "block:05024",
+       "row_id": "table:B.1:row:2",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05024"
+      },
+      {
+       "cells": [
+        "c",
+        "This extension is critical see IETF RFC 5280\\n– If this extension is present, the certificate validating entity processes it. If an implementation recognizes that a \"critical\" extension is present, but the implementation cannot interpret the extension, the implementation rejects the certificate.\\nQuote from IETF RFC 5280: \"A certificate-using system rejects the certificate if it encounters a critical extension it does not recognize or a critical extension that contains information that it cannot process.\"\\nNOTE IETF RFC 5280 has been updated by IETF RFC 6818, IETF RFC 8398 and IETF RFC 8399. These updates are considered to be included in this document."
+       ],
+       "fragment_id": "block:05024",
+       "row_id": "table:B.1:row:3",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05024"
+      },
+      {
+       "cells": [
+        "nc",
+        "This extension is non-critical, see IETF RFC 5280\\n– If this extension is present, the certificate validating entity may ignore it if the entity is unable to process the extension. If an implementation recognizes that a \"non-critical\" extension is present, but the implementation cannot interpret the extension, the extension can be ignored.\\nQuote from IETF RFC 5280: \"A non-critical extension MAY be ignored if it is not recognized, but is processed if it is recognized.\"\\nNOTE IETF RFC 5280 has been updated by IETF RFC 6818, IETF RFC 8398 and IETF RFC 8399. These updates are considered to be included in this document."
+       ],
+       "fragment_id": "block:05024",
+       "row_id": "table:B.1:row:4",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05024"
+      },
+      {
+       "cells": [
+        "( )",
+        "For \"(x)\":\\n– See above\\nFor cases other than \"(x)\":\\nDetails of the parameter"
+       ],
+       "fragment_id": "block:05024",
+       "row_id": "table:B.1:row:5",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05024"
+      },
+      {
+       "cells": [
+        "[ ]",
+        "CA discretionary detail"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:6",
+       "row_role_reason": "fragment_header_not_repeated_reclassified_as_data",
+       "source_block_id": "block:05025"
+      },
+      {
+       "cells": [
+        "\" \"",
+        "Exact string value that the parameter shall be set to"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:7",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05025"
+      },
+      {
+       "cells": [
+        "Number",
+        "Exact numerical value that the parameter shall be set to (could be real number or dot notation of the OID according to IETF RFC 6712)"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:8",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05025"
+      },
+      {
+       "cells": [
+        "Using starting with \"id-\"",
+        "OID value (if permitted by applicable RFCs, dot notation of the OID (see IETF RFC 6712) may be used instead of the string value)"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:9",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05025"
+      },
+      {
+       "cells": [
+        "PCID",
+        "Provisioning certificate ID (see [V2G20-1780])"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:10",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05025"
+      },
+      {
+       "cells": [
+        "SECCID",
+        "Supply equipment communication controller ID (see [V2G20-2583])"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:11",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05025"
+      },
+      {
+       "cells": [
+        "EVCCID",
+        "Electric vehicle communication controller ID (see [V2G20-2597])"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:12",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05025"
+      },
+      {
+       "cells": [
+        "PEID",
+        "Private environment ID (ID as assigned by PE operator to uniquely identify the particular private SECC in a particular private operation) (see [V2G20-2697])"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:13",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05025"
+      },
+      {
+       "cells": [
+        "E 1",
+        "The following OIDs apply (ASN.1 notation):\\n- { iso(1) member-body(2) us(840) ansi-X9-62(10045) signatures(4) ecdsa-with-SHA2(3) 4 }\\n- { iso(1) member-body(2) us(840) ansi-X9-62(10045) keyType(2) 1 }\\n- { iso(1) identified-organization(3) certicom(132) curve(0) 35 }\\n- { iso(1) identified-organization(3) thawte(101) id-EdDSA448(113) }\\n- { iso(1) identified-organization(3) thawte(101) id-X448(111) }\\n- { joint-iso-itu-t(2) ds(5) certificateExtension(29) authorityKeyIdentifier(35) }\\n- { joint-iso-itu-t(2) ds(5) certificateExtension(29) subjectKeyIdentifier(14) }\\n- { joint-iso-itu-t(2) ds(5) certificateExtension(29) keyUsage(15) }\\n- { joint-iso-itu-t(2) ds(5) certificateExtension(29) extKeyUsage(37) }\\n- { joint-iso-itu-t(2) ds(5) certificateExtension(29) basicConstraints(19) }\\n- { joint-iso-itu-t(2) ds(5) certificateExtension(29) cRLDistributionPoints(31) }\\n- { iso(1) identified-organization(3) dod(6) internet(1) security(5) mechanisms(5) pkix(7) pe(1) authorityInfoAccess(1) }\\n- { iso(1) identified-organization(3) dod(6) internet(1) security(5) mechanisms(5) pkix(7) pe(1) subjectInfoAccess(11) }\\n- { iso(1) standard(0) 15118 part20(20) extensions(0) contractOperatorName(1) }\\n- { iso(1) standard(0) 15118 part20(20) extensions(0) contractTariffName(2) }\\n- { iso(1) standard(0) 15118 part20(20) extensions(0) contractDynamicInformationUrl(3) }\\n- { iso(1) standard(0) 15118 part20(20) extensions(0) tpmStorageKey(4) }\\n- { iso(1) standard(0) 15118 part20(20) extensions(0) tpmPolicyDigest(5) }\\n- { iso(1) standard(0) 15118 part20(20) extensions(0) crossCertIndication(6) }\\n- { joint-iso-itu-t(2) ds(5) certificateExtension(29) id-ce-subjectAltPublicKeyInfo(72) }\\n- { iso(1) identified-organization(3) dod(6) internet(1) security(5) mechanisms(5) pkix(7) kp(3) id-kp-serverAuth(1) }\\n- { iso(1) identified-organization(3) dod(6) internet(1) security(5) mechanisms(5) pkix(7) kp(3) id-kp-clientAuth(2) }\\n- { iso(1) identified-organization(3) dod(6) internet(1) security(5) mechanisms(5) pkix(7) kp(3) id-kp-OCSPSigning(9) }\\n- { iso(1) identified-organization(3) dod(6) internet(1) security(5) mechanisms(5) pkix(7) ad(48) ocsp(1) )"
+       ],
+       "fragment_id": "block:05025",
+       "row_id": "table:B.1:row:14",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05025"
+      }
+     ],
+     "section_id": "section:B.1",
+     "section_title": "Overview",
+     "source_row_count": 15,
+     "table_id": "table:B.1"
+    },
+    "source_row_count": 15
+   }
+  ],
+  "unit_id": "table:B.1",
+  "unit_type": "table"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_c0c472bb603a8f1bad98d772",
+ "request_digest": "c6eba0502330049d9e4561d15e859e2cea4196a7a25460b7b19ba70223a7efda",
+ "response_schema": "passage_enrichment/1",
+ "selector": "first table whose clause path starts with 'Annex'",
+ "unit_id": "table:B.1"
+}

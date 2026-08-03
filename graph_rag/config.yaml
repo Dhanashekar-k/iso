@@ -1,101 +1,558 @@
 # ============================================================================
-# graph_rag — project-wide configuration (all phases read this one file)
+# config.yaml — the one configuration file for the GraphRAG pipeline
 # ============================================================================
-# Stable, NON-SECRET settings live here. The API key does NOT belong here; it is
-# read from .env (OPENAI_API_KEY). For every value the precedence is:
-#     CLI flag  >  .env  >  this file  >  built-in default
-# Relative paths are resolved against THIS file's directory, so the commands work
-# regardless of where you launch them from.
+# Read by `python -m phase1` and `python -m phase2`. Both accept
+# `--config path/to/config.yaml` to use a different one.
 #
-# Cross-phase paths are defined ONCE using YAML anchors (&name) and referenced
-# with aliases (*name) — e.g. Phase 1's output is Phase 2's input.
+# PATH RESOLUTION. Every relative path in THIS FILE resolves against this file's
+# own directory (the repository root), never against the shell's working directory. A path given
+# on the command line resolves against the working directory, as a shell user
+# expects. Both commands therefore need no path arguments and behave identically
+# from any directory in the checkout.
+#
+# PRECEDENCE for any Phase 2 value:
+#     built-in defaults  <  this file  <  environment (PHASE2_*)  <  CLI
+# `python -m phase2 --preflight` writes the resolved values and their
+# provenance to <output_root>/preflight/resolved_config.json.
+#
+# Secrets do not belong here. Only keys the code actually reads are present; the
+# set was measured by instrumenting the loader, not curated by hand.
 # ============================================================================
 
 # --- shared roots, defined once -------------------------------------------
 paths:
-  spec_md:       &spec_md       iso_summaries.md
-  fsm_dir:       &fsm_dir       ../message_sequence_diagram
-  phase1_out:    &phase1_out    phase1_output
-  phase2_out:    &phase2_out    phase2_output
-  phase3_corpus: &phase3_corpus phase3_corpus
-  phase3_index:  &phase3_idx    phase3_index
+  # The authoritative source for Phase 1 AND Phase 2. Phase 1 reads it directly:
+  # there is no corpus pre-processing, patching or normalisation step, and none
+  # should be reintroduced. If this file is replaced, the new one is
+  # authoritative as-is — rebuild and let source_digest / build_id move with it.
+  spec_md:     &spec_md    inputs/reference/iso_summaries.md
+  # A MANDATORY Phase 2 input. It lives under version control with the code that
+  # reads it; it used to sit outside the project root and was consequently absent
+  # from the working tree and recoverable only from a server tarball.
+  fsm_dir:     &fsm_dir    inputs/message_sequence_diagram
+  # The final validated outputs of the completed Phase 1 and Phase 2 runs. Both
+  # are frozen; see docs/REPOSITORY_CLEANUP.md and the phase CLAUDE.md files.
+  phase1_out:  &phase1_out phase1_output
+  phase2_out:  &phase2_out phase2_output/deterministic
 
-# --- shared LLM endpoint (Phase 2 now; Phase 4 later) ---------------------
-llm:
-  provider:    server                       # 'server' (vLLM/TGI/Ollama) or 'openai'
-  api_base:    http://localhost:8000/v1      # vLLM OpenAI-compatible endpoint (URL + port)
-  model:       Qwen/Qwen2.5-72B-Instruct     # served model id (NOT from OPENAI_MODEL)
-  concurrency: 8                            # in-flight requests; thread + conn pool size
-  timeout:     240                           # per-request seconds
-
-# --- Phase 1: structural build over the stitched spec ---------------------
+# --- Phase 1: deterministic structural build ------------------------------
 phase1:
   input:           *spec_md
   output_root:     *phase1_out
   no_section_text: false
 
-# --- Phase 2: layered protocol graph --------------------------------------
+# --- Phase 2: the semantic layer ------------------------------------------
 phase2:
-  phase1_root: *phase1_out        # <- Phase 1's output is Phase 2's input
-  md:          *spec_md
+  phase1_root: *phase1_out        # Phase 1's output is Phase 2's input
   fsm_dir:     *fsm_dir
-  output_root: *phase2_out        # override per run, e.g. --output-root phase2_pilot50
-  limit:       null               # null = all requirements; set N for a pilot
+  output_root: *phase2_out
+  # Where the Pass-2 LLM run keeps its own artifacts. NOTHING is written into
+  # output_root by that run; the deterministic graph is read-only input to it.
+  run_root:    phase2_output/full_run
 
+  # Which LLM stage `python -m phase2` runs with no mode flag. `pilot` is the
+  # default so that an unqualified invocation can never start the expensive full
+  # run by accident. `--full` is the explicit opt-in.
+  run:
+    mode: pilot                   # pilot | full
 
+  # ------------------------------------------------------------------------
+  # The endpoint and the token budget.
+  # ------------------------------------------------------------------------
+  llm:
+    # http = a served endpoint · file = packets/answers over a directory, for a
+    # model with no network route to this process · mock = tests only.
+    transport:     http
+    endpoint:      http://localhost:8000/v1
+    # Must MATCH the server's --served-model-name (vLLM defaults it to the HF id).
+    # A mismatch is a 404/400 on every request, reported as client_4xx.
+    #
+    # This must be an INSTRUCT variant, not Thinking. A Qwen3 *-Thinking-* model emits
+    # a reasoning block before its answer, and `validate_output` calls `json.loads` on
+    # the message content with no <think> stripping — so every call returns
+    # `parsing_failure: invalid_json`. vLLM's --reasoning-parser can strip it, but the
+    # parser expects BOTH <think> and </think> and the Thinking-2507 chat template
+    # pre-fills the opening tag, so it mis-parses that model family
+    # (vllm-project/vllm#27118, closed as not planned).
+    #
+    # This value must equal the `id` returned by the server's /v1/models. A mismatch is a
+    # 400 on every request, recorded as `client_4xx` for the whole run.
+    model:         Qwen/Qwen3-Next-80B-A3B-Instruct
+    concurrency:   32               # bounded in-flight requests; keep <= server --max-num-seqs
+    # A timeout is recorded as a transport_failure and retried, so a short one burns GPU
+    # time twice. The 9,231-call run finished in 41m28s with zero transport failures at
+    # this value.
+    timeout_seconds: 600
+    max_retries:   3                # transient transport only; never a schema failure
+    retry_base_seconds: 2
 
-# --- Retrieval models (embedding + reranker) ------------------------------
-retrieval:
-  embedding_backend:    local            # local (in-process) | server (HTTP endpoint)
-  embedding_model:      Qwen/Qwen3-Embedding-4B
-  embedding_device:     cuda             # cuda | cpu
-  embedding_batch_size: 32
-  query_prompt_name:    query            # sentence-transformers query prompt (Qwen3 asymmetric)
+    # Deterministic extraction. SENT EXPLICITLY on every request — Qwen2.5's own
+    # generation config defaults to temperature 0.7 / top_p 0.8, which would make
+    # the pass irreproducible if we relied on the model repository's defaults.
+    temperature:   0.0
+    top_p:         1.0
+    seed:          0
 
-  bm25_backend:         local            # fastembed Qdrant/bm25, in-process (CPU)
+    # The ceiling actually enforced, per family, is
+    #     min(max_input_tokens, max_context_tokens - family_output_reservation - margin)
+    # e.g. table_semantics: min(16384, 24000 - 6144 - 1024 = 16832) = 16384
+    #
+    # Enforcement is TOKEN based, on the COMPLETE rendered request — system + user +
+    # schema + evidence packet + CHAT TEMPLATE OVERHEAD — measured with the exact
+    # Qwen3-Next tokenizer. Never a character ratio.
+    #
+    # WHY THAT SENTENCE IS IN BOLD. In the 9,231-call run three `table_semantics` packets
+    # were blocked as `context_too_large` by a CHARACTER gate: `rendered_input_max_chars`
+    # = 36,000, itself derived from a hardcoded `INPUT_TOKEN_ALLOWANCE = 10_000` in
+    # schemas.py that nothing in this file could reach. Their rendered sizes were 36,736
+    # and 37,341 chars — about 12.8k real tokens, which fits this window with 4k to spare.
+    # A constant nobody had looked at overrode the deployment configuration. The character
+    # figure is now a composition hint only; `packets.decide_context()` decides, in tokens.
+    #
+    # `max_context_tokens` must be <= the server's --max-model-len (24000), and it must
+    # cover input + output together.
+    #
+    # NOT 32768. The server's `max_num_batched_tokens: 32768` is a vLLM SCHEDULING value —
+    # how many tokens it will batch across concurrent sequences in one step. It is not the
+    # per-request context length. Setting this to 32768 would send requests the server
+    # rejects with a 400.
+    max_context_tokens:           24000
+    max_input_tokens:             16384
+    # THIS is the value that reaches the wire as `max_tokens` for any family with no
+    # per-family reservation below. The per-role `max_output_tokens` further down is
+    # resolved and reported but is NOT sent: the executor builds one endpoint client for
+    # the whole run from this block.
+    max_output_tokens:            4096
+    context_safety_margin_tokens: 1024
 
-  reranker_backend:     local            # local | server
-  reranker_model:       BAAI/bge-reranker-v2-m3   # small local cross-encoder (NOT a 4B reranker)
-  use_reranker:         true
+    # PER-FAMILY output reservations. A `table_semantics` answer is one item per row of a
+    # 62-row table; an `applicability_cue` answer is a handful of dimensions. One number
+    # for both either truncates the first — which arrives as a schema failure and hides
+    # its own cause — or reserves context the second never uses and shrinks the input
+    # ceiling for every packet.
+    #
+    # A family absent here uses `max_output_tokens` above. The enforced arithmetic is
+    #     estimated input + reserved output + safety margin <= max_context_tokens
+    # so a larger answer buys a smaller input allowance, per family, and preflight prints
+    # both columns. These values are part of the config digest: changing one means a
+    # result produced under the old budget is not silently reused under the new one.
+    family_max_output_tokens:
+      applicability_cue:      2048   # a handful of dimensions
+      definition_semantics:   2048
+      # 4096, raised from 2048. Both families truncated at exactly their 2,048 ceiling in
+      # the 9,231-call run — `finish_reason=length`, JSON cut mid-item. Raising the budget
+      # is only half the fix and the smaller half: all 60 truncated bodies in that run FIT
+      # under the old ceiling once their duplicated quotes are removed (mean 1,688
+      # de-duplicated tokens against 4,096). The contracts were asking for the same source
+      # sentence under two names. See the concision rules in the family instructions.
+      example_semantics:      4096
+      note_semantics:         4096
+      field_semantics:        3072
+      requirement_semantics:  4096
+      requirement_assertions: 4096
+      passage_enrichment:     4096
+      section_prose:          4096
+      stage_narrative:        4096
+      transition_semantics:   4096
+      relation_generate:      4096
+      fsm_semantics:          4096
+      figure_semantics:       6144   # full description, multi-item
+      table_semantics:        6144   # one item per row; 2,048 truncates a 62-row table
 
-  # optional server backend (only used when *_backend: server) ------------
-  embedding_api_base:   http://localhost:8001/v1
-  reranker_api_base:    http://localhost:8002
+  chunking:
+    # Phase 1's 4,000-char unit ceiling is frozen and is mirrored (not enforced)
+    # here so it can be asserted, never re-decided.
+    phase1_text_unit_max_chars: 4000
 
-# --- Stores: LOCAL-FIRST (embedded files, no DB servers) ------------------
-stores:
-  vector_backend:    qdrant_local        # qdrant_local (embedded folder) | qdrant_server
-  graph_backend:     local               # local (NetworkX .pkl asset) | neo4j
-  qdrant_path:       phase3_index/qdrant   # embedded Qdrant store (under index_root)
-  graph_path:        phase3_index/graph.pkl  # precomputed NetworkX graph asset
-  qdrant_collection: iso15118_nodes
-  # BM25 sparse vectors live INSIDE the local Qdrant collection (qdrant_path),
-  # so there is no separate BM25 file to manage.
+    text_unit_max_chars:  4000
+    text_overlap_chars:   400
 
-  # optional server endpoints (only when *_backend: *_server / neo4j) ------
-  qdrant_url:        http://localhost:6333
-  neo4j_uri:         bolt://localhost:7687
-  neo4j_user:        neo4j
+    section_context_chunk_chars:   6000
+    section_context_overlap_chars: 600
 
-# --- Phase 3: corpus + local index + seed retrieval -----------------------
+    figure_description_chunk_chars:   6000
+    figure_description_overlap_chars: 600
+
+    table_row_context_max_chars: 8000
+
+    # Tables and figures are sent COMPLETE. Row-scoped packets are a FALLBACK for
+    # a table that does not fit; rows are never sampled, first-N'd or summarised.
+    table_whole_first: true
+
+  # Every declared family runs by default. A family removed from this list MUST
+  # have an entry in disabled_family_reasons — a silently disabled family is
+  # indistinguishable from a lost one, and the config validator refuses it.
+  enabled_families:
+    - applicability_cue
+    - field_semantics
+    - passage_enrichment
+    - section_prose
+    - relation_generate
+    - relation_verify
+    - requirement_semantics
+    - stage_narrative
+    - transition_semantics
+    - definition_semantics
+    - note_semantics
+    - example_semantics
+    - requirement_assertions
+    - table_semantics
+    - figure_semantics
+    - fsm_semantics
+    # Record driven, never planned from the inputs: their inputs (unresolved
+    # mentions, reconciliation groups) do not exist until the generation families
+    # have returned. Both are reported as PROJECTIONS with a measured basis and
+    # are never summed into planned_total, exactly as relation_verify is.
+    - canonical_adjudicate
+    - targeted_reconcile
+  disabled_family_reasons: {}
+
+  # ------------------------------------------------------------------------
+  # Model ROLES. Four roles, four contracts, four independent judgements. They
+  # may all resolve to the same deployed model (and by default they do, inheriting
+  # phase2.llm.model), but they must stay separately configurable: the point of
+  # relation_verify and canonical_adjudicate is that a second, uninformed
+  # judgement is made, and "same model, same prompt, same reasoning" is not one.
+  #
+  # `model: null` means inherit phase2.llm.model. Sampling is per role because a
+  # reasoning model and an instruct model do not accept the same generation
+  # config: several serving stacks reject temperature 0 for a thinking model
+  # outright. That is why greedy_decoding_supported is DECLARED rather than
+  # assumed — with it false, the validator stops demanding temperature 0.0 for
+  # that role and requires a recorded reason instead.
+  # ------------------------------------------------------------------------
+  model_roles:
+    generator:
+      model: null
+      temperature: 0.0
+      top_p: 1.0
+      seed: 0
+      greedy_decoding_supported: true
+      max_output_tokens: 4096   # multi-item by contract; 2048 truncates a 62-row table mid-list
+      non_greedy_reason: ""
+    verifier:
+      model: null
+      temperature: 0.0
+      top_p: 1.0
+      seed: 0
+      greedy_decoding_supported: true
+      max_output_tokens: 1024   # one verdict; a long answer here is a smell
+      non_greedy_reason: ""
+    adjudicator:
+      model: null
+      temperature: 0.0
+      top_p: 1.0
+      seed: 0
+      greedy_decoding_supported: true
+      max_output_tokens: 1024
+      non_greedy_reason: ""
+    reconciler:
+      model: null
+      temperature: 0.0
+      top_p: 1.0
+      seed: 0
+      greedy_decoding_supported: true
+      max_output_tokens: 2048
+      non_greedy_reason: ""
+
+  # ------------------------------------------------------------------------
+  # Publication, pilot and policy thresholds.
+  # ------------------------------------------------------------------------
+  fgh:
+    # The immutable, versioned artifact set Phase 3 consumes. NOTHING is written
+    # into output_root by the publication step.
+    publication_root: phase2_output/fgh
+    artifact_set_version: fgh-1
+
+    canonicalisation:
+      # Adjudicate an unresolved mention only when it is scoped-ambiguous AND it
+      # materially affects later semantics. A mention nothing depends on stays
+      # unresolved and is published as such — never resolved arbitrarily.
+      adjudicate_only_load_bearing: true
+      max_candidates_per_probe: 24
+      # A surface recurring this often with one scope is load-bearing even when
+      # no single downstream item depends on it.
+      recurrence_threshold: 3
+
+    relations:
+      # FAIL CLOSED. A proposal with no joined verifier verdict is not published.
+      require_verifier_verdict: true
+      # Verdicts that publish. `ambiguous` quarantines; `insufficient` and
+      # `contradicted` are semantic rejections. Nothing is dropped.
+      publishing_support_status: [explicit, implicit]
+
+    reconciliation:
+      # Deterministic reconciliation always runs first and needs no model. A
+      # semantic call is made only for one of these DECLARED triggers.
+      triggers:
+        - conflicting_assertions
+        - unresolved_split_part_duplication
+        - competing_canonical_candidates
+        - relation_verifier_disagreement
+        - incompatible_semantic_structures_from_one_unit
+        - hierarchy_candidates_not_deterministically_mergeable
+      max_group_size: 12
+
+    # The REVIEWED PILOT. Small by contract: its purpose is that a human reads
+    # every call. `per_family` is a cap per family, not a sample rate.
+    pilot:
+      per_family: 2
+      run_root: phase2_output/pilot
+      # The pilot reports itself INCOMPLETE rather than passing quietly when a
+      # family or a named cross-cutting case is not exercised.
+      require_full_family_coverage: true
+
+    resume:
+      # `records.jsonl` is append-only and keyed by (call_id, request_digest).
+      # Re-running the same command IS the resume.
+      reuse_transport_failures: false
+      reuse_schema_failures: true
+
+# --- Phase 3: the retrieval substrate -------------------------------------
+# All six parts: A input contract, B retrieval units, C the two graphs,
+# D exact + BM25, E embeddings, F vector representation.
+#
+# Everything in this block is semantic and enters `p3b1:` through
+# `Phase3Config.semantic_payload()`, so changing any value here changes the
+# build identity and a result produced under the old settings can never be
+# silently reused under the new ones. The converse also holds and is enforced:
+# a setting that cannot change a canonical output byte does not belong here.
+# Device, batch size and output root are CLI/runtime values recorded in the
+# non-canonical build report. Unknown keys are rejected at load.
 phase3:
-  phase1_root:  *phase1_out         # for figure detailed_description + chunk text
-  phase2_root:  phase2_full         # unified nodes/edges (your Phase 2 run dir)
-  corpus_out:   *phase3_corpus      # Stage 3.0 output (retrieval_units.jsonl)
-  index_root:   *phase3_idx
-  embed_fields: false               # embed the ~1k bare field nodes? (low signal -> off)
-  include_notes: true               # include requirement informative_notes in indexed text
-  # seed-selection policy (online retrieval) -------------------------------
-  top_seeds:        10              # total fuzzy seeds returned (exact seeds are extra)
-  max_common_seeds: 4               # cap COMMON candidates so they don't dominate
-  candidate_limit:  40              # per-retriever (dense / bm25) candidate pool before fusion
+  # ---------------------------------------------------------------------
+  # Identity
+  # ---------------------------------------------------------------------
+  # Everything under `phase3:` that can change a canonical output byte enters
+  # `p3b1:` through `Phase3Config.semantic_payload()`. Everything that cannot
+  # (device, batch size, output location) is a CLI/`.env` value recorded in the
+  # non-canonical build report. The previous block violated this in both
+  # directions: `graph.shared_identity` had no reader, and a Phase 4 query
+  # prefix moved the Phase 3 identity without moving a Phase 3 byte.
+  schema_version: phase3-v2
+  output_root: phase3_output
 
-# --- Phase 4: graph expansion + local reflection (NOT implemented here) ----
-# Phase 4 loads the prebuilt graph_path + queries the same local index.
-phase4:
-  corpus_root:      *phase3_corpus
-  index_root:       *phase3_idx
-  graph_path:       phase3_index/graph.pkl
-  hard_max_rounds:  4
-  max_bundle_nodes: 60
-  temperature:      0.0
+  # ---------------------------------------------------------------------
+  # A — approved upstream inputs
+  # ---------------------------------------------------------------------
+  # `phase3/inputs.py` is the only module that opens any of these. Nothing
+  # else in phase3/ contains a path literal into phase1_output/ or
+  # phase2_output/, and gate P3-B2 fails the build if one appears.
+  inputs:
+    phase1_output:        phase1_output
+    phase2_deterministic: phase2_output/deterministic
+    phase2_fgh:           phase2_output/fgh
+    # The ONE approved run-store stream. It is the only place the per-field
+    # acceptance decision exists: `fgh_source_family_semantics.jsonl` is the
+    # parse taken BEFORE acceptance and still contains 935 summaries the
+    # pipeline withheld, so it is audit-only. This file's sha256 is pinned into
+    # `p3b1:` because nothing upstream declares its digest.
+    accepted_overlay:     phase2_output/full_run/accepted_overlay.jsonl
+    # Kept as an input on measured evidence, against the recommendation in
+    # PHASE3_SIX_PART_REDESIGN.md §3.2. The four sequence files name 5
+    # requirements (V2G20-1463, -1483, -1632, -1633, -1746) as FSM entry/exit
+    # markers. None of the 5 appears in stage.governing_requirement_ids, in a
+    # GOVERNS edge or in a BELONGS_TO_STAGE edge, so they are invisible to
+    # every Phase 2 artifact. Dropping this input silently loses those facts.
+    fsm_sequences:        inputs/message_sequence_diagram
+    # archive/ holds every superseded implementation and output. Reading it
+    # would reintroduce a retired contract as if it were current.
+    reject_archive_paths: true
+
+  # A build refuses to start against an upstream schema it was not written for.
+  accepted_versions:
+    phase1: [phase1-v4]
+    phase2: [phase2-p1]
+    fgh:    [fgh-1]
+
+  # ---------------------------------------------------------------------
+  # B — retrieval units
+  # ---------------------------------------------------------------------
+  units:
+    # `[unit_type] <trailing clause path>` in front of the embedding text.
+    context_header_enabled: true
+    # Trailing components only. The full path of a deep clause is longer than
+    # the text it labels and would dominate a short requirement's vector.
+    context_path_components: 3
+
+    # Accepted enrichment is retrieval text and never evidence. It is rendered
+    # into lexical_text/embedding_text and recorded field-by-field under
+    # metadata.enrichment with citable=false.
+    use_accepted_overlay: true
+    enrichment_fields:
+      - summary
+      - unit_summary
+      - topic
+      - keywords
+      - query_intents
+      - purpose
+      - normal_path
+      - table_level_semantics
+      - row_semantics
+      - explanations
+      - implementation_guidance
+    enrichment_dispositions: [accepted, accepted_partial]
+    # `grounded_in_primary_evidence is True` — not truthiness. A row that was
+    # grounded in CONTEXT cannot enter retrieval text.
+    enrichment_require_primary_grounding: true
+
+  # ---------------------------------------------------------------------
+  # C — detailed graph
+  # ---------------------------------------------------------------------
+  graph:
+    include_mentions: true
+    # CONTEXT is deliberately absent: context evidence cannot ground a claim.
+    mention_zones: [PRIMARY_EVIDENCE, LINKED_EVIDENCE]
+    # Phase 3 does not run a second surface-resolution pass. Only mentions the
+    # upstream already resolved to a concrete node become MENTIONS edges.
+    # Setting this false re-enables the old lexicon/typed-reference ladder and
+    # is an ablation, not the baseline.
+    mention_require_upstream_resolution: true
+    deictic_blocklist:
+      - this type
+      - this message
+      - this element
+      - the element
+      - the message
+      - the elements of this message
+      - the following
+      - header
+      - sequence group end
+    # 52.3% of the structural edge set is co-occurrence. Expanding across it
+    # returns everything that names a message.
+    non_expandable_relations: [MENTIONS, CITES]
+    # Accepted overlay fields that become STRUCTURED, non-citable node
+    # properties rather than retrieval text. This is where the 275
+    # `enrichment_overlay` rows of the retired protocol layer land: transitions
+    # and states carry no source_text, so their accepted guards, actions and
+    # branch kinds are the only description of them that exists.
+    # Deliberately excluded, and why: `applicability_candidates` and
+    # `stage_candidates` are candidates (a candidate scope is not a scope);
+    # `relation_proposals`, `entity_mentions` and `hierarchy_candidates` are
+    # pre-acceptance streams; `topology_conflicts` and `conflicts` are conflict
+    # records that the upstream retains as audit; `unresolved_guards` names its
+    # own status.
+    node_enrichment_fields:
+      - branch_kind
+      - guards
+      - actions
+      - trigger_message
+      - entry_semantics
+      - exit_semantics
+      - state_role
+      - transition_purposes
+      - branch_meanings
+      - semantic_groups
+      - error_paths
+      - gaps
+      - referenced_ids
+    # normative_unit:<REQ> is a 1:1 body layer for 1,624 of 1,631 requirements.
+    # Collapsing rewrites its 1,946 outgoing edges onto the requirement and
+    # drops the 1,624 has_normative_unit edges; the original Phase 1 triple is
+    # kept in edge provenance so the collapse stays inspectable.
+    collapse_normative_units: true
+
+  # ---------------------------------------------------------------------
+  # C — protocol overview graph
+  # ---------------------------------------------------------------------
+  overview:
+    # The two regex-derived state_family_group nodes (ChargeLoop,
+    # ChargeParameterDiscovery) are a second abstraction tier over 2 of 27
+    # families. Off in the baseline; a declared ablation.
+    enable_state_family_groups: false
+    include_fsm_marker_links: true
+
+  # ---------------------------------------------------------------------
+  # D — exact index
+  # ---------------------------------------------------------------------
+  exact:
+    normalization_version: p3-exact-1
+    # Additive `_`/`-`/space variants for identifier classes only. Never a
+    # destructive merge: the original surface is always kept beside the key.
+    emit_separator_variants: true
+    strip_leading_articles_for: [definition_term]
+    # Table cell values and header-scoped cell values come from
+    # phase2_entities.metadata_facets.{cells,cells_by_header}. This is a
+    # deterministic projection of a structured Phase 2 field, NOT a new
+    # extraction from prose.
+    include_table_cell_values: true
+    # A cell longer than this is a sentence, not a lookup key. Measured: the
+    # median data cell is 21 characters and the longest is 3,414.
+    max_cell_key_chars: 80
+    # A one-character cell is a marker, not a key. Without this, `x`, `-` and
+    # `0` become the most ambiguous keys in the index (279, 248 and 89
+    # documents) while pointing at nothing anyone would search for. A cell must
+    # also contain at least one alphanumeric character.
+    min_cell_key_chars: 2
+    numeric_extraction_version: p3-numeric-1
+
+  # ---------------------------------------------------------------------
+  # D — lexical / BM25
+  # ---------------------------------------------------------------------
+  bm25:
+    tokenizer_version: p3-bm25-tok-1
+    # Lucene: idf(t) = ln(1 + (N - df + 0.5)/(df + 0.5)),
+    #         score  = idf * f / (f + k1*(1 - b + b*|d|/avgdl))
+    # The textbook Robertson numerator carries an extra (k1 + 1) = 2.2 here.
+    # It cannot change within-partition ranking, but it changes the raw scale,
+    # so the convention is named in bm25/params.json and Phase 4 must normalise
+    # per partition before any fusion.
+    method: lucene
+    k1: 1.2
+    b: 0.75
+    stemming: false
+    stopwords: false
+    # detailed and overview have incomparable IDF distributions (7,7xx vs 96
+    # documents). They are separate indexes, never one corpus.
+    separate_partitions: true
+    # Integer term repetition, not BM25F. Each named field is tokenized once
+    # and its term sequence repeated `weight` times.
+    field_weights:
+      exact_terms:   3
+      section_title: 2
+      caption:       2
+      table_headers: 2
+      lexical_text:  1
+      local_text:    1
+      enrichment:    1
+      routing_text:  1
+    materialise: true
+
+  # ---------------------------------------------------------------------
+  # E — embedding contract
+  # ---------------------------------------------------------------------
+  # One model, one contract. There are no development/default/ceiling tiers:
+  # a tier is an ablation, and an ablation is a config file, not a code path.
+  embeddings:
+    model_id: Qwen/Qwen3-Embedding-4B
+    # MUST be an immutable Hub commit sha. `build-embeddings` refuses to run
+    # while this is empty, because `model_id` alone resolves to whatever the
+    # branch head is on the day of the run. Set it on the GPU host from
+    #   huggingface-cli download --revision <sha> Qwen/Qwen3-Embedding-4B
+    # and record the sha the hub actually resolved.
+    revision: ""
+    dimension: 2560
+    # Below the model's 32K capability and above the corpus maximum. Measured
+    # with the loaded model tokenizer at truncation=False; an oversized
+    # document aborts the build with its id and length rather than truncating.
+    max_tokens: 8192
+    normalize: true
+    dtype: float32
+    # Empty baseline. A document-side instruction is a versioned experiment.
+    # The QUERY instruction belongs to Phase 4 and is not a Phase 3 setting.
+    document_prefix: ""
+    include_overview_documents: true
+    # Rows are covered by exact + BM25 and by the whole-table vector. Turning
+    # this on is the first declared dense ablation.
+    include_table_rows: false
+
+  # ---------------------------------------------------------------------
+  # F — vector representation
+  # ---------------------------------------------------------------------
+  vector:
+    # embeddings.npy + rows.jsonl IS the vector store at 5,351 x 2,560.
+    # Exact cosine over L2-normalised rows is one matrix product.
+    backend: numpy
+    # Rebuildable experiments, generated only from the canonical matrix,
+    # excluded from p3as1:, and required to agree with the exact reference.
+    optional_backends: []

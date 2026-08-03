@@ -1,0 +1,117 @@
+# prompt_contract_version: p2-prompt-8
+# family: relation_verify@1
+# response_schema: relation_verify/1
+# prompt_id: pid_6277b260422126b0a38505ce
+# content_digest: 357e7b3617e96258
+# request_digest: 3d1a906ddb81e6586c3fb2cf63f99762d5571ea26ef7d6b391ac0cf919a0b384
+# unit_id: su:definition_entry:7c9d8f7d7b70|MENTIONS|state:AC:AuthorizationSetup
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["su:definition_entry:7c9d8f7d7b70"]}
+# evidence_zones: {"CONTEXT": [], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["su:definition_entry:7c9d8f7d7b70"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "3d1a906ddb81e6586c3fb2cf63f99762d5571ea26ef7d6b391ac0cf919a0b384", "packet_id": "pid_6277b260422126b0a38505ce", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "relation_verify/1", "section_id": null, "source_entity_id": "su:definition_entry:7c9d8f7d7b70|MENTIONS|state:AC:AuthorizationSetup", "structural_markers": [], "token_count": {"estimated_input_tokens": 1978, "estimated_tokens_including_reserved_output": 4026, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 1978, "estimated_tokens_including_reserved_output": 4026, "estimated_total_tokens": 557, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 0, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 2004, "rendered_input_chars": 7121, "reserved_output_tokens": 2048, "total_context_chars": 2004}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: verification of one edge. You did NOT generate this candidate and you are not shown the reasoning that produced it. Judge only the edge, its quote, its two endpoints and the surrounding source passage.
+Generation may not self-approve, which is why this is a separate call: agreeing with a proposal is not verification.
+Rejecting is expected and healthy. A run in which nothing is rejected is evidence that this step is not working.
+===== USER =====
+Decide whether the evidence semantically supports this exact relation and direction.
+- `support_status=explicit` — the passage states it.
+- `implicit` — it follows necessarily from the passage.
+- `insufficient` — the passage does not establish it (co-mention only).
+- `contradicted` — the passage states something incompatible.
+- `ambiguous` — the passage could support either direction or either endpoint.
+Also report whether the direction and the endpoint types are correct, and give one sentence of reason.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "dst_name": "AuthorizationSetup",
+  "dst_node_id": "state:AC:AuthorizationSetup",
+  "dst_type": "state",
+  "generation_reasoning_withheld": true,
+  "legal_endpoint_types": {
+    "src_types": [
+      "block",
+      "table_row",
+      "figure",
+      "section",
+      "table",
+      "source_unit"
+    ],
+    "dst_types": [
+      "*"
+    ]
+  },
+  "proposed_evidence_quote": "The abbreviations given in ISO 15118-1 and the following apply.\n\nAC alternating current\n\nACDP automatic connection devic",
+  "relation": "MENTIONS",
+  "relation_reads_as": "su:definition_entry:7c9d8f7d7b70 MENTIONS AuthorizationSetup",
+  "source_passage_id": "su:definition_entry:7c9d8f7d7b70",
+  "source_passage_resolved": true,
+  "src_name": "su:definition_entry:7c9d8f7d7b70",
+  "src_node_id": "su:definition_entry:7c9d8f7d7b70",
+  "src_type": "source_unit",
+  "unit_id": "su:definition_entry:7c9d8f7d7b70|MENTIONS|state:AC:AuthorizationSetup"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+[
+  {
+    "id": "su:definition_entry:7c9d8f7d7b70",
+    "kind": "source_passage",
+    "text": "The abbreviations given in ISO 15118-1 and the following apply.\n\nAC alternating current\n\nACDP automatic connection device pantograph\n\nCPDA DC_ChargeParameterDiscovery\n\nAKI authority key identifier\n\nAP ___ access point\n\nAPOS ACDP_VehiclePositioning\n\nASUP AuthorizationSetup\n\nAUTH authorization\n\nBEV battery electric vehicle\n\nBPT bidirectional power transfer\n\nCA certificate authority\n\nCC ___ CableCheck\n\nCINS CertificateInstallation\n\nCONA ACDP Connect\n\nCPM4PE certificate provisioning mode for private environment\n\nCPS certificate provisioning service\n\nCRL certificate revocation list\n\nCSO charging station operator\n\nDC direct current\n\nDCCL DC_ChargeLoop\n\nDH Diffie Hellman\n\nDER distinguished encoding rules\n\nDISA DisconnetACDP\n\nEAP extensible authentication protocol\n\nECDSA elliptic curve digital signature algorithm\n\nEdDSA Edwards-curve digital signature algorithm\n\nEMA e-mobility account\n\nEMAID e-mobility account identifier\n\nEMOCH e-mobility operator clearing house\n\neMSP eMobility service provider\n\nESDW emergency shut down\n\nelectric vehicle\n\nEVCC electric vehicle communication controller\n\nEVRESS electric vehicle rechargeable energy storage system\n\nEVSE electric vehicle supply equipment\n\nEVSEID electric vehicle supply equipment identification\n\nEXI efficient XML interchange\n\nHLC-C high level communication charging\n\ninitialization vector\n\nMCON MeteringConfirmation\n\nNACK negative acknowledgement\n\nOCSP online certificate status protocol\n\nOEM original equipment manufacturer\n\nOID object identifier\n\nPC PreCharge\n\nPD(Start) PowerDelivery(Start)\n\nPD(Stop) PowerDelivery(Stop)\n\nPDU protocol data unit\n\n'E' private environment\n\nPHEV plug-in hybrid electric vehicle\n\nPKI public key infrastructure\n\nPLC power line communication\n\nPMF protected management frames\n\nPnC park and charge\n\nPPD pairing and positioning device\n\nRFC request for comments(IETF)\n\nsecondary actor\n\nSAID secondary actor ID\n\nSAP SupportedAppProtocol\n\nServiceDetails\n\nServiceDiscovery\n\nSDP SECC discovery protocol\n\nSDU service data unit"
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "relation_verify/1",
+  "required": {
+    "direction_ok": true,
+    "endpoint_types_ok": true,
+    "reason": "<reason>",
+    "support_status": "explicit"
+  },
+  "optional": {},
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "relation_verify/1",
+  "required": {
+    "direction_ok": "bool",
+    "endpoint_types_ok": "bool",
+    "reason": "str",
+    "support_status": "str"
+  },
+  "optional": {},
+  "allowed_values": {
+    "support_status": [
+      "explicit",
+      "implicit",
+      "insufficient",
+      "contradicted",
+      "ambiguous"
+    ]
+  },
+  "item_schemas": {},
+  "item_allowed_values": {},
+  "abstention_field": "abstentions",
+  "abstention_categories": [],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+`insufficient` is the abstention for this family. `explicit`/`implicit` are accepted; `insufficient`/`contradicted` are a semantic rejection; `ambiguous` is quarantined. Nothing is dropped.
+

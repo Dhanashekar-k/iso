@@ -1,0 +1,179 @@
+{
+ "case": "a figure with the fullest DERIVED description — the authority-split case",
+ "content_digest": "cabe4fccaa2f3ef4",
+ "excluded_context": [],
+ "extra": {},
+ "family": "figure_semantics",
+ "family_version": "1",
+ "fixture_id": "figure_semantics_full_description",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:H.2.2"
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "figure:H.12"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 1200,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 1200,
+   "primary_max_chars": 32000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 10060,
+  "estimated_tokens_including_reserved_output": 12108,
+  "estimated_total_tokens": 5181,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 33,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 18620,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 36215,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 2904,
+  "rendered_user_chars": 33311,
+  "rendering_overhead_chars": 17562,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 18653
+ },
+ "mode_tag": "ANNEX",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:H.2.2",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "Solution for private environments"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "authority_class": "structural",
+   "caption_authority": "iso_source_text",
+   "clause_path": "Annex H (informative) > H.2 Simplified certificate management in private environment > H.2.2 Solution for private environments > H.2.2.3 Installation of root CA certificates in the private SECC/EVCC",
+   "detailed_description_authority": "derived_model_description_of_the_image_never_iso_source_text",
+   "detailed_description_present": true,
+   "discourse_role": "figure",
+   "figure_id": "figure:H.12",
+   "figure_record_completeness": {
+    "associated_source_blocks": 1,
+    "caption_cropped": false,
+    "detailed_description_cropped": false,
+    "linked_requirement_ids": 0,
+    "replaced_by_short_summary": false
+   },
+   "input_schema": "figure",
+   "linked_requirement_ids": [],
+   "modes": [],
+   "section_id": "section:H.2.2.3",
+   "section_title": "Installation of root CA certificates in the private SECC/EVCC",
+   "source_prose_authority": "iso_source_text",
+   "source_unit_id": "figure:H.12",
+   "unit_id": "figure:H.12"
+  },
+  "primary_evidence": [
+   {
+    "complete_figure_record": true,
+    "detailed_description_chars": 8605,
+    "id": "figure:H.12",
+    "kind": "figure",
+    "record": {
+     "associated_source_text_by_block": {
+      "block:05697": "The figure is a UML-style sequence diagram titled sd A detailed example of installing missing trust anchors for mutual authentication in CPM4PE (Challenge 2). It shows how a user enables CPM4PE on both the EVCC and the PrivateSECC, how the EVCC and PrivateSECC establish a connection, and how missing trust anchors are exchanged and stored for mutual authentication. The diagram contains three lifelines from left to right: User1: User, shown as an actor. id1: EVCC. id2: PrivateSECC. Each lifeline descends vertically. Activation bars appear on the EVCC and PrivateSECC lifelines during self-calls, TLS communication, validation, trust-store updates, and mode changes. The top-left yellow note gives the preconditions for provisioning mode CPM4PE or Challenge 2. It states that the manufacturer’s CA shall issue a leaf certificate for each device and initialize the trust store of the devices with the related CA certificates. It also states that the manufacturers have not installed the foreign root CA certificates necessary for mutual authentication in the devices, because this may not be necessary, or the foreign root CA certificates may be invalid or may have been deleted. The top-right yellow note contrasts this with Challenge 1. It states that, in Challenge 1, the manufacturer automatically ensures that valid certificates are always installed, whereas in Challenge 2 the user is responsible for installing and renewing the certificates. The first sequence frame is labeled seq Pre-Conditions. Inside seq Pre-Conditions: EVCC performs a self-call labeled setProvisioningMode(OFF). PrivateSECC performs a self-call labeled setProvisioningMode(OFF). The explanatory text aligned with this frame states: The EVCC shall have initially switched “off” the CPM4PE. The Private SECC shall have initially switched “off” the CPM4PE. The next sequence frame is labeled seq Switch mode CPM4PE on. Inside seq Switch mode CPM4PE on, the visible messages and self-actions are: User1: User sends push(PrivSeButton) to PrivateSECC. PrivateSECC performs a self-call labeled setProvisioningMode(ON). PrivateSECC performs a self-call labeled setPairingCountdownInSeconds(120). User1: User sends push(EvButton) to EVCC. EVCC performs a self-call labeled setProvisioningMode(ON). EVCC performs a self-call labeled setPairingCountdownInSeconds(120). User1: User sends plugInThePlug to EVCC. A yellow note connected to this frame states that the user should press the buttons on both sides before charging starts and within CountdownSeconds. Otherwise, it is assumed that the trust anchors have already been installed and the handshake must continue without additional transmission of them. The explanatory text aligned with the Switch mode CPM4PE on frame states: An authorized user shall interactively press a button on his Private SECC or in the Private SECC app to switch the “CPM4PE” mode “on”. After detecting the push of a button, the Private SECC shall store the status. The Private SECC shall set its countdown. An authorized user shall interactively press a button on his EVCC or in the EVCC app to switch the “CPM4PE” mode “on”. After detecting the push of a button, the EV shall store the status. The EVCC shall set its countdown. An authorized user inserts the plug. The next large frame is labeled seq communication in CPM4PE. Inside it, the first nested frame is labeled seq build a connection. Inside seq build a connection, the visible messages and self-actions are: EVCC sends establishIPv6BasedConnection() to PrivateSECC. PrivateSECC performs a self-call labeled checkProvisioningMode(): PairingMode. EVCC performs a self-call labeled checkProvisioningMode(): PairingMode. EVCC sends clientHello() to PrivateSECC. The explanatory text aligned with the connection-building frame states: The EVCC shall establish a SDP and then a TCP / IP connection to the Private SECC. The Private SECC shall determine its current state of CPM4PE to calculate the next following activity. The EVCC shall determine its current state of CPM4PE to calculate the next following activity. The EVCC sends the TLS request (clientHello) to the Private SECC as usual for public charging. The next nested combined fragment is labeled alt PairingMode (on both sides). The first branch condition is [PairingMode==OFF]. Inside the [PairingMode==OFF] branch: PrivateSECC sends serverHello() to EVCC. EVCC performs a self-call labeled validate(). EVCC sends certificate() to PrivateSECC. PrivateSECC performs a self-call labeled validate(). The explanatory text aligned with the [PairingMode==OFF] branch states: If CPM4PE is not switched on, the Private SECC shall only send its PE Sub CA Cert chain and PE Cert, without the PE Root CA Cert, in the response serverHello to the EVCC, as normally intended for public charging, but without an OCSP response because this is optional in PE. The EVCC shall validate the PE Certificate up to the installed PE Root CA Certificate in order to authenticate the Private SECC and recognize that this is a PE. If CPM4PE is not switched on, the EVCC shall only send its Vehicle Sub CA Cert chain and Vehicle Cert, without an OEM Root CA Cert, in the response to the PrivateSECC, as normally intended for public charging. The Private SECC shall validate the Vehicle Certificate up to the installed OEM Root CA Certificate in order to authenticate the EVCC. The second branch condition is [PairingMode==ON]. Inside the [PairingMode==ON] branch, a nested alternative frame is labeled alt PairingTimeInSeconds (on both sides). Inside that nested frame, the visible condition is [setPairingCountdownInSeconds>0]. Under [setPairingCountdownInSeconds>0], the visible messages and self-actions are: PrivateSECC sends serverHello(PE Root CA Certification) to EVCC. EVCC performs a self-call labeled validateAndSetTrustStore(PE Root CA Certification): retVal. EVCC sends certificate(Vehicle Root CA certificate) to PrivateSECC. PrivateSECC performs a self-call labeled validateAndSetTrustStore(OEM Root Certificate): retVal. The explanatory text aligned with the [PairingMode==ON] branch states: In CPM4PE, the Private SECC shall put its own PE Root CA Certificate in the PE CA Certificate chain and shall send its PE Sub CA Cert chain and PE Leaf Cert with its PE Root CA Cert in the response serverHello to the EVCC, but without OCSP response because it is optional in a PE. The EV shall validate the PE Root CA Certificate and store it securely against manipulation and separately from the V2G Root CA Certificates for public charging, in a separate part of memory. In CPM4PE, the EV shall insert its own OEM Root CA Cert for mutual authentication in the Vehicle CA Cert chain and then send this as a complete certificate chain to the Private SECC. The Private SECC shall validate the OEM Root Certificate and store it securely against manipulation. After the certificate and trust-store exchange in the PairingMode==ON path: EVCC performs a self-call labeled setProvisioningMode(OFF). PrivateSECC performs a self-call labeled setProvisioningMode(OFF). The explanatory text for these final mode changes states: The EVCC shall have switched the pairing mode “off”. The Private SECC shall have switched the pairing mode “off”. The final combined fragment is labeled alt Post-Condition. Inside alt Post-Condition, the first branch condition is [retVal==SUCCESS]. Under [retVal==SUCCESS]: EVCC sends supportedAppProtocol() to PrivateSECC. The explanatory text for this success branch states: After successful mutual authentication the EV shall start the V2G communication. The second branch condition is [else]. Under [else]: EVCC sends tcp(RST) to PrivateSECC. PrivateSECC sends tcp(RST) to EVCC. The explanatory text for the error branch states: The EV should terminate communication if an error occurs. The Private SECC could terminate communication if an error occurs. The complete visible flow is: CPM4PE initially OFF on both devices → user enables CPM4PE on PrivateSECC → PrivateSECC starts a 120-second pairing countdown → user enables CPM4PE on EVCC → EVCC starts a 120-second pairing countdown → user plugs in the plug → EVCC establishes IPv6-based connection to PrivateSECC → both sides check provisioning mode → EVCC sends clientHello → either normal non-pairing TLS certificate exchange occurs when pairing mode is OFF, or CPM4PE certificate-root exchange occurs when pairing mode is ON and countdown remains above zero → EVCC and PrivateSECC switch provisioning mode OFF → if validation succeeds, supportedAppProtocol() starts V2G communication; otherwise one or both sides send tcp(RST)."
+     },
+     "caption": "Figure H.12 — A detailed example of installing trust anchors for mutual authentication in CPM4PE",
+     "caption_number": "Figure H.12",
+     "clause_context": "section:H.2.2.3",
+     "clause_path": "Annex H (informative) > H.2 Simplified certificate management in private environment > H.2.2 Solution for private environments > H.2.2.3 Installation of root CA certificates in the private SECC/EVCC",
+     "delivery_contract": "This figure record is COMPLETE: the caption and the detailed description are uncropped, every associated source block is included, and no shortened summary has been substituted for the description.",
+     "detailed_description": "The figure is a UML-style sequence diagram titled sd A detailed example of installing missing trust anchors for mutual authentication in CPM4PE (Challenge 2). It shows how a user enables CPM4PE on both the EVCC and the PrivateSECC, how the EVCC and PrivateSECC establish a connection, and how missing trust anchors are exchanged and stored for mutual authentication. The diagram contains three lifelines from left to right: User1: User, shown as an actor. id1: EVCC. id2: PrivateSECC. Each lifeline descends vertically. Activation bars appear on the EVCC and PrivateSECC lifelines during self-calls, TLS communication, validation, trust-store updates, and mode changes. The top-left yellow note gives the preconditions for provisioning mode CPM4PE or Challenge 2. It states that the manufacturer’s CA shall issue a leaf certificate for each device and initialize the trust store of the devices with the related CA certificates. It also states that the manufacturers have not installed the foreign root CA certificates necessary for mutual authentication in the devices, because this may not be necessary, or the foreign root CA certificates may be invalid or may have been deleted. The top-right yellow note contrasts this with Challenge 1. It states that, in Challenge 1, the manufacturer automatically ensures that valid certificates are always installed, whereas in Challenge 2 the user is responsible for installing and renewing the certificates. The first sequence frame is labeled seq Pre-Conditions. Inside seq Pre-Conditions: EVCC performs a self-call labeled setProvisioningMode(OFF). PrivateSECC performs a self-call labeled setProvisioningMode(OFF). The explanatory text aligned with this frame states: The EVCC shall have initially switched “off” the CPM4PE. The Private SECC shall have initially switched “off” the CPM4PE. The next sequence frame is labeled seq Switch mode CPM4PE on. Inside seq Switch mode CPM4PE on, the visible messages and self-actions are: User1: User sends push(PrivSeButton) to PrivateSECC. PrivateSECC performs a self-call labeled setProvisioningMode(ON). PrivateSECC performs a self-call labeled setPairingCountdownInSeconds(120). User1: User sends push(EvButton) to EVCC. EVCC performs a self-call labeled setProvisioningMode(ON). EVCC performs a self-call labeled setPairingCountdownInSeconds(120). User1: User sends plugInThePlug to EVCC. A yellow note connected to this frame states that the user should press the buttons on both sides before charging starts and within CountdownSeconds. Otherwise, it is assumed that the trust anchors have already been installed and the handshake must continue without additional transmission of them. The explanatory text aligned with the Switch mode CPM4PE on frame states: An authorized user shall interactively press a button on his Private SECC or in the Private SECC app to switch the “CPM4PE” mode “on”. After detecting the push of a button, the Private SECC shall store the status. The Private SECC shall set its countdown. An authorized user shall interactively press a button on his EVCC or in the EVCC app to switch the “CPM4PE” mode “on”. After detecting the push of a button, the EV shall store the status. The EVCC shall set its countdown. An authorized user inserts the plug. The next large frame is labeled seq communication in CPM4PE. Inside it, the first nested frame is labeled seq build a connection. Inside seq build a connection, the visible messages and self-actions are: EVCC sends establishIPv6BasedConnection() to PrivateSECC. PrivateSECC performs a self-call labeled checkProvisioningMode(): PairingMode. EVCC performs a self-call labeled checkProvisioningMode(): PairingMode. EVCC sends clientHello() to PrivateSECC. The explanatory text aligned with the connection-building frame states: The EVCC shall establish a SDP and then a TCP / IP connection to the Private SECC. The Private SECC shall determine its current state of CPM4PE to calculate the next following activity. The EVCC shall determine its current state of CPM4PE to calculate the next following activity. The EVCC sends the TLS request (clientHello) to the Private SECC as usual for public charging. The next nested combined fragment is labeled alt PairingMode (on both sides). The first branch condition is [PairingMode==OFF]. Inside the [PairingMode==OFF] branch: PrivateSECC sends serverHello() to EVCC. EVCC performs a self-call labeled validate(). EVCC sends certificate() to PrivateSECC. PrivateSECC performs a self-call labeled validate(). The explanatory text aligned with the [PairingMode==OFF] branch states: If CPM4PE is not switched on, the Private SECC shall only send its PE Sub CA Cert chain and PE Cert, without the PE Root CA Cert, in the response serverHello to the EVCC, as normally intended for public charging, but without an OCSP response because this is optional in PE. The EVCC shall validate the PE Certificate up to the installed PE Root CA Certificate in order to authenticate the Private SECC and recognize that this is a PE. If CPM4PE is not switched on, the EVCC shall only send its Vehicle Sub CA Cert chain and Vehicle Cert, without an OEM Root CA Cert, in the response to the PrivateSECC, as normally intended for public charging. The Private SECC shall validate the Vehicle Certificate up to the installed OEM Root CA Certificate in order to authenticate the EVCC. The second branch condition is [PairingMode==ON]. Inside the [PairingMode==ON] branch, a nested alternative frame is labeled alt PairingTimeInSeconds (on both sides). Inside that nested frame, the visible condition is [setPairingCountdownInSeconds>0]. Under [setPairingCountdownInSeconds>0], the visible messages and self-actions are: PrivateSECC sends serverHello(PE Root CA Certification) to EVCC. EVCC performs a self-call labeled validateAndSetTrustStore(PE Root CA Certification): retVal. EVCC sends certificate(Vehicle Root CA certificate) to PrivateSECC. PrivateSECC performs a self-call labeled validateAndSetTrustStore(OEM Root Certificate): retVal. The explanatory text aligned with the [PairingMode==ON] branch states: In CPM4PE, the Private SECC shall put its own PE Root CA Certificate in the PE CA Certificate chain and shall send its PE Sub CA Cert chain and PE Leaf Cert with its PE Root CA Cert in the response serverHello to the EVCC, but without OCSP response because it is optional in a PE. The EV shall validate the PE Root CA Certificate and store it securely against manipulation and separately from the V2G Root CA Certificates for public charging, in a separate part of memory. In CPM4PE, the EV shall insert its own OEM Root CA Cert for mutual authentication in the Vehicle CA Cert chain and then send this as a complete certificate chain to the Private SECC. The Private SECC shall validate the OEM Root Certificate and store it securely against manipulation. After the certificate and trust-store exchange in the PairingMode==ON path: EVCC performs a self-call labeled setProvisioningMode(OFF). PrivateSECC performs a self-call labeled setProvisioningMode(OFF). The explanatory text for these final mode changes states: The EVCC shall have switched the pairing mode “off”. The Private SECC shall have switched the pairing mode “off”. The final combined fragment is labeled alt Post-Condition. Inside alt Post-Condition, the first branch condition is [retVal==SUCCESS]. Under [retVal==SUCCESS]: EVCC sends supportedAppProtocol() to PrivateSECC. The explanatory text for this success branch states: After successful mutual authentication the EV shall start the V2G communication. The second branch condition is [else]. Under [else]: EVCC sends tcp(RST) to PrivateSECC. PrivateSECC sends tcp(RST) to EVCC. The explanatory text for the error branch states: The EV should terminate communication if an error occurs. The Private SECC could terminate communication if an error occurs. The complete visible flow is: CPM4PE initially OFF on both devices → user enables CPM4PE on PrivateSECC → PrivateSECC starts a 120-second pairing countdown → user enables CPM4PE on EVCC → EVCC starts a 120-second pairing countdown → user plugs in the plug → EVCC establishes IPv6-based connection to PrivateSECC → both sides check provisioning mode → EVCC sends clientHello → either normal non-pairing TLS certificate exchange occurs when pairing mode is OFF, or CPM4PE certificate-root exchange occurs when pairing mode is ON and countdown remains above zero → EVCC and PrivateSECC switch provisioning mode OFF → if validation succeeds, supportedAppProtocol() starts V2G communication; otherwise one or both sides send tcp(RST).",
+     "detailed_description_chars": 8605,
+     "detailed_description_present": true,
+     "figure_id": "figure:H.12",
+     "from_image_description": true,
+     "linked_block_ids": [
+      "block:05697"
+     ],
+     "linked_requirement_ids": [],
+     "provenance": {
+      "bbox": null,
+      "caption_block_id": "block:05697",
+      "end_page_index": 1,
+      "image_block_id": "block:05697",
+      "image_path": "",
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:05697"
+      ],
+      "source_line_no": 18538,
+      "start_page_index": 1
+     },
+     "record_kind": "complete_figure",
+     "section_id": "section:H.2.2.3",
+     "section_title": "Installation of root CA certificates in the private SECC/EVCC",
+     "summary_short": null
+    }
+   }
+  ],
+  "unit_id": "figure:H.12",
+  "unit_type": "figure"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_449c85a27a24f4c84ddfe1ea",
+ "request_digest": "3fd8c1905efdcc47633e0c3be0576472389e1d32e9bbc20100311b767d544478",
+ "response_schema": "figure_semantics/1",
+ "selector": "figure with the longest detailed_description",
+ "unit_id": "figure:H.12"
+}

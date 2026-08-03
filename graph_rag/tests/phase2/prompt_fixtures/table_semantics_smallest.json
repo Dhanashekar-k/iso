@@ -1,0 +1,279 @@
+{
+ "case": "the smallest logical table",
+ "content_digest": "b402ee172578301d",
+ "excluded_context": [],
+ "extra": {},
+ "family": "table_semantics",
+ "family_version": "1",
+ "fixture_id": "table_semantics_smallest",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:B.6"
+  ],
+  "candidate_entities": [],
+  "derived_context": [
+   "table:block:05179#phase1_narrative_summary"
+  ],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "table:block:05179"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 1200,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 1200,
+   "primary_max_chars": 32000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 156,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 5759,
+  "estimated_tokens_including_reserved_output": 7807,
+  "estimated_total_tokens": 1058,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 48,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 3605,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 20733,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 3101,
+  "rendered_user_chars": 17632,
+  "rendering_overhead_chars": 16924,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 3809
+ },
+ "mode_tag": "ANNEX",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:B.6",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "e-Mobility service provider certificate profiles"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [
+   {
+    "authority": "derived_paraphrase_never_citable",
+    "id": "table:block:05179#phase1_narrative_summary",
+    "kind": "phase1_narrative_summary",
+    "text": "Concludes eMSP ECDSA certificate profile with SignatureValue (octet-string) requirements for eMSP root CA, sub-CA1, sub-CA2, and contract leaf certificates."
+   }
+  ],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "authority_class": "structural",
+   "clause_path": "Annex B (normative) > B.6 e-Mobility service provider certificate profiles > B.6.1 Based on curves as defined by [V2G20-2674]",
+   "discourse_role": "table",
+   "header_resolution_status": "resolved",
+   "included_row_count": 1,
+   "input_schema": "table",
+   "modes": [],
+   "resolved_header": [
+    "ISO 15118-20 certificate profiles",
+    "eMSP root CA\\nRoot | -",
+    "eMSP sub-CA1\\nSub | -",
+    "eMSP sub-CA2\\nSub/leaf | -",
+    "Contract certificate\\nLeaf | -"
+   ],
+   "row_delivery": "complete_table_every_row_in_source_order",
+   "row_ids": [
+    "table:block:05179:row:0"
+   ],
+   "section_id": "section:B.6.1",
+   "section_title": "Based on curves as defined by [V2G20-2674]",
+   "source_row_count": 1,
+   "source_unit_id": "table:block:05179",
+   "table_completeness": {
+    "batched": false,
+    "column_indexed_rows": 1,
+    "duplicated_primary_row_ids": [],
+    "included_row_count": 1,
+    "missing_row_ids": [],
+    "row_roles": [
+     "data"
+    ],
+    "rows_carrying_raw_cells": 0,
+    "sampled": false,
+    "source_row_count": 1,
+    "truncated": false,
+    "verbose_rows": 0
+   },
+   "table_id": "table:block:05179",
+   "unit_id": "table:block:05179"
+  },
+  "primary_evidence": [
+   {
+    "complete_table": true,
+    "id": "table:block:05179",
+    "included_row_count": 1,
+    "kind": "table",
+    "record": {
+     "caption": null,
+     "caption_number": null,
+     "clause_path": [
+      "Annex B (normative)",
+      "B.6 e-Mobility service provider certificate profiles",
+      "B.6.1 Based on curves as defined by [V2G20-2674]"
+     ],
+     "clause_path_text": "Annex B (normative) > B.6 e-Mobility service provider certificate profiles > B.6.1 Based on curves as defined by [V2G20-2674]",
+     "column_order": [
+      "ISO 15118-20 certificate profiles",
+      "eMSP root CA\\nRoot | -",
+      "eMSP sub-CA1\\nSub | -",
+      "eMSP sub-CA2\\nSub/leaf | -",
+      "Contract certificate\\nLeaf | -"
+     ],
+     "column_order_note": "the COMPLETE resolved header string for each column, in order. A row's `cells` map to these BY POSITION: cells[i] is the value of column_order[i]. A row that carries `cells_by_header` instead could not be encoded positionally without loss and states why in `verbose_because`. When `column_order_source` is `derived_from_the_row_mappings_header_unresolved` the column NAMES are Phase 1 placeholders and carry no meaning — `header_resolution_status` and `header_rows_raw` are the authority on what the columns actually are.",
+     "column_order_source": "phase1_resolved_header_keys",
+     "completeness": {
+      "batched": false,
+      "column_indexed_rows": 1,
+      "duplicated_primary_row_ids": [],
+      "included_row_count": 1,
+      "missing_row_ids": [],
+      "row_roles": [
+       "data"
+      ],
+      "rows_carrying_raw_cells": 0,
+      "sampled": false,
+      "source_row_count": 1,
+      "truncated": false,
+      "verbose_rows": 0
+     },
+     "delivery_contract": "This table is COMPLETE: every row Phase 1 parsed is present, in source order, with its row id. No row was sampled, batched, truncated or replaced by a summary, and no cell text was shortened. Columns are named once in `column_order`; a row's `cells` map to them by position.",
+     "fragment_block_ids": [
+      "block:05179"
+     ],
+     "header_confidence": "inferred_multi",
+     "header_levels": 2,
+     "header_resolution_status": "resolved",
+     "header_rows_raw": [
+      [
+       "ISO 15118-20 certificate profiles",
+       "eMSP root CA\\nRoot",
+       "eMSP sub-CA1\\nSub",
+       "eMSP sub-CA2\\nSub/leaf",
+       "Contract certificate\\nLeaf"
+      ],
+      [
+       "ISO 15118-20 certificate profiles",
+       "-",
+       "-",
+       "-",
+       "-"
+      ]
+     ],
+     "header_width": 5,
+     "ignored_rows_raw": [],
+     "is_multi_fragment": false,
+     "merge_status": "ambiguous_fragment",
+     "provenance": {
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:05179"
+      ],
+      "source_line_no": 16175
+     },
+     "record_kind": "complete_table",
+     "row_accounting": {
+      "data": 1,
+      "emitted": 1,
+      "header": 2,
+      "ignored": 0,
+      "parsed": 3,
+      "unresolved": 0
+     },
+     "row_field_defaults": {
+      "fragment_id": "block:05179",
+      "header_resolution_status": "resolved",
+      "row_role": "data",
+      "row_role_reason": "header_resolved",
+      "source_block_id": "block:05179"
+     },
+     "row_field_defaults_note": "these values hold for EVERY row and are stated once instead of on each row; a row that differed would carry its own value inline. No row was omitted.",
+     "row_representation": {
+      "column_indexed_rows": 1,
+      "note": "every column-indexed row was checked by reconstructing cells_by_header from column_order + cells and requiring exact equality with the original mapping",
+      "round_trip_verified": true,
+      "verbose_reasons": {},
+      "verbose_rows": 0
+     },
+     "rows": [
+      {
+       "cells": [
+        "SignatureValue",
+        "(Octet-String)",
+        "(Octet-String)",
+        "(Octet-String)",
+        "(Octet-String)"
+       ],
+       "row_id": "table:block:05179:row:0"
+      }
+     ],
+     "section_id": "section:B.6.1",
+     "section_title": "Based on curves as defined by [V2G20-2674]",
+     "source_row_count": 1,
+     "table_id": "table:block:05179"
+    },
+    "row_ids_count": 1,
+    "source_row_count": 1
+   }
+  ],
+  "unit_id": "table:block:05179",
+  "unit_type": "table"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_acc9b5cfbf6424a527be0fd8",
+ "request_digest": "c5f42b2b1d5872f3f63641ebea8ab41e45bf61bd31bb5fea38e32dee720898d4",
+ "response_schema": "table_semantics/1",
+ "selector": "table with the fewest parsed rows",
+ "unit_id": "table:block:05179"
+}

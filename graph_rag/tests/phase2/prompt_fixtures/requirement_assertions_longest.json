@@ -1,0 +1,198 @@
+{
+ "case": "the LONGEST normative unit — the only shape on which a singular reading is visibly wrong",
+ "content_digest": "8c9af5bb36e13a69",
+ "excluded_context": [],
+ "extra": {},
+ "family": "requirement_assertions",
+ "family_version": "1",
+ "fixture_id": "requirement_assertions_longest",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:8.3.4.1",
+   "su:note:0aabace69328"
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "requirement:V2G20-1199"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 1200,
+   "linked_max_chars": 2500,
+   "neighbour_max_chars": 2000,
+   "primary_max_chars": 9000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 18000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 6126,
+  "estimated_tokens_including_reserved_output": 8174,
+  "estimated_total_tokens": 825,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 83,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 2886,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 22053,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 3286,
+  "rendered_user_chars": 18767,
+  "rendering_overhead_chars": 19084,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 2969
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:8.3.4.1",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "V2G session handling"
+   },
+   {
+    "id": "su:note:0aabace69328",
+    "kind": "section_intro",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "NOTE 8 An example of this methodology is provided in 8.3.4.1.1."
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "applicability_cues": {
+    "connection": {
+     "status": "not_computed",
+     "value": []
+    },
+    "control": {
+     "status": "not_computed",
+     "value": []
+    },
+    "directionality": {
+     "status": "not_computed",
+     "value": []
+    },
+    "mode": {
+     "status": "unknown",
+     "value": []
+    },
+    "service_variant": {
+     "status": "not_computed",
+     "value": []
+    },
+    "transfer_family": {
+     "status": "unknown",
+     "value": []
+    }
+   },
+   "authority_class": "normative",
+   "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.1 V2G session handling > 8.3.4.1.4 V2G session resumption",
+   "deterministic_applicability": {
+    "connection": {
+     "status": "not_computed",
+     "value": []
+    },
+    "control": {
+     "status": "not_computed",
+     "value": []
+    },
+    "directionality": {
+     "status": "not_computed",
+     "value": []
+    },
+    "mode": {
+     "status": "unknown",
+     "value": []
+    },
+    "service_variant": {
+     "status": "not_computed",
+     "value": []
+    },
+    "transfer_family": {
+     "status": "unknown",
+     "value": []
+    }
+   },
+   "discourse_role": "normative",
+   "fsm_referenced": false,
+   "modes": [],
+   "normative_completeness": "assembled",
+   "ownership_status": "owned",
+   "packet_shared_reason": "both families read the SAME normative unit. Identical evidence is what makes their outputs comparable: a difference in admissible context would let one family find a condition the other cannot, for a reason unrelated to the decomposition",
+   "packet_shared_with": "requirement_semantics",
+   "requirement_id": "V2G20-1199",
+   "requirement_marker_policy": "the leading `[V2G20-XXXX]` marker is removed from the MODEL-FACING body only; Phase 1's `normative_text` keeps it verbatim, and the id is here in metadata, where a claim can never ground",
+   "requirement_marker_removed_from_body": "[V2G20-1199] ",
+   "section_id": "section:8.3.4.1.4",
+   "section_source": "phase1_normative_unit",
+   "section_title": "V2G session resumption",
+   "source_artifact_id": "block:02034",
+   "source_artifact_kind": "block",
+   "source_unit_id": "requirement:V2G20-1199",
+   "unit_id": "requirement:V2G20-1199"
+  },
+  "primary_evidence": [
+   {
+    "id": "requirement:V2G20-1199",
+    "kind": "normative_unit",
+    "leading_marker_removed": true,
+    "requirement_id": "V2G20-1199",
+    "text": "In scheduled control mode, the EVCC shall ensure it is resuming the communication session according to [V2G20-1541], while the applied EVPowerProfileEntry is still equal to 0 kW. During V2G communication session resumption, the SECC compares the SessionID (received in the current SessionSetupReq) and the vehicle certificate (received during the TLS handshake for the currently active TLS session in which the SessionSetupReq for V2G communication session resumption is received) with the SessionID and the vehicle certificate data that was stored when the corresponding V2G communication session was initially setup. If the data does not match, V2G communication session resumption will fail. For example, if the vehicle certificate provided during initial V2G communication session setup is different than the vehicle certificate provided during V2G communication session resumption because the vehicle certificate was updated as it was about to expire, the SECC will detect this as a request to initiate a new V2G communication session, not to resume the previously paused V2G communication session. Similarly, during V2G communication session resumption, the EVCC compares the SessionID (received in the current SessionSetupRes) and the SECC certificate (received during the TLS handshake for the currently active TLS session in which the SessionSetupRes for V2G communication session resumption is received) with the SessionID and the SECC certificate data that was stored when the corresponding V2G communication session was initially set up. If the data does not match, V2G communication session resumption will fail. For example, if the SECC certificate provided during initial V2G communication session setup is different than the SECC certificate provided during V2G communication session resumption because the SECC certificate was updated as it was about to expire, the EVCC will detect this as an issue and terminate the V2G communication session. It will then setup a new V2G communication session. Since setting up a new V2G communication session (i.e. a V2G communication session with new SessionID) means that the previous authorizations are no longer valid. This requires the EVCC requesting authorization of the session once again. This can become an issue, especially in cases where user interaction is required for authorization (e.g. in EIM). Hence, the EVCC should be careful about pausing the V2G session close to SECC certificate's expiration and its own vehicle certificate's expiration. The EVCC receives the SECC certificate in the TLS handshake and can get the SECC certificate's expiration date/time stamp from the SECC certificate. The EVCC contains its own vehicle certificate and can get the vehicle certificate's expiration date/time stamp from the vehicle certificate. Before EVCC can resume a paused V2G session, it needs to start a new TLS session."
+   }
+  ],
+  "unit_id": "requirement:V2G20-1199",
+  "unit_type": "requirement"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_34858723b462db4b59df965d",
+ "request_digest": "9c955a121a35ae06b99f515eeb56dd479a593944eb573f8c3e3551ab18d5fb4f",
+ "response_schema": "requirement_assertions/1",
+ "selector": "normative unit with the most characters of normative_text",
+ "unit_id": "requirement:V2G20-1199"
+}

@@ -1,0 +1,564 @@
+# prompt_contract_version: p2-prompt-8
+# family: table_semantics@1
+# response_schema: table_semantics/1
+# prompt_id: pid_acc9b5cfbf6424a527be0fd8
+# content_digest: b402ee172578301d
+# request_digest: c5f42b2b1d5872f3f63641ebea8ab41e45bf61bd31bb5fea38e32dee720898d4
+# unit_id: table:block:05179
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["section:B.6"], "candidate_entities": [], "derived_context": ["table:block:05179#phase1_narrative_summary"], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["table:block:05179"]}
+# evidence_zones: {"CONTEXT": ["section:B.6", "table:block:05179#phase1_narrative_summary"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["table:block:05179"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "c5f42b2b1d5872f3f63641ebea8ab41e45bf61bd31bb5fea38e32dee720898d4", "packet_id": "pid_acc9b5cfbf6424a527be0fd8", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "table_semantics/1", "section_id": "section:B.6.1", "source_entity_id": "table:block:05179", "structural_markers": [], "token_count": {"estimated_input_tokens": 5759, "estimated_tokens_including_reserved_output": 7807, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 156, "estimated_input_tokens": 5759, "estimated_tokens_including_reserved_output": 7807, "estimated_total_tokens": 1058, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 48, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 3605, "rendered_input_chars": 20733, "reserved_output_tokens": 2048, "total_context_chars": 3809}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one COMPLETE logical table.
+YOU RECEIVE EVERY ROW. The caption, the resolved header keys, the raw header rows and every row in source order with its row id and `cells_by_header` mapping are all present. Nothing was sampled, batched, first-N'd or summarised, and `completeness` states that in checkable form — so a fact you do not find in these rows is a fact this table does not contain.
+EXACT CELL TEXT IS DETERMINISTIC SOURCE DATA AND YOU DO NOT RESTATE IT. Phase 1 already holds every cell verbatim. Your job is what the row MEANS: what it defines, what constrains it, what depends on it. A row's own cells are already in the graph, and copying them back adds nothing while risking a transcription error.
+EVERY ITEM MUST NAME ITS ROW. `row_id` is required on every extracted item and must be one of the ids in the table. An item attributed to the wrong row is the specific error this packet shape risks — a table is the one input where the evidence for two different claims looks identical — so an unattributable observation is omitted, not attached to a nearby row.
+NEVER ROUND, CONVERT OR NORMALISE A VALUE. `$ 2^{9} $` is not `512`. A number you rewrite stops matching the source and is rejected by the numeric gate.
+HOW YOUR OUTPUT IS JUDGED (this is Package F's contract, and it is not a formality):
+- Every list you return is judged ITEM BY ITEM. One malformed or ungrounded item is dropped WITH ITS REASON RECORDED; its valid siblings publish. You are therefore never trading a weak item against a strong one, and withholding a good item to keep a response 'clean' loses information for nothing.
+- Return EVERY distinct item the evidence supports. One item from a passage that states four things is the characteristic failure of this contract, not a conservative answer.
+- `quote` is always VERBATIM from the AUTHORITATIVE SOURCE EVIDENCE, copied character for character. Do not tidy, join, elide or re-punctuate it.
+- Do NOT return a `grounding_class`. Which evidence zone your quote came from is resolved by the validator, not asserted by you.
+- Vocabularies that are OPEN are genuinely open: write the actor, action, object, entity, concept and applicability dimension AS THE SOURCE NAMES THEM. Do not map a term onto a nearby one you have seen before, and do not drop a term because it is not one you recognise.
+===== USER =====
+Extract this table's per-row semantics.
+- `row_semantics`: one item per row that carries meaning worth recording. `row_id` is required and must be a row id from this table. `role` says what the row IS in this table — a field definition, a response code, a timer, a parameter, a state, a constraint row. `meaning` is one sentence on what it denotes.
+- `constraints`: one item per stated constraint, with `row_id`, the constraint in the source's terms, and its verbatim `quote` from that row's cells.
+- `allowed_values`: one item per enumerated or permitted value, with `row_id` and the value VERBATIM.
+- `units`: where a row states a unit of measure, with `row_id` and the unit verbatim.
+- `dependencies`: where a row's meaning depends on another row, another table, a message or a clause, with `row_id` and the dependency's surface.
+- `table_level_semantics`: what the table AS A WHOLE is for. One item, or none. This is the only field that is not row-scoped and it is never evidence for a row-level claim.
+- `entity_mentions`: protocol entities named anywhere in the table.
+- `applicability_candidates`: when the evidence itself says WHICH SITUATIONS this material applies to, return one item per statement. `dimension` and `value` are OPEN — name the dimension the source implies (energy transfer family, connection type, control mode, authorisation mode, environment, participant role, certificate context, protocol stage, directionality, service variant, or anything else the source actually distinguishes) in the source's own words. `source_surface` is the phrase you read the dimension OFF; `quote` is the verbatim sentence. These publish as CANDIDATES that never override a deterministic value — if the metadata already carries a deterministic value you believe the text contradicts, say so in `conflicts_with_deterministic_value` rather than returning the value you prefer.
+- `relation_proposals`: propose a relation ONLY where the quote states or necessarily implies it. Endpoints are SURFACES in the source's own words, not ids — you are not given the id registry and inventing an id is worse than naming the surface. `relation` must be one of ['CONFLICTS_WITH', 'DEPENDS_ON', 'GOVERNS', 'GUARDED_BY', 'PRODUCES_POSTCONDITION', 'RECEIVED_BY', 'REQUIRES_PRECONDITION', 'SENT_BY', 'TRIGGERED_BY', 'USES_TIMER']. `support_type=co_mention` is a legal, useful answer for two entities that merely appear together; it is recorded and never published as an edge, so use it instead of upgrading a co-occurrence into a relation.
+- `hierarchy_candidates`: propose a grouping ONLY where the evidence supports it. These are candidates for a later phase, never a hierarchy — do not force every item into one, and do not invent a parent to make a tree.
+- `rows_not_interpreted`: rows you deliberately did not interpret, with the reason. A row you skip silently is indistinguishable from a row you missed, and this field is how coverage is measured.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "authority_class": "structural",
+  "clause_path": "Annex B (normative) > B.6 e-Mobility service provider certificate profiles > B.6.1 Based on curves as defined by [V2G20-2674]",
+  "discourse_role": "table",
+  "header_resolution_status": "resolved",
+  "included_row_count": 1,
+  "input_schema": "table",
+  "modes": [],
+  "resolved_header": [
+    "ISO 15118-20 certificate profiles",
+    "eMSP root CA\\nRoot | -",
+    "eMSP sub-CA1\\nSub | -",
+    "eMSP sub-CA2\\nSub/leaf | -",
+    "Contract certificate\\nLeaf | -"
+  ],
+  "row_delivery": "complete_table_every_row_in_source_order",
+  "row_ids": [
+    "table:block:05179:row:0"
+  ],
+  "section_id": "section:B.6.1",
+  "section_title": "Based on curves as defined by [V2G20-2674]",
+  "source_row_count": 1,
+  "source_unit_id": "table:block:05179",
+  "table_completeness": {
+    "included_row_count": 1,
+    "source_row_count": 1,
+    "missing_row_ids": [],
+    "duplicated_primary_row_ids": [],
+    "rows_carrying_raw_cells": 0,
+    "column_indexed_rows": 1,
+    "verbose_rows": 0,
+    "row_roles": [
+      "data"
+    ],
+    "batched": false,
+    "sampled": false,
+    "truncated": false
+  },
+  "table_id": "table:block:05179",
+  "unit_id": "table:block:05179"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+--- STRUCTURED RECORD {"complete_table": true, "id": "table:block:05179", "included_row_count": 1, "kind": "table", "row_ids_count": 1, "source_row_count": 1} ---
+{
+ "record_kind": "complete_table",
+ "table_id": "table:block:05179",
+ "caption_number": null,
+ "caption": null,
+ "section_id": "section:B.6.1",
+ "section_title": "Based on curves as defined by [V2G20-2674]",
+ "clause_path": [
+  "Annex B (normative)",
+  "B.6 e-Mobility service provider certificate profiles",
+  "B.6.1 Based on curves as defined by [V2G20-2674]"
+ ],
+ "clause_path_text": "Annex B (normative) > B.6 e-Mobility service provider certificate profiles > B.6.1 Based on curves as defined by [V2G20-2674]",
+ "column_order": [
+  "ISO 15118-20 certificate profiles",
+  "eMSP root CA\\nRoot | -",
+  "eMSP sub-CA1\\nSub | -",
+  "eMSP sub-CA2\\nSub/leaf | -",
+  "Contract certificate\\nLeaf | -"
+ ],
+ "column_order_source": "phase1_resolved_header_keys",
+ "column_order_note": "the COMPLETE resolved header string for each column, in order. A row's `cells` map to these BY POSITION: cells[i] is the value of column_order[i]. A row that carries `cells_by_header` instead could not be encoded positionally without loss and states why in `verbose_because`. When `column_order_source` is `derived_from_the_row_mappings_header_unresolved` the column NAMES are Phase 1 placeholders and carry no meaning — `header_resolution_status` and `header_rows_raw` are the authority on what the columns actually are.",
+ "header_resolution_status": "resolved",
+ "header_confidence": "inferred_multi",
+ "header_levels": 2,
+ "header_width": 5,
+ "header_rows_raw": [
+  [
+   "ISO 15118-20 certificate profiles",
+   "eMSP root CA\\nRoot",
+   "eMSP sub-CA1\\nSub",
+   "eMSP sub-CA2\\nSub/leaf",
+   "Contract certificate\\nLeaf"
+  ],
+  [
+   "ISO 15118-20 certificate profiles",
+   "-",
+   "-",
+   "-",
+   "-"
+  ]
+ ],
+ "ignored_rows_raw": [],
+ "row_accounting": {
+  "parsed": 3,
+  "header": 2,
+  "data": 1,
+  "unresolved": 0,
+  "ignored": 0,
+  "emitted": 1
+ },
+ "merge_status": "ambiguous_fragment",
+ "is_multi_fragment": false,
+ "fragment_block_ids": [
+  "block:05179"
+ ],
+ "provenance": {
+  "source_block_ids": [
+   "block:05179"
+  ],
+  "source_line_no": 16175,
+  "page_indices": [
+   1
+  ],
+  "physical_page": null
+ },
+ "row_field_defaults": {
+  "row_role": "data",
+  "row_role_reason": "header_resolved",
+  "header_resolution_status": "resolved",
+  "fragment_id": "block:05179",
+  "source_block_id": "block:05179"
+ },
+ "row_field_defaults_note": "these values hold for EVERY row and are stated once instead of on each row; a row that differed would carry its own value inline. No row was omitted.",
+ "row_representation": {
+  "column_indexed_rows": 1,
+  "verbose_rows": 0,
+  "verbose_reasons": {},
+  "round_trip_verified": true,
+  "note": "every column-indexed row was checked by reconstructing cells_by_header from column_order + cells and requiring exact equality with the original mapping"
+ },
+ "source_row_count": 1,
+ "rows": [
+  {
+   "row_id": "table:block:05179:row:0",
+   "cells": [
+    "SignatureValue",
+    "(Octet-String)",
+    "(Octet-String)",
+    "(Octet-String)",
+    "(Octet-String)"
+   ]
+  }
+ ],
+ "completeness": {
+  "included_row_count": 1,
+  "source_row_count": 1,
+  "missing_row_ids": [],
+  "duplicated_primary_row_ids": [],
+  "rows_carrying_raw_cells": 0,
+  "column_indexed_rows": 1,
+  "verbose_rows": 0,
+  "row_roles": [
+   "data"
+  ],
+  "batched": false,
+  "sampled": false,
+  "truncated": false
+ },
+ "delivery_contract": "This table is COMPLETE: every row Phase 1 parsed is present, in source order, with its row id. No row was sampled, batched, truncated or replaced by a summary, and no cell text was shortened. Columns are named once in `column_order`; a row's `cells` map to them by position."
+}
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+[
+  {
+    "id": "section:B.6",
+    "label": "parent_section",
+    "kind": "section_title",
+    "same_section": true,
+    "text": "e-Mobility service provider certificate profiles"
+  }
+]
+
+=== DERIVED CONTEXT (paraphrases and generated summaries; NOT source evidence, never quotable, never citable) ===
+[
+  {
+    "id": "table:block:05179#phase1_narrative_summary",
+    "kind": "phase1_narrative_summary",
+    "authority": "derived_paraphrase_never_citable",
+    "text": "Concludes eMSP ECDSA certificate profile with SignatureValue (octet-string) requirements for eMSP root CA, sub-CA1, sub-CA2, and contract leaf certificates."
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "table_semantics/1",
+  "required": {
+    "row_semantics": [
+      {
+        "row_id": "<row_id>",
+        "meaning": "<meaning>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ]
+  },
+  "optional": {
+    "allowed_values": [
+      {
+        "row_id": "<row_id>",
+        "value": "<value>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "applicability_candidates": [
+      {
+        "dimension": "<dimension>",
+        "value": "<value>",
+        "source_surface": "<source_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "constraints": [
+      {
+        "row_id": "<row_id>",
+        "constraint": "<constraint>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "dependencies": [
+      {
+        "row_id": "<row_id>",
+        "depends_on_surface": "<depends_on_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "entity_mentions": [
+      {
+        "surface": "<surface>"
+      }
+    ],
+    "hierarchy_candidates": [
+      {
+        "candidate_type": "concept",
+        "source_label": "<source_label>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "relation_proposals": [
+      {
+        "source_surface": "<source_surface>",
+        "relation": "CONFLICTS_WITH",
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "support_type": "explicit_statement"
+      }
+    ],
+    "rows_not_interpreted": [
+      {
+        "row_id": "<row_id>",
+        "reason": "<reason>"
+      }
+    ],
+    "summary": "<summary>",
+    "table_level_semantics": [
+      {
+        "meaning": "<meaning>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "units": [
+      {
+        "row_id": "<row_id>",
+        "unit": "<unit>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "table_semantics/1",
+  "required": {
+    "row_semantics": "list"
+  },
+  "optional": {
+    "allowed_values": "list",
+    "applicability_candidates": "list",
+    "constraints": "list",
+    "dependencies": "list",
+    "entity_mentions": "list",
+    "hierarchy_candidates": "list",
+    "relation_proposals": "list",
+    "rows_not_interpreted": "list",
+    "summary": "str",
+    "table_level_semantics": "list",
+    "units": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "entity_mentions": {
+      "required": {
+        "surface": "str"
+      },
+      "optional": {
+        "kind": "str",
+        "role_in_unit": "str",
+        "quote": "str",
+        "note": "str"
+      }
+    },
+    "applicability_candidates": {
+      "required": {
+        "dimension": "str",
+        "value": "str",
+        "source_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "evidential_status": "str",
+        "confidence": "str",
+        "conflicts_with_deterministic_value": "str",
+        "note": "str"
+      }
+    },
+    "relation_proposals": {
+      "required": {
+        "source_surface": "str",
+        "relation": "str",
+        "target_surface": "str",
+        "quote": "str",
+        "support_type": "str"
+      },
+      "optional": {
+        "direction_note": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "hierarchy_candidates": {
+      "required": {
+        "candidate_type": "str",
+        "source_label": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "proposed_normalized_label": "str",
+        "parent_source_label": "str",
+        "supporting_entity_surfaces": "list",
+        "ordinal": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "row_semantics": {
+      "required": {
+        "row_id": "str",
+        "meaning": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "role": "str",
+        "name_surface": "str",
+        "datatype_surface": "str"
+      }
+    },
+    "constraints": {
+      "required": {
+        "row_id": "str",
+        "constraint": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "unit": "str"
+      }
+    },
+    "allowed_values": {
+      "required": {
+        "row_id": "str",
+        "value": "str",
+        "quote": "str"
+      }
+    },
+    "units": {
+      "required": {
+        "row_id": "str",
+        "unit": "str",
+        "quote": "str"
+      }
+    },
+    "dependencies": {
+      "required": {
+        "row_id": "str",
+        "depends_on_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "dependency_kind": "str"
+      }
+    },
+    "table_level_semantics": {
+      "required": {
+        "meaning": "str",
+        "quote": "str"
+      }
+    },
+    "rows_not_interpreted": {
+      "required": {
+        "row_id": "str",
+        "reason": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "applicability_candidates": {
+      "confidence": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "entity_mentions": {
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "hierarchy_candidates": {
+      "candidate_type": [
+        "concept",
+        "mechanism",
+        "process",
+        "stage",
+        "sub_stage",
+        "dimension",
+        "membership",
+        "part_of",
+        "stage_order",
+        "alias",
+        "process_evidence_link",
+        "stage_message_link",
+        "stage_requirement_link",
+        "stage_fsm_link"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "relation_proposals": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "relation": [
+        "CONFLICTS_WITH",
+        "DEPENDS_ON",
+        "GOVERNS",
+        "GUARDED_BY",
+        "PRODUCES_POSTCONDITION",
+        "RECEIVED_BY",
+        "REQUIRES_PRECONDITION",
+        "SENT_BY",
+        "TRIGGERED_BY",
+        "USES_TIMER"
+      ],
+      "support_type": [
+        "explicit_statement",
+        "necessary_inference",
+        "structural_link",
+        "co_mention"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "row_semantics",
+    "constraints",
+    "allowed_values",
+    "units",
+    "dependencies",
+    "table_level_semantics",
+    "entity_mentions",
+    "applicability_candidates",
+    "relation_proposals",
+    "hierarchy_candidates"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+A layout table with no semantic content returns an empty `row_semantics`, every row listed in `rows_not_interpreted` with a reason, and the categories named. Coverage is then still complete and visibly so.
+

@@ -1,0 +1,350 @@
+# prompt_contract_version: p2-prompt-8
+# family: stage_narrative@1
+# response_schema: stage_narrative/1
+# prompt_id: pid_6ae0039922e3f1aae2f26592
+# content_digest: 0e90ef1b0a0e7858
+# request_digest: 8c9929d30396f159415aa5e1238cd6905800c9f2a68e8d1b12ae61017f3ea734
+# unit_id: stage:AC:ServiceSelection
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["stage:AC:ServiceSelection"]}
+# evidence_zones: {"CONTEXT": [], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["stage:AC:ServiceSelection"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "8c9929d30396f159415aa5e1238cd6905800c9f2a68e8d1b12ae61017f3ea734", "packet_id": "pid_6ae0039922e3f1aae2f26592", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "stage_narrative/1", "section_id": null, "source_entity_id": "stage:AC:ServiceSelection", "structural_markers": [], "token_count": {"estimated_input_tokens": 3467, "estimated_tokens_including_reserved_output": 5515, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 3467, "estimated_tokens_including_reserved_output": 5515, "estimated_total_tokens": 1444, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 0, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 5197, "rendered_input_chars": 12481, "reserved_output_tokens": 2048, "total_context_chars": 5197}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: the narrative of ONE record, which is EITHER a stage card (`input_schema: stage_card`) OR a mode-route record (`input_schema: mode_route_record`). The metadata says which, and the two are not interchangeable: a stage card has a state label, messages and entry/exit transitions; a process record has an ordered list of stage ids, an entry and an exit stage, and an `order_status` that may say the order is breadth-first because the topology contains cycles. Write about the shape you were actually given.
+Your input is a STRUCTURED RECORD, not source text — this family is synthesis, not extraction.
+You may not introduce any id that is not in the supplied record. Every sentence must be reconstructible from it.
+Your output is a DERIVED MODEL ABSTRACTION written to `routing_text`. It is never written to `source_text`, is not ISO text, and can never satisfy a citation.
+The record's `coverage_gaps` are facts about what is missing. Report them; do not paper over them with plausible protocol knowledge.
+===== USER =====
+Write the stage's routing narrative from the record.
+- `summary`: two or three sentences on what happens at this stage.
+- `purpose`: why the stage exists in this process.
+- `normal_path`: the expected message exchange, using only ids from the record.
+- `error_paths`: only those the record's response codes and exit transitions support.
+- `gaps`: restate the record's coverage gaps, plus anything the record cannot answer.
+- For a stage card, the field inventory is grouped by owning message. Every field id is present — the grouping is a restructuring, not a summary — so an id you cannot find in it does not belong to this stage.
+- For a process record, `normal_path` is the ordered stage sequence, and if `order_status` says the order is breadth-first because of cycles, say so rather than presenting it as a strict sequence.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "actor_roles": [
+    "EVCC",
+    "SECC"
+  ],
+  "all_field_ids_present": true,
+  "authority": "derived_model_abstraction",
+  "coverage_gaps": [],
+  "entry_transition_ids": [
+    "transition:AC:14"
+  ],
+  "exit_transition_ids": [
+    "transition:AC:15",
+    "transition:AC:30"
+  ],
+  "field_id_total": 5,
+  "fields_by_owning_message": [
+    {
+      "owning_message": "message:ServiceSelectionReq",
+      "field_count": 3,
+      "field_ids": [
+        "field:ServiceSelectionReq.Header",
+        "field:ServiceSelectionReq.SelectedEnergyTransferService",
+        "field:ServiceSelectionReq.SelectedVASList"
+      ]
+    },
+    {
+      "owning_message": "message:ServiceSelectionRes",
+      "field_count": 2,
+      "field_ids": [
+        "field:ServiceSelectionRes.Header",
+        "field:ServiceSelectionRes.ResponseCode"
+      ]
+    }
+  ],
+  "fsm_id": "Figure 215",
+  "governing_requirement_ids": [
+    "requirement:V2G20-1587",
+    "requirement:V2G20-1590",
+    "requirement:V2G20-1981",
+    "requirement:V2G20-1983",
+    "requirement:V2G20-2644",
+    "requirement:V2G20-2645"
+  ],
+  "input_schema": "stage_card",
+  "message_ids": [
+    "message:ServiceSelectionReq",
+    "message:ServiceSelectionRes"
+  ],
+  "mode": "AC",
+  "output_view": "routing_text (never source_text)",
+  "predecessor_stage_ids": [
+    "stage:AC:ServiceDetail"
+  ],
+  "record_kind": "stage",
+  "response_code_ids": [
+    "response_code:FAILED",
+    "response_code:FAILED_NoEnergyTransferServiceSelected",
+    "response_code:FAILED_NoServiceRenegotiationSupported",
+    "response_code:FAILED_SequenceError",
+    "response_code:FAILED_ServiceSelectionInvalid",
+    "response_code:FAILED_UnknownSession",
+    "response_code:OK"
+  ],
+  "stage_id": "stage:AC:ServiceSelection",
+  "state_label": "ServiceSelection",
+  "successor_stage_ids": [
+    "stage:AC:AC_ChargeParameterDiscovery",
+    "stage:AC:SessionStop"
+  ],
+  "timer_ids": [
+    "timer:V2G_EVCC_Msg_Timeout",
+    "timer:V2G_SECC_Msg_Performance_Time"
+  ],
+  "unit_id": "stage:AC:ServiceSelection"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+--- STRUCTURED RECORD {"id": "stage:AC:ServiceSelection", "kind": "stage_card"} ---
+{
+ "stage_id": "stage:AC:ServiceSelection",
+ "mode": "AC",
+ "fsm_id": "Figure 215",
+ "state_id": "state:AC:ServiceSelection",
+ "state_label": "ServiceSelection",
+ "message_ids": [
+  "message:ServiceSelectionReq",
+  "message:ServiceSelectionRes"
+ ],
+ "response_code_ids": [
+  "response_code:FAILED",
+  "response_code:FAILED_NoEnergyTransferServiceSelected",
+  "response_code:FAILED_NoServiceRenegotiationSupported",
+  "response_code:FAILED_SequenceError",
+  "response_code:FAILED_ServiceSelectionInvalid",
+  "response_code:FAILED_UnknownSession",
+  "response_code:OK"
+ ],
+ "entry_transition_ids": [
+  "transition:AC:14"
+ ],
+ "exit_transition_ids": [
+  "transition:AC:15",
+  "transition:AC:30"
+ ],
+ "governing_requirement_ids": [
+  "requirement:V2G20-1587",
+  "requirement:V2G20-1590",
+  "requirement:V2G20-1981",
+  "requirement:V2G20-1983",
+  "requirement:V2G20-2644",
+  "requirement:V2G20-2645"
+ ],
+ "governing_requirements_by_actor": {
+  "EVCC": [
+   "requirement:V2G20-1587",
+   "requirement:V2G20-1590",
+   "requirement:V2G20-2644"
+  ],
+  "SECC": [
+   "requirement:V2G20-1981",
+   "requirement:V2G20-1983",
+   "requirement:V2G20-2645"
+  ]
+ },
+ "actor_roles": [
+  "EVCC",
+  "SECC"
+ ],
+ "timer_ids": [
+  "timer:V2G_EVCC_Msg_Timeout",
+  "timer:V2G_SECC_Msg_Performance_Time"
+ ],
+ "predecessor_stage_ids": [
+  "stage:AC:ServiceDetail"
+ ],
+ "successor_stage_ids": [
+  "stage:AC:AC_ChargeParameterDiscovery",
+  "stage:AC:SessionStop"
+ ],
+ "self_loop_transition_ids": [],
+ "branch_transition_ids": [
+  "transition:AC:15",
+  "transition:AC:30"
+ ],
+ "parallel_features": [
+  {
+   "feature_id": "parallel_feature:AC:MultiplexedCommunication",
+   "label": "MultiplexedCommunication",
+   "local_id": "33",
+   "services": [
+    "VAS",
+    "Internet",
+    "SystemStatus",
+    "ParkingStatus"
+   ],
+   "may_start_after": "ServiceSelection",
+   "evcc_refs": [
+    "V2G20-1591",
+    "V2G20-1592"
+   ],
+   "secc_refs": [
+    "V2G20-1984",
+    "V2G20-1985"
+   ],
+   "note": "This is an optional parallel/multiplexed communication capability, not a mandatory sequential transition in the main charging FSM.",
+   "record_kind": "optional_parallel_feature",
+   "is_transition": false
+  }
+ ],
+ "is_entry": false,
+ "is_exit": false,
+ "applicability": {
+  "mode": [
+   "AC"
+  ],
+  "mode_status": "effective",
+  "transfer_family": [
+   "AC"
+  ],
+  "transfer_family_status": "effective",
+  "connection": [],
+  "connection_status": "not_computed",
+  "directionality": [],
+  "directionality_status": "not_computed",
+  "control": [],
+  "control_status": "not_computed",
+  "service_variant": [],
+  "service_variant_status": "not_computed",
+  "modes": [
+   "AC"
+  ],
+  "applicability_scope": "EFFECTIVE"
+ },
+ "evidence": [
+  {
+   "source_unit_id": "ac_sequence.json",
+   "source_type": "fsm",
+   "digest": "sha256:21db64a5996362715a38a70aa249210f4d5cc3d625434052901eadc57af18a6d",
+   "quote": "state ST8: ServiceSelection"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1587",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1590",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.5.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1981",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-1983",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.6.3.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2644",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.1"
+  },
+  {
+   "source_unit_id": "requirement:V2G20-2645",
+   "source_type": "normative_text",
+   "section_id": "section:8.6.4.1"
+  }
+ ],
+ "coverage_gaps": [],
+ "narrative_status": "not_evaluated",
+ "authority": "derived_model_abstraction",
+ "process_text": "Stage ServiceSelection in the AC charging process (Figure 215).\nState: state:AC:ServiceSelection.\nMessages: message:ServiceSelectionReq, message:ServiceSelectionRes.\nActors with governing requirements: EVCC, SECC.\nEntry transitions: 1; exit transitions: 2; self-loops: 0; branching exits: 2.\nGoverning requirements: 6.\nResponse codes reachable via its messages: 7.\nTimers named for its messages: timer:V2G_EVCC_Msg_Timeout, timer:V2G_SECC_Msg_Performance_Time.\nPredecessor stages: stage:AC:ServiceDetail.\nSuccessor stages: stage:AC:AC_ChargeParameterDiscovery, stage:AC:SessionStop.\nOptional parallel features that may start after this stage: MultiplexedCommunication.",
+ "fields_by_owning_message": [
+  {
+   "owning_message": "message:ServiceSelectionReq",
+   "field_count": 3,
+   "field_ids": [
+    "field:ServiceSelectionReq.Header",
+    "field:ServiceSelectionReq.SelectedEnergyTransferService",
+    "field:ServiceSelectionReq.SelectedVASList"
+   ]
+  },
+  {
+   "owning_message": "message:ServiceSelectionRes",
+   "field_count": 2,
+   "field_ids": [
+    "field:ServiceSelectionRes.Header",
+    "field:ServiceSelectionRes.ResponseCode"
+   ]
+  }
+ ],
+ "fields_with_no_resolvable_owner": [],
+ "field_id_total": 5,
+ "all_field_ids_present": true,
+ "note": "grouped by owner for readability; NO field id was dropped, sampled or summarised — field_id_total equals the stage's field count"
+}
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "stage_narrative/1",
+  "required": {
+    "error_paths": [
+      "<value>"
+    ],
+    "gaps": [
+      "<value>"
+    ],
+    "normal_path": "<normal_path>",
+    "purpose": "<purpose>",
+    "summary": "<summary>"
+  },
+  "optional": {
+    "referenced_ids": [
+      "<value>"
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "stage_narrative/1",
+  "required": {
+    "error_paths": "list",
+    "gaps": "list",
+    "normal_path": "str",
+    "purpose": "str",
+    "summary": "str"
+  },
+  "optional": {
+    "referenced_ids": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {},
+  "item_allowed_values": {},
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "normal_path",
+    "error_paths"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": "every output field of this family is free prose or a list of prose. There is no categorical field to enumerate; the constraint that does the work here is the id-closure rule — `referenced_ids` must be a subset of the supplied stage record, enforced by the deterministic validator."
+}
+
+=== ABSTENTION ===
+A thin card yields a short summary and explicit `gaps`. Inventing a plausible normal path for a stage with no resolved message is the specific failure this family must not commit.
+

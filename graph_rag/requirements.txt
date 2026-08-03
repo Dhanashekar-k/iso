@@ -1,14 +1,72 @@
-# --- Phase 1 / 2 (build + LLM client) ---
+# graph_rag pipeline dependencies.
+# Install:  pip install -r requirements.txt
+
+# --- Phase 1 / 2 (build + LLM client) -------------------------------------
 pyyaml
-python-dotenv
+python-dotenv           # Phase 2 only
 requests
-orjson
+orjson                  # optional, faster JSON parse in the LLM client
 
-# --- Phase 3 LOCAL-FIRST (default) ---
-qdrant-client>=1.10
-fastembed>=0.4
-sentence-transformers>=3.0
+# --- Phase 3 (CPU: units, graphs, exact, BM25) ----------------------------
+# The whole CPU build is `python -m phase3 build-cpu` and takes ~17 seconds.
+# It needs exactly three libraries beyond the standard library.
+#
+# The canonical graph is JSONL; NetworkX is the in-memory traversal view.
+# Measured on this corpus (18,743 nodes / 63,643 edges): 777 ms to build,
+# 0.57 ms for a 50-seed depth-2 BFS. rustworkx builds 9x faster and igraph 10x,
+# and both were benchmarked (phase3/backend_benchmark.json) — NetworkX wins on
+# the two features the design requires, directed parallel edges and nested edge
+# attributes, at a cost that is irrelevant at this scale.
 networkx>=3.0
+# The canonical embedding container AND the canonical vector search: exact
+# cosine over 5,351 x 2,560 is 0.30 ms per query at recall 1.000.
+numpy>=1.24
+# BM25 postings only. Phase 3 owns tokenization (phase3/bm25_index.py) and hands
+# bm25s pre-split terms, because its defaults stem, drop stopwords and shatter
+# V2G20-1039.
+bm25s>=0.2
 
-# --- Phase 3 optional server backends ---
-neo4j>=5.0
+# --- Phase 3 (GPU: the one embedding job) ---------------------------------
+# NOT pinned repository-wide: installing a multi-gigabyte CUDA wheel to build an
+# exact index is the wrong default, and the CPU build never imports them.
+# Install them in the embedding job's environment
+# (phase3/scripts/build_embeddings.sbatch):
+#
+#     pip install torch sentence-transformers transformers
+#
+# There is no fixture tier and no fallback. `build-embeddings` refuses to run
+# against an unpinned model revision, and a matrix produced by the test encoder
+# fails gate P3-F6.
+
+# --- optional, benchmarked, not baseline ----------------------------------
+# Only needed to re-run phase3/scripts/benchmark_backends.py, which produced the
+# technology table in PHASE3_FINAL_ARCHITECTURE_DECISIONS.md section 4:
+#
+#     pip install faiss-cpu qdrant-client chromadb rustworkx python-igraph duckdb
+#
+# Measured verdicts, so nobody has to re-litigate them:
+#   faiss-cpu      IndexFlatIP matches NumPy exactly (recall 1.000) and is 1.5x
+#                  faster per query, at the cost of a second copy of the matrix.
+#                  IVFFlat measured recall 0.305 AND was slower - approximate
+#                  search solves a problem this corpus does not have.
+#   qdrant-client  ~300x slower per query here (90 ms vs 0.30 ms), 12.6 s build,
+#                  duplicates vectors and metadata. Keep for a filtered-vector
+#                  experiment; never as the only copy.
+#   chromadb       duplicates units.jsonl, the matrix and rows.jsonl, and brings
+#                  its own embedding and distance defaults. Rejected.
+#   rustworkx      correct at 10^6 edges, not at 6.4 x 10^4.
+#   duckdb         18 s to load 63k edges; bounded traversal is not a join.
+
+# --- deliberately NOT dependencies ----------------------------------------
+#   neo4j        A server, a JVM, an import and a second copy of a graph whose
+#                canonical form is already portable JSONL - for 63,643 edges
+#                NetworkX traverses in 0.57 ms. Justified only if the thesis
+#                makes Cypher an experimental variable.
+#   sqlite FTS5  Capable and fast, and it OWNS tokenization: it would re-split
+#                V2G20-1039, AC_ChargeLoopReq and 8.3.5.3.8, and its bm25()
+#                ranking is not the formula the thesis publishes.
+#   whoosh       Unmaintained, slower, same tokenizer objection.
+#   fastembed    Bundles its own tokenizer and ONNX models; a hidden tokenizer is
+#                the defect this pipeline exists to avoid.
+#   pinecone     A managed service cannot be part of a reproducible build.
+#   rerankers    Phase 4. Gate P3-BND3 fails the build if one is imported.

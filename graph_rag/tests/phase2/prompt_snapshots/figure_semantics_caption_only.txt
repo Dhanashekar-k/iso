@@ -1,0 +1,542 @@
+# prompt_contract_version: p2-prompt-8
+# family: figure_semantics@1
+# response_schema: figure_semantics/1
+# prompt_id: pid_4c59a0996375e70703ffb31c
+# content_digest: cabe4fccaa2f3ef4
+# request_digest: fd7cb78b6c79cabdda6c25ae23a9fc9ab450810e50208bed085f3ea38559ef8a
+# unit_id: figure:128
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": ["section:8.3.5.3"], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["figure:128"]}
+# evidence_zones: {"CONTEXT": ["section:8.3.5.3"], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["figure:128"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "fd7cb78b6c79cabdda6c25ae23a9fc9ab450810e50208bed085f3ea38559ef8a", "packet_id": "pid_4c59a0996375e70703ffb31c", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "figure_semantics/1", "section_id": "section:8.3.5.3.31", "source_entity_id": "figure:128", "structural_markers": [], "token_count": {"estimated_input_tokens": 5286, "estimated_tokens_including_reserved_output": 7334, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 5286, "estimated_tokens_including_reserved_output": 7334, "estimated_total_tokens": 432, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 6, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 1548, "rendered_input_chars": 19030, "reserved_output_tokens": 2048, "total_context_chars": 1554}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one complete figure record. THERE IS NO IMAGE. What you have is the caption, the associated source blocks, and — where present — a DETAILED DESCRIPTION.
+THE THREE PARTS DO NOT HAVE THE SAME AUTHORITY, and every item you return must say which part it came from in `evidence_part`:
+  `caption`               ISO source text. Authoritative.
+  `source_prose`          ISO source text from the associated blocks. Authoritative.
+  `detailed_description`  DERIVED. It was produced from the image by a model, not written by ISO. It may be wrong, and it is never quotable as specification text.
+A claim whose only support is the detailed description is still worth recording — it is how the figure's content enters the graph at all — but it is recorded as a DERIVED claim, and saying so is your job, not the validator's guess. A confident sentence in a generated description is not evidence that the figure contains what it says.
+WHERE THE PARTS DISAGREE, REPORT THE DISAGREEMENT in `unresolved_ambiguity`. Do not silently prefer one.
+HOW YOUR OUTPUT IS JUDGED (this is Package F's contract, and it is not a formality):
+- Every list you return is judged ITEM BY ITEM. One malformed or ungrounded item is dropped WITH ITS REASON RECORDED; its valid siblings publish. You are therefore never trading a weak item against a strong one, and withholding a good item to keep a response 'clean' loses information for nothing.
+- Return EVERY distinct item the evidence supports. One item from a passage that states four things is the characteristic failure of this contract, not a conservative answer.
+- `quote` is always VERBATIM from the AUTHORITATIVE SOURCE EVIDENCE, copied character for character. Do not tidy, join, elide or re-punctuate it.
+- Do NOT return a `grounding_class`. Which evidence zone your quote came from is resolved by the validator, not asserted by you.
+- Vocabularies that are OPEN are genuinely open: write the actor, action, object, entity, concept and applicability dimension AS THE SOURCE NAMES THEM. Do not map a term onto a nearby one you have seen before, and do not drop a term because it is not one you recognise.
+===== USER =====
+Extract what this figure depicts.
+- `depicted_entities`: one item per entity, actor, component or message shown. `evidence_part` is required on each.
+- `depicted_relationships`: one item per relationship BETWEEN depicted entities, with both surfaces and `evidence_part`.
+- `flow_steps`: where the figure shows a sequence, one item per step in order, with `ordinal` and `evidence_part`.
+- `branches`: where the figure shows a decision or an alternative path, one item per branch with the condition as the figure states it.
+- `corresponds_to`: explicit correspondences with a requirement, an FSM transition or a message the figure NAMES. The linked requirement ids are in the metadata; naming one is only a correspondence if the figure's own text supports it.
+- `unresolved_ambiguity`: anything the record cannot settle — an unlabelled arrow, a contradiction between caption and description, a step whose actor is not identified. This field is a finding, not an apology.
+- `applicability_candidates`: when the evidence itself says WHICH SITUATIONS this material applies to, return one item per statement. `dimension` and `value` are OPEN — name the dimension the source implies (energy transfer family, connection type, control mode, authorisation mode, environment, participant role, certificate context, protocol stage, directionality, service variant, or anything else the source actually distinguishes) in the source's own words. `source_surface` is the phrase you read the dimension OFF; `quote` is the verbatim sentence. These publish as CANDIDATES that never override a deterministic value — if the metadata already carries a deterministic value you believe the text contradicts, say so in `conflicts_with_deterministic_value` rather than returning the value you prefer.
+- `relation_proposals`: propose a relation ONLY where the quote states or necessarily implies it. Endpoints are SURFACES in the source's own words, not ids — you are not given the id registry and inventing an id is worse than naming the surface. `relation` must be one of ['CONFLICTS_WITH', 'DEPENDS_ON', 'GOVERNS', 'GUARDED_BY', 'PRODUCES_POSTCONDITION', 'RECEIVED_BY', 'REQUIRES_PRECONDITION', 'SENT_BY', 'TRIGGERED_BY', 'USES_TIMER']. `support_type=co_mention` is a legal, useful answer for two entities that merely appear together; it is recorded and never published as an edge, so use it instead of upgrading a co-occurrence into a relation.
+- `hierarchy_candidates`: propose a grouping ONLY where the evidence supports it. These are candidates for a later phase, never a hierarchy — do not force every item into one, and do not invent a parent to make a tree.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "authority_class": "structural",
+  "caption_authority": "iso_source_text",
+  "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.5 Complex data types > 8.3.5.3 Common > 8.3.5.3.31 EIM_AReqAuthorizationModeType",
+  "detailed_description_authority": "derived_model_description_of_the_image_never_iso_source_text",
+  "detailed_description_present": true,
+  "discourse_role": "figure",
+  "figure_id": "figure:128",
+  "figure_record_completeness": {
+    "detailed_description_cropped": false,
+    "caption_cropped": false,
+    "replaced_by_short_summary": false,
+    "associated_source_blocks": 1,
+    "linked_requirement_ids": 0
+  },
+  "input_schema": "figure",
+  "linked_requirement_ids": [],
+  "modes": [],
+  "section_id": "section:8.3.5.3.31",
+  "section_title": "EIM_AReqAuthorizationModeType",
+  "source_prose_authority": "iso_source_text",
+  "source_unit_id": "figure:128",
+  "unit_id": "figure:128"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+--- STRUCTURED RECORD {"complete_figure_record": true, "detailed_description_chars": 129, "id": "figure:128", "kind": "figure"} ---
+{
+ "record_kind": "complete_figure",
+ "figure_id": "figure:128",
+ "caption_number": "Figure 128",
+ "caption": "Figure 128 — Schema diagram – EIM_AReqAuthorizationModeType",
+ "detailed_description": "The figure shows the XML schema structure for EIM_AReqAuthorizationModeType. The top-level type is EIM_AReqAuthorizationModeType.",
+ "detailed_description_present": true,
+ "detailed_description_chars": 129,
+ "summary_short": null,
+ "from_image_description": true,
+ "section_id": "section:8.3.5.3.31",
+ "section_title": "EIM_AReqAuthorizationModeType",
+ "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.5 Complex data types > 8.3.5.3 Common > 8.3.5.3.31 EIM_AReqAuthorizationModeType",
+ "clause_context": "section:8.3.5.3.31",
+ "associated_source_text_by_block": {
+  "block:03356": "The figure shows the XML schema structure for EIM_AReqAuthorizationModeType. The top-level type is EIM_AReqAuthorizationModeType."
+ },
+ "linked_requirement_ids": [],
+ "linked_block_ids": [
+  "block:03356"
+ ],
+ "provenance": {
+  "source_block_ids": [
+   "block:03356"
+  ],
+  "caption_block_id": "block:03356",
+  "image_block_id": "block:03356",
+  "image_path": "",
+  "source_line_no": 10265,
+  "page_indices": [
+   1
+  ],
+  "start_page_index": 1,
+  "end_page_index": 1,
+  "physical_page": null,
+  "bbox": null
+ },
+ "delivery_contract": "This figure record is COMPLETE: the caption and the detailed description are uncropped, every associated source block is included, and no shortened summary has been substituted for the description."
+}
+
+=== BOUNDED NEIGHBOURING CONTEXT (labelled supporting context, NOT the extraction target; it can never ground a quote and its entities are not this unit's) ===
+[
+  {
+    "id": "section:8.3.5.3",
+    "label": "parent_section",
+    "kind": "section_title",
+    "same_section": true,
+    "text": "Common"
+  }
+]
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "figure_semantics/1",
+  "required": {
+    "depicted_entities": [
+      {
+        "surface": "<surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ]
+  },
+  "optional": {
+    "applicability_candidates": [
+      {
+        "dimension": "<dimension>",
+        "value": "<value>",
+        "source_surface": "<source_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "branches": [
+      {
+        "condition": "<condition>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ],
+    "corresponds_to": [
+      {
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ],
+    "depicted_relationships": [
+      {
+        "source_surface": "<source_surface>",
+        "target_surface": "<target_surface>",
+        "relationship": "<relationship>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ],
+    "entity_mentions": [
+      {
+        "surface": "<surface>"
+      }
+    ],
+    "flow_steps": [
+      {
+        "step": "<step>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "evidence_part": "caption"
+      }
+    ],
+    "hierarchy_candidates": [
+      {
+        "candidate_type": "concept",
+        "source_label": "<source_label>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>"
+      }
+    ],
+    "relation_proposals": [
+      {
+        "source_surface": "<source_surface>",
+        "relation": "CONFLICTS_WITH",
+        "target_surface": "<target_surface>",
+        "quote": "<exact verbatim quote from PRIMARY EVIDENCE>",
+        "support_type": "explicit_statement"
+      }
+    ],
+    "summary": "<summary>",
+    "unresolved_ambiguity": [
+      {
+        "description": "<description>"
+      }
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "figure_semantics/1",
+  "required": {
+    "depicted_entities": "list"
+  },
+  "optional": {
+    "applicability_candidates": "list",
+    "branches": "list",
+    "corresponds_to": "list",
+    "depicted_relationships": "list",
+    "entity_mentions": "list",
+    "flow_steps": "list",
+    "hierarchy_candidates": "list",
+    "relation_proposals": "list",
+    "summary": "str",
+    "unresolved_ambiguity": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "entity_mentions": {
+      "required": {
+        "surface": "str"
+      },
+      "optional": {
+        "kind": "str",
+        "role_in_unit": "str",
+        "quote": "str",
+        "note": "str"
+      }
+    },
+    "applicability_candidates": {
+      "required": {
+        "dimension": "str",
+        "value": "str",
+        "source_surface": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "evidential_status": "str",
+        "confidence": "str",
+        "conflicts_with_deterministic_value": "str",
+        "note": "str"
+      }
+    },
+    "relation_proposals": {
+      "required": {
+        "source_surface": "str",
+        "relation": "str",
+        "target_surface": "str",
+        "quote": "str",
+        "support_type": "str"
+      },
+      "optional": {
+        "direction_note": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "hierarchy_candidates": {
+      "required": {
+        "candidate_type": "str",
+        "source_label": "str",
+        "quote": "str"
+      },
+      "optional": {
+        "proposed_normalized_label": "str",
+        "parent_source_label": "str",
+        "supporting_entity_surfaces": "list",
+        "ordinal": "str",
+        "evidential_status": "str",
+        "note": "str"
+      }
+    },
+    "depicted_entities": {
+      "required": {
+        "surface": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      },
+      "optional": {
+        "kind": "str"
+      }
+    },
+    "depicted_relationships": {
+      "required": {
+        "source_surface": "str",
+        "target_surface": "str",
+        "relationship": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      }
+    },
+    "flow_steps": {
+      "required": {
+        "step": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      },
+      "optional": {
+        "ordinal": "str",
+        "actor": "str"
+      }
+    },
+    "branches": {
+      "required": {
+        "condition": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      },
+      "optional": {
+        "leads_to": "str"
+      }
+    },
+    "corresponds_to": {
+      "required": {
+        "target_surface": "str",
+        "quote": "str",
+        "evidence_part": "str"
+      },
+      "optional": {
+        "target_kind": "str"
+      }
+    },
+    "unresolved_ambiguity": {
+      "required": {
+        "description": "str"
+      },
+      "optional": {
+        "quote": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "applicability_candidates": {
+      "confidence": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "branches": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ]
+    },
+    "corresponds_to": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ],
+      "target_kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "depicted_entities": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ],
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "depicted_relationships": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ]
+    },
+    "entity_mentions": {
+      "kind": [
+        "message",
+        "field",
+        "complex_type",
+        "datatype",
+        "timer",
+        "response_code",
+        "state",
+        "transition",
+        "actor",
+        "role",
+        "certificate_concept",
+        "requirement",
+        "table",
+        "figure",
+        "definition",
+        "term",
+        "concept",
+        "mechanism",
+        "process",
+        "parameter",
+        "value",
+        "unknown"
+      ]
+    },
+    "flow_steps": {
+      "evidence_part": [
+        "caption",
+        "source_prose",
+        "detailed_description"
+      ]
+    },
+    "hierarchy_candidates": {
+      "candidate_type": [
+        "concept",
+        "mechanism",
+        "process",
+        "stage",
+        "sub_stage",
+        "dimension",
+        "membership",
+        "part_of",
+        "stage_order",
+        "alias",
+        "process_evidence_link",
+        "stage_message_link",
+        "stage_requirement_link",
+        "stage_fsm_link"
+      ],
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ]
+    },
+    "relation_proposals": {
+      "evidential_status": [
+        "inferred_from_explicit_evidence",
+        "model_abstention",
+        "not_applicable",
+        "not_stated",
+        "stated",
+        "unresolved"
+      ],
+      "relation": [
+        "CONFLICTS_WITH",
+        "DEPENDS_ON",
+        "GOVERNS",
+        "GUARDED_BY",
+        "PRODUCES_POSTCONDITION",
+        "RECEIVED_BY",
+        "REQUIRES_PRECONDITION",
+        "SENT_BY",
+        "TRIGGERED_BY",
+        "USES_TIMER"
+      ],
+      "support_type": [
+        "explicit_statement",
+        "necessary_inference",
+        "structural_link",
+        "co_mention"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "depicted_entities",
+    "depicted_relationships",
+    "flow_steps",
+    "branches",
+    "corresponds_to",
+    "unresolved_ambiguity",
+    "entity_mentions",
+    "applicability_candidates",
+    "relation_proposals",
+    "hierarchy_candidates"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+A figure with a caption and no description returns whatever the caption supports and names the rest. `unresolved_ambiguity` carrying 'no description available' is the correct, informative answer — not an empty response.
+

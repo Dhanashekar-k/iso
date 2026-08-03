@@ -1,0 +1,1086 @@
+{
+ "case": "longest table in the corpus — every row sent, none bounded",
+ "content_digest": "5c08db3b7567ce84",
+ "excluded_context": [],
+ "extra": {
+  "row_count": 62
+ },
+ "family": "passage_enrichment",
+ "family_version": "1",
+ "fixture_id": "passage_table_long",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "section:B.9"
+  ],
+  "candidate_entities": [],
+  "derived_context": [
+   "table:B.15#phase1_narrative_summary"
+  ],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "table:B.15"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 1200,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 1200,
+   "primary_max_chars": 34000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 196,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 7916,
+  "estimated_tokens_including_reserved_output": 9964,
+  "estimated_total_tokens": 5964,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 52,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 21224,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 28499,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1787,
+  "rendered_user_chars": 26712,
+  "rendering_overhead_chars": 7027,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 21472
+ },
+ "mode_tag": "ANNEX",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "section:B.9",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "Cross certificate & OCSP signer certificate profiles"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [
+   {
+    "id": "table:B.15#phase1_narrative_summary",
+    "kind": "phase1_narrative_summary",
+    "text": "Specifies X.509v3 certificate profiles for cross certificates and OCSP signer certificates using ECDSA/SHA-512 curves (V2G20-2674), covering version, serial number, and signature algorithm fields."
+   }
+  ],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "clause_path": "Annex B (normative) > B.9 Cross certificate & OCSP signer certificate profiles > B.9.1 Based on curves as defined by [V2G20-2674]",
+   "discourse_role": "table",
+   "header_resolution_status": "resolved",
+   "included_row_count": 62,
+   "input_schema": "table",
+   "modes": [],
+   "resolved_header": [
+    "ISO 15118-20 certificate profiles | TbsCertificate",
+    "ISO 15118-20 certificate profiles | Version | SerialNumber",
+    "ISO 15118-20 certificate profiles | Version | SerialNumber#2",
+    "Cross cross certificate | 2 (\"2\" indicates X.509v3) | (Positive integer)",
+    "OCSP OCSP signer certificate | 2 (\"2\" indicates X.509v3) | (Positive integer)"
+   ],
+   "row_delivery": "complete_table_every_row_in_source_order",
+   "section_id": "section:B.9.1",
+   "section_title": "Based on curves as defined by [V2G20-2674]",
+   "source_artifact_id": "table:B.15",
+   "source_artifact_kind": "phase1_table",
+   "source_row_count": 62,
+   "table_completeness": {
+    "batched": false,
+    "column_indexed_rows": 62,
+    "duplicated_primary_row_ids": [],
+    "included_row_count": 62,
+    "missing_row_ids": [],
+    "row_roles": [
+     "data"
+    ],
+    "rows_carrying_raw_cells": 0,
+    "sampled": false,
+    "source_row_count": 62,
+    "truncated": false,
+    "verbose_rows": 0
+   },
+   "table_id": "table:B.15",
+   "unit_id": "table:B.15",
+   "unit_type": "table"
+  },
+  "primary_evidence": [
+   {
+    "complete_table": true,
+    "id": "table:B.15",
+    "included_row_count": 62,
+    "kind": "table",
+    "record": {
+     "caption": "Table B.15 — Cross certificate and OCSP signer certificate based on curves as defined by [V2G20-2674]",
+     "caption_number": "Table B.15",
+     "clause_path": [
+      "Annex B (normative)",
+      "B.9 Cross certificate & OCSP signer certificate profiles",
+      "B.9.1 Based on curves as defined by [V2G20-2674]"
+     ],
+     "clause_path_text": "Annex B (normative) > B.9 Cross certificate & OCSP signer certificate profiles > B.9.1 Based on curves as defined by [V2G20-2674]",
+     "column_order": [
+      "ISO 15118-20 certificate profiles | TbsCertificate",
+      "ISO 15118-20 certificate profiles | Version | SerialNumber",
+      "ISO 15118-20 certificate profiles | Version | SerialNumber#2",
+      "Cross cross certificate | 2 (\"2\" indicates X.509v3) | (Positive integer)",
+      "OCSP OCSP signer certificate | 2 (\"2\" indicates X.509v3) | (Positive integer)"
+     ],
+     "column_order_note": "the COMPLETE resolved header string for each column, in order. A row's `cells` map to these BY POSITION: cells[i] is the value of column_order[i]. A row that carries `cells_by_header` instead could not be encoded positionally without loss and states why in `verbose_because`. When `column_order_source` is `derived_from_the_row_mappings_header_unresolved` the column NAMES are Phase 1 placeholders and carry no meaning — `header_resolution_status` and `header_rows_raw` are the authority on what the columns actually are.",
+     "column_order_source": "phase1_resolved_header_keys",
+     "completeness": {
+      "batched": false,
+      "column_indexed_rows": 62,
+      "duplicated_primary_row_ids": [],
+      "included_row_count": 62,
+      "missing_row_ids": [],
+      "row_roles": [
+       "data"
+      ],
+      "rows_carrying_raw_cells": 0,
+      "sampled": false,
+      "source_row_count": 62,
+      "truncated": false,
+      "verbose_rows": 0
+     },
+     "delivery_contract": "This table is COMPLETE: every row Phase 1 parsed is present, in source order, with its row id. No row was sampled, batched, truncated or replaced by a summary, and no cell text was shortened. Columns are named once in `column_order`; a row's `cells` map to them by position.",
+     "fragment_block_ids": [
+      "block:05292",
+      "block:05293"
+     ],
+     "header_confidence": "inferred_multi",
+     "header_levels": 3,
+     "header_resolution_status": "resolved",
+     "header_rows_raw": [
+      [
+       "ISO 15118-20 certificate profiles",
+       "ISO 15118-20 certificate profiles",
+       "ISO 15118-20 certificate profiles",
+       "Cross cross certificate",
+       "OCSP OCSP signer certificate"
+      ],
+      [
+       "TbsCertificate",
+       "Version",
+       "Version",
+       "2 (\"2\" indicates X.509v3)",
+       "2 (\"2\" indicates X.509v3)"
+      ],
+      [
+       "TbsCertificate",
+       "SerialNumber",
+       "SerialNumber",
+       "(Positive integer)",
+       "(Positive integer)"
+      ],
+      [
+       "ISO 15118-20 certificate profiles",
+       "ISO 15118-20 certificate profiles",
+       "ISO 15118-20 certificate profiles",
+       "Cross cross certificate",
+       "OCSP OCSP signer certificate"
+      ]
+     ],
+     "header_width": 5,
+     "ignored_rows_raw": [],
+     "is_multi_fragment": true,
+     "merge_status": "merged",
+     "provenance": {
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:05292",
+       "block:05293"
+      ],
+      "source_line_no": 16448
+     },
+     "record_kind": "complete_table",
+     "row_accounting": {
+      "data": 62,
+      "emitted": 62,
+      "header": 4,
+      "ignored": 0,
+      "parsed": 66,
+      "unresolved": 0
+     },
+     "row_field_defaults": {
+      "header_resolution_status": "resolved",
+      "row_role": "data"
+     },
+     "row_field_defaults_note": "these values hold for EVERY row and are stated once instead of on each row; a row that differed would carry its own value inline. No row was omitted.",
+     "row_representation": {
+      "column_indexed_rows": 62,
+      "note": "every column-indexed row was checked by reconstructing cells_by_header from column_order + cells and requiring exact equality with the original mapping",
+      "round_trip_verified": true,
+      "verbose_reasons": {},
+      "verbose_rows": 0
+     },
+     "rows": [
+      {
+       "cells": [
+        "TbsCertificate",
+        "Signature",
+        "AlgorithmIdentifier",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:0",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Signature",
+        "algorithm",
+        "x\\necdsa-with-SHA512",
+        "x\\necdsa-with-SHA512"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:1",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Signature",
+        "parameters",
+        "-",
+        "-"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:2",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Issuer",
+        "Country",
+        "(x)",
+        "(x)"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:3",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Issuer",
+        "Organization",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:4",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Issuer",
+        "Organization unit",
+        "(x)",
+        "(x)"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:5",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Issuer",
+        "Common name",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:6",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Issuer",
+        "Domain component",
+        "(x)",
+        "(x)"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:7",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Validity",
+        "Validity",
+        "x\\n[up to issuer]",
+        "x\\n[up to 1 year]"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:8",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Validity",
+        "notBefore",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:9",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Validity",
+        "time",
+        "x\\n(GeneralizedTime expressed in Greenwich Mean Time (Zulu) with format YYYYYMMDDHHMMMSSZ)\\n[Actual time is CA discretionary]",
+        "x\\n(GeneralizedTime expressed in Greenwich Mean Time (Zulu) with format YYYYYMMDDHHMMMSSZ)\\n[Actual time is CA discretionary]"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:10",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Validity",
+        "notAfter",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:11",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Validity",
+        "time",
+        "x\\n(GeneralizedTime expressed in Greenwich Mean Time (Zulu) with format YYYYYMMDDHHMMMSSZ)\\n[Actual time is CA discretionary]",
+        "x\\n(GeneralizedTime expressed in Greenwich Mean Time (Zulu) with format YYYYYMMDDHHMMMSSZ)\\n[Actual time is CA discretionary]"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:12",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Subject",
+        "Country",
+        "(x)",
+        "-"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:13",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Subject",
+        "Organization",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:14",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Subject",
+        "Organization unit",
+        "(x)",
+        "(x)"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:15",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Subject",
+        "Common name",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:16",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "Subject",
+        "Domain component",
+        "(x)",
+        "(x)"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:17",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "SubjectPublicKey Info",
+        "AlgorithmIdentifier",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:18",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "SubjectPublicKey Info",
+        "algorithm",
+        "x\\nid-ecPublicKey",
+        "x\\nid-ecPublicKey"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:19",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "SubjectPublicKey Info",
+        "parameters",
+        "x\\nECParameters",
+        "x\\nECParameters"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:20",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "SubjectPublicKey Info",
+        "namedCurve",
+        "x\\nsecp521r1",
+        "x\\nsecp521r1"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:21",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "TbsCertificate",
+        "SubjectPublicKey Info",
+        "SubjectPublicKey",
+        "x\\n(BIT STRING)",
+        "x\\n(BIT STRING)"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:22",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "IssuerUniqueID",
+        "IssuerUniqueID",
+        "IssuerUniqueID",
+        "-",
+        "-"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:23",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "SubjectUniqueID",
+        "SubjectUniqueID",
+        "SubjectUniqueID",
+        "-",
+        "-"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:24",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "AuthorityKeyIdentifier",
+        "AuthorityKeyIdentifier",
+        "x / nc\\nid-ce-authorityKeyIdentifier",
+        "x / nc\\nid-ce-authorityKeyIdentifier"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:25",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "keyIdentifier",
+        "keyIdentifier",
+        "x\\n(see [V2G20-1851])",
+        "x\\n(see [V2G20-1851])"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:26",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "authorityCertIssuer",
+        "authorityCertIssuer",
+        "(x)",
+        "(x)"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:27",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "authorityCertSerialNumber",
+        "authorityCertSerialNumber",
+        "(x)\\n(Positive integer)",
+        "(x)\\n(Positive integer)"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:28",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "SubjectKeyIdentifier",
+        "SubjectKeyIdentifier",
+        "x / nc\\nid-ce-subjectKeyIdentifier",
+        "x / nc\\nid-ce-subjectKeyIdentifier"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:29",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "keyIdentifier",
+        "keyIdentifier",
+        "x\\n(see [V2G20-1852])",
+        "x\\n(see [V2G20-1852])"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:30",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "KeyUsage",
+        "KeyUsage",
+        "x / c\\nid-ce-keyUsage",
+        "x / c\\nid-ce-keyUsage"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:31",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "digitalSignature",
+        "digitalSignature",
+        "0/1",
+        "0/1"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:32",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "nonRepudiation\\n(contentCommitment)",
+        "nonRepudiation\\n(contentCommitment)",
+        "0/1",
+        "0/1"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:33",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "keyEncipherment",
+        "keyEncipherment",
+        "0/1",
+        "0/1"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:34",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "Extensions",
+        "dataEncipherment",
+        "dataEncipherment",
+        "0",
+        "0"
+       ],
+       "fragment_id": "block:05292",
+       "row_id": "table:B.15:row:35",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05292"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "keyAgreement",
+        "0/1",
+        "0/1"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:36",
+       "row_role_reason": "fragment_header_not_repeated_reclassified_as_data",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "keyCertSign",
+        "1",
+        "0"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:37",
+       "row_role_reason": "fragment_header_not_repeated_reclassified_as_data",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "cRLSign",
+        "0/1",
+        "0"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:38",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "encipherOnly",
+        "0",
+        "0"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:39",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "decipherOnly",
+        "0",
+        "0"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:40",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "ExtendedKeyUsage",
+        "-",
+        "x / cid-ce-extKeyUsage"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:41",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "keyPurposeId",
+        "-",
+        "x\\nid-kp-OCSPSigning"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:42",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "CertificatePolicies",
+        "(x) / nc",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:43",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "BasicConstraints",
+        "x / cid-ce-basicConstraints",
+        "x / cid-ce-basicConstraints"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:44",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "CA",
+        "true",
+        "false"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:45",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "PathLength",
+        "-",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:46",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "CRLDistributionPoints (CRL)",
+        "(x) / cid-ce-cRLDistributionPoints",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:47",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "distributionPoint",
+        "(x) (location of the CRL distributer, if not present, defaults to cRLIssuer)",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:48",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "reasons",
+        "(x) (revocation reasons covered by the CRL)",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:49",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "cRLIssuer",
+        "(x) (authority that issues the CRL, if not present, defaults to Issuer name above)",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:50",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "AuthorityInfoAccess (OCSP)",
+        "(x) / cid-pe-authorityInfoAccess",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:51",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "accessMethod",
+        "x\\nid-ad-ocsp",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:52",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "accessLocation",
+        "x\\n(location of the OCSP responder)",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:53",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "SubjectInfoAccess\\n(CrossCertIndication)",
+        "x / nc\\nid-pe-subjectInfoAccess",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:54",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "accessMethod",
+        "x\\nid-crossCertIndication\\n(see [V2G20-2604])",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:55",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "accessLocation",
+        "x\\n(\"CROSS\"\\n(Syntax: An alphanumeric string with a maximum length of 5 characters as described here)",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:56",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "SignatureAlgorithm",
+        "AlgorithmIdentifier",
+        "AlgorithmIdentifier",
+        "x",
+        "x"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:57",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "SignatureAlgorithm",
+        "algorithm",
+        "algorithm",
+        "x\\necdsa-with-SHA512",
+        "x\\necdsa-with-SHA512"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:58",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "SignatureAlgorithm",
+        "parameters",
+        "parameters",
+        "-",
+        "-"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:59",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "SignatureValue",
+        "SignatureValue",
+        "SignatureValue",
+        "(Octet-String)",
+        "(Octet-String)"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:60",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      },
+      {
+       "cells": [
+        "",
+        "",
+        "",
+        "(This cross certificate profile shall be applied for all cross certificates regardless of the certificate structure.)",
+        "(This OCSP signer certificate profile shall be applied for all sub-CAS and leafs that use OCSP regardless of the certificate structure.)"
+       ],
+       "fragment_id": "block:05293",
+       "row_id": "table:B.15:row:61",
+       "row_role_reason": "header_resolved",
+       "source_block_id": "block:05293"
+      }
+     ],
+     "section_id": "section:B.9.1",
+     "section_title": "Based on curves as defined by [V2G20-2674]",
+     "source_row_count": 62,
+     "table_id": "table:B.15"
+    },
+    "source_row_count": 62
+   }
+  ],
+  "unit_id": "table:B.15",
+  "unit_type": "table"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_cce26f71ec01b42bd3a6ab49",
+ "request_digest": "345f5a6371617fa8fa58e3c0c06698963579bb6f4be056a0a3af113385c2c6f1",
+ "response_schema": "passage_enrichment/1",
+ "selector": "the table with the greatest row_count",
+ "unit_id": "table:B.15"
+}

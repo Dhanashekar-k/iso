@@ -1,0 +1,251 @@
+{
+  "artifact_class": "non_canonical",
+  "corpus": {
+    "bm25_documents": 7889,
+    "edges": 63643,
+    "exact_keys": 13310,
+    "nodes": 18743
+  },
+  "environment": {
+    "cpu_count": 2,
+    "python": "3.11.15"
+  },
+  "exact_backends": {
+    "json_dict": {
+      "bytes_on_disk": 16336814,
+      "load": {
+        "median_ms": 790.48,
+        "min_ms": 790.48,
+        "repeats": 1
+      },
+      "lookup_500_keys": {
+        "median_ms": 0.028,
+        "min_ms": 0.024,
+        "repeats": 5
+      },
+      "note": "one file, directly readable, whole index in memory; the load cost is paid once"
+    },
+    "sqlite_table": {
+      "build": {
+        "median_ms": 204.561,
+        "min_ms": 204.561,
+        "repeats": 1
+      },
+      "lookup_500_keys": {
+        "median_ms": 1.941,
+        "min_ms": 1.77,
+        "repeats": 5
+      },
+      "note": "wins only when a query needs compound scope/class filters without loading the dictionary"
+    }
+  },
+  "graph_backends": {
+    "duckdb_edge_table": {
+      "build": {
+        "median_ms": 18141.479,
+        "min_ms": 18141.479,
+        "repeats": 1
+      },
+      "note": "set-at-a-time joins are excellent; bounded-depth traversal with per-hop policy is not a join",
+      "peak_build_mb": 27.7,
+      "rows": 1567,
+      "two_hop_join_50_seeds": {
+        "median_ms": 6.462,
+        "min_ms": 6.304,
+        "repeats": 3
+      }
+    },
+    "igraph": {
+      "bfs_depth2_50_seeds": {
+        "median_ms": 0.354,
+        "min_ms": 0.333,
+        "repeats": 3
+      },
+      "build": {
+        "median_ms": 73.478,
+        "min_ms": 73.478,
+        "repeats": 1
+      },
+      "nodes_reached": 1184,
+      "note": "C core, fast; attribute access is column-oriented and awkward for nested provenance",
+      "peak_build_mb": 5.1,
+      "supports_edge_attributes": true
+    },
+    "networkx_multidigraph": {
+      "bfs_depth2_50_seeds": {
+        "median_ms": 0.568,
+        "min_ms": 0.347,
+        "repeats": 3
+      },
+      "build": {
+        "median_ms": 777.154,
+        "min_ms": 777.154,
+        "repeats": 1
+      },
+      "nodes_reached": 1184,
+      "note": "directed parallel edges with arbitrary attributes; the duplicate-authority design needs both",
+      "peak_build_mb": 33.8,
+      "successors_50_seeds": {
+        "median_ms": 0.023,
+        "min_ms": 0.023,
+        "repeats": 5
+      },
+      "supports_edge_attributes": true,
+      "supports_parallel_edges": true
+    },
+    "python_dict_adjacency": {
+      "bfs_depth2_50_seeds": {
+        "median_ms": 0.29,
+        "min_ms": 0.169,
+        "repeats": 3
+      },
+      "build": {
+        "median_ms": 475.979,
+        "min_ms": 475.979,
+        "repeats": 1
+      },
+      "nodes_reached": 1184,
+      "note": "fastest and smallest, but every traversal helper must be hand-written",
+      "peak_build_mb": 11.2,
+      "supports_edge_attributes": false
+    },
+    "rustworkx_pydigraph": {
+      "bfs_depth2_50_seeds": {
+        "median_ms": 0.304,
+        "min_ms": 0.274,
+        "repeats": 3
+      },
+      "build": {
+        "median_ms": 87.396,
+        "min_ms": 87.396,
+        "repeats": 1
+      },
+      "nodes_reached": 1184,
+      "note": "integer node indices; every lookup needs an id->index map the caller maintains",
+      "peak_build_mb": 0.9,
+      "supports_edge_attributes": true
+    },
+    "sqlite_adjacency": {
+      "bfs_depth2_50_seeds": {
+        "median_ms": 1.893,
+        "min_ms": 1.85,
+        "repeats": 3
+      },
+      "build": {
+        "median_ms": 200.125,
+        "min_ms": 200.125,
+        "repeats": 1
+      },
+      "nodes_reached": 1184,
+      "note": "one SQL round trip per frontier node; good for filtered joins, poor for iterative traversal",
+      "peak_build_mb": 5.1
+    }
+  },
+  "kind": "phase3_backend_benchmark",
+  "lexical_backends": {
+    "bm25s": {
+      "build": {
+        "median_ms": 503.329,
+        "min_ms": 503.329,
+        "repeats": 1
+      },
+      "documents": 7793,
+      "note": "accepts pre-split terms, so Phase 3 keeps its own tokenizer and the formula stays explicit",
+      "score_all_documents": {
+        "median_ms": 0.027,
+        "min_ms": 0.022,
+        "repeats": 5
+      }
+    },
+    "sqlite_fts5": {
+      "build": {
+        "median_ms": 175.961,
+        "min_ms": 175.961,
+        "repeats": 1
+      },
+      "note": "capable, but it owns tokenization: FTS5 would re-split the terms Phase 3 deliberately protected, and its bm25() ranking is not the published formula",
+      "query": {
+        "median_ms": 0.043,
+        "min_ms": 0.031,
+        "repeats": 5
+      }
+    }
+  },
+  "not_measured": {
+    "arangodb": "requires a server process; no network access in this environment",
+    "neo4j": "requires a server process; no network access in this environment"
+  },
+  "vector_backends": {
+    "chroma_ephemeral": {
+      "build": {
+        "median_ms": 12807.853,
+        "min_ms": 12807.853,
+        "repeats": 1
+      },
+      "note": "its collection/document abstraction duplicates units.jsonl, the matrix and rows.jsonl",
+      "search_20_queries": {
+        "median_ms": 69.148,
+        "min_ms": 69.148,
+        "repeats": 1
+      }
+    },
+    "corpus": {
+      "dimension": 2560,
+      "matrix_mib": 52.3,
+      "note": "random unit vectors of the real shape; the comparison is of backends, not of embeddings",
+      "vectors": 5351
+    },
+    "faiss_indexflatip": {
+      "build": {
+        "median_ms": 44.575,
+        "min_ms": 44.575,
+        "repeats": 1
+      },
+      "note": "exact, and faster per query, but it is a second copy of the same numbers",
+      "recall_at_10_vs_numpy": 1.0,
+      "search_100_queries": {
+        "median_ms": 19.69,
+        "min_ms": 18.211,
+        "repeats": 5
+      }
+    },
+    "faiss_ivfflat_nlist64_nprobe8": {
+      "build": {
+        "median_ms": 162.399,
+        "min_ms": 162.399,
+        "repeats": 1
+      },
+      "note": "approximate; trades exactness for a latency saving that does not exist at this scale",
+      "recall_at_10_vs_numpy": 0.305,
+      "search_100_queries": {
+        "median_ms": 26.7,
+        "min_ms": 24.178,
+        "repeats": 5
+      }
+    },
+    "numpy_exact": {
+      "extra_bytes_on_disk": 0,
+      "note": "the canonical matrix IS the index; nothing to build, nothing to keep in sync",
+      "recall_at_10": 1.0,
+      "search_100_queries": {
+        "median_ms": 30.395,
+        "min_ms": 28.457,
+        "repeats": 5
+      }
+    },
+    "qdrant_local_memory": {
+      "build": {
+        "median_ms": 12575.089,
+        "min_ms": 12575.089,
+        "repeats": 1
+      },
+      "note": "payload filtering is real and useful; it is also a second copy of vectors AND metadata",
+      "recall_at_10_vs_numpy": 1.0,
+      "search_20_queries": {
+        "median_ms": 1795.858,
+        "min_ms": 1795.858,
+        "repeats": 1
+      }
+    }
+  }
+}

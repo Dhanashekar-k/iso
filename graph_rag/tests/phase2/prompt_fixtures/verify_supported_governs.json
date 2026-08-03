@@ -1,0 +1,138 @@
+{
+ "case": "a real deterministic GOVERNS edge presented for independent verification",
+ "content_digest": "357e7b3617e96258",
+ "excluded_context": [],
+ "extra": {
+  "dst": "transition:ACDP:29",
+  "relation": "GOVERNS",
+  "source_passage_id": "requirement:V2G20-1032",
+  "src": "requirement:V2G20-1032"
+ },
+ "family": "relation_verify",
+ "family_version": "1",
+ "fixture_id": "verify_supported_governs",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "requirement:V2G20-1032"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 4000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 5500
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 1467,
+  "estimated_tokens_including_reserved_output": 3515,
+  "estimated_total_tokens": 92,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 333,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 5280,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1207,
+  "rendered_user_chars": 4073,
+  "rendering_overhead_chars": 4947,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 333
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "dst_name": "ACDP:SessionSetup->DC_ChargeParameterDiscovery",
+   "dst_node_id": "transition:ACDP:29",
+   "dst_type": "transition",
+   "generation_reasoning_withheld": true,
+   "legal_endpoint_types": {
+    "dst_types": [
+     "transition",
+     "message",
+     "field",
+     "timer",
+     "stage",
+     "state"
+    ],
+    "src_types": [
+     "requirement"
+    ]
+   },
+   "proposed_evidence_quote": "[V2G20-1032] After resuming a previously paused V2G communication session, following a SessionSetupReq, the SECC shall r",
+   "relation": "GOVERNS",
+   "relation_reads_as": "V2G20-1032 GOVERNS ACDP:SessionSetup->DC_ChargeParameterDiscovery",
+   "source_passage_id": "requirement:V2G20-1032",
+   "source_passage_resolved": true,
+   "src_name": "V2G20-1032",
+   "src_node_id": "requirement:V2G20-1032",
+   "src_type": "requirement",
+   "unit_id": "requirement:V2G20-1032|GOVERNS|transition:ACDP:29"
+  },
+  "primary_evidence": [
+   {
+    "id": "requirement:V2G20-1032",
+    "kind": "source_passage",
+    "text": "[V2G20-1032] After resuming a previously paused V2G communication session, following a SessionSetupReq, the SECC shall respond with a SessionSetupRes within V2G_SECC_Msg_Performance_Time according to Table 215. The allowed next request shall be ChargeParameterDiscoveryReq within the V2G_SECC_Sequence_Timeout according to Table 215."
+   }
+  ],
+  "unit_id": "requirement:V2G20-1032|GOVERNS|transition:ACDP:29",
+  "unit_type": "relation_candidate"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_75dbb8cb8a4064d88ed274bb",
+ "request_digest": "0e59a9133d20f52ecc62068a45f95f5a56efc54b1605314f12980ab3dd4175ed",
+ "response_schema": "relation_verify/1",
+ "selector": "first GOVERNS edge in sorted edge-id order",
+ "unit_id": "transition:ACDP:29"
+}

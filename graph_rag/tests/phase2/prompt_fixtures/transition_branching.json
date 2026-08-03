@@ -1,0 +1,212 @@
+{
+ "case": "transition out of a branching state — the model must tell branch from normal",
+ "content_digest": "6642b69e33e0a7b7",
+ "excluded_context": [],
+ "extra": {},
+ "family": "transition_semantics",
+ "family_version": "1",
+ "fixture_id": "transition_branching",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [
+   "transition:AC:10#siblings"
+  ],
+  "linked_evidence": [
+   "requirement:V2G20-1584",
+   "requirement:V2G20-1979",
+   "requirement:V2G20-2221",
+   "requirement:V2G20-2232",
+   "requirement:V2G20-2233",
+   "requirement:V2G20-2234"
+  ],
+  "primary_evidence": [
+   "transition:AC:10"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 2000,
+   "linked_max_chars": 18000,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 1500,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 22000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 3671,
+  "estimated_tokens_including_reserved_output": 5719,
+  "estimated_total_tokens": 1090,
+  "fsm_context_chars": 663,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 3086,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 176,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 13217,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1455,
+  "rendered_user_chars": 11762,
+  "rendering_overhead_chars": 9292,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 3925
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [
+   {
+    "id": "transition:AC:10#siblings",
+    "kind": "fsm_sibling_fanout",
+    "text": "{\n \"a_single_outgoing_transition_is_not_a_branch\": false,\n \"all_outgoing_transitions_from_this_state\": [\n  {\n   \"is_this_transition\": true,\n   \"to_state\": \"ServiceDiscovery\",\n   \"transition_id\": \"transition:AC:10\"\n  },\n  {\n   \"is_this_transition\": false,\n   \"to_state\": \"SessionStop\",\n   \"transition_id\": \"transition:AC:25\"\n  },\n  {\n   \"is_this_transition\": false,\n   \"to_state\": \"CertificateInstallation\",\n   \"transition_id\": \"transition:AC:8\"\n  },\n  {\n   \"is_this_transition\": false,\n   \"to_state\": \"Authorization\",\n   \"transition_id\": \"transition:AC:9\"\n  }\n ],\n \"outgoing_fanout_including_this_transition\": 4,\n \"this_transition_is_one_of_several_exits\": true\n}"
+   }
+  ],
+  "linked_evidence": [
+   {
+    "actor_whose_ref_list_named_it": "EVCC",
+    "complete_body": true,
+    "id": "requirement:V2G20-1584",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "note": "the ref list attributes governance to this actor; it is NOT a sender or receiver field",
+    "requirement_id": "V2G20-1584",
+    "text": "[V2G20-1584] After receiving the AuthorizationRes with EVSEProcessing set to \"Finished\" and ResponseCode set to \"OK\", the EVCC shall send a ServiceDiscoveryReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215."
+   },
+   {
+    "actor_whose_ref_list_named_it": "SECC",
+    "complete_body": true,
+    "id": "requirement:V2G20-1979",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "note": "the ref list attributes governance to this actor; it is NOT a sender or receiver field",
+    "requirement_id": "V2G20-1979",
+    "text": "[V2G20-1979] After receiving the AuthorizationReq with SelectedAuthorizationService set to \"PnC\", the SECC shall respond with an AuthorizationRes with EVSEProcessing set to \"Finished\" and ResponseCode set to \"OK\" within V2G_SECC_Msg_Performance_Time according to Table 215, when authorization has completed successfully and the received contractcertificate will expire in more than 14 days. The next allowed request shall be ServiceDiscoveryReq and the V2G_SECC_Sequence_Timeout is set according to Table 215."
+   },
+   {
+    "actor_whose_ref_list_named_it": "EVCC",
+    "complete_body": true,
+    "id": "requirement:V2G20-2221",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "note": "the ref list attributes governance to this actor; it is NOT a sender or receiver field",
+    "requirement_id": "V2G20-2221",
+    "text": "[V2G20-2221] After receiving the AuthorizationRes with EVSEProcessing set to \"Finished\" and ResponseCode per [V2G20-2218], the EVCC shall do one (1) of the following. – Send a ServiceDiscoveryReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215. – If the AuthorizationSetupRes was sent with CertificateInstallationService set to \"True\", send a CertificateInstallationReq within V2G_EVCC_Sequence_Performance_Timeout according to Table 215 to install a new contract certificate. Refer to 8.3.4.3.9 and its subclauses for further details of CertificateInstallationReq."
+   },
+   {
+    "actor_whose_ref_list_named_it": "SECC",
+    "complete_body": true,
+    "id": "requirement:V2G20-2232",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "note": "the ref list attributes governance to this actor; it is NOT a sender or receiver field",
+    "requirement_id": "V2G20-2232",
+    "text": "[V2G20-2232] After receiving the AuthorizationReq with SelectedAuthorizationService set to \"PnC\", the SECC shall respond with an AuthorizationRes with EVSEProcessing set to \"Finished\" and ResponseCode per [V2G20-2218] within V2G_SECC_Msg_Performance_Time according to Table 215, when authorization has completed successfully but the received contract certificate will expire in 14 days or fewer. The next allowed request shall be one (1) of the following: – ServiceDiscoveryReq within the V2G_SECC_Sequence_Timeout according to Table 215; CertificateInstallationReq within the V2G_SECC_Sequence_Timeout according to Table 215, if the AuthorizationSetupRes was sent with CertificateInstallationService set to \"True\"."
+   },
+   {
+    "actor_whose_ref_list_named_it": "SECC",
+    "complete_body": true,
+    "id": "requirement:V2G20-2233",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "note": "the ref list attributes governance to this actor; it is NOT a sender or receiver field",
+    "requirement_id": "V2G20-2233",
+    "text": "[V2G20-2233] After receiving the AuthorizationReq with SelectedAuthorizationService set to \"PnC\", the SECC shall respond with an AuthorizationRes with EVSEProcessing set to \"Finished\" and ResponseCode per [V2G20-2218] within V2G_SECC_Msg_Performance_Time according to Table 215, when authorization has completed successfully but the received contract certificate will expire in 14 days or fewer. The next allowed request shall be ServiceDiscoveryReq, if the AuthorizationSetupRes was sent with CertificateInstallationService set to \"False\". The V2G_SECC_Sequence_Timeout shall be according to Table 215."
+   },
+   {
+    "actor_whose_ref_list_named_it": "SECC",
+    "complete_body": true,
+    "id": "requirement:V2G20-2234",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "note": "the ref list attributes governance to this actor; it is NOT a sender or receiver field",
+    "requirement_id": "V2G20-2234",
+    "text": "[V2G20-2234] After receiving the AuthorizationReq with SelectedAuthorizationService set to \"EIM\", the SECC shall respond with an AuthorizationRes with EVSEProcessing set to \"Finished\" and ResponseCode starting with \"OK\" within V2G_SECC_Msg_Performance_Time according to Table 215, when authorization has completed successfully. The next allowed request shall be ServiceDiscoveryReq and the V2G_SECC_Sequence_Timeout is set according to Table 215."
+   }
+  ],
+  "metadata": {
+   "deterministic_branch_kind": "not_evaluated",
+   "evcc_refs": [
+    "V2G20-1584",
+    "V2G20-2221"
+   ],
+   "from_state_label": "Authorization",
+   "fsm_id": "Figure 215",
+   "is_entry": false,
+   "is_exit": false,
+   "is_self_loop": false,
+   "local_id": "10",
+   "mode": "AC",
+   "secc_refs": [
+    "V2G20-2232",
+    "V2G20-2233",
+    "V2G20-1979",
+    "V2G20-2234"
+   ],
+   "sibling_fanout": 4,
+   "sibling_transition_ids": [
+    "transition:AC:10",
+    "transition:AC:25",
+    "transition:AC:8",
+    "transition:AC:9"
+   ],
+   "source_artifact_kind": "fsm_json",
+   "to_state_label": "ServiceDiscovery",
+   "unit_id": "transition:AC:10",
+   "unresolved_references": []
+  },
+  "primary_evidence": [
+   {
+    "id": "transition:AC:10",
+    "kind": "fsm_transition",
+    "text": "{\n \"from_state\": \"Authorization\",\n \"fsm_id\": \"Figure 215\",\n \"is_self_loop\": false,\n \"mode\": \"AC\",\n \"note\": null,\n \"to_state\": \"ServiceDiscovery\",\n \"transition_local_id\": \"10\"\n}"
+   }
+  ],
+  "unit_id": "transition:AC:10",
+  "unit_type": "transition"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_971245ac241dd9fe57cf61dd",
+ "request_digest": "7d001607ac0cd2823b9c2f173b31dbcf97c2a470df189589120c05e2c687021f",
+ "response_schema": "transition_semantics/1",
+ "selector": "first transition whose state has 3 or more outgoing transitions",
+ "unit_id": "transition:AC:10"
+}

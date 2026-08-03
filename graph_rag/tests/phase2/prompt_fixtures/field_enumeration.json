@@ -1,0 +1,428 @@
+{
+ "case": "enumeration field",
+ "content_digest": "1b1851cd7d5125cb",
+ "excluded_context": [],
+ "extra": {},
+ "family": "field_semantics",
+ "family_version": "2",
+ "fixture_id": "field_enumeration",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "table:57"
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [
+   "table:57:row:1#type",
+   "table:57:row:1#other_cells"
+  ],
+  "primary_evidence": [
+   "table:57:row:1#semantics"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 400,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 28000,
+   "primary_max_chars": 6000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 4847,
+  "estimated_tokens_including_reserved_output": 6895,
+  "estimated_total_tokens": 2040,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 110,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 7137,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 98,
+  "protected_neighbours_rendered_in_full": [
+   "table:57"
+  ],
+  "rendered_input_chars": 17450,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1601,
+  "rendered_user_chars": 15849,
+  "rendering_overhead_chars": 10105,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 7345
+ },
+ "mode_tag": "AC",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "complete_table": true,
+    "extract_for_this_row_only": "table:57:row:1",
+    "id": "table:57",
+    "kind": "complete_owning_table",
+    "label": "owning_table",
+    "record": {
+     "caption": "Table 57 — Semantics and type definition for AC_ChargeLoopRes",
+     "caption_number": "Table 57",
+     "clause_path": [
+      "8 Application layer messages",
+      "8.3 V2G message definition",
+      "8.3.4 Request and response definitions",
+      "8.3.4.4 AC messages",
+      "8.3.4.4.3 AC_ChargeLoopReq/Res",
+      "8.3.4.4.3.3 AC_ChargeLoopRes"
+     ],
+     "clause_path_text": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.4 AC messages > 8.3.4.4.3 AC_ChargeLoopReq/Res > 8.3.4.4.3.3 AC_ChargeLoopRes",
+     "column_order": [
+      "Element Name",
+      "Type",
+      "Semantics"
+     ],
+     "column_order_note": "the COMPLETE resolved header string for each column, in order. A row's `cells` map to these BY POSITION: cells[i] is the value of column_order[i]. A row that carries `cells_by_header` instead could not be encoded positionally without loss and states why in `verbose_because`. When `column_order_source` is `derived_from_the_row_mappings_header_unresolved` the column NAMES are Phase 1 placeholders and carry no meaning — `header_resolution_status` and `header_rows_raw` are the authority on what the columns actually are.",
+     "column_order_source": "phase1_resolved_header_keys",
+     "completeness": {
+      "batched": false,
+      "column_indexed_rows": 10,
+      "duplicated_primary_row_ids": [],
+      "included_row_count": 10,
+      "missing_row_ids": [],
+      "row_roles": [
+       "data"
+      ],
+      "rows_carrying_raw_cells": 0,
+      "sampled": false,
+      "source_row_count": 10,
+      "truncated": false,
+      "verbose_rows": 0
+     },
+     "delivery_contract": "This table is COMPLETE: every row Phase 1 parsed is present, in source order, with its row id. No row was sampled, batched, truncated or replaced by a summary, and no cell text was shortened. Columns are named once in `column_order`; a row's `cells` map to them by position. Exactly one row carries `is_target_row: true`; it is the ONLY row you are extracting semantics for. Every other row is context for resolving the header and the column meanings.",
+     "fragment_block_ids": [
+      "block:02507",
+      "block:02508",
+      "block:02512"
+     ],
+     "header_confidence": "inferred_single",
+     "header_levels": 1,
+     "header_resolution_status": "resolved",
+     "header_rows_raw": [
+      [
+       "Element Name",
+       "Type",
+       "Semantics"
+      ],
+      [
+       "Element Name",
+       "Type",
+       "Semantics"
+      ],
+      [
+       "Element Name",
+       "Type",
+       "Semantics"
+      ]
+     ],
+     "header_width": 3,
+     "ignored_rows_raw": [],
+     "is_multi_fragment": true,
+     "merge_status": "merged",
+     "provenance": {
+      "page_indices": [
+       1
+      ],
+      "physical_page": null,
+      "source_block_ids": [
+       "block:02507",
+       "block:02508",
+       "block:02512"
+      ],
+      "source_line_no": 7068
+     },
+     "record_kind": "complete_table_with_marked_target_row",
+     "row_accounting": {
+      "data": 10,
+      "emitted": 10,
+      "header": 3,
+      "ignored": 0,
+      "parsed": 13,
+      "unresolved": 0
+     },
+     "row_field_defaults": {
+      "header_resolution_status": "resolved",
+      "row_role": "data",
+      "row_role_reason": "header_resolved"
+     },
+     "row_field_defaults_note": "these values hold for EVERY row and are stated once instead of on each row; a row that differed would carry its own value inline. No row was omitted.",
+     "row_representation": {
+      "column_indexed_rows": 10,
+      "note": "every column-indexed row was checked by reconstructing cells_by_header from column_order + cells and requiring exact equality with the original mapping",
+      "round_trip_verified": true,
+      "verbose_reasons": {},
+      "verbose_rows": 0
+     },
+     "rows": [
+      {
+       "cells": [
+        "Header",
+        "complexType:\\nMessageHeaderType\\nRefer to 8.3.3",
+        "Contains general information, used for all messages."
+       ],
+       "fragment_id": "block:02507",
+       "is_target_row": false,
+       "row_id": "table:57:row:0",
+       "source_block_id": "block:02507"
+      },
+      {
+       "cells": [
+        "ResponseCode",
+        "simpleType:\\nresponseCodeType\\nenumeration\\nrefer to Annex A for the type definition",
+        "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC."
+       ],
+       "fragment_id": "block:02507",
+       "is_target_row": true,
+       "row_id": "table:57:row:1",
+       "source_block_id": "block:02507"
+      },
+      {
+       "cells": [
+        "EVSEStatus",
+        "complexType:\\nEVSEStatusType refer to 8.3.5.3.26",
+        "Optional:\\nThis element is used by the SECC for indicating the EVSE status and for signaling an event the SECC expects the EVCC to react to."
+       ],
+       "fragment_id": "block:02508",
+       "is_target_row": false,
+       "row_id": "table:57:row:2",
+       "source_block_id": "block:02508"
+      },
+      {
+       "cells": [
+        "MeterInfo",
+        "complexType:\\nMeterInfoType refer to 8.3.5.3.6",
+        "Optional:\\nIncludes the energy charged during this service session and other meter relevant data."
+       ],
+       "fragment_id": "block:02508",
+       "is_target_row": false,
+       "row_id": "table:57:row:3",
+       "source_block_id": "block:02508"
+      },
+      {
+       "cells": [
+        "Receipt",
+        "complexType:\\nReceiptType Refer to 8.3.5.3.59",
+        "Optional:\\nReceipt related information."
+       ],
+       "fragment_id": "block:02508",
+       "is_target_row": false,
+       "row_id": "table:57:row:4",
+       "source_block_id": "block:02508"
+      },
+      {
+       "cells": [
+        "EVSETargetFrequency",
+        "complexType:\\nRationalNumberType refer to 8.3.5.3.8",
+        "Optional:\\nTarget frequency requested by the EVSE"
+       ],
+       "fragment_id": "block:02508",
+       "is_target_row": false,
+       "row_id": "table:57:row:5",
+       "source_block_id": "block:02508"
+      },
+      {
+       "cells": [
+        "Dynamic_AC_CLResControlMode",
+        "complexType:\\nDynamic_AC_CLResControlModeType refer to 8.3.5.4.5",
+        "This element is used by the SECC for offering and setting parameters for dynamic control mode energy transfer."
+       ],
+       "fragment_id": "block:02508",
+       "is_target_row": false,
+       "row_id": "table:57:row:6",
+       "source_block_id": "block:02508"
+      },
+      {
+       "cells": [
+        "BPT_Dynamic_AC_CLResControlMode",
+        "complexType:\\nBPT_Dynamic_AC_CLResControlModeType refer to 8.3.5.4.7.5",
+        "This element is used by the SECC for offering and setting parameters for dynamic control mode charging and discharging."
+       ],
+       "fragment_id": "block:02508",
+       "is_target_row": false,
+       "row_id": "table:57:row:7",
+       "source_block_id": "block:02508"
+      },
+      {
+       "cells": [
+        "Scheduled_AC_CLResControlMode",
+        "complexType:\\nScheduled_AC_CLResControlModeType refer to 8.3.5.4.6",
+        "This element is used by the SECC for offering and setting parameters for scheduled control mode energy transfer."
+       ],
+       "fragment_id": "block:02508",
+       "is_target_row": false,
+       "row_id": "table:57:row:8",
+       "source_block_id": "block:02508"
+      },
+      {
+       "cells": [
+        "BPT_Scheduled_AC_CLResControlMode",
+        "complexType:\\nBPT_Scheduled_AC_CLResControlMode\\nrefer to 8.3.5.4.7.5",
+        "This element is used by the SECC for offering and setting parameters for scheduled control mode charging and discharging."
+       ],
+       "fragment_id": "block:02512",
+       "is_target_row": false,
+       "row_id": "table:57:row:9",
+       "source_block_id": "block:02512"
+      }
+     ],
+     "section_id": "section:8.3.4.4.3.3",
+     "section_title": "AC_ChargeLoopRes",
+     "source_row_count": 10,
+     "table_id": "table:57",
+     "target_row_id": "table:57:row:1"
+    },
+    "same_section": true,
+    "target_row_id": "table:57:row:1"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [
+   {
+    "can_ground_a_claim_about_this_field": true,
+    "evidence_category": "target_row_type",
+    "id": "table:57:row:1#type",
+    "kind": "target_row_type",
+    "label": "owning_table",
+    "note": "the TARGET row's own Type cell, verbatim",
+    "text": "simpleType:\\nresponseCodeType\\nenumeration\\nrefer to Annex A for the type definition"
+   },
+   {
+    "can_ground_a_claim_about_this_field": true,
+    "evidence_category": "target_row_other_cells",
+    "id": "table:57:row:1#other_cells",
+    "kind": "target_row_other_cells",
+    "label": "owning_table",
+    "note": "other cells of the TARGET row only",
+    "text": "Element Name: ResponseCode"
+   }
+  ],
+  "metadata": {
+   "authoritative_evidence_categories": {
+    "deterministic_type_metadata": "METADATA — what Phase 2 already parsed; not quotable and not a claim about this row",
+    "linked_normative_evidence": "LINKED — an explicitly linked requirement/annex",
+    "owning_table_caption": "NEIGHBOURING — caption and resolved header; explains the columns, says nothing about this row",
+    "target_row_other_cells": "LINKED — other cells of the target row",
+    "target_row_semantics": "PRIMARY EVIDENCE — the target row's Semantics cell",
+    "target_row_type": "LINKED — the target row's own Type cell, verbatim"
+   },
+   "categories_that_can_ground_a_claim": [
+    "target_row_semantics",
+    "target_row_type",
+    "target_row_other_cells",
+    "linked_normative_evidence"
+   ],
+   "clause_path": "8 Application layer messages > 8.3 V2G message definition > 8.3.4 Request and response definitions > 8.3.4.4 AC messages > 8.3.4.4.3 AC_ChargeLoopReq/Res > 8.3.4.4.3.3 AC_ChargeLoopRes",
+   "declared_kind": "simpleType",
+   "field_name": "ResponseCode",
+   "field_name_status": "caption_literal",
+   "field_name_verbatim": "ResponseCode",
+   "header_resolution_status": "resolved",
+   "header_source": "phase1_resolved",
+   "is_enumeration": true,
+   "modes": [
+    "AC"
+   ],
+   "owner_name": "AC_ChargeLoopRes",
+   "owner_node_id": "message:AC_ChargeLoopRes",
+   "owning_table_completeness": {
+    "batched": false,
+    "column_indexed_rows": 10,
+    "duplicated_primary_row_ids": [],
+    "included_row_count": 10,
+    "missing_row_ids": [],
+    "row_roles": [
+     "data"
+    ],
+    "rows_carrying_raw_cells": 0,
+    "sampled": false,
+    "source_row_count": 10,
+    "truncated": false,
+    "verbose_rows": 0
+   },
+   "owning_table_is_complete": true,
+   "parsed_type_cell": {
+    "annex_ref": "A",
+    "clause_ref": null,
+    "declared_kind": "simpleType",
+    "is_enumeration": true,
+    "name_remainder": null,
+    "name_status": "literal",
+    "raw": "simpleType:\\nresponseCodeType\\nenumeration\\nrefer to Annex A for the type definition",
+    "type_name": "responseCodeType"
+   },
+   "resolved_header": [
+    "Element Name",
+    "Type",
+    "Semantics"
+   ],
+   "row_index": 1,
+   "section_id": "section:8.3.4.4.3.3",
+   "section_title": "AC_ChargeLoopRes",
+   "table_caption": "Table 57 — Semantics and type definition for AC_ChargeLoopRes",
+   "table_id": "table:57",
+   "target_row_id": "table:57:row:1",
+   "target_row_index": 1,
+   "type_name": "responseCodeType",
+   "unit_id": "field:AC_ChargeLoopRes.ResponseCode"
+  },
+  "primary_evidence": [
+   {
+    "can_ground_a_claim_about_this_field": true,
+    "evidence_category": "target_row_semantics",
+    "id": "table:57:row:1#semantics",
+    "kind": "target_row_semantics",
+    "text": "ResponseCode indicating the acknowledgment status of any of the V2G messages received by the SECC."
+   }
+  ],
+  "unit_id": "field:AC_ChargeLoopRes.ResponseCode",
+  "unit_type": "field"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_cd554d1f3f718e15a5b3fb46",
+ "request_digest": "2d00ed15f62c03b9b6727659c710a55d12d39bf30932ff471bf392c7834c9af3",
+ "response_schema": "field_semantics/2",
+ "selector": "first field whose Type cell carries the enumeration marker",
+ "unit_id": "field:AC_ChargeLoopRes.ResponseCode"
+}

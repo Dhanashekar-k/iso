@@ -1,0 +1,177 @@
+# prompt_contract_version: p2-prompt-8
+# family: passage_enrichment@1
+# response_schema: passage_enrichment/1
+# prompt_id: pid_8de9cebc9b4e077855a70ab0
+# content_digest: 5c08db3b7567ce84
+# request_digest: cf1a6ce94d00535b9e85888a60b7d96026e2599806f072152b28605a341ce945
+# unit_id: figure:1
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["figure:1"]}
+# evidence_zones: {"CONTEXT": [], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["figure:1"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "cf1a6ce94d00535b9e85888a60b7d96026e2599806f072152b28605a341ce945", "packet_id": "pid_8de9cebc9b4e077855a70ab0", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "passage_enrichment/1", "section_id": "section:1", "source_entity_id": "figure:1", "structural_markers": [], "token_count": {"estimated_input_tokens": 2590, "estimated_tokens_including_reserved_output": 4638, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 2590, "estimated_tokens_including_reserved_output": 4638, "estimated_total_tokens": 1009, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 0, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 3631, "rendered_input_chars": 9323, "reserved_output_tokens": 2048, "total_context_chars": 3631}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: one non-normative passage — prose, a NOTE, an EXAMPLE, a figure record, or one table. You produce ROUTING metadata only. You do not extract obligations, actors or conditions; a different family does that.
+For the `table` input schema you receive the COMPLETE table: the caption, the resolved header keys, the raw header rows, and EVERY row in source order with its row id and its `cells_by_header` mapping. `raw_cells` accompanies any row whose header mapping is not provably lossless. Nothing was sampled, batched or truncated, and `completeness` states that in checkable form — so a fact you do not find in these rows is a fact the table does not contain.
+For the `figure` input schema you receive the COMPLETE figure record: the full caption, the UNCROPPED detailed description, and every associated source block. There is no image; the description is the figure.
+Phase 1's narrative table summary and short figure summary, when present, appear only in DERIVED CONTEXT and are paraphrases — never quote them.
+===== USER =====
+Emit routing metadata for this passage.
+- `entity_mentions[].surface` must be a verbatim token from the passage.
+- `summary`, `keywords`, `aliases` and `query_intents` are routing text: not grounded, never citable.
+- If the passage names no protocol entity, return an empty `entity_mentions` and say so in `abstentions`.
+- For a table, read EVERY row before answering. The rows are complete; there is no continuation batch and no second call.
+- For a figure, read the whole detailed description. It has not been shortened.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "clause_path": "1 Scope",
+  "detailed_description_present": true,
+  "discourse_role": "caption",
+  "figure_id": "figure:1",
+  "figure_record_completeness": {
+    "detailed_description_cropped": false,
+    "caption_cropped": false,
+    "replaced_by_short_summary": false,
+    "associated_source_blocks": 1,
+    "linked_requirement_ids": 0
+  },
+  "input_schema": "figure",
+  "modes": [],
+  "section_id": "section:1",
+  "section_title": "Scope",
+  "source_artifact_id": "figure:1",
+  "source_artifact_kind": "phase1_figure",
+  "unit_id": "figure:1",
+  "unit_type": "figure"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+--- STRUCTURED RECORD {"complete_figure_record": true, "detailed_description_chars": 1260, "id": "figure:1", "kind": "figure"} ---
+{
+ "record_kind": "complete_figure",
+ "figure_id": "figure:1",
+ "caption_number": "Figure 1",
+ "caption": "Figure 1 — Communication relationship among the EVCC, SECC and SA",
+ "detailed_description": "Figure 1 defines the communication relationship among three entities: the Electric vehicle communication controller (EVCC), the Supply equipment communication controller (SECC), and the Secondary actor (SA). The EVCC is the vehicle-side communication controller. The SECC is the supply-equipment-side communication controller. The SA is an external secondary actor that may participate indirectly through SECC-related use cases. The figure shows a direct communication relationship from EVCC to SECC, marked with identifier 1. The key defines 1 as the scope of this document, meaning ISO 15118-20 directly specifies the communication between EVCC and SECC. This relationship is the primary standardized interface for detecting a vehicle in a communication network and enabling IP-based communication between the EVCC and SECC. The figure also shows a separate relationship from SECC to SA, marked with identifier 2. This relationship is shown as distinct from the EVCC-SECC scope. The key defines 2 as “message definition considers use cases defined for communication between SECC to SA.” Therefore, the document’s message definitions may account for SECC-to-SA use cases, but the figure indicates that the SA is outside the main EVCC-SECC communication scope.",
+ "detailed_description_present": true,
+ "detailed_description_chars": 1260,
+ "summary_short": null,
+ "from_image_description": true,
+ "section_id": "section:1",
+ "section_title": "Scope",
+ "clause_path": "1 Scope",
+ "clause_context": "section:1",
+ "associated_source_text_by_block": {
+  "block:00007": "Figure 1 defines the communication relationship among three entities: the Electric vehicle communication controller (EVCC), the Supply equipment communication controller (SECC), and the Secondary actor (SA). The EVCC is the vehicle-side communication controller. The SECC is the supply-equipment-side communication controller. The SA is an external secondary actor that may participate indirectly through SECC-related use cases. The figure shows a direct communication relationship from EVCC to SECC, marked with identifier 1. The key defines 1 as the scope of this document, meaning ISO 15118-20 directly specifies the communication between EVCC and SECC. This relationship is the primary standardized interface for detecting a vehicle in a communication network and enabling IP-based communication between the EVCC and SECC. The figure also shows a separate relationship from SECC to SA, marked with identifier 2. This relationship is shown as distinct from the EVCC-SECC scope. The key defines 2 as “message definition considers use cases defined for communication between SECC to SA.” Therefore, the document’s message definitions may account for SECC-to-SA use cases, but the figure indicates that the SA is outside the main EVCC-SECC communication scope."
+ },
+ "linked_requirement_ids": [],
+ "linked_block_ids": [
+  "block:00007"
+ ],
+ "provenance": {
+  "source_block_ids": [
+   "block:00007"
+  ],
+  "caption_block_id": "block:00007",
+  "image_block_id": "block:00007",
+  "image_path": "",
+  "source_line_no": 13,
+  "page_indices": [
+   1
+  ],
+  "start_page_index": 1,
+  "end_page_index": 1,
+  "physical_page": null,
+  "bbox": null
+ },
+ "delivery_contract": "This figure record is COMPLETE: the caption and the detailed description are uncropped, every associated source block is included, and no shortened summary has been substituted for the description."
+}
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "passage_enrichment/1",
+  "required": {
+    "entity_mentions": [
+      {
+        "surface": "<surface>",
+        "type": "message"
+      }
+    ],
+    "keywords": [
+      "<value>"
+    ],
+    "summary": "<summary>"
+  },
+  "optional": {
+    "aliases": [
+      "<value>"
+    ],
+    "query_intents": [
+      "<value>"
+    ],
+    "topic": "<topic>"
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "passage_enrichment/1",
+  "required": {
+    "entity_mentions": "list",
+    "keywords": "list",
+    "summary": "str"
+  },
+  "optional": {
+    "aliases": "list",
+    "query_intents": "list",
+    "topic": "str"
+  },
+  "allowed_values": {},
+  "item_schemas": {
+    "entity_mentions": {
+      "required": {
+        "surface": "str",
+        "type": "str"
+      }
+    }
+  },
+  "item_allowed_values": {
+    "entity_mentions": {
+      "type": [
+        "message",
+        "field",
+        "timer",
+        "response_code",
+        "state",
+        "actor",
+        "certificate_concept",
+        "complex_type",
+        "unknown"
+      ]
+    }
+  },
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "entity_mentions",
+    "topic",
+    "aliases"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": null
+}
+
+=== ABSTENTION ===
+An empty `entity_mentions` plus a named category in `abstentions` is a valid, expected result for a passage that names no entity.
+

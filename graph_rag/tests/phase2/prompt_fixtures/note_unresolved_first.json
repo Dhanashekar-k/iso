@@ -1,0 +1,176 @@
+{
+ "case": "a NOTE whose Phase 1 association is DECLARED unresolved",
+ "content_digest": "57c70047044c9dbc",
+ "excluded_context": [],
+ "extra": {},
+ "family": "note_semantics",
+ "family_version": "1",
+ "fixture_id": "note_unresolved_first",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [
+   "su:note:33112c73fb8a",
+   "section:7.7.1"
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "su:note_unresolved:233903fab2f5"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 2000,
+   "neighbour_max_chars": 1600,
+   "primary_max_chars": 8000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 16000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 4696,
+  "estimated_tokens_including_reserved_output": 6744,
+  "estimated_total_tokens": 81,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 150,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 140,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 16907,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 3003,
+  "rendered_user_chars": 13904,
+  "rendering_overhead_chars": 16617,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 290
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [
+   {
+    "id": "su:note:33112c73fb8a",
+    "kind": "source_unit",
+    "label": "previous_same_section",
+    "same_section": true,
+    "text": "NOTE\n\nIETF RFC 793 has been updated by IETF RFC 1122, IETF RFC 3168, IETF RFC 6093 and IETF RFC 6528. Additionally:"
+   },
+   {
+    "id": "section:7.7.1",
+    "kind": "section_title",
+    "label": "parent_section",
+    "same_section": true,
+    "text": "Transmission control protocol (TCP)"
+   }
+  ],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "annotates": [],
+   "authority_class": "informative",
+   "authority_rule": "every item extracted from this unit inherits this authority class; `open_semantics.AUTHORITY_MODALITY_DOMAIN` decides which modalities are admissible under it, and the validator enforces that after the call",
+   "authority_status": "source",
+   "block_ids": [
+    "block:00927"
+   ],
+   "citable": true,
+   "clause_path": "7 Basic requirements for V2G communication > 7.7 Transport layer > 7.7.1 Transmission control protocol (TCP) > 7.7.1.2 Applicable RFCs, limitations and protocol parameter settings",
+   "deterministic_applicability": {
+    "connection": {
+     "status": "not_computed",
+     "value": []
+    },
+    "control": {
+     "status": "not_computed",
+     "value": []
+    },
+    "directionality": {
+     "status": "not_computed",
+     "value": []
+    },
+    "mode": {
+     "status": "unknown",
+     "value": []
+    },
+    "service_variant": {
+     "status": "not_computed",
+     "value": []
+    },
+    "transfer_family": {
+     "status": "unknown",
+     "value": []
+    }
+   },
+   "discourse_role": "note_unresolved",
+   "input_schema": "note_unresolved",
+   "merge_operation": "none",
+   "modes": [],
+   "note_association_rule": "Phase 1 Pass 2 assigns a NOTE continuation only on positive per-pair evidence; an undecidable case becomes `note_unresolved` and belongs to neither population. Adjacency is NOT an association: 68 corpus blocks directly follow a NOTE and only 5 are continuations",
+   "note_association_status": "unresolved",
+   "part_count": 1,
+   "part_index": 0,
+   "section_id": "section:7.7.1.2",
+   "section_title": "Applicable RFCs, limitations and protocol parameter settings",
+   "source_order": 236,
+   "source_unit_id": "su:note_unresolved:233903fab2f5",
+   "split_operation": "none",
+   "unit_id": "su:note_unresolved:233903fab2f5"
+  },
+  "primary_evidence": [
+   {
+    "discourse_role": "note_unresolved",
+    "id": "su:note_unresolved:233903fab2f5",
+    "kind": "note_unresolved",
+    "source_unit_id": "su:note_unresolved:233903fab2f5",
+    "text": "– IETF RFC 1122 has been updated by IETF RFC 2474, IETF RFC 5884, IETF RFC 6093, IETF RFC 6298, IETF RFC 6633, IETF RFC 6864 and IETF RFC 6;"
+   }
+  ],
+  "unit_id": "su:note_unresolved:233903fab2f5",
+  "unit_type": "source_unit"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_390e4b4ba342bc785642320f",
+ "request_digest": "542d02d2eb11a8cdabfbb696e02f410bee6b67fe216025468166c4700ae14dcf",
+ "response_schema": "note_semantics/1",
+ "selector": "first note_unresolved source unit in sorted id order",
+ "unit_id": "su:note_unresolved:233903fab2f5"
+}

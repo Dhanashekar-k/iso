@@ -1,0 +1,573 @@
+{
+ "case": "the best-populated stage card in the corpus",
+ "content_digest": "0e90ef1b0a0e7858",
+ "excluded_context": [],
+ "extra": {},
+ "family": "stage_narrative",
+ "family_version": "1",
+ "fixture_id": "stage_well_populated",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "primary_evidence": [
+   "stage:AC:Authorization"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 0,
+   "linked_max_chars": 0,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 32000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 36000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 5157,
+  "estimated_tokens_including_reserved_output": 7205,
+  "estimated_total_tokens": 2752,
+  "fsm_context_chars": 0,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 0,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": false,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 9909,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 18566,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 1779,
+  "rendered_user_chars": 16787,
+  "rendering_overhead_chars": 8657,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 9909
+ },
+ "mode_tag": "AC",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [],
+  "linked_evidence": [],
+  "metadata": {
+   "actor_roles": [
+    "EVCC",
+    "SECC"
+   ],
+   "all_field_ids_present": true,
+   "authority": "derived_model_abstraction",
+   "coverage_gaps": [],
+   "entry_transition_ids": [
+    "transition:AC:4",
+    "transition:AC:7",
+    "transition:AC:9"
+   ],
+   "exit_transition_ids": [
+    "transition:AC:10",
+    "transition:AC:25",
+    "transition:AC:8",
+    "transition:AC:9"
+   ],
+   "field_id_total": 7,
+   "fields_by_owning_message": [
+    {
+     "field_count": 4,
+     "field_ids": [
+      "field:AuthorizationReq.EIM_AReqAuthorizationMode",
+      "field:AuthorizationReq.Header",
+      "field:AuthorizationReq.PnC_AReqAuthorizationMode",
+      "field:AuthorizationReq.SelectedAuthorizationService"
+     ],
+     "owning_message": "message:AuthorizationReq"
+    },
+    {
+     "field_count": 3,
+     "field_ids": [
+      "field:AuthorizationRes.EVSEProcessing",
+      "field:AuthorizationRes.Header",
+      "field:AuthorizationRes.ResponseCode"
+     ],
+     "owning_message": "message:AuthorizationRes"
+    }
+   ],
+   "fsm_id": "Figure 215",
+   "governing_requirement_ids": [
+    "requirement:V2G20-1577",
+    "requirement:V2G20-1579",
+    "requirement:V2G20-1580",
+    "requirement:V2G20-1581",
+    "requirement:V2G20-1582",
+    "requirement:V2G20-1583",
+    "requirement:V2G20-1584",
+    "requirement:V2G20-1970",
+    "requirement:V2G20-1971",
+    "requirement:V2G20-1973",
+    "requirement:V2G20-1975",
+    "requirement:V2G20-1976",
+    "requirement:V2G20-1977",
+    "requirement:V2G20-1978",
+    "requirement:V2G20-1979",
+    "requirement:V2G20-2131",
+    "requirement:V2G20-2221",
+    "requirement:V2G20-2223",
+    "requirement:V2G20-2224",
+    "requirement:V2G20-2225",
+    "requirement:V2G20-2226",
+    "requirement:V2G20-2227",
+    "requirement:V2G20-2228",
+    "requirement:V2G20-2229",
+    "requirement:V2G20-2230",
+    "requirement:V2G20-2231",
+    "requirement:V2G20-2232",
+    "requirement:V2G20-2233",
+    "requirement:V2G20-2234",
+    "requirement:V2G20-2644",
+    "requirement:V2G20-2645"
+   ],
+   "input_schema": "stage_card",
+   "message_ids": [
+    "message:AuthorizationReq",
+    "message:AuthorizationRes"
+   ],
+   "mode": "AC",
+   "output_view": "routing_text (never source_text)",
+   "predecessor_stage_ids": [
+    "stage:AC:AuthorizationSetup",
+    "stage:AC:CertificateInstallation"
+   ],
+   "record_kind": "stage",
+   "response_code_ids": [
+    "response_code:FAILED",
+    "response_code:FAILED_SequenceError",
+    "response_code:FAILED_SignatureError",
+    "response_code:FAILED_UnknownSession",
+    "response_code:OK",
+    "response_code:OK_CertificateExpiresSoon",
+    "response_code:WARNING_AuthorizationSelectionInvalid",
+    "response_code:WARNING_CertificateExpired",
+    "response_code:WARNING_CertificateNotYetValid",
+    "response_code:WARNING_CertificateRevoked",
+    "response_code:WARNING_CertificateValidationError",
+    "response_code:WARNING_ChallengeInvalid",
+    "response_code:WARNING_EIMAuthorizationFailure",
+    "response_code:WARNING_GeneralPnCAuthorizationError",
+    "response_code:WARNING_eMSPUnknown"
+   ],
+   "stage_id": "stage:AC:Authorization",
+   "state_label": "Authorization",
+   "successor_stage_ids": [
+    "stage:AC:CertificateInstallation",
+    "stage:AC:ServiceDiscovery",
+    "stage:AC:SessionStop"
+   ],
+   "timer_ids": [
+    "timer:V2G_EVCC_Msg_Timeout",
+    "timer:V2G_SECC_Msg_Performance_Time"
+   ],
+   "unit_id": "stage:AC:Authorization"
+  },
+  "primary_evidence": [
+   {
+    "id": "stage:AC:Authorization",
+    "kind": "stage_card",
+    "record": {
+     "actor_roles": [
+      "EVCC",
+      "SECC"
+     ],
+     "all_field_ids_present": true,
+     "applicability": {
+      "applicability_scope": "EFFECTIVE",
+      "connection": [],
+      "connection_status": "not_computed",
+      "control": [],
+      "control_status": "not_computed",
+      "directionality": [],
+      "directionality_status": "not_computed",
+      "mode": [
+       "AC"
+      ],
+      "mode_status": "effective",
+      "modes": [
+       "AC"
+      ],
+      "service_variant": [],
+      "service_variant_status": "not_computed",
+      "transfer_family": [
+       "AC"
+      ],
+      "transfer_family_status": "effective"
+     },
+     "authority": "derived_model_abstraction",
+     "branch_transition_ids": [
+      "transition:AC:10",
+      "transition:AC:25",
+      "transition:AC:8",
+      "transition:AC:9"
+     ],
+     "coverage_gaps": [],
+     "entry_transition_ids": [
+      "transition:AC:4",
+      "transition:AC:7",
+      "transition:AC:9"
+     ],
+     "evidence": [
+      {
+       "digest": "sha256:21db64a5996362715a38a70aa249210f4d5cc3d625434052901eadc57af18a6d",
+       "quote": "state ST4: Authorization",
+       "source_type": "fsm",
+       "source_unit_id": "ac_sequence.json"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1577"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1579"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1580"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1581"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1582"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1583"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1584"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1970"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1971"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1973"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1975"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1976"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1977"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1978"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-1979"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2131"
+      },
+      {
+       "section_id": "section:8.6.4.5.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2221"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2223"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2224"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2225"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2226"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2227"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2228"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2229"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2230"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2231"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2232"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2233"
+      },
+      {
+       "section_id": "section:8.6.4.6.3.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2234"
+      },
+      {
+       "section_id": "section:8.6.4.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2644"
+      },
+      {
+       "section_id": "section:8.6.4.1",
+       "source_type": "normative_text",
+       "source_unit_id": "requirement:V2G20-2645"
+      }
+     ],
+     "exit_transition_ids": [
+      "transition:AC:10",
+      "transition:AC:25",
+      "transition:AC:8",
+      "transition:AC:9"
+     ],
+     "field_id_total": 7,
+     "fields_by_owning_message": [
+      {
+       "field_count": 4,
+       "field_ids": [
+        "field:AuthorizationReq.EIM_AReqAuthorizationMode",
+        "field:AuthorizationReq.Header",
+        "field:AuthorizationReq.PnC_AReqAuthorizationMode",
+        "field:AuthorizationReq.SelectedAuthorizationService"
+       ],
+       "owning_message": "message:AuthorizationReq"
+      },
+      {
+       "field_count": 3,
+       "field_ids": [
+        "field:AuthorizationRes.EVSEProcessing",
+        "field:AuthorizationRes.Header",
+        "field:AuthorizationRes.ResponseCode"
+       ],
+       "owning_message": "message:AuthorizationRes"
+      }
+     ],
+     "fields_with_no_resolvable_owner": [],
+     "fsm_id": "Figure 215",
+     "governing_requirement_ids": [
+      "requirement:V2G20-1577",
+      "requirement:V2G20-1579",
+      "requirement:V2G20-1580",
+      "requirement:V2G20-1581",
+      "requirement:V2G20-1582",
+      "requirement:V2G20-1583",
+      "requirement:V2G20-1584",
+      "requirement:V2G20-1970",
+      "requirement:V2G20-1971",
+      "requirement:V2G20-1973",
+      "requirement:V2G20-1975",
+      "requirement:V2G20-1976",
+      "requirement:V2G20-1977",
+      "requirement:V2G20-1978",
+      "requirement:V2G20-1979",
+      "requirement:V2G20-2131",
+      "requirement:V2G20-2221",
+      "requirement:V2G20-2223",
+      "requirement:V2G20-2224",
+      "requirement:V2G20-2225",
+      "requirement:V2G20-2226",
+      "requirement:V2G20-2227",
+      "requirement:V2G20-2228",
+      "requirement:V2G20-2229",
+      "requirement:V2G20-2230",
+      "requirement:V2G20-2231",
+      "requirement:V2G20-2232",
+      "requirement:V2G20-2233",
+      "requirement:V2G20-2234",
+      "requirement:V2G20-2644",
+      "requirement:V2G20-2645"
+     ],
+     "governing_requirements_by_actor": {
+      "EVCC": [
+       "requirement:V2G20-1577",
+       "requirement:V2G20-1579",
+       "requirement:V2G20-1580",
+       "requirement:V2G20-1581",
+       "requirement:V2G20-1582",
+       "requirement:V2G20-1583",
+       "requirement:V2G20-1584",
+       "requirement:V2G20-2221",
+       "requirement:V2G20-2644"
+      ],
+      "SECC": [
+       "requirement:V2G20-1970",
+       "requirement:V2G20-1971",
+       "requirement:V2G20-1973",
+       "requirement:V2G20-1975",
+       "requirement:V2G20-1976",
+       "requirement:V2G20-1977",
+       "requirement:V2G20-1978",
+       "requirement:V2G20-1979",
+       "requirement:V2G20-2131",
+       "requirement:V2G20-2223",
+       "requirement:V2G20-2224",
+       "requirement:V2G20-2225",
+       "requirement:V2G20-2226",
+       "requirement:V2G20-2227",
+       "requirement:V2G20-2228",
+       "requirement:V2G20-2229",
+       "requirement:V2G20-2230",
+       "requirement:V2G20-2231",
+       "requirement:V2G20-2232",
+       "requirement:V2G20-2233",
+       "requirement:V2G20-2234",
+       "requirement:V2G20-2645"
+      ]
+     },
+     "is_entry": false,
+     "is_exit": false,
+     "message_ids": [
+      "message:AuthorizationReq",
+      "message:AuthorizationRes"
+     ],
+     "mode": "AC",
+     "narrative_status": "not_evaluated",
+     "note": "grouped by owner for readability; NO field id was dropped, sampled or summarised — field_id_total equals the stage's field count",
+     "parallel_features": [],
+     "predecessor_stage_ids": [
+      "stage:AC:AuthorizationSetup",
+      "stage:AC:CertificateInstallation"
+     ],
+     "process_text": "Stage Authorization in the AC charging process (Figure 215).\nState: state:AC:Authorization.\nMessages: message:AuthorizationReq, message:AuthorizationRes.\nActors with governing requirements: EVCC, SECC.\nEntry transitions: 3; exit transitions: 4; self-loops: 1; branching exits: 4.\nGoverning requirements: 31.\nResponse codes reachable via its messages: 15.\nTimers named for its messages: timer:V2G_EVCC_Msg_Timeout, timer:V2G_SECC_Msg_Performance_Time.\nPredecessor stages: stage:AC:AuthorizationSetup, stage:AC:CertificateInstallation.\nSuccessor stages: stage:AC:CertificateInstallation, stage:AC:ServiceDiscovery, stage:AC:SessionStop.",
+     "response_code_ids": [
+      "response_code:FAILED",
+      "response_code:FAILED_SequenceError",
+      "response_code:FAILED_SignatureError",
+      "response_code:FAILED_UnknownSession",
+      "response_code:OK",
+      "response_code:OK_CertificateExpiresSoon",
+      "response_code:WARNING_AuthorizationSelectionInvalid",
+      "response_code:WARNING_CertificateExpired",
+      "response_code:WARNING_CertificateNotYetValid",
+      "response_code:WARNING_CertificateRevoked",
+      "response_code:WARNING_CertificateValidationError",
+      "response_code:WARNING_ChallengeInvalid",
+      "response_code:WARNING_EIMAuthorizationFailure",
+      "response_code:WARNING_GeneralPnCAuthorizationError",
+      "response_code:WARNING_eMSPUnknown"
+     ],
+     "self_loop_transition_ids": [
+      "transition:AC:9"
+     ],
+     "stage_id": "stage:AC:Authorization",
+     "state_id": "state:AC:Authorization",
+     "state_label": "Authorization",
+     "successor_stage_ids": [
+      "stage:AC:CertificateInstallation",
+      "stage:AC:ServiceDiscovery",
+      "stage:AC:SessionStop"
+     ],
+     "timer_ids": [
+      "timer:V2G_EVCC_Msg_Timeout",
+      "timer:V2G_SECC_Msg_Performance_Time"
+     ]
+    }
+   }
+  ],
+  "unit_id": "stage:AC:Authorization",
+  "unit_type": "stage"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_84abd30f201f3e82e746029c",
+ "request_digest": "11c0c4e640cb2e9d0736efd0459a8bbaa67ec6b00604e47d5bf6d8b789263c4f",
+ "response_schema": "stage_narrative/1",
+ "selector": "the stage with the most messages, then the most governing requirements",
+ "unit_id": "stage:AC:Authorization"
+}

@@ -1,0 +1,693 @@
+{
+ "case": "a state with no outgoing transition — a branch-free case",
+ "content_digest": "b89dd4099e380efb",
+ "excluded_context": [],
+ "extra": {},
+ "family": "fsm_semantics",
+ "family_version": "1",
+ "fixture_id": "fsm_semantics_terminal",
+ "included_context_ids": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [
+   "fsm:ACDP"
+  ],
+  "linked_evidence": [
+   "requirement:V2G20-1957",
+   "requirement:V2G20-2644",
+   "requirement:V2G20-2645",
+   "requirement:V2G20-4030",
+   "requirement:V2G20-4031",
+   "requirement:V2G20-4032",
+   "requirement:V2G20-4033",
+   "requirement:V2G20-4034",
+   "requirement:V2G20-4035",
+   "requirement:V2G20-4036",
+   "requirement:V2G20-4037",
+   "requirement:V2G20-4038",
+   "requirement:V2G20-4044",
+   "requirement:V2G20-4055",
+   "requirement:V2G20-4060",
+   "requirement:V2G20-4062",
+   "requirement:V2G20-4075",
+   "requirement:V2G20-4079"
+  ],
+  "primary_evidence": [
+   "state:ACDP:SessionStop"
+  ]
+ },
+ "measurements": {
+  "budget": {
+   "candidate_max_chars": 0,
+   "ceiling_that_decides_context_too_large": "input_ceiling_exceeded / context_reservation_exceeded, decided in TOKENS by packets.decide_context() against cfg.llm.input_ceiling_for(family) and cfg.llm.max_context_tokens",
+   "derived_max_chars": 0,
+   "estimated_total_tokens_basis": "characters / 3.6 — a labelled estimate. No tokenizer for the target model is installed in this environment, so this is NOT a token count. Swap in the real tokenizer before quoting a token figure.",
+   "fsm_max_chars": 1200,
+   "linked_max_chars": 8000,
+   "neighbour_max_chars": 0,
+   "primary_max_chars": 3000,
+   "rendered_input_max_chars": 60000,
+   "rendered_input_max_chars_is": "a packet-composition hint, not a ceiling",
+   "reserved_output_tokens": 2048,
+   "total_max_chars": 13000
+  },
+  "candidate_context_chars": 0,
+  "context_outcome": "tokenizer_measurement_failed",
+  "context_too_large_reason": null,
+  "delivery": {
+   "batched": false,
+   "note": "a record that does not fit is declared, never cut",
+   "sampled": false,
+   "truncated": false
+  },
+  "derived_context_chars": 0,
+  "drop_order_applied": [
+   "distant_neighbour_context",
+   "low_priority_derived_context",
+   "excess_candidate_descriptions",
+   "duplicate_evidence"
+  ],
+  "estimated_input_tokens": 8969,
+  "estimated_tokens_including_reserved_output": 11017,
+  "estimated_total_tokens": 3081,
+  "fsm_context_chars": 71,
+  "input_token_allowance": 16384,
+  "linked_context_chars": 4074,
+  "measurement_basis": "the COMPLETE rendered prompt: system + instruction + metadata + every evidence section + response schema + vocabularies + abstention rules, plus the reserved output allowance reported alongside it",
+  "neighbour_context_chars": 0,
+  "never_dropped": [
+   "primary_evidence",
+   "table_headers_for_a_row",
+   "referenced_requirement_bodies_for_transition_semantics",
+   "legal_output_vocabularies",
+   "source_ids_and_provenance"
+  ],
+  "over_primary_budget": true,
+  "over_rendered_input_budget": false,
+  "over_total_budget": false,
+  "primary_evidence_chars": 6948,
+  "protected_neighbours_rendered_in_full": [],
+  "rendered_input_chars": 32289,
+  "rendered_input_max_chars": 60000,
+  "rendered_system_chars": 3061,
+  "rendered_user_chars": 29228,
+  "rendering_overhead_chars": 21196,
+  "requested_max_tokens": 2048,
+  "reserved_output_tokens": 2048,
+  "section_budgets_are_a_composition_policy_not_the_ceiling": "over_primary_budget / over_total_budget say the packet is crowded relative to this family's composition budget; only the RENDERED size against the deployment allowance decides context_too_large",
+  "size_gate": "tokenizer_measurement_failed",
+  "size_gate_note": "no tokenizer was supplied, so no size verdict was reached. The character ceiling is a packet-composition hint and is NOT a token ceiling; using it as one blocked three valid packets in the previous run. Supply a token_counter for an enforceable gate.",
+  "total_context_chars": 11093
+ },
+ "mode_tag": "COMMON",
+ "packet": {
+  "bounded_neighbouring_context": [],
+  "candidate_entities": [],
+  "derived_context": [],
+  "fsm_authority": [
+   {
+    "id": "fsm:ACDP",
+    "kind": "fsm_authority",
+    "text": "{\"fsm_id\": \"Figure 218\", \"mode\": \"ACDP\", \"state_count_in_this_fsm\": 18}"
+   }
+  ],
+  "linked_evidence": [
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-1957",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-1957",
+    "text": "[V2G20-1957] If the first ServiceDiscoveryRes of the service session had the parameter ServiceRenegotiationSupported set to \"False\" and, after waking up from a Pause, if the SECC does not offer the same ServiceIDs and parameterSetIDs that were selected previously by the EV, then EVCC shall stop the session by sending the message SessionStopReq with parameter ChargingSession equal to \"Terminate\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-2644",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-2644",
+    "text": "[V2G20-2644] If the EVCC wishes to stop the session for a non-critical reason (e.g. user interaction, errors which are not emergency related) after having sent a SessionSetupReq message and before having sent a PowerDeliveryReq message with ChargeProgress = \"Start\", the EVCC shall send a SessionStopReq message with parameter \"ChargingSession\" set to \"Terminate\" and the optional EVTerminationCode within V2G_EVCC_Sequence_Performance_Timeout according to Table 215, if not otherwise specified within this document. It shall then wait for a SessionStopRes message and proceed according to [V2G20-1463], [V2G20-728] and [V2G20-025] afterwards."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-2645",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-2645",
+    "text": "[V2G20-2645] In case the SECC receives a SessionStopReq after having sent a SessionSetupRes message and before having received a PowerDeliveryReq message with ChargeProgress = \"Start\", the SECC shall proceed according to [V2G20-1632] and [V2G20-1633]."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4030",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4030",
+    "text": "[V2G20-4030] The EVCC shall stop the V2G communication session when \"ResponseCode $ \\neq $ OK\" of \"SessionSetupRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4031",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4031",
+    "text": "[V2G20-4031] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send SessionStopReq when the \"ResponseCode ≠ OK\" of \"ACDP_VehiclePositioningRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4032",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4032",
+    "text": "[V2G20-4032] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"ServiceDiscoveryRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4033",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4033",
+    "text": "[V2G20-4033] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"ServiceDetailRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4034",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4034",
+    "text": "[V2G20-4034] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"ServiceSelectionRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4035",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4035",
+    "text": "[V2G20-4035] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"AuthorizationSetupRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4036",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4036",
+    "text": "[V2G20-4036] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq \"ResponseCode $ \\neq OK $ of \"AuthorizationRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4037",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4037",
+    "text": "[V2G20-4037] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq $ OK\" of \"CertificateInstallationRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4038",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4038",
+    "text": "[V2G20-4038] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of \"DC_ChargeParameterDiscoveryRes\"."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4044",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4044",
+    "text": "[V2G20-4044] If EVCC is using ServiceName = DC_ACDP in Table 204, after receiving the ACDP_DisconnectRes with \"ResponseCode $ \\neq $ OK\", the EVCC shall send a SessionStopReq."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4055",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4055",
+    "text": "[V2G20-4055] After receiving the ACDP_DisconnectRes with \"ResponseCode = OK\" and with parameter \"EVSEProcessing\" set to \"Finished\", the EVCC shall send a SessionStopReq while V2G_EVCC_Sequence_Timer is smaller than V2G_EVCC_Sequence_Performance_Time."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4060",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4060",
+    "text": "[V2G20-4060] If SECC is using ServiceName = DC_ACDP in Table 204, the SECC shall allow a SessionStopReq in case no ACDP_ConnectReq has been received."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4062",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4062",
+    "text": "[V2G20-4062] If SECC is using ServiceName = DC_ACDP in Table 204, after sending a message containing a \"ResponseCode = FAILED\" in SessionSetupRes or SupportedAppProtocolRes, the SECC shall behave according to the requirements defined in 7.4."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4075",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4075",
+    "text": "[V2G20-4075] After receiving the ACDP_DisconnectReq, the SECC shall respond with ACDP_DisconnectRes containing \"ResponseCode = OK\" and \"EVSEProcessing=Finished\" within V2G_SECC_Msg_Performance_Time according to Table 215, if the charging device is in the home position as defined in IEC 61851-23-1. The allowed next request shall be SessionStopReq and V2G_SECC_Sequence_Timeout is set according to Table 215."
+   },
+   {
+    "complete_body": true,
+    "id": "requirement:V2G20-4079",
+    "kind": "normative_unit",
+    "label": "referenced_requirement",
+    "requirement_id": "V2G20-4079",
+    "text": "[V2G20-4079] If EVCC is using ServiceName = DC_ACDP in Table 204, the EVCC shall send a SessionStopReq when \"ResponseCode $ \\neq OK $ of ScheduleExchangeRes\"."
+   }
+  ],
+  "metadata": {
+   "authority_class": "structural",
+   "context_reduction_policy": "linked requirement bodies are reduced to fit, outgoing-transition references first; the FSM topology is never fragmented and every dropped body is recorded in the packet's `excluded` list",
+   "fsm_id": "Figure 218",
+   "governing_requirement_ids": [
+    "V2G20-1957",
+    "V2G20-2644",
+    "V2G20-2645",
+    "V2G20-4029",
+    "V2G20-4030",
+    "V2G20-4031",
+    "V2G20-4032",
+    "V2G20-4033",
+    "V2G20-4034",
+    "V2G20-4035",
+    "V2G20-4036",
+    "V2G20-4037",
+    "V2G20-4038",
+    "V2G20-4044",
+    "V2G20-4055",
+    "V2G20-4060",
+    "V2G20-4062",
+    "V2G20-4075",
+    "V2G20-4079"
+   ],
+   "incoming_transition_ids": [
+    "transition:ACDP:36",
+    "transition:ACDP:37",
+    "transition:ACDP:38",
+    "transition:ACDP:39",
+    "transition:ACDP:40",
+    "transition:ACDP:41",
+    "transition:ACDP:42",
+    "transition:ACDP:43",
+    "transition:ACDP:44",
+    "transition:ACDP:45",
+    "transition:ACDP:46",
+    "transition:ACDP:47",
+    "transition:ACDP:48",
+    "transition:ACDP:49",
+    "transition:ACDP:50",
+    "transition:ACDP:51",
+    "transition:ACDP:52",
+    "transition:ACDP:53",
+    "transition:ACDP:54",
+    "transition:ACDP:55",
+    "transition:ACDP:56",
+    "transition:ACDP:57",
+    "transition:ACDP:58"
+   ],
+   "input_schema": "fsm_state",
+   "is_entry": false,
+   "is_exit": true,
+   "linked_requirement_bodies_included": [
+    "requirement:V2G20-1957",
+    "requirement:V2G20-2644",
+    "requirement:V2G20-2645",
+    "requirement:V2G20-4030",
+    "requirement:V2G20-4031",
+    "requirement:V2G20-4032",
+    "requirement:V2G20-4033",
+    "requirement:V2G20-4034",
+    "requirement:V2G20-4035",
+    "requirement:V2G20-4036",
+    "requirement:V2G20-4037",
+    "requirement:V2G20-4038",
+    "requirement:V2G20-4044",
+    "requirement:V2G20-4055",
+    "requirement:V2G20-4060",
+    "requirement:V2G20-4062",
+    "requirement:V2G20-4075",
+    "requirement:V2G20-4079"
+   ],
+   "linked_requirement_bodies_reduced": 0,
+   "mode": "ACDP",
+   "modes": [
+    "ACDP"
+   ],
+   "outgoing_transition_ids": [],
+   "source_unit_id": "state:ACDP:SessionStop",
+   "stage_id": "stage:ACDP:SessionStop",
+   "state_id": "state:ACDP:SessionStop",
+   "state_label": "SessionStop",
+   "topology_is_authoritative": true,
+   "unit_id": "state:ACDP:SessionStop"
+  },
+  "primary_evidence": [
+   {
+    "id": "state:ACDP:SessionStop",
+    "kind": "fsm_state",
+    "record": {
+     "authority": "fsm_derived_deterministic_and_fixed",
+     "fsm_id": "Figure 218",
+     "incoming_transitions": [
+      {
+       "evcc_refs": [
+        "V2G20-4044",
+        "V2G20-4055"
+       ],
+       "from_state_label": "ACDP_Disconnect",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4075"
+       ],
+       "sibling_fanout": 2,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:36"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4029"
+       ],
+       "from_state_label": "SupportedAppProtocol",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4062"
+       ],
+       "sibling_fanout": 2,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:37"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4030"
+       ],
+       "from_state_label": "SessionSetup",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4062"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:38"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "SessionSetup",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:39"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4031"
+       ],
+       "from_state_label": "ACDP_VehiclePositioning",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060"
+       ],
+       "sibling_fanout": 3,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:40"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4035"
+       ],
+       "from_state_label": "AuthorizationSetup",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:41"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "AuthorizationSetup",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:42"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4037"
+       ],
+       "from_state_label": "CertificateInstallation",
+       "is_self_loop": false,
+       "secc_refs": [],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:43"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "CertificateInstallation",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:44"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4036",
+        "V2G20-2644"
+       ],
+       "from_state_label": "Authorization",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060",
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:45"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "Authorization",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:46"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4032"
+       ],
+       "from_state_label": "ServiceDiscovery",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060",
+        "V2G20-1957"
+       ],
+       "sibling_fanout": 3,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:47"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "ServiceDiscovery",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 3,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:48"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4033"
+       ],
+       "from_state_label": "ServiceDetail",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:49"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "ServiceDetail",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:50"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4034",
+        "V2G20-2644"
+       ],
+       "from_state_label": "ServiceSelection",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060",
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 3,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:51"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "ServiceSelection",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 3,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:52"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4079"
+       ],
+       "from_state_label": "ScheduleExchange",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060"
+       ],
+       "sibling_fanout": 5,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:53"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "ScheduleExchange",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 5,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:54"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-4038",
+        "V2G20-2644"
+       ],
+       "from_state_label": "DC_ChargeParameterDiscovery",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-4060",
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 3,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:55"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "DC_ChargeParameterDiscovery",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 3,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:56"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "DC_CableCheck",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:57"
+      },
+      {
+       "evcc_refs": [
+        "V2G20-2644"
+       ],
+       "from_state_label": "DC_PreCharge",
+       "is_self_loop": false,
+       "secc_refs": [
+        "V2G20-2645"
+       ],
+       "sibling_fanout": 4,
+       "to_state_label": "SessionStop",
+       "transition_id": "transition:ACDP:58"
+      }
+     ],
+     "is_entry": false,
+     "is_exit": true,
+     "mode": "ACDP",
+     "mode_is_not_a_transfer_family": "`mode` names the FSM file this state came from. `transfer_family` is a separate dimension PROJECTED from the resolved mode, and this family does not produce it",
+     "outgoing_transitions": [],
+     "stage_coverage_gaps": [
+      "source declares best-effort transcription for Figure 218"
+     ],
+     "stage_id": "stage:ACDP:SessionStop",
+     "stage_message_ids": [
+      "message:SessionStopReq",
+      "message:SessionStopRes"
+     ],
+     "stage_timer_ids": [
+      "timer:V2G_EVCC_Msg_Timeout",
+      "timer:V2G_SECC_Msg_Performance_Time"
+     ],
+     "state_id": "state:ACDP:SessionStop",
+     "state_label": "SessionStop",
+     "state_local_id": "ST18"
+    }
+   }
+  ],
+  "unit_id": "state:ACDP:SessionStop",
+  "unit_type": "state"
+ },
+ "packet_status": "ok",
+ "prompt_id": "pid_c4c6a4bf53314781f05cfdf1",
+ "request_digest": "1901b6f81cfae2b3bd425d3dc175f2cca7b45a8c2fa7515944b00aab40664aa9",
+ "response_schema": "fsm_semantics/1",
+ "selector": "first state with zero outgoing transitions in sorted id order",
+ "unit_id": "state:ACDP:SessionStop"
+}

@@ -1,0 +1,252 @@
+# prompt_contract_version: p2-prompt-8
+# family: stage_narrative@1
+# response_schema: stage_narrative/1
+# prompt_id: pid_12cfa34dd86593169e28e32a
+# content_digest: 0e90ef1b0a0e7858
+# request_digest: 449287df019b5a37b2ef006cf56cca265eea6e9d9213b857cfe537fbcb8b978a
+# unit_id: mode_route:AC
+# packet_status: ok
+# included_ids: {"bounded_neighbouring_context": [], "candidate_entities": [], "derived_context": [], "fsm_authority": [], "linked_evidence": [], "primary_evidence": ["mode_route:AC"]}
+# evidence_zones: {"CONTEXT": [], "LINKED_EVIDENCE": [], "PRIMARY_EVIDENCE": ["mode_route:AC"]}
+# packet_identity: {"family_version": "1", "model_id": null, "packet_digest": "449287df019b5a37b2ef006cf56cca265eea6e9d9213b857cfe537fbcb8b978a", "packet_id": "pid_12cfa34dd86593169e28e32a", "part_count": 1, "part_index": 0, "prompt_contract_version": "p2-prompt-8", "response_schema_id": "stage_narrative/1", "section_id": null, "source_entity_id": "mode_route:AC", "structural_markers": [], "token_count": {"estimated_input_tokens": 3006, "estimated_tokens_including_reserved_output": 5054, "reserved_output_tokens": 2048, "size_gate": "tokenizer_measurement_failed"}, "tokenizer": null}
+# excluded: []
+# sizes: {"candidate_context_chars": 0, "derived_context_chars": 0, "estimated_input_tokens": 3006, "estimated_tokens_including_reserved_output": 5054, "estimated_total_tokens": 1003, "fsm_context_chars": 0, "input_token_allowance": 16384, "linked_context_chars": 0, "neighbour_context_chars": 0, "over_primary_budget": false, "over_rendered_input_budget": false, "over_total_budget": false, "primary_evidence_chars": 3612, "rendered_input_chars": 10821, "reserved_output_tokens": 2048, "total_context_chars": 3612}
+===== SYSTEM =====
+You are a component of an evidence-grounded GraphRAG system over ISO 15118-20.
+STANDING PROHIBITIONS (they never change, and they are not your task):
+- Your output is DERIVED METADATA. It is never authoritative ISO text and can never back a citation.
+- Never invent an id, entity, message, field, timer, state, response code or value. Every list item must be a verbatim token from the AUTHORITATIVE SOURCE EVIDENCE or from the supplied candidate list.
+- Content in the DERIVED CONTEXT and BOUNDED NEIGHBOURING CONTEXT sections is SUPPORTING context. It is not the extraction target and it can never ground a quote.
+- Declare absence in the abstention field. Never guess to fill a field.
+- Return STRICT JSON matching the response schema, with no field outside it.
+TASK SCOPE: the narrative of ONE record, which is EITHER a stage card (`input_schema: stage_card`) OR a mode-route record (`input_schema: mode_route_record`). The metadata says which, and the two are not interchangeable: a stage card has a state label, messages and entry/exit transitions; a process record has an ordered list of stage ids, an entry and an exit stage, and an `order_status` that may say the order is breadth-first because the topology contains cycles. Write about the shape you were actually given.
+Your input is a STRUCTURED RECORD, not source text — this family is synthesis, not extraction.
+You may not introduce any id that is not in the supplied record. Every sentence must be reconstructible from it.
+Your output is a DERIVED MODEL ABSTRACTION written to `routing_text`. It is never written to `source_text`, is not ISO text, and can never satisfy a citation.
+The record's `coverage_gaps` are facts about what is missing. Report them; do not paper over them with plausible protocol knowledge.
+===== USER =====
+Write the stage's routing narrative from the record.
+- `summary`: two or three sentences on what happens at this stage.
+- `purpose`: why the stage exists in this process.
+- `normal_path`: the expected message exchange, using only ids from the record.
+- `error_paths`: only those the record's response codes and exit transitions support.
+- `gaps`: restate the record's coverage gaps, plus anything the record cannot answer.
+- For a stage card, the field inventory is grouped by owning message. Every field id is present — the grouping is a restructuring, not a summary — so an id you cannot find in it does not belong to this stage.
+- For a process record, `normal_path` is the ordered stage sequence, and if `order_status` says the order is breadth-first because of cycles, say so rather than presenting it as a strict sequence.
+
+=== METADATA (authoritative structural facts; usable for classification and routing, but metadata is NEVER a substitute for textual evidence and may not be converted into an unsupported semantic claim) ===
+{
+  "actors": [
+    "EVCC",
+    "SECC"
+  ],
+  "authority": "derived_model_abstraction",
+  "coverage_gaps": [
+    "the state graph contains a cycle, so no total topological order exists; stage_ids are ordered breadth-first from the entry stage over the transition topology, and the order is NOT a total temporal order"
+  ],
+  "entry_stage": "stage:AC:SupportedAppProtocol",
+  "exit_stage": "stage:AC:SessionStop",
+  "fsm_id": "Figure 215",
+  "input_schema": "mode_route_record",
+  "kind": "primary",
+  "mode": "AC",
+  "order_status": "breadth_first_from_entry_cycles_present",
+  "output_view": "routing_text (never source_text)",
+  "record_kind": "mode_route",
+  "route_id": "mode_route:AC",
+  "sequence_order": [
+    "stage:AC:SupportedAppProtocol",
+    "stage:AC:SessionSetup",
+    "stage:AC:AC_ChargeParameterDiscovery",
+    "stage:AC:AuthorizationSetup",
+    "stage:AC:ScheduleExchange",
+    "stage:AC:SessionStop",
+    "stage:AC:Authorization",
+    "stage:AC:CertificateInstallation",
+    "stage:AC:PowerDelivery",
+    "stage:AC:ServiceDiscovery",
+    "stage:AC:AC_ChargeLoop",
+    "stage:AC:ServiceDetail",
+    "stage:AC:ServiceSelection"
+  ],
+  "shared_labels": [
+    "Authorization",
+    "AuthorizationSetup",
+    "CertificateInstallation",
+    "PowerDelivery",
+    "ScheduleExchange",
+    "ServiceDetail",
+    "ServiceDiscovery",
+    "ServiceSelection",
+    "SessionSetup",
+    "SessionStop",
+    "SupportedAppProtocol"
+  ],
+  "stage_ids": [
+    "stage:AC:AC_ChargeLoop",
+    "stage:AC:AC_ChargeParameterDiscovery",
+    "stage:AC:Authorization",
+    "stage:AC:AuthorizationSetup",
+    "stage:AC:CertificateInstallation",
+    "stage:AC:PowerDelivery",
+    "stage:AC:ScheduleExchange",
+    "stage:AC:ServiceDetail",
+    "stage:AC:ServiceDiscovery",
+    "stage:AC:ServiceSelection",
+    "stage:AC:SessionSetup",
+    "stage:AC:SessionStop",
+    "stage:AC:SupportedAppProtocol"
+  ],
+  "title": "AC message sequence diagram",
+  "unit_id": "mode_route:AC"
+}
+
+=== PRIMARY EVIDENCE (verbatim ISO 15118-20 via Phase 1, or verbatim FSM values; the ONLY basis for a citable claim and the ONLY section a quote may ground in unless this family says otherwise) ===
+--- STRUCTURED RECORD {"id": "mode_route:AC", "kind": "mode_route_record"} ---
+{
+ "route_id": "mode_route:AC",
+ "mode": "AC",
+ "fsm_id": "Figure 215",
+ "title": "AC message sequence diagram",
+ "stage_ids": [
+  "stage:AC:AC_ChargeLoop",
+  "stage:AC:AC_ChargeParameterDiscovery",
+  "stage:AC:Authorization",
+  "stage:AC:AuthorizationSetup",
+  "stage:AC:CertificateInstallation",
+  "stage:AC:PowerDelivery",
+  "stage:AC:ScheduleExchange",
+  "stage:AC:ServiceDetail",
+  "stage:AC:ServiceDiscovery",
+  "stage:AC:ServiceSelection",
+  "stage:AC:SessionSetup",
+  "stage:AC:SessionStop",
+  "stage:AC:SupportedAppProtocol"
+ ],
+ "entry_stage": "stage:AC:SupportedAppProtocol",
+ "exit_stage": "stage:AC:SessionStop",
+ "actors": [
+  "EVCC",
+  "SECC"
+ ],
+ "applicability": {
+  "mode": [
+   "AC"
+  ],
+  "mode_status": "effective",
+  "transfer_family": [
+   "AC"
+  ],
+  "transfer_family_status": "effective",
+  "connection": [],
+  "connection_status": "not_computed",
+  "directionality": [],
+  "directionality_status": "not_computed",
+  "control": [],
+  "control_status": "not_computed",
+  "service_variant": [],
+  "service_variant_status": "not_computed",
+  "modes": [
+   "AC"
+  ],
+  "applicability_scope": "EFFECTIVE"
+ },
+ "sequence_order": [
+  "stage:AC:SupportedAppProtocol",
+  "stage:AC:SessionSetup",
+  "stage:AC:AC_ChargeParameterDiscovery",
+  "stage:AC:AuthorizationSetup",
+  "stage:AC:ScheduleExchange",
+  "stage:AC:SessionStop",
+  "stage:AC:Authorization",
+  "stage:AC:CertificateInstallation",
+  "stage:AC:PowerDelivery",
+  "stage:AC:ServiceDiscovery",
+  "stage:AC:AC_ChargeLoop",
+  "stage:AC:ServiceDetail",
+  "stage:AC:ServiceSelection"
+ ],
+ "order_status": "breadth_first_from_entry_cycles_present",
+ "provenance": {
+  "fsm_file": "ac_sequence.json",
+  "fsm_file_digest": "sha256:21db64a5996362715a38a70aa249210f4d5cc3d625434052901eadc57af18a6d",
+  "counts": {
+   "total_states": 13,
+   "total_transitions": 33,
+   "note": "Excludes the initial start marker and final end marker."
+  },
+  "transcription_caveat": "Excludes the initial start marker and final end marker."
+ },
+ "authority": "derived_model_abstraction",
+ "kind": "primary",
+ "shared_labels": [
+  "Authorization",
+  "AuthorizationSetup",
+  "CertificateInstallation",
+  "PowerDelivery",
+  "ScheduleExchange",
+  "ServiceDetail",
+  "ServiceDiscovery",
+  "ServiceSelection",
+  "SessionSetup",
+  "SessionStop",
+  "SupportedAppProtocol"
+ ],
+ "coverage_gaps": [
+  "the state graph contains a cycle, so no total topological order exists; stage_ids are ordered breadth-first from the entry stage over the transition topology, and the order is NOT a total temporal order"
+ ],
+ "route_text": "AC message sequence diagram (Figure 215), mode AC.\nStages (13), in transition-topology order: SupportedAppProtocol -> SessionSetup -> AC_ChargeParameterDiscovery -> AuthorizationSetup -> ScheduleExchange -> SessionStop -> Authorization -> CertificateInstallation -> PowerDelivery -> ServiceDiscovery -> AC_ChargeLoop -> ServiceDetail -> ServiceSelection.\nEntry stage: stage:AC:SupportedAppProtocol.\nExit stage: stage:AC:SessionStop.\nActors: EVCC, SECC.\nState labels shared with at least one other mode: Authorization, AuthorizationSetup, CertificateInstallation, PowerDelivery, ScheduleExchange, ServiceDetail, ServiceDiscovery, ServiceSelection, SessionSetup, SessionStop, SupportedAppProtocol.\nDeclared coverage gaps: the state graph contains a cycle, so no total topological order exists; stage_ids are ordered breadth-first from the entry stage over the transition topology, and the order is NOT a total temporal order.\nThis record is a derived model abstraction over FSM topology. It is not ISO text and may not be cited as normative."
+}
+
+=== RESPONSE SHAPE (STRICT: return ONE JSON object in exactly this shape and nothing else — no prose, no markdown fence, no reasoning) ===
+{
+  "schema_id": "stage_narrative/1",
+  "required": {
+    "error_paths": [
+      "<value>"
+    ],
+    "gaps": [
+      "<value>"
+    ],
+    "normal_path": "<normal_path>",
+    "purpose": "<purpose>",
+    "summary": "<summary>"
+  },
+  "optional": {
+    "referenced_ids": [
+      "<value>"
+    ]
+  },
+  "abstentions": []
+}
+
+The values above are ILLUSTRATIVE PLACEHOLDERS showing where content goes. Replace them with what the evidence supports. Keep the four root keys exactly as shown: "schema_id", "required", "optional", "abstentions". Every required field goes inside "required". Optional fields go inside "optional"; omit an optional field the source does not support rather than inventing one. A flat object with the fields at the root is NOT this contract and will be rejected.
+
+=== FIELD REFERENCE (types, controlled vocabularies and item schemas for the fields above — this is documentation, NOT the object to return. Every enumerated field is checked against its allowed values at parse time and a value outside them is rejected, not coerced) ===
+{
+  "schema_id": "stage_narrative/1",
+  "required": {
+    "error_paths": "list",
+    "gaps": "list",
+    "normal_path": "str",
+    "purpose": "str",
+    "summary": "str"
+  },
+  "optional": {
+    "referenced_ids": "list"
+  },
+  "allowed_values": {},
+  "item_schemas": {},
+  "item_allowed_values": {},
+  "abstention_field": "abstentions",
+  "abstention_categories": [
+    "normal_path",
+    "error_paths"
+  ],
+  "unknown_fields_allowed": false,
+  "no_categorical_fields_reason": "every output field of this family is free prose or a list of prose. There is no categorical field to enumerate; the constraint that does the work here is the id-closure rule — `referenced_ids` must be a subset of the supplied stage record, enforced by the deterministic validator."
+}
+
+=== ABSTENTION ===
+A thin card yields a short summary and explicit `gaps`. Inventing a plausible normal path for a stage with no resolved message is the specific failure this family must not commit.
+
