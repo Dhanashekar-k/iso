@@ -1,0 +1,357 @@
+{
+  "phase": 1,
+  "format": "single-stitched-markdown",
+  "schema_version": "phase1-v4",
+  "schema_frozen": true,
+  "schema_doc": "phase_1/SCHEMA.md",
+  "lineage": {
+    "producer": "phase-1-md-pipeline",
+    "producer_version": "phase-1-md-pipeline/4.0.0",
+    "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0",
+    "content_build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0",
+    "source_digest": "sha256:d82fbfb2e3ca41d4a507a9f3d5c1622629cb858e41233f62a6e335c645f87f8d",
+    "source_path": "iso_summaries.md",
+    "source_bytes": 2242245,
+    "build_config": {
+      "no_section_text": false,
+      "edge_schema_version": "phase1.edge/v1",
+      "edge_keys": [
+        "source",
+        "relation",
+        "target"
+      ]
+    },
+    "build_config_digest": "sha256:638ade396c47cc930cf30246e5af1030d5d7f9ecc75b7ad296e91d26763ca871"
+  },
+  "source": "iso_summaries.md",
+  "source_digest": "sha256:d82fbfb2e3ca41d4a507a9f3d5c1622629cb858e41233f62a6e335c645f87f8d",
+  "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0",
+  "producer_version": "phase-1-md-pipeline/4.0.0",
+  "edge_schema": {
+    "version": "phase1.edge/v1",
+    "keys": [
+      "source",
+      "relation",
+      "target"
+    ],
+    "required": [
+      "source",
+      "relation",
+      "target"
+    ],
+    "rejected_aliases": [
+      "src",
+      "rel",
+      "dst"
+    ],
+    "note": "One canonical edge schema. Phase 1 never emits src/rel/dst and the Phase 2 boundary never accepts them."
+  },
+  "outputs": {
+    "sections": "sections.jsonl",
+    "pages": "pages.jsonl",
+    "blocks": "blocks.jsonl",
+    "source_units": "source_units.jsonl",
+    "figures": "figures.jsonl",
+    "tables": "tables.jsonl",
+    "definitions": "definitions.jsonl",
+    "requirements_index": "requirements_index.jsonl",
+    "normative_units": "normative_units.jsonl",
+    "edges": "edges.jsonl",
+    "nodes": "nodes.jsonl"
+  },
+  "side_outputs": [
+    "artifact_catalog.json",
+    "reference_index.json",
+    "clause_reference_index.json",
+    "validation_report.json"
+  ],
+  "non_canonical_outputs": [
+    "build_execution.json"
+  ],
+  "stats": {
+    "section_count": 692,
+    "block_count": 5960,
+    "source_unit_count": 1033,
+    "figure_count": 230,
+    "table_count": 272,
+    "definition_count": 71,
+    "abbreviation_count": 81,
+    "requirement_count": 1631,
+    "requirement_defined_count": 1624,
+    "requirement_reference_only_count": 7,
+    "duplicate_definition_count": 4,
+    "edge_count": 31758,
+    "node_count": 13920,
+    "reference_count": 3863,
+    "max_source_unit_chars": 3993,
+    "source_unit_role_counts": {
+      "definition_entry": 73,
+      "example": 16,
+      "note": 543,
+      "note_unresolved": 4,
+      "ordinary_prose": 397
+    },
+    "source_unit_external_carrier_counts": {
+      "figure": 230,
+      "none_publication_furniture": 38,
+      "normative_unit": 2245,
+      "section": 691,
+      "table": 366,
+      "table_or_figure_caption": 252
+    },
+    "source_unit_runs": 1025,
+    "source_unit_split_parts": 15,
+    "source_unit_ocr_repairs": 16,
+    "source_unit_layer_version": "p1-source-unit-1",
+    "source_unit_structural_split_chars": 4000,
+    "oversize_unit_count": 0,
+    "normative_unit_count": 1624,
+    "normative_status_counts": {
+      "single_block": 1233,
+      "assembled": 379,
+      "table_row": 8,
+      "duplicate_conflict": 4
+    },
+    "normative_incomplete_count": 0,
+    "duplicate_conflict_count": 4,
+    "boilerplate_block_count": 38,
+    "semantic_block_count": 5922,
+    "note_marker_count": 740,
+    "note_continuation_count": 5,
+    "unresolved_note_association_count": 4,
+    "clause_reference_occurrence_count": 1172,
+    "clause_reference_class_counts": {
+      "version_number": 86,
+      "internal_resolved": 1065,
+      "external_standard": 8,
+      "internal_absent": 6,
+      "object_identifier": 1,
+      "measurement": 5,
+      "malformed": 1
+    },
+    "abbreviation_link_counts": {
+      "no_matching_definition": 59,
+      "resolved": 21,
+      "ambiguous": 1
+    },
+    "definition_status_counts": {
+      "ok": 65,
+      "entry_boundary_suspect": 3,
+      "definiens_missing": 2,
+      "definiens_merged_suspect": 1
+    },
+    "requirement_section_source_counts": {
+      "unresolved": 11,
+      "phase1_normative_unit": 1612,
+      "phase1_table_row": 8
+    },
+    "requirement_ownership_status_counts": {
+      "no_definition": 7,
+      "owned": 1620,
+      "unresolved_conflict": 4
+    }
+  },
+  "field_semantics": {
+    "requirement_defs": "AUTHORITATIVE: the occurrence that DEFINES the requirement.",
+    "requirement_refs": "AUTHORITATIVE: citation occurrences only; disjoint from requirement_defs on every artifact.",
+    "requirement_ids_mentioned": "Compatibility union of defs and refs. This field is NON-AUTHORITATIVE for ownership -- use requirement_defs to decide who owns a requirement and requirement_refs to decide who cites it.",
+    "is_semantic_evidence": "False for publication boilerplate: the block is retained losslessly but must not be quoted, cited or retrieved.",
+    "note_role": "marker | continuation | null. A continuation was attached to a NOTE by the evidence rule in note_boundary_evidence.",
+    "unresolved_note_association": "An undecidable NOTE boundary. The block belongs to NEITHER the normative body nor the NOTE text.",
+    "reference_class": "Disposition of a clause-reference candidate; see clause_reference_index.json for every occurrence.",
+    "section_source": "AUTHORITATIVE: which declared precedence step resolved the requirement's section. One of phase1_normative_unit | phase1_table_row | phase1_documented_fallback | unresolved. Never derived from a referencing occurrence.",
+    "ownership_status": "owned | unresolved_conflict | no_definition. Whether a canonical DEFINING occurrence was selected at all, independent of whether that occurrence resolved to a section.",
+    "build_id": "Deterministic content build identity. Rows carrying it belong to the build whose manifest declares the same value; a row with a different value is an artifact from another run."
+  },
+  "notes": [
+    "Requirement occurrences are typed: definition (line-leading id, prose or table row) vs reference.",
+    "Ownership binds to the authoritative defining occurrence; duplicates recorded, not silently dropped.",
+    "Retrieval units are bounded and split at requirement/paragraph boundaries; blocks are lossless containment.",
+    "page_index is a synthetic schema-parity page; physical_page is null (stitched md has no page map).",
+    "Publication boilerplate is retained in blocks.jsonl and excluded from every semantic layer (is_semantic_evidence=false).",
+    "NOTE / EXAMPLE bodies never enter normative_text; an undecidable boundary is recorded as an unresolved association.",
+    "Every clause-reference candidate is recorded in clause_reference_index.json with its extraction rule and disposition.",
+    "Pass 3: manifest.json is written LAST and indexes every artifact with its SHA-256; build_execution.json is NON-canonical (wall clock, host, absolute paths) and is excluded from every digest and determinism comparison.",
+    "Pass 3: a requirement's section comes from the declared section-association precedence recorded in section_source / section_association_rule -- never from a citation."
+  ],
+  "artifacts": {
+    "sections.jsonl": {
+      "filename": "sections.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "section",
+      "schema_id": "phase1.section/phase1-v4",
+      "required": true,
+      "record_count": 692,
+      "size_bytes": 456743,
+      "sha256": "sha256:95b700c7720a6065c5fc5acbbde7c1cf80862ab13c9ee0ba4f9c8df69db803a0",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "pages.jsonl": {
+      "filename": "pages.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "page",
+      "schema_id": "phase1.page/phase1-v4",
+      "required": true,
+      "record_count": 1,
+      "size_bytes": 280,
+      "sha256": "sha256:6e85c72a101250f827b31d77eab37710dbd3b2e0dfa81f86f813b0dd2ecd1a8e",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "blocks.jsonl": {
+      "filename": "blocks.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "block",
+      "schema_id": "phase1.block/phase1-v4",
+      "required": true,
+      "record_count": 5960,
+      "size_bytes": 14708898,
+      "sha256": "sha256:da0af8b529aa3873a969c5a0762f0c226f62a2108e5e2caf34596a5f7243437c",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "source_units.jsonl": {
+      "filename": "source_units.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "source_unit",
+      "schema_id": "phase1.source_unit/phase1-v4",
+      "required": true,
+      "record_count": 1033,
+      "size_bytes": 3055917,
+      "sha256": "sha256:6210d80e5d79e25c2d73f1c67d4fd8b13b958645954f944b38a3bed2d4ce6215",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "figures.jsonl": {
+      "filename": "figures.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "figure",
+      "schema_id": "phase1.figure/phase1-v4",
+      "required": true,
+      "record_count": 230,
+      "size_bytes": 407338,
+      "sha256": "sha256:d6b11b737b59485f2619a410effd7b52502edf8096ceb6d76f8756ed00a94bbe",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "tables.jsonl": {
+      "filename": "tables.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "table",
+      "schema_id": "phase1.table/phase1-v4",
+      "required": true,
+      "record_count": 272,
+      "size_bytes": 3635998,
+      "sha256": "sha256:09d6b01d774a840304b2bcec875177a2c88729526356ae988292534f39c8b33d",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "definitions.jsonl": {
+      "filename": "definitions.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "definition",
+      "schema_id": "phase1.definition/phase1-v4",
+      "required": true,
+      "record_count": 152,
+      "size_bytes": 88803,
+      "sha256": "sha256:ce34788c2400d566abf727bd959ede8c93d3c4c8908c148f3464ea33e3e4dd7f",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "requirements_index.jsonl": {
+      "filename": "requirements_index.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "requirement",
+      "schema_id": "phase1.requirement/phase1-v4",
+      "required": true,
+      "record_count": 1631,
+      "size_bytes": 3216649,
+      "sha256": "sha256:aa2d6a5a93218b90d04cbb82afaece0db9b2396c4b9a9ffbc3b8566cd25a3ecf",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "normative_units.jsonl": {
+      "filename": "normative_units.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "normative_unit",
+      "schema_id": "phase1.normative_unit/phase1-v4",
+      "required": true,
+      "record_count": 1624,
+      "size_bytes": 3471238,
+      "sha256": "sha256:857c5e48a7c2bdcbfc54bc59c0f49bf8def1a8ce0b780c9cdcb3d1979b72414a",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "nodes.jsonl": {
+      "filename": "nodes.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "node",
+      "schema_id": "phase1.node/phase1-v4",
+      "required": true,
+      "record_count": 13920,
+      "size_bytes": 33405106,
+      "sha256": "sha256:dec4f6ef8e636d3c7a4b86adb4a51542e66fe2f00f8b1e0980108289495e299f",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "edges.jsonl": {
+      "filename": "edges.jsonl",
+      "media_type": "application/x-ndjson",
+      "record_type": "edge",
+      "schema_id": "phase1.edge/phase1-v4",
+      "required": true,
+      "record_count": 31758,
+      "size_bytes": 2883181,
+      "sha256": "sha256:c612c4f212e0870104c0ba731afc87e704369de01def3721ce90ed480f68fcd6",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "artifact_catalog.json": {
+      "filename": "artifact_catalog.json",
+      "media_type": "application/json",
+      "record_type": "artifact_catalog",
+      "schema_id": "phase1.artifact_catalog/phase1-v4",
+      "required": true,
+      "record_count": null,
+      "size_bytes": 340141,
+      "sha256": "sha256:014a3695cb7686e3a4f41c5832580768965ed97c303165dee3cf194415b79ee5",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "reference_index.json": {
+      "filename": "reference_index.json",
+      "media_type": "application/json",
+      "record_type": "reference_occurrence",
+      "schema_id": "phase1.reference_index/phase1-v4",
+      "required": true,
+      "record_count": 3863,
+      "size_bytes": 1278502,
+      "sha256": "sha256:c7cbdcb884aba14b6eb01dad5beaa1932fbc1fcb5d5384d6654bd3b8d3ab53a3",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "clause_reference_index.json": {
+      "filename": "clause_reference_index.json",
+      "media_type": "application/json",
+      "record_type": "clause_reference_occurrence",
+      "schema_id": "phase1.clause_reference_index/phase1-v4",
+      "required": true,
+      "record_count": 1172,
+      "size_bytes": 537190,
+      "sha256": "sha256:ab45ea7962031844266670ee649e1034dece11ddc7ea6c33feb1eb93ce830859",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "knowledge_base.json": {
+      "filename": "knowledge_base.json",
+      "media_type": "application/json",
+      "record_type": "knowledge_base",
+      "schema_id": "phase1.knowledge_base/phase1-v4",
+      "required": true,
+      "record_count": null,
+      "size_bytes": 11087580,
+      "sha256": "sha256:737a4c33c8d28e2a718ef6523b6b01108bbd5c4bf1a37c3bf1e0aace08a1e221",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    },
+    "validation_report.json": {
+      "filename": "validation_report.json",
+      "media_type": "application/json",
+      "record_type": "validation_report",
+      "schema_id": "phase1.validation_report/phase1-v4",
+      "required": true,
+      "record_count": null,
+      "size_bytes": 107975,
+      "sha256": "sha256:889056aac6a5b1c1d04423404f8e177e3fa6775fe3db8ce5d120bde72f0be50d",
+      "build_id": "b1:e768ca805f0e1aeeb3f10403f1e5b1e0"
+    }
+  },
+  "artifact_set_digest": "as1:eb60624facac427396210162c8efa245",
+  "validation_passed": true
+}
