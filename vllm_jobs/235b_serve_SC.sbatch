@@ -1,9 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=vllm-smallctx
+#SBATCH --job-name=vllm-qwen235b
+#SBATCH --clusters=core-hgx
 #SBATCH --gres=gpu:8
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=256G
-#SBATCH --time=01:00:00
+#SBATCH --time=12:00:00
 #SBATCH --output=%x-%j.log
 
 srun --container-image=docker://vllm/vllm-openai:latest \
@@ -21,6 +22,7 @@ export HF_HOME=/cache/hf
 export HF_HUB_CACHE=/cache/hf
 export HF_XET_CACHE=/cache/hf/xet
 export HF_HUB_DISABLE_XET=1
+export HUGGING_FACE_HUB_TOKEN="$HF_TOKEN"
 
 mkdir -p /cache/hf /cache/hf/xet
 
@@ -29,15 +31,19 @@ if [ -z "${HF_TOKEN:-}" ]; then
   exit 1
 fi
 
-export HUGGING_FACE_HUB_TOKEN="$HF_TOKEN"
+echo "Node: $(hostname)"
+echo "Starting vLLM for: $MODEL"
 
 exec vllm serve "$MODEL" \
   --host 0.0.0.0 \
   --port "$PORT" \
   --dtype auto \
-  --tensor-parallel-size 8 \
+  --tensor-parallel-size 4 \
+  --pipeline-parallel-size 2 \
   --gpu-memory-utilization 0.90 \
-  --max-model-len 6144 \
-  --max-num-seqs 16 \
-  --max-num-batched-tokens 16384
+  --max-model-len 20000 \
+  --max-num-seqs 48 \
+  --max-num-batched-tokens 32768 \
+  --reasoning-parser deepseek_r1 \
+  --enforce-eager
 '

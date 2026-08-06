@@ -1,9 +1,10 @@
 #!/bin/bash
 #SBATCH --job-name=vllm-qwen72b-l40s
+#SBATCH --clusters=edge-lmd-1
 #SBATCH --gres=gpu:4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=256G
-#SBATCH --time=08:00:00
+#SBATCH --time=12:00:00
 #SBATCH --output=%x-%j.log
 
 srun --container-image=docker://vllm/vllm-openai:latest \
@@ -43,7 +44,7 @@ exec vllm serve "$MODEL" \
   --dtype auto \
   --tensor-parallel-size 4 \
   --gpu-memory-utilization 0.90 \
-  --max-model-len 7000 \
-  --max-num-seqs 8 \
+  --max-model-len 16384 \
+  --max-num-seqs 32 \
   --max-num-batched-tokens 8192
 '
